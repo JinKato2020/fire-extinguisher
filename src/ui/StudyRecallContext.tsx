@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react';
 import type { RecallBlank } from './recall';
 
-export type CheckResult = 'correct' | 'review' | 'self' | 'seen';
+export type CheckResult = 'correct' | 'incorrect';
 export type StudyRecall = {
   selected: Map<string, RecallBlank>; revealed: Set<string>;
   toggle: (id: string) => void; report: (id: string, result: CheckResult | null) => void;

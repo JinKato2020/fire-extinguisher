@@ -15,8 +15,8 @@ const data = JSON.parse(fs.readFileSync('content/chapters/ch1.json', 'utf8'));
 const body = data.bodyV2;
 assert.equal(typeof body, 'string');
 assert.ok(!data.body.includes(':::'));
-assert.equal((data.body.match(/^#### 問/gm) || []).length, 40);
-assert.equal((data.body.match(/^> \[!NOTE\] 解答・解説/gm) || []).length, 40);
+assert.equal((data.body.match(/^#### 問/gm) || []).length, 15);
+assert.equal((data.body.match(/^> \[!NOTE\] 解答・解説/gm) || []).length, 15);
 // Both delivery orders are safe: old JS sees regular Markdown; new JS prefers bodyV2.
 assert.deepEqual([...data.body.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), [...body.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]));
 const lessons = parseLessons(body);
@@ -25,11 +25,11 @@ assert.equal(lessons[0].key, 'intro');
 assert.equal(lessons.at(-1)?.key, 'review');
 for (let n = 1; n <= 17; n++) {
   assert.equal(lessons[n].key, 'l' + (n - 1));
-  assert.equal(parseMarkdown(lessons[n].body).filter(b => b.type === 'check').length, 2);
+  assert.equal(parseMarkdown(lessons[n].body).filter(b => b.type === 'check').length, 0);
   assert.ok(lessons[n].body.includes('### 具体例で考える'));
 }
 const review = parseMarkdown(lessons.at(-1)!.body);
-assert.equal(review.filter(b => b.type === 'check').length, 6);
+assert.equal(review.filter(b => b.type === 'check').length, 15);
 for (const block of parseMarkdown(body).filter(b => b.type === 'check')) {
   assert.ok(block.answer?.trim());
   assert.ok(!block.text.includes('**答え：'), 'Answers must not leak into the question');
@@ -57,4 +57,4 @@ for (let n = 2; n <= 6; n++) {
   const other = JSON.parse(fs.readFileSync(`content/chapters/ch${n}.json`, 'utf8')).body;
   assert.equal(parseLessons(other).filter(l => /^l\d+$/.test(l.key)).length, (other.match(/^## Lesson /gm) || []).length);
 }
-console.log('PASS: 19 entries, 40 hidden-answer checks, valid review links, 26 complete canonical tables, existing chapters preserved');
+console.log('PASS: 19 entries, 15 chapter-end checks, valid review links, 26 complete canonical tables, existing chapters preserved');

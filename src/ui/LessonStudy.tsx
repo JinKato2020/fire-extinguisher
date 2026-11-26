@@ -24,6 +24,7 @@ export function LessonStudy({ body, onLessonLink, children, studyId, initialScro
   const [round, setRound] = useState(0);
   const [revealed, setRevealed] = useState(new Set<string>());
   const [results, setResults] = useState<Record<string, CheckResult>>({});
+  const gradedChoices = Object.values(results);
   const [outline, setOutline] = useState(false);
   const scroll = useRef<ScrollView>(null);
   const restored = useRef(false);
@@ -44,7 +45,7 @@ export function LessonStudy({ body, onLessonLink, children, studyId, initialScro
   const toggle = (id: string) => setRevealed(prev => { const next = new Set(prev); if (next.has(id)) next.delete(id); else next.add(id); return next; });
   const report = (id: string, result: CheckResult | null) => {
     setResults(prev => { const next = {...prev}; if (result) next[id] = result; else delete next[id]; return next; });
-    if (studyId && result && result !== 'seen') void recordActivity('checks', studyId + ':' + id);
+    if (studyId && result) void recordActivity('checks', studyId + ':' + id);
   };
   const button = (label: string, action: () => void, selectedState?: boolean, accessibilityLabel = label) => <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel} accessibilityState={{ selected: selectedState }} onPress={action}
     style={{ minHeight: 44, paddingHorizontal: 12, paddingVertical: 10, borderRadius: 10, backgroundColor: selectedState ? c.accentSoft : c.card2,
@@ -59,14 +60,13 @@ export function LessonStudy({ body, onLessonLink, children, studyId, initialScro
         onContentSizeChange={(_, height) => { if (!restored.current && height > 0) { restored.current = true; scroll.current?.scrollTo({ y: initialScrollOffset, animated: false }); } }}>
         {body ? <>
           <Text accessibilityRole="header" style={{ color: c.fg, fontSize: 23, lineHeight: 35, fontWeight: '800', marginBottom: 12 }}>{title}</Text>
-          <Text style={{ color: c.muted, fontSize: 14, lineHeight: 24, marginBottom: 16 }}>要点をつかむ → 図・具体例で理解 → クイズで確認</Text>
           <EmphasisLegend />
           {candidates.length > 0 ? <View style={{ borderWidth: 1, borderColor: c.line, borderRadius: 14, padding: 14, backgroundColor: c.card, gap: 12, marginBottom: 16 }}>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
               {button('本文を読む', () => setActive(false), !active)}
               {button('暗記クイズ', () => { setActive(true); setRevealed(new Set()); }, active)}
             </View>
-            <Text style={{ color: c.muted, fontSize: 14, lineHeight: 24 }}>{active ? '空欄を頭の中で答え、タップして確認。もう一度タップすると隠せます。' : '読んだ後は「暗記クイズ」で重要な語句・数値を思い出せます。'}</Text>
+            <Text style={{ color: c.muted, fontSize: 14, lineHeight: 24 }}>{active ? '空欄を頭の中で答え、タップして確認。もう一度タップすると隠せます。' : '用語や数値を思い出したいときは「暗記クイズ」を選べます。'}</Text>
             {active ? <>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
                 {(Object.keys(RECALL_LABELS) as (RecallCategory | 'all')[]).filter(key => key === 'all' || candidates.some(b => b.category === key)).map(key => <React.Fragment key={key}>
@@ -87,11 +87,9 @@ export function LessonStudy({ body, onLessonLink, children, studyId, initialScro
           <View onLayout={e => { bodyY.current = e.nativeEvent.layout.y; }}>
             <Markdown key={body} body={body} hideTitle onLessonLink={onLessonLink} onSectionLayout={(index, y) => { positions.current[index] = y; }} />
           </View>
-          {checks > 0 ? <View style={{ marginVertical: 16, borderWidth: 1, borderColor: c.line, backgroundColor: c.card, borderRadius: 14, padding: 16, gap: 8 }}>
-            <Text accessibilityRole="header" style={{ color: c.fg, fontSize: 17, lineHeight: 28, fontWeight: '800' }}>このレッスンの確認状況</Text>
-            <Text accessibilityLiveRegion="polite" style={{ color: c.fg, fontSize: 15, lineHeight: 27 }}>{`${Object.keys(results).length} / ${checks}問を確認`}</Text>
-            <Text style={{ color: c.muted, fontSize: 14, lineHeight: 25 }}>{`選択問題の正解 ${Object.values(results).filter(v => v === 'correct').length}　自己確認できた ${Object.values(results).filter(v => v === 'self').length}\n見直したい ${Object.values(results).filter(v => v === 'review').length}　解説のみ確認 ${Object.values(results).filter(v => v === 'seen').length}`}</Text>
-            <Text style={{ color: c.muted, fontSize: 13, lineHeight: 23 }}>メモと確認状況は、レッスンを移動するとリセットされます。暗記クイズの答え表示数は、正解数には含めません。</Text>
+          {gradedChoices.length > 0 ? <View style={{ marginVertical: 16, borderWidth: 1, borderColor: c.line, backgroundColor: c.card, borderRadius: 14, padding: 16, gap: 8 }}>
+            <Text accessibilityRole="header" style={{ color: c.fg, fontSize: 17, lineHeight: 28, fontWeight: '800' }}>選択問題の結果</Text>
+            <Text accessibilityLiveRegion="polite" style={{ color: c.fg, fontSize: 15, lineHeight: 27 }}>回答した{gradedChoices.length}問中{gradedChoices.filter(result => result === 'correct').length}問正解</Text>
           </View> : null}
         </> : null}
         {children}

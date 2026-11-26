@@ -11,7 +11,7 @@ assert.deepEqual(lessons.map(l => l.key), ['intro', 'l0', 'l1', 'l2', 'l3', 'l4'
 let totalChecks = 0;
 for (let index = 1; index < lessons.length; index++) {
   const checks = parseMarkdown(lessons[index].body).filter(b => b.type === 'check');
-  assert.equal(checks.length, index === 6 ? 8 : 3);
+  assert.equal(checks.length, lessons[index].key === 'review' ? 15 : 0);
   if (index < 6) assert.ok(lessons[index].body.includes('### 具体例で考える'));
   for (const check of checks) {
     assert.ok(check.answer?.trim());
@@ -22,7 +22,7 @@ for (let index = 1; index < lessons.length; index++) {
   }
   totalChecks += checks.length;
 }
-assert.equal(totalChecks, 23);
+assert.equal(totalChecks, 15);
 assert.ok(!data.body.includes(':::'));
 assert.equal((data.body.match(/^#### 問/gm) || []).length, totalChecks);
 assert.equal((data.body.match(/^> \[!NOTE\] 解答・解説/gm) || []).length, totalChecks);
@@ -57,4 +57,4 @@ assert.deepEqual(tables.ch2_t09.rows.map((row: string[]) => row.slice(1).map(cel
 for (const match of body.matchAll(/^\[\[fig:([^|]+)/gm)) assert.ok(fs.existsSync(`assets/figures/${match[1]}.jpg`), match[1]);
 assert.ok(!body.includes('要原本確認'));
 assert.ok(!body.includes('書き起こし'));
-console.log('PASS: chapter 2 has 7 entries, 23 checks, 15 complete canonical tables, 195 verified legal matrix cells, readable legacy fallback');
+console.log('PASS: chapter 2 has 7 entries, 15 chapter-end checks, 15 complete canonical tables, 195 verified legal matrix cells, readable legacy fallback');

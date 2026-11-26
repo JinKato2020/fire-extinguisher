@@ -34,6 +34,15 @@ for (let n = 1; n <= 6; n++) {
   const blocks = parseMarkdown(data.bodyV3);
   const entries = parseLessons(data.bodyV3);
   assert.deepEqual(entries.map(l => l.key), parseLessons(data.bodyV2).map(l => l.key));
+  for (const content of [data.bodyV3, data.bodyV2, data.body]) {
+    const versions = parseLessons(content);
+    assert.deepEqual(versions.map(l => l.key), entries.map(l => l.key));
+    assert.ok(versions.at(-1)?.key === 'review');
+    for (const entry of versions) {
+      const questions = content === data.body ? /^#### (問|練習)\d/m : /^:::check /m;
+      assert.equal(questions.test(entry.body), entry.key === 'review');
+    }
+  }
   for (const body of [data.bodyV2, data.body]) assert.ok(!/\{\{|\}\}|@choice/.test(body), 'Old readers must never display authoring syntax');
   assert.ok(!data.body.includes(':::'));
   assert.equal(data.bodyV2, unmask(data.bodyV3).replace(/^@choice: [1-4]\n/gm, ''));
@@ -46,7 +55,7 @@ for (let n = 1; n <= 6; n++) {
     assert.equal(sections.flatMap(s => s.blocks).length + sections.filter(s => s.title).length, bs.length);
     if (/^l\d+$/.test(lesson.key)) {
       lessons++; assert.ok(candidates.length >= 4, `ch${n}/${lesson.key}: insufficient recall practice`);
-      assert.ok(bs.some(b => b.type === 'check'));
+      assert.ok(bs.every(b => b.type !== 'check'), 'Reading lessons end without a question');
     } else assert.equal(candidates.length, 0, 'Introductions and review questions remain readable');
     for (const b of candidates) {
       assert.ok(b.answer.length <= 35, 'Keep useful surrounding context');
@@ -72,6 +81,6 @@ for (let n = 1; n <= 6; n++) {
   checks += qs.length; choices += qs.filter(b => b.choice).length; blanks += count;
   perChapter.push({chapter:n, lessons:entries.length - 2, blanks:count, checks:qs.length, choices:qs.filter(b => b.choice).length});
 }
-assert.equal(lessons, 49); assert.equal(blanks, 357); assert.equal(checks, 195); assert.equal(choices, 42);
+assert.equal(lessons, 49); assert.equal(blanks, 357); assert.equal(checks, 109); assert.equal(choices, 16);
 console.table(perChapter);
-console.log('PASS: 49 lessons, 357 authored recall cues, 195 checks, correct choice metadata, stable navigation and both legacy formats');
+console.log('PASS: 49 lessons, 357 authored recall cues, 109 chapter-end checks, correct choice metadata, stable navigation and both legacy formats');

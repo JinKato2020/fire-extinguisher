@@ -71,13 +71,13 @@ export function Markdown({ body, onLessonLink, hideTitle = false, onSectionLayou
   return <View>
     {sections.map(section => {
       if (!section.title) return <View key={section.start}>{section.blocks.map(({block, index}) => renderBlock(block, index))}</View>;
-      const example = section.kind === 'example', check = section.kind === 'check';
+      const example = section.kind === 'example', check = section.kind === 'check' || section.blocks.some(({block}) => block.type === 'check');
       const ink = c.fg;
       return <View key={section.start} onLayout={e => onSectionLayout?.(section.start, e.nativeEvent.layout.y)}
         style={{ marginTop: 12, marginBottom: 12, padding: check ? 0 : 16, borderRadius: 16,
           backgroundColor: check ? 'transparent' : c.card,
           borderWidth: check ? 0 : 1, borderColor: c.line }}>
-        <Text style={{ color: c.muted, fontSize: 12, lineHeight: 21, fontWeight: '700', marginBottom: 6 }}>{example ? '使って理解する' : check ? '思い出して定着させる' : '理解する'}</Text>
+        {check ? null : <Text style={{ color: c.muted, fontSize: 12, lineHeight: 21, fontWeight: '700', marginBottom: 6 }}>{example ? '使って理解する' : '理解する'}</Text>}
         <Text accessibilityRole="header" style={{ color: ink, fontSize: 19, lineHeight: 30, fontWeight: '800', marginBottom: 16 }}>{section.title}</Text>
         {section.blocks.map(({block, index}) => renderBlock(block, index))}
       </View>;

@@ -294,7 +294,7 @@ function LearnScreen({ chapters, onOpen }: { chapters: Chapter[]; onOpen: (c: Ch
         <View style={s.viewHead}>
           <Text style={s.eyebrow}>STUDY</Text>
           <Text style={s.viewH2}>教材</Text>
-          <Text style={s.viewSub}>要点をつかみ、図と具体例で理解し、クイズで確かめましょう。</Text>
+          <Text style={s.viewSub}>本文と図解で学び、各章の「復習」で応用問題に取り組めます。</Text>
         </View>
         <View style={{ gap: 10, marginTop: 16 }}>
           {chapters.map((ch) => {
@@ -360,8 +360,8 @@ function LessonListScreen({ chapter, chapters, onOpenLesson, onBack, onNavChapte
           {reviewIdx >= 0 ? <Pressable accessibilityRole="button"
             onPress={() => { if (!pro && reviewIdx >= freeCount) onPaywall(); else onOpenLesson(reviewIdx); }}
             style={({ pressed }) => [s.readerNavBtn, { marginTop: 16, flex: 0 }, pressed && s.pressed]}>
-            <Text style={s.readerNavTxt}>試験前チェックへ ›</Text>
-            <Text style={[s.readerNavSub, { fontSize: 13, lineHeight: 22 }]}>{`${reviewChecks}問の確認と、数値・例外の振り返り`}</Text>
+            <Text style={s.readerNavTxt}>章末の復習へ ›</Text>
+            {reviewChecks > 0 ? <Text style={[s.readerNavSub, { fontSize: 13, lineHeight: 22 }]}>{`応用問題 ${reviewChecks}問`}</Text> : null}
           </Pressable> : null}
           {lessons.length === 0 ? (
             <View style={s.soon}><Text style={s.soonBig}>準備中</Text><Text style={s.soonTxt}>{'第' + chapter.no + '章の解説はこれから追加します。'}</Text></View>
@@ -374,7 +374,6 @@ function LessonListScreen({ chapter, chapters, onOpenLesson, onBack, onNavChapte
                     <View style={s.chNo}><Text style={s.chNoTxt}>{l.key === 'intro' ? '序' : l.key === 'review' ? '復' : l.label.match(/^Lesson\s+(\d+)/i)?.[1] ?? i + 1}</Text></View>
                     <View style={{ flex: 1, minWidth: 0 }}>
                       <Text style={s.chTitle}>{l.label.replace(/^Lesson\s+\d+\s+/i, '')}</Text>
-                      {(l.body.match(/^:::check /gm) || []).length ? <Text style={[s.chSub, { marginTop: 5 }]}>{`確認問題 ${(l.body.match(/^:::check /gm) || []).length}問`}</Text> : null}
                     </View>
                     {locked ? <View style={s.proPill}><Text style={s.proPillTxt}>Pro</Text></View> : <Text style={s.chGo}>›</Text>}
                   </Pressable>
@@ -462,17 +461,12 @@ function LessonReader({ chapters, chapterNo, lessonIdx, onBack, onNav, pro, onPa
         {locked
           ? <ProCut onPaywall={onPaywall} title="このレッスンはProで" sub={'無料で読めるレッスンの先です。Proですべてのレッスン・用語・相関図・模試が解放されます。'} />
           : lesson ? null : <View style={s.soon}><Text style={s.soonBig}>準備中</Text></View>}
-        {!locked && lesson?.key !== 'review' && lessons.some(l => l.key === 'review') ? <Pressable accessibilityRole="button"
-          onPress={() => onNav(chapterNo, lessons.findIndex(l => l.key === 'review'))}
-          style={({ pressed }) => [s.readerNavBtn, { marginTop: 20, flex: 0 }, pressed && s.pressed]}>
-          <Text style={s.readerNavTxt}>この章の試験前チェックへ ›</Text>
-        </Pressable> : null}
         <View style={s.readerNav}>
           <Pressable disabled={!prevTarget} onPress={() => prevTarget && onNav(prevTarget.no, prevTarget.i)} style={({ pressed }) => [s.readerNavBtn, !prevTarget && s.btnDisabled, pressed && s.pressed]}>
             {prevTarget ? <Text style={s.readerNavTxt}>‹ 前のレッスン</Text> : null}
           </Pressable>
           <Pressable disabled={!nextTarget} onPress={() => nextTarget && onNav(nextTarget.no, nextTarget.i)} style={({ pressed }) => [s.readerNavBtn, { alignItems: 'flex-end' }, !nextTarget && s.btnDisabled, pressed && s.pressed]}>
-            {nextTarget ? <Text style={s.readerNavTxt}>次のレッスン ›</Text> : null}
+            {nextTarget ? <Text style={s.readerNavTxt}>{nextTarget.no === chapterNo && lessons[nextTarget.i]?.key === 'review' ? '章末の復習へ ›' : '次のレッスン ›'}</Text> : null}
           </Pressable>
         </View>
       </LessonStudy>
