@@ -12,21 +12,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 from practical_art import plan
-from practical_rubrics import explanation
-
-SYMBOLS = 'アイウエオカ'
-
-
-def short(identifier, prompt, answers, explain):
-    return dict(id=identifier, prompt=prompt, kind='text', category='calculation' if identifier in ('ability', 'count', 'charge') else 'name', answers=answers, explain=explain)
-
-
-def symbol(identifier, prompt, options, correct, explain, rotation):
-    shifted = options[rotation % len(options):] + options[:rotation % len(options)]
-    return dict(id=identifier, prompt=prompt, kind='symbol', category='selection',
-        options=[dict(symbol=SYMBOLS[i], text=value) for i, value in enumerate(shifted)],
-        answers=[SYMBOLS[shifted.index(correct)]], explain=explain)
-
+from practical_rubrics import explanation, short, symbol
+from practical_materials import photo, inspection, floor_plan
 
 def make(family, variant):
     if family == 0:
@@ -59,7 +46,7 @@ def make(family, variant):
         image = ''; stem = '図は消火器の口金から取り外した部品の外観を示す。Bは側面に設けられた孔である。各設問に答えなさい。'
         parts = [short('name', 'Aの部品名を記入しなさい。', ['キャップ', '消火器キャップ'], 'Aは本体容器の口金に取り付けるキャップである。'),
             short('hole', 'Bの孔の名称を記入しなさい。', ['減圧孔', '減圧穴', 'げんあつこう'], 'Bはキャップを取り外す途中で内部圧力を逃がすための減圧孔である。'),
-            symbol('function', 'Bの主な目的を選びなさい。', ['キャップを外す途中で内部圧力を逃がす', '消火薬剤を火元へ放射する', '薬剤量を目視で測定する'], 'キャップを外す途中で内部圧力を逃がす', 'キャップ等には取り外す途中で有効に減圧できる構造が必要である。実際の分解・整備は有資格者が適切な手順で行う。', variant)]
+            symbol('function', 'Bの主な目的を選びなさい。', ['ねじを緩める途中で内部圧力を逃がす', '規定圧力を超えたときだけ自動的に開く', '充てん時に薬剤の液面の高さを確認する', '使用時に加圧用ガスを導入する', '放射の際に外気を吸い込んで発泡させる', '栓の固定ピンを通して脱落を防ぐ'], 'ねじを緩める途中で内部圧力を逃がす', 'キャップ等には取り外す途中で有効に減圧できる構造が必要である。実際の分解・整備は有資格者が適切な手順で行う。', variant)]
     elif family == 4:
         letter = variant % 4; image = ''
         name, aliases, purpose = [('クランプ台', ['消火器クランプ台', '消火器保持具', '本体容器保持具', 'クランプ'], '本体容器を固定する'),
@@ -67,6 +54,8 @@ def make(family, variant):
             ('はかり', ['秤', '重量計', '質量計', '台はかり', '台秤'], '消火器の質量を測る'),
             ('標準圧力計', [], '指示圧力計の指示を比較点検する')][letter]
         stem = f'図は消火器の点検・整備に使う器具の外観図である。記号{chr(65+letter)}に関する各設問に答えなさい。'
+        if letter == 3:
+            stem += 'この器具は、試験装置で被検計器と同じ圧力を受ける基準側に接続する。'
         parts = [short('name', f'{chr(65+letter)}の器具名を記入しなさい。', [name]+aliases, f'{name}は「{purpose}」ための器具である。'),
             symbol('purpose', 'その器具の用途を語群から選びなさい。', ['本体容器を固定する', 'キャップを回して開閉する', '消火器の質量を測る', '指示圧力計の指示を比較点検する'], purpose, f'名称と用途を対応させる。{name}は「{purpose}」。', variant)]
     elif family == 5:
@@ -82,13 +71,13 @@ def make(family, variant):
         parts = [short('charge', '現在の薬剤質量をkg単位で記入しなさい。', [str(charge), f'{charge}.0', f'{charge}kg', f'{charge}.0kg', f'{charge}キログラム'], f'総質量{total}kgから容器・弁等{tare}kgを差し引き、{charge}kg。'),
             symbol('tool', 'この測定に適した器具を選びなさい。', ['はかり', '標準圧力計', 'キャップスパナ'], 'はかり', '質量の確認にははかりを用い、圧力計とは区別する。', variant)]
     else:
-        image = ''; fire = [('A', '普通火災', ['A火災', '普通火災用']), ('B', '油火災', ['B火災', '油火災用']), ('C', '電気火災', ['C火災', '電気火災用'])][variant % 3]
-        stem = f'図の{fire[0]}の状況で発生している火災について答えなさい。Aは木材、Bは油、Cは通電中の電気設備である。図は火災の状況であり、消火器本体の適応火災マークではない。'
+        image = ''; fire = [('左端', '普通火災', ['A火災', '普通火災用']), ('中央', '油火災', ['B火災', '油火災用']), ('右端', '電気火災', ['C火災', '電気火災用'])][variant % 3]
+        stem = f'図の{fire[0]}の状況で発生している火災について答えなさい。電気設備は通電中とする。図は火災の状況であり、消火器本体の適応火災マークではない。'
         parts = [short('fire', f'{fire[0]}の火災の区分名を記入しなさい。', [fire[1]]+fire[2], f'{fire[0]}は{fire[1]}に対応する。'),
-            symbol('unit', '電気火災の適応表示と能力単位の扱いについて正しいものを選びなさい。', ['電気火災では適応の有無を示し、能力単位の数値は定めない', '電気火災は必ず能力単位3と表示する', '電気火災用の表示があれば普通火災にも必ず使える'], '電気火災では適応の有無を示し、能力単位の数値は定めない', 'A・Bの能力単位の数値と、Cの適応の有無は区別する。', variant)]
+            symbol('unit', '右端の状況に対する適応表示と能力単位の扱いについて、正しいものを選びなさい。', ['適応の有無を示し、能力単位の数値は定めない', '適応する場合は必ず能力単位3と表示する', '一つの区分に適応すれば他の区分にも必ず使える'], '適応の有無を示し、能力単位の数値は定めない', 'A・Bの能力単位の数値と、Cの適応の有無は区別する。', variant)]
     parts.append(explanation(family))
     result = dict(stem=stem, image=image, caption='教材と共通の画風による自作図です。実物写真ではなく、製品によって形状が異なります。', parts=parts)
-    asset = ['powder', 'co2', 'gauges', 'cap', 'tools', None, 'co2', 'fires'][family]
+    asset = ['powder', 'co2', 'gauges', 'cap', 'tools', None, 'co2', 'fire_scenes'][family]
     if asset:
         result['imageAsset'] = asset
         # Legacy SvgXml clients receive the same reviewed plate through R2.
@@ -98,13 +87,19 @@ def make(family, variant):
 
 
 def question_variants():
-    """Cycle within each family: a global modulo used to omit half the tools/parts."""
+    # Two structure/tool groups plus three unseen documents, in a different order per set.
+    families = [(0,1), (2,4), (0,3), (1,4), (0,7), (2,3),
+                (0,4), (6,7), (0,1), (4,3), (0,2), (6,7)]
     counts = [0] * 8
-    for mock in range(1, 13):
-        for i in range(5):
-            family = ((mock-1)*3+i) % 8
-            yield mock, i, make(family, counts[family])
+    for index, pair in enumerate(families):
+        groups = []
+        for family in pair:
+            groups.append(make(family, counts[family]))
             counts[family] += 1
+        groups.extend([photo(index), inspection(index), floor_plan(index)])
+        offset = index % len(groups)
+        for i, group in enumerate(groups[offset:] + groups[:offset]):
+            yield index + 1, i, group
 
 
 def main():
@@ -117,7 +112,7 @@ def main():
         practical = [q for q in questions if str(q['chapter']) == '6']
         assert len(questions) == 35 and len(practical) == 5
         for i, q in enumerate(practical):
-            q['id'] = q['id'].removesuffix('-practical-v1').removesuffix('-practical-v2') + '-practical-v2'
+            q['id'] = q['id'].split('-practical-v')[0] + '-practical-v3'
             q['practical'] = variants[mock, i]
             q['topic'] = '鑑別等（図解・複数設問）'
         generated = json.dumps(questions, ensure_ascii=False, indent=2 if mock >= 9 else None,
@@ -132,9 +127,16 @@ def main():
         for mock in range(1, 13):
             for i in range(5):
                 q = variants[mock, i]
-                questions = ''.join('<li>' + html.escape(p['prompt']) + '<details><summary>解答・解説</summary>' + html.escape(' / '.join(p['answers']) + '：' + p['explain']) + '</details></li>' for p in q['parts'])
+                questions = []
+                for part in q['parts']:
+                    choices = ''.join('<li>' + html.escape(o['symbol']+'　'+o['text']) + '</li>' for o in part.get('options', []))
+                    answer = '<details><summary>解答・解説</summary>' + html.escape(' / '.join(part['answers']) + '：' + part['explain']) + '</details>'
+                    questions.append('<li>' + html.escape(part['prompt']) + ('<ul>'+choices+'</ul>' if choices else '') + answer + '</li>')
                 art = '<img src="../assets/figures/practical_' + q['imageAsset'] + '.jpg" alt="問題図">' if q.get('imageAsset') else q['image']
-                cards.append(f'<article><h2>第{mock}回・鑑別{i+1}</h2>' + art + '<p>' + html.escape(q['stem']) + '</p><ol>' + questions + '</ol></article>')
+                credit = html.escape(q['caption'])
+                if q.get('sourceUrl'):
+                    credit += ' <a href="' + html.escape(q['sourceUrl']) + '">原資料</a>'
+                cards.append(f'<article><h2>第{mock}回・鑑別{i+1}</h2><p>' + html.escape(q['stem']) + '</p>' + art + '<small>' + credit + '</small><ol>' + ''.join(questions) + '</ol></article>')
         page = '<!doctype html><meta charset="utf-8"><title>鑑別60大問・全図レビュー</title><style>body{font:16px Meiryo;margin:20px;background:#edf1f6}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}article{background:white;border-radius:12px;padding:16px;break-inside:avoid}h2{margin:0;font-size:18px}svg,img{width:100%;height:auto}p,li{line-height:1.8}details{color:#36536b}summary{cursor:pointer}</style><h1>鑑別60大問・全図レビュー</h1><p>オリジナル練習問題。公式問題の写真・図の転載ではありません。</p><main>' + ''.join(cards) + '</main>'
         (ROOT / 'docs' / 'practical-figures-review.html').write_bytes(page.encode('utf-8'))
 

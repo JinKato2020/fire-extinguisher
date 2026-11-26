@@ -12,6 +12,7 @@ export type Rec = {
   lastCorrect: boolean;  // 直近が正解だったか
   lastLowConf: boolean;  // 直近で「自信なし」だったか
   lastAt: string;        // 最終回答日時(ISO)
+  pendingAttempts?: number;
   lastPoints?: Points; // 鑑別の要点別部分点・評価区分（練習用）
 };
 
@@ -40,6 +41,7 @@ export async function recordAnswer(qid: string, correct: boolean, lowConf: boole
   const prev = getRec(qid) ?? { seen: 0, correct: 0, lastCorrect: false, lastLowConf: false, lastAt: '' };
   cache[qid] = {
     seen: prev.seen + 1,
+    pendingAttempts: (prev.pendingAttempts ?? 0) + Number(!!points?.pendingPoints),
     correct: prev.correct + (correct ? 1 : 0),
     lastCorrect: correct,
     lastLowConf: lowConf,
@@ -49,12 +51,25 @@ export async function recordAnswer(qid: string, correct: boolean, lowConf: boole
   await persist();
 }
 
+/** Adjust the latest attempt in place. A second review must not count as a new attempt. */
+export async function updateReviewedPoints(qid: string, previous: Points, next: Points): Promise<boolean> {
+  const rec = getRec(qid);
+  if (!rec || rec.lastPoints !== previous) return false;
+  const correct = next.earned === next.total;
+  cache[qid] = { ...rec, lastPoints: next, lastCorrect: correct,
+    pendingAttempts: Math.max(0, (rec.pendingAttempts ?? 0) + Number(!!next.pendingPoints) - Number(!!previous.pendingPoints)),
+    correct: rec.correct + Number(correct) - Number(rec.lastCorrect) };
+  await persist();
+  return true;
+}
+
 export function getRec(qid: string): Rec | undefined {
   const rec = cache[qid];
   // Older clients can download the compatible choice fallback before their JS updates.
   // Those answers do not contain subquestion points and cannot grade the new format.
   if (/-practical-v\d+$/.test(qid) && !rec?.lastPoints) return undefined;
-  if (/-practical-v2$/.test(qid) && rec?.lastPoints?.evaluationVersion !== 2) return undefined;
+  if (/-practical-v3$/.test(qid) && rec?.lastPoints?.evaluationVersion !== 3) return undefined;
+  if (/-practical-v2$/.test(qid) && (rec?.lastPoints?.evaluationVersion ?? 0) < 2) return undefined;
   return rec;
 }
 
@@ -62,7 +77,7 @@ export function getRec(qid: string): Rec | undefined {
 export function isWeak(qid: string): boolean {
   const r = getRec(qid);
   if (!r || r.seen === 0) return false;
-  return !r.lastCorrect || r.lastLowConf;
+  return (!r.lastPoints?.pendingPoints && !r.lastCorrect) || r.lastLowConf;
 }
 
 /** 与えられた問題IDのうち、弱点（誤答/自信なし）と未出題を返す。 */
@@ -72,7 +87,7 @@ export function selectReview(qids: string[]): { weak: string[]; unseen: string[]
   for (const id of qids) {
     const r = getRec(id);
     if (!r || r.seen === 0) unseen.push(id);
-    else if (!r.lastCorrect || r.lastLowConf) weak.push(id);
+    else if (isWeak(id)) weak.push(id);
   }
   return { weak, unseen };
 }
@@ -82,7 +97,8 @@ export function overallStats(): { answered: number; correct: number; accuracy: n
   const recs = Object.keys(cache).map(getRec).filter((r): r is Rec => !!r);
   const answered = recs.reduce((a, r) => a + r.seen, 0);
   const correct = recs.reduce((a, r) => a + r.correct, 0);
-  const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+  const graded = answered - recs.reduce((sum, r) => sum + (r.pendingAttempts ?? 0), 0);
+  const accuracy = graded > 0 ? Math.round((correct / graded) * 100) : 0;
   return { answered, correct, accuracy };
 }
 

@@ -25,7 +25,7 @@ for (const qs of sets) {
     assert.ok(q.choices[q.answer]); // A valid legacy fallback remains for old clients.
     if (!q.practical) continue;
     groups++; parts += q.practical.parts.length;
-    assert.ok(q.id.endsWith('-practical-v2')); // Revised questions must not reuse old answer history.
+    assert.ok(q.id.endsWith('-practical-v3')); // Revised questions must not reuse old answer history.
     assert.ok(q.practical.image.includes('viewBox="0 0 600 400"'));
     assert.ok(q.practical.parts.length >= 2);
     assert.ok(q.practical.parts.some(p => p.kind === 'text'));
@@ -47,6 +47,55 @@ for (const qs of sets) {
   }
 }
 assert.equal(groups, 60);
+const photoKeys = new Set(), plans = new Set(), sheets = new Set();
+for (const set of sets) {
+  const cases = set.filter(q => q.practical).map(q => q.practical);
+  const photo = cases.filter(q => q.imageAsset?.startsWith('photo'));
+  const floor = cases.filter(q => q.image.includes('同一階の平面図'));
+  const sheet = cases.filter(q => q.caption.includes('点検記録'));
+  assert.deepEqual([photo.length, sheet.length, floor.length], [1, 1, 1]);
+  assert.ok(fs.existsSync('assets/figures/practical_' + photo[0].imageAsset + '.jpg'));
+  photoKeys.add(photo[0].imageAsset); plans.add(floor[0].image); sheets.add(sheet[0].image);
+}
+assert.deepEqual([photoKeys.size, plans.size, sheets.size], [12,12,12]);
+const co2 = sets[0][31];
+assert.ok(![co2.practical.stem, ...co2.practical.parts.map(p => p.prompt)].join(' ').includes('二酸化炭素'));
+const cold = co2.practical.parts.find(p => p.rubric);
+assert.equal(rules.assessPart(cold, '放射時にホーンが低温になるので、手が凍傷にならないよう握り部を持つ。').earned, 2);
+for (const disputed of ['放射時にホーンが低温にならない。凍傷を防ぐ。','放射時にホーンが高温になるので、凍傷を防ぐ。','放射でホーンが低温になるが、凍傷を防ぐ必要はない。']) {
+  assert.equal(rules.assessPart(cold, disputed).earned, 0);
+}
+const ambiguous = { reason: '言い換えて書いた解答' };
+const held = rules.gradePractical(co2, ambiguous);
+assert.equal(held.pendingPoints, 2);
+assert.equal(rules.sectionScores([co2], { [co2.id]: held }).practicalPending, 2);
+for (const value of [0, 1, 2]) {
+  const checked = rules.gradePractical(co2, ambiguous, {reason:value});
+  assert.equal(checked.earned, value); assert.equal(checked.reviewCount, 0);
+}
+for (const invalid of [-1, 1.25, 3]) assert.equal(rules.gradePractical(co2, ambiguous, {reason:invalid}).reviewCount,1);
+// Independent answer keys calculated from the published diagrams and records.
+const walks = [23,28,15,27,27,22,14,24,14,18,14,17];
+const records = [['12','0.08'],['16','2.8'],['17','受付前'],['21','1'],
+  ['41','0.05'],['45','3.6'],['49','階段前'],['50','2'],
+  ['73','0.01'],['74','4.4'],['78','西廊下'],['82','3']];
+sets.forEach((set,i) => {
+  const cases = set.filter(q => q.practical).map(q => q.practical);
+  const walk = cases.find(q => q.parts.some(p => p.id === 'distance'));
+  assert.equal(Number(walk.parts[0].answers[0]), walks[i]);
+  const sheet = cases.find(q => q.parts[0].id === 'record');
+  assert.deepEqual(sheet.parts.slice(0,2).map(p => p.answers[0]), records[i]);
+});
+const selectionPositions = new Map();
+for (const q of sets.flat().filter(q => q.practical)) {
+  for (const p of q.practical.parts.filter(p => p.kind === 'symbol')) {
+    const key = (q.practical.imageAsset || 'document') + '/' + p.id;
+    if (!selectionPositions.has(key)) selectionPositions.set(key, new Set());
+    selectionPositions.get(key).add(p.answers[0]);
+  }
+}
+for (const key of ['powder/function','gauges/state','tools/purpose','document/conditions','document/decision']) assert.ok(selectionPositions.get(key).size >= 3, key);
+
 assert.equal(rules.partCorrect({ answers: ['3kg'] }, '３ ｋｇ'), true);
 assert.equal(rules.partCorrect({ answers: ['3'] }, '3.5'), false);
 assert.equal(rules.partCorrect({ answers: ['安全栓'] }, '安全栓なし'), false);
@@ -118,6 +167,13 @@ assert.ok(answered.includes('◯ 正解'));
 assert.ok(render({ review: true }).includes('解答例'));
 assert.ok(!render({ review: true }).includes('<input'));
 assert.ok(render({ review: true, draft: { reason: '保存した説明文' } }).includes('保存した説明文'));
+const requireReview = { practical: co2.practical, draft: ambiguous, onSelfReview() {} };
+assert.ok(!render(requireReview).includes('採点保留'));
+assert.ok(render({ ...requireReview, review:true }).includes('採点保留'));
+assert.ok(render({ ...requireReview, review:true, selfReviewed:{reason:1} }).includes('自己確認済み'));
+const photoCase = sets[0].find(q => q.practical?.imageAsset?.startsWith('photo')).practical;
+assert.ok(!render({practical:photoCase}).includes('原資料を開く'));
+assert.ok(render({practical:photoCase, review:true}).includes('原資料を開く'));
 const { PracticalAssessment } = load('src/ui/PracticalAssessment.tsx', { react: React, 'react-native': { View: host('div'), Text: host('div') }, '../data/practical': rules, '../theme/ThemeContext': { useStyles: () => styles.makeStyles(theme) } });
 const report = renderToStaticMarkup(React.createElement(PracticalAssessment, { summary }));
 assert.ok(report.includes('理由・働きの説明'));
@@ -148,6 +204,14 @@ fs.writeFileSync('tmp/practical-ui-preview.html', `<!doctype html><meta charset=
   await history.recordAnswer('old-client-practical-v2', true, false, { earned: 2, total: 2 });
   assert.equal(history.getRec('old-client-practical-v2'), undefined); // Old JS cannot supply the new rubric version.
   const evaluation = rules.gradePractical(qs.find(q => q.practical), { reason: '本体容器内に常時圧力を蓄える。' });
+  await history.recordAnswer(co2.id, false, false, held);
+  assert.equal(history.isWeak(co2.id), false);
+  const checked = rules.gradePractical(co2, ambiguous, { reason: 2 });
+  assert.equal(await history.updateReviewedPoints(co2.id, held, checked), true);
+  assert.equal(await history.updateReviewedPoints(co2.id, held, checked), false);
+  assert.equal(history.getRec(co2.id).seen, 1);
+  await history.loadHistory();
+  assert.equal(history.getRec(co2.id).lastPoints.selfReviewed.reason, 2);
   await history.recordAnswer('old-client-practical-v2', false, false, evaluation);
   await history.loadHistory();
   assert.equal(history.getRec('old-client-practical-v2').seen, 1);

@@ -20,7 +20,7 @@ import { activityState, bodyTag, initActivity, rememberLesson } from './src/data
 import { useReadingActivity } from './src/ui/useStudyActivity';
 import { PracticalAssessment } from './src/ui/PracticalAssessment';
 import { PracticalQuestion } from './src/ui/PracticalQuestion';
-import { assessmentSummary, type Points, questionStem, sectionScores, practicePassed } from './src/data/practical';
+import { assessmentSummary, gradePractical, type Points, questionStem, sectionScores, practicePassed } from './src/data/practical';
 import { ExamAttempt, type ExamAnswer } from './src/data/examAttempt';
 import { EXAM_DURATION_SECONDS, remainingSeconds, formatExamTime } from './src/data/examTiming';
 import { initContent } from './src/data/initContent';
@@ -30,7 +30,7 @@ import { ImageZoom } from './src/ui/ImageZoom';
 import { LessonStudy } from './src/ui/LessonStudy';
 import { parseLessons, type Lesson } from './src/ui/lessons';
 import { getQuizSets, getQuestions, getAllQuestions, type Question, type QuizSet } from './src/data/questions';
-import { loadHistory, recordAnswer, selectReview, overallStats, getRec } from './src/data/history';
+import { loadHistory, recordAnswer, updateReviewedPoints, selectReview, overallStats, getRec } from './src/data/history';
 import { GlossaryScreen } from './src/ui/GlossaryScreen';
 import {
   loadBookmarks, isBookmarked, toggleBookmark, bookmarkedIds, bookmarkCount,
@@ -487,25 +487,27 @@ const FREE_MOCK_COUNT = 1;
 
 // その模試の問題群に対する現在の成績(最新の正誤で集計)。
 function mockStat(questions: Question[]) {
-  let answered = 0, correct = 0;
+  let answered = 0, graded = 0, correct = 0;
   const perCh: Record<string, [number, number]> = {};
   const wrong: Question[] = [];
   for (const q of questions) {
     const r = getRec(q.id);
     if (!r || r.seen === 0) continue;
     answered++;
+    if (r.lastPoints?.reviewCount) continue;
+    graded++;
     const ok = r.lastCorrect ? 1 : 0;
     correct += ok;
     const e = perCh[q.chapter] ?? [0, 0];
     e[0] += ok; e[1] += 1; perCh[q.chapter] = e;
     if (!r.lastCorrect) wrong.push(q);
   }
-  const pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+  const pct = graded > 0 ? Math.round((correct / graded) * 100) : 0;
   const points = Object.fromEntries(questions.map(q => {
     const r = getRec(q.id);
     return [q.id, r?.lastPoints ?? { earned: r?.lastCorrect ? 1 : 0, total: 1 }];
   }));
-  return { answered, correct, pct, total: questions.length, perCh, wrong, assessment: assessmentSummary(questions, points), scores: sectionScores(questions, points), passed: practicePassed(questions, points) };
+  return { answered, graded, correct, pct, total: questions.length, perCh, wrong, assessment: assessmentSummary(questions, points), scores: sectionScores(questions, points), passed: practicePassed(questions, points) };
 }
 
 // ---- 成績を確認する(クレーン同等の結果画面) ----
@@ -539,16 +541,16 @@ function MockResult({ set, onBack, onBump }: { set: QuizSet; onBack: () => void;
             <View style={s.resultHero}>
               <Ring pct={st.pct} label="全問正解率" />
               <Text style={[s.verdict, pass ? s.vOk : s.vNg, { marginTop: 10, textAlign: 'center' }]}>
-                {st.assessment.reviewCount ? '文章の自己確認を含む参考評価です' : pass ? '練習用の合格目安を満たしています' : '分野別・鑑別の得点を確認して復習しましょう'}
+                {st.assessment.reviewCount ? '合格目安の判定は記述の自己確認後に表示します' : pass ? '練習用の合格目安を満たしています' : '分野別・鑑別の得点を確認して復習しましょう'}
               </Text>
             </View>
             <View style={s.statRow}>
-              <View style={s.statCell}><Text style={s.statCellV}>{st.correct}/{st.answered}</Text><Text style={s.statCellK}>正答数</Text></View>
+              <View style={s.statCell}><Text style={s.statCellV}>{st.correct}/{st.graded}</Text><Text style={s.statCellK}>正答数</Text></View>
               <View style={s.statCell}><Text style={[s.statCellV, { color: c.accent }]}>{st.pct}%</Text><Text style={s.statCellK}>大問の全問正解率</Text></View>
               <View style={s.statCell}><Text style={s.statCellV}>{st.total - st.answered}</Text><Text style={s.statCellK}>未解答</Text></View>
             </View>
             <Text style={s.guideBody}>筆記：{st.scores.writtenEarned}/{st.scores.writtenTotal}問・{st.scores.writtenPct ?? 0}%</Text>
-            {st.scores.practicalTotal ? <Text style={s.guideBody}>鑑別：{st.scores.practicalEarned}/{st.scores.practicalTotal}点・{st.scores.practicalPct ?? 0}%（練習用採点）</Text> : null}
+            {st.scores.practicalTotal ? <Text style={s.guideBody}>鑑別：{st.scores.practicalEarned}{st.scores.practicalPending ? '〜' + (st.scores.practicalEarned + st.scores.practicalPending) : ''}/{st.scores.practicalTotal}点（練習用採点）</Text> : null}
             <Text style={s.guideBody}>鑑別は名称・数値・記号各1点、文章説明は要点ごとに1点。本番の配点・採点基準とは異なります。</Text>
             <PracticalAssessment summary={st.assessment} />
             <Text style={s.sectionHead}>分野別の正答率（大問単位）</Text>
@@ -578,6 +580,11 @@ function MockResult({ set, onBack, onBump }: { set: QuizSet; onBack: () => void;
                 </View>
               </>
             ) : null}
+            {st.assessment.reviewCount ? <View style={{ gap: 10 }}>
+              <Text style={s.sectionHead}>記述の自己確認</Text>
+              {qs.map((q, i) => getRec(q.id)?.lastPoints?.reviewCount ? <Pressable key={q.id} onPress={() => setDetail(q)} style={s.wrongCard}>
+                <Text style={s.wrongStem}>問{i + 1}　解答例と照合する ›</Text></Pressable> : null)}
+            </View> : null}
             {st.wrong.length ? (
               <>
                 <Text style={s.sectionHead}>{'間違えた問題（' + st.wrong.length + '問）'}</Text>
@@ -720,7 +727,7 @@ function MockScoreScreen({ onBump, pro, onPaywall }: { onBump: () => void; pro: 
                       {locked ? (
                         <View style={[s.mockPill, s.mockPillPro]}><Text style={[s.mockPillTxt, s.mockPillProTxt]}>PROで解放</Text></View>
                       ) : taken ? (
-                        <View style={[s.mockPill, st.passed ? s.mockPillPass : s.mockPillWarn]}><Text style={[s.mockPillTxt, st.passed ? s.mockPillPassTxt : s.mockPillWarnTxt]}>{'筆記 ' + (st.scores.writtenPct ?? 0) + '%・鑑別 ' + (st.scores.practicalPct ?? 0) + '%'}</Text></View>
+                        <View style={[s.mockPill, st.passed && !st.assessment.reviewCount ? s.mockPillPass : s.mockPillWarn]}><Text style={[s.mockPillTxt, st.passed && !st.assessment.reviewCount ? s.mockPillPassTxt : s.mockPillWarnTxt]}>{'筆記 ' + (st.scores.writtenPct ?? 0) + '%・鑑別 ' + (st.assessment.reviewCount ? '自己確認待ち' : (st.scores.practicalPct ?? 0) + '%')}</Text></View>
                       ) : (
                         <View style={[s.mockPill, s.mockPillNew]}><Text style={[s.mockPillTxt, s.mockPillNewTxt]}>未受験</Text></View>
                       )}
@@ -826,7 +833,7 @@ function QuizPlayer({ title, questions, limitSeconds, onExit, onBump }: { title:
         <Text style={s.viewH2}>{timedOut ? '制限時間になりました' : '採点結果'}</Text>
         <Text style={s.guideBody}>解答済み {answered}問・未解答 {questions.length - answered}問</Text>
         {scores.writtenTotal ? <Text style={s.guideBody}>筆記：{scores.writtenEarned}/{scores.writtenTotal}問・{scores.writtenPct}%</Text> : null}
-        {scores.practicalTotal ? <Text style={s.guideBody}>鑑別：{scores.practicalEarned}/{scores.practicalTotal}点・{scores.practicalPct}%（参考採点）</Text> : null}
+        {scores.practicalTotal ? <Text style={s.guideBody}>鑑別：{scores.practicalEarned}{scores.practicalPending ? '〜' + (scores.practicalEarned + scores.practicalPending) : ''}/{scores.practicalTotal}点（参考採点）</Text> : null}
         <Text style={s.guideBody}>未解答は0点です。時間切れの場合は、直前まで入力した解答を採点しています。</Text>
         {limitSeconds ? <Text style={s.guideBody}>所要時間 {formatExamTime(Math.min(limitSeconds, limitSeconds - (remaining ?? 0)))}</Text> : null}
         <PracticalAssessment summary={assessmentSummary(questions, result)} />
@@ -836,7 +843,14 @@ function QuizPlayer({ title, questions, limitSeconds, onExit, onBump }: { title:
         </View>
         {review ? <View style={[s.card, { marginTop: 16 }]}>
           <Text style={s.cardTitle}>問{reviewIdx! + 1}</Text><Text style={s.qStem}>{questionStem(review)}</Text>
-          {review.practical ? <PracticalQuestion practical={review.practical} draft={attempt.current.answers[review.id]?.text ?? {}} review /> : <>
+          {review.practical ? <PracticalQuestion practical={review.practical} draft={attempt.current.answers[review.id]?.text ?? {}} review
+            selfReviewed={result[review.id].selfReviewed} onSelfReview={saving ? undefined : async (id, n) => {
+              const previous = result[review.id];
+              const next = gradePractical(review, previous.answers ?? {}, { ...previous.selfReviewed, [id]: n });
+              if (await updateReviewedPoints(review.id, previous, next)) {
+                setResult(current => current && ({ ...current, [review.id]: next })); onBump();
+              }
+            }} /> : <>
             {review.choices.map((choice, i) => <Text key={i} style={s.guideBody}>{QLABEL[i]}　{choice}</Text>)}
             <Text style={[s.guideBody, { marginTop: 12 }]}>あなたの解答：{attempt.current.answers[review.id]?.choice === undefined ? '未解答' : QLABEL[attempt.current.answers[review.id].choice!]}</Text>
             <Text style={s.verdict}>正解：{QLABEL[review.answer]}</Text>
@@ -1067,6 +1081,7 @@ function QuestionDetail({ question: q, onBack, onBump, review }: {
   const { c } = useTheme();
   const s = useStyles();
   const marked = isBookmarked(q.id);
+  const previous = getRec(q.id)?.lastPoints;
   const [, setTick] = useState(0);
   const imageZoomOpen = useRef(false);
   const swipeCancelled = useRef(false);
@@ -1101,7 +1116,11 @@ function QuestionDetail({ question: q, onBack, onBump, review }: {
         {review ? <Text style={[s.qTopic, { color: c.muted }]}>間違えた問題 · 模試の問{review.questionNumber}</Text> : null}
         {q.topic ? <Text style={s.qTopic}>{q.topic}</Text> : null}
         <Text style={s.qStem}>{questionStem(q)}</Text>
-        {q.practical ? <PracticalQuestion practical={q.practical} draft={getRec(q.id)?.lastPoints?.answers ?? {}} review
+        {q.practical ? <PracticalQuestion practical={q.practical} draft={previous?.answers ?? {}} review selfReviewed={previous?.selfReviewed}
+          onSelfReview={previous ? async (id, n) => {
+            const next = gradePractical(q, previous.answers ?? {}, { ...previous.selfReviewed, [id]: n });
+            if (await updateReviewedPoints(q.id, previous, next)) { setTick(t => t + 1); onBump(); }
+          } : undefined}
           onZoomChange={open => { imageZoomOpen.current = open; }} /> : <><View style={{ gap: 9, marginTop: 14 }}>
           {q.choices.map((ch, i) => (
             <View key={i} style={[s.choice, i === q.answer && s.choiceCorrect]}>

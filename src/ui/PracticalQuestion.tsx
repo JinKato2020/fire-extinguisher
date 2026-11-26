@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
-import { Image, Modal, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { Image, Linking, Modal, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 import type { Practical } from '../data/questions';
 import { assessPart } from '../data/practical';
 import { practicalImages } from '../data/practicalImages';
 import { useTheme, useStyles } from '../theme/ThemeContext';
 
-export function PracticalQuestion({ practical, draft = {}, onChange, revealed = false, review = false, onZoomChange }: {
+export function PracticalQuestion({ practical, draft = {}, onChange, revealed = false, review = false, onZoomChange, selfReviewed = {}, onSelfReview }: {
   practical: Practical; draft?: Record<string, string>; onChange?: (id: string, value: string) => void;
-  revealed?: boolean; review?: boolean; onZoomChange?: (open: boolean) => void;
+  revealed?: boolean; review?: boolean; selfReviewed?: Record<string, number>; onSelfReview?: (id: string, points: number) => void; onZoomChange?: (open: boolean) => void;
 }) {
   const { c } = useTheme();
   const s = useStyles();
@@ -23,7 +23,7 @@ export function PracticalQuestion({ practical, draft = {}, onChange, revealed = 
       </View>
       <Text style={[s.guideBody, { color: c.accent, marginTop: 4 }]}>図をタップして拡大</Text>
     </Pressable>
-    <Text style={[s.guideBody, { color: c.muted }]}>{practical.caption}</Text>
+    <Text style={[s.guideBody, { color: c.muted }]}>{practical.caption}{practical.sourceUrl && (review || revealed) ? <Text accessibilityRole="link" style={{ color: c.accent }} onPress={() => { void Linking.openURL(practical.sourceUrl!); }}>　原資料を開く</Text> : null}</Text>
     {practical.parts.map((part, i) => {
       const scored = assessPart(part, draft[part.id] ?? '');
       const correct = scored.earned === scored.total;
@@ -51,6 +51,16 @@ export function PracticalQuestion({ practical, draft = {}, onChange, revealed = 
           {part.rubric ? <View style={{ marginTop: 8 }}>
             <Text style={s.guideBody}>{!showAssessment ? '確認する要点' : `自動確認点：${scored.earned}/${scored.total}点`}</Text>
             {scored.criteria.map((item, n) => <Text key={n} style={s.guideBody}>{!showAssessment ? '・' : item.matched ? '✓ ' : '△ '}{item.label}</Text>)}
+            {review && scored.needsReview && onSelfReview ? <View style={{ gap: 6, marginTop: 8 }}>
+              <Text style={s.guideBody}>{selfReviewed[part.id] === undefined ? '採点保留。解答例と比べ、満たした要点の合計を選んでください。' : '自己確認済み。得点を変更できます。'}</Text>
+              <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
+                {Array.from({ length: scored.total - scored.earned + 1 }, (_, i) => i + scored.earned).map(n =>
+                  <Pressable key={n} accessibilityRole="button" accessibilityState={{ selected: selfReviewed[part.id] === n }}
+                    onPress={() => onSelfReview(part.id, n)} style={[s.ghostBtn, { minHeight: 44, justifyContent: 'center' }]}>
+                    <Text style={s.ghostBtnTxt}>{selfReviewed[part.id] === n ? '✓ ' : ''}{n}点</Text>
+                  </Pressable>)}
+              </View>
+            </View> : null}
             {showAssessment ? <Text style={[s.guideBody, { color: c.muted, marginTop: 6 }]}>△は未確認の要点です。言い換えや文章の意味を完全には判定できないため、不正解と断定せず解答例と比較してください。要点一致でも説明全体の正しさを保証するものではありません。</Text> : null}
           </View> : null}
           <Text style={[s.guideBody, { marginTop: 6 }]}>{part.explain}</Text>

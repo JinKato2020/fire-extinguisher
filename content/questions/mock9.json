@@ -720,7 +720,7 @@
     "reviewed": false
   },
   {
-    "id": "m9-31-practical-v2",
+    "id": "m9-31-practical-v3",
     "chapter": "6",
     "topic": "鑑別等（図解・複数設問）",
     "type": "choice",
@@ -743,21 +743,183 @@
     "source": "教材ベース",
     "reviewed": false,
     "practical": {
-      "stem": "図は蓄圧式の粉末消火器の外観図である。記号Fの部分に関する各設問に答えなさい。",
+      "stem": "点検担当者の記録を照合し、各設問に答えなさい。",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><text x=\"24\" y=\"46\" font-family=\"sans-serif\" font-size=\"30\" text-anchor=\"start\" fill=\"#18374a\">機器点検票　圧力の照合</text><rect x=\"16\" y=\"70\" width=\"568\" height=\"52\" fill=\"#d9e8ed\"/><text x=\"74\" y=\"105\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">番号</text><text x=\"232\" y=\"105\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">使用範囲／MPa</text><text x=\"451\" y=\"105\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">測定値／MPa</text><rect x=\"16\" y=\"123\" width=\"568\" height=\"52\" fill=\"#edf4f6\"/><text x=\"74\" y=\"158\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">71</text><text x=\"232\" y=\"158\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">0.70～0.98</text><text x=\"451\" y=\"158\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">0.85</text><rect x=\"16\" y=\"176\" width=\"568\" height=\"52\" fill=\"#fafafa\"/><text x=\"74\" y=\"211\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">72</text><text x=\"232\" y=\"211\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">0.70～0.90</text><text x=\"451\" y=\"211\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">0.90</text><rect x=\"16\" y=\"229\" width=\"568\" height=\"52\" fill=\"#edf4f6\"/><text x=\"74\" y=\"264\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">73</text><text x=\"232\" y=\"264\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">0.80～1.00</text><text x=\"451\" y=\"264\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">0.79</text><text x=\"24\" y=\"360\" font-family=\"sans-serif\" font-size=\"21\" text-anchor=\"start\" fill=\"#18374a\">範囲の両端を含む。常温時の測定記録。</text></svg>",
+      "caption": "練習用に作成した点検記録の抜粋。",
+      "parts": [
+        {
+          "id": "record",
+          "prompt": "銘板の使用範囲から外れる機器の番号を記入しなさい。",
+          "kind": "text",
+          "category": "name",
+          "answers": [
+            "73",
+            "73番"
+          ],
+          "explain": "73番は0.79 MPa。使用範囲0.80～1.00 MPaの下限より低い状態です。"
+        },
+        {
+          "id": "difference",
+          "prompt": "近い方の限界値との差を正の数で答えなさい（MPa）。",
+          "kind": "text",
+          "category": "calculation",
+          "answers": [
+            "0.01",
+            "0.01MPa"
+          ],
+          "explain": "73番は0.79 MPa。使用範囲0.80～1.00 MPaの下限より低い状態です。"
+        },
+        {
+          "id": "decision",
+          "prompt": "該当する指針の状態を選びなさい。",
+          "kind": "symbol",
+          "category": "selection",
+          "options": [
+            {
+              "symbol": "ア",
+              "text": "上限と一致"
+            },
+            {
+              "symbol": "イ",
+              "text": "下限より低い"
+            },
+            {
+              "symbol": "ウ",
+              "text": "上限より高い"
+            },
+            {
+              "symbol": "エ",
+              "text": "下限と一致"
+            }
+          ],
+          "answers": [
+            "イ"
+          ],
+          "explain": "73番は0.79 MPa。使用範囲0.80～1.00 MPaの下限より低い状態です。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m9-32-practical-v3",
+    "chapter": "6",
+    "topic": "鑑別等（図解・複数設問）",
+    "type": "choice",
+    "stem": "【鑑別】手さげ式消火器のうち、操作レバーがなく、上部に押し金具が突き出し、合成樹脂製のキャップを持つものがある。この消火器の種類と操作方式として最も適切なものはどれか。",
+    "choices": [
+      "破蓋転倒式の化学泡消火器",
+      "蓄圧式の強化液消火器",
+      "ガス加圧式の粉末消火器",
+      "蓄圧式の機械泡消火器"
+    ],
+    "answer": 0,
+    "explain": "レバーがなく押し金具があるのは破蓋転倒式の化学泡消火器(押し金具でカッターが封板を破ってから転倒させる)。押し金具がなければ転倒式。",
+    "whyWrong": [
+      "",
+      "強化液はレバーと指示圧力計がある",
+      "粉末はレバーのある加圧式",
+      "機械泡はレバーと発泡ノズルがある"
+    ],
+    "figure": null,
+    "source": "教材ベース",
+    "reviewed": false,
+    "practical": {
+      "stem": "AとBに小型消火器を置き、四つの入口を確認する。四つの入口すべての距離は20 m以下、階全体の必要能力は100 m²当たり1単位とする。両区画は同じ算定条件で、付加設置・緩和は考えない。",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><text x=\"22\" y=\"37\" font-family=\"sans-serif\" font-size=\"27\" text-anchor=\"start\" fill=\"#18374a\">同一階の平面図　通行できる廊下</text><rect x=\"22\" y=\"54\" width=\"556\" height=\"244\" rx=\"5\" fill=\"#edf3f4\" stroke=\"#34596a\" stroke-width=\"3\"/><rect x=\"32\" y=\"63\" width=\"200\" height=\"35\" fill=\"white\" stroke=\"#839ca7\"/><text x=\"132\" y=\"89\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">作業室</text><line x1=\"132\" y1=\"98\" x2=\"132\" y2=\"139\" stroke=\"#7898a4\" stroke-width=\"3\"/><rect x=\"368\" y=\"63\" width=\"200\" height=\"35\" fill=\"white\" stroke=\"#839ca7\"/><text x=\"468\" y=\"89\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">倉庫</text><line x1=\"468\" y1=\"98\" x2=\"468\" y2=\"139\" stroke=\"#7898a4\" stroke-width=\"3\"/><rect x=\"32\" y=\"256\" width=\"200\" height=\"35\" fill=\"white\" stroke=\"#839ca7\"/><text x=\"132\" y=\"282\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">事務室</text><line x1=\"132\" y1=\"256\" x2=\"132\" y2=\"229\" stroke=\"#7898a4\" stroke-width=\"3\"/><rect x=\"368\" y=\"256\" width=\"200\" height=\"35\" fill=\"white\" stroke=\"#839ca7\"/><text x=\"468\" y=\"282\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">休憩室</text><line x1=\"468\" y1=\"256\" x2=\"468\" y2=\"229\" stroke=\"#7898a4\" stroke-width=\"3\"/><line x1=\"132\" y1=\"139\" x2=\"468\" y2=\"139\" stroke=\"#317188\" stroke-width=\"8\"/><rect x=\"268\" y=\"124\" width=\"64\" height=\"30\" fill=\"white\"/><text x=\"300\" y=\"148\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"middle\" fill=\"#18374a\">12 m</text><line x1=\"468\" y1=\"139\" x2=\"468\" y2=\"229\" stroke=\"#317188\" stroke-width=\"8\"/><rect x=\"436\" y=\"169\" width=\"64\" height=\"30\" fill=\"white\"/><text x=\"468\" y=\"193\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"middle\" fill=\"#18374a\">8 m</text><line x1=\"468\" y1=\"229\" x2=\"132\" y2=\"229\" stroke=\"#317188\" stroke-width=\"8\"/><rect x=\"268\" y=\"214\" width=\"64\" height=\"30\" fill=\"white\"/><text x=\"300\" y=\"238\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"middle\" fill=\"#18374a\">6 m</text><circle cx=\"132\" cy=\"139\" r=\"20\" fill=\"white\" stroke=\"#174c61\" stroke-width=\"3\"/><text x=\"132\" y=\"147\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"middle\" fill=\"#18374a\">A</text><circle cx=\"468\" cy=\"139\" r=\"20\" fill=\"white\" stroke=\"#174c61\" stroke-width=\"3\"/><text x=\"468\" y=\"147\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"middle\" fill=\"#18374a\">B</text><circle cx=\"132\" cy=\"229\" r=\"20\" fill=\"white\" stroke=\"#174c61\" stroke-width=\"3\"/><text x=\"132\" y=\"237\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"middle\" fill=\"#18374a\">C</text><circle cx=\"468\" cy=\"229\" r=\"20\" fill=\"white\" stroke=\"#174c61\" stroke-width=\"3\"/><text x=\"468\" y=\"237\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"middle\" fill=\"#18374a\">D</text><text x=\"23\" y=\"335\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"start\" fill=\"#18374a\">床面積　東区画 231 m²　西区画 194 m²</text><text x=\"23\" y=\"373\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#18374a\">各区画は廊下を含む。太線は歩行経路。</text></svg>",
+      "caption": "距離は太線に沿った実測値。図は縮尺を表しません。",
+      "parts": [
+        {
+          "id": "distance",
+          "prompt": "各入口から近い方の消火器を使うとき、四つの入口の中で最も長くなる歩行距離を求めなさい（m）。",
+          "kind": "text",
+          "category": "calculation",
+          "answers": [
+            "14",
+            "14m"
+          ],
+          "explain": "A・B・C・Dから近い方の消火器までは順に0 m、0 m、14 m、8 m。最大は14 mです。"
+        },
+        {
+          "id": "count",
+          "prompt": "能力単位2の消火器だけを使う場合、面積の条件に必要な最少本数を求めなさい。",
+          "kind": "text",
+          "category": "calculation",
+          "answers": [
+            "3",
+            "3本"
+          ],
+          "explain": "東西で425 m²。100で割って切り上げると必要能力は5単位、1本2単位なので3本です。"
+        },
+        {
+          "id": "conditions",
+          "prompt": "別案としてこの2か所に合計5単位を配分する。四つの入口すべての距離と階全体の能力のうち、満たす条件を選びなさい。",
+          "kind": "symbol",
+          "category": "selection",
+          "options": [
+            {
+              "symbol": "ア",
+              "text": "能力だけ満たす"
+            },
+            {
+              "symbol": "イ",
+              "text": "どちらも満たさない"
+            },
+            {
+              "symbol": "ウ",
+              "text": "距離・能力ともに満たす"
+            },
+            {
+              "symbol": "エ",
+              "text": "距離だけ満たす"
+            }
+          ],
+          "answers": [
+            "ウ"
+          ],
+          "explain": "A・B・C・Dから近い方の消火器までは順に0 m、0 m、14 m、8 m。最大は14 mです。 上限は20 mです。能力は設置する5単位と必要な5単位を比較します。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m9-33-practical-v3",
+    "chapter": "6",
+    "topic": "鑑別等（図解・複数設問）",
+    "type": "choice",
+    "stem": "【鑑別】指示圧力計があり、ノズルの根元が太く、放射の瞬間に空気を吸い込んで泡を作る発泡ノズルを持つ手さげ式消火器がある。この消火器の種類はどれか。",
+    "choices": [
+      "化学泡消火器",
+      "蓄圧式機械泡消火器",
+      "二酸化炭素消火器",
+      "蓄圧式粉末消火器"
+    ],
+    "answer": 1,
+    "explain": "根元が太く空気を吸い込む発泡ノズルは機械泡の決め手。指示圧力計があるので蓄圧式と判断できる。",
+    "whyWrong": [
+      "化学泡は反応式でレバー・計器がなく発泡ノズルもない",
+      "",
+      "二酸化炭素はホーンが付き指示圧力計がない",
+      "粉末は先広がりノズルで発泡ノズルではない"
+    ],
+    "figure": null,
+    "source": "教材ベース",
+    "reviewed": false,
+    "practical": {
+      "stem": "図は蓄圧式の粉末消火器の外観図である。記号Eの部分に関する各設問に答えなさい。",
       "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><image href=\"https://content.safa-lang.com/fire6/figures/practical_powder.jpg\" x=\"0\" y=\"0\" width=\"600\" height=\"400\"/></svg>",
       "caption": "教材と共通の画風による自作図です。実物写真ではなく、製品によって形状が異なります。",
       "parts": [
         {
           "id": "name",
-          "prompt": "Fで示す部分の名称を記入しなさい。",
+          "prompt": "Eで示す部分の名称を記入しなさい。",
           "kind": "text",
           "category": "name",
           "answers": [
-            "レバー",
-            "上レバー",
-            "操作レバー"
+            "本体容器",
+            "消火器本体",
+            "容器"
           ],
-          "explain": "レバーは、握る操作で放射を開始する部分である。"
+          "explain": "本体容器は、消火薬剤を収容する部分である。"
         },
         {
           "id": "function",
@@ -767,33 +929,33 @@
           "options": [
             {
               "symbol": "ア",
-              "text": "握る操作で放射を開始する"
-            },
-            {
-              "symbol": "イ",
               "text": "不意にレバーが操作されることを防ぐ"
             },
             {
-              "symbol": "ウ",
+              "symbol": "イ",
               "text": "本体容器内の圧力の状態を示す"
             },
             {
-              "symbol": "エ",
+              "symbol": "ウ",
               "text": "消火薬剤をノズルまで導く"
             },
             {
-              "symbol": "オ",
+              "symbol": "エ",
               "text": "消火薬剤を火元に向けて放射する"
             },
             {
-              "symbol": "カ",
+              "symbol": "オ",
               "text": "消火薬剤を収容する"
+            },
+            {
+              "symbol": "カ",
+              "text": "握る操作で放射を開始する"
             }
           ],
           "answers": [
-            "ア"
+            "オ"
           ],
-          "explain": "レバーの働きは「握る操作で放射を開始する」である。"
+          "explain": "本体容器の働きは「消火薬剤を収容する」である。"
         },
         {
           "id": "reason",
@@ -831,24 +993,24 @@
     }
   },
   {
-    "id": "m9-32-practical-v2",
+    "id": "m9-34-practical-v3",
     "chapter": "6",
     "topic": "鑑別等（図解・複数設問）",
     "type": "choice",
-    "stem": "【鑑別】手さげ式消火器のうち、操作レバーがなく、上部に押し金具が突き出し、合成樹脂製のキャップを持つものがある。この消火器の種類と操作方式として最も適切なものはどれか。",
+    "stem": "【鑑別】化学泡消火器の薬剤導出管の本体容器側の開口部に設けられ、薬剤中の異物を取り除いてホースやノズルの詰まりを防ぐ部品の名称はどれか。",
     "choices": [
-      "破蓋転倒式の化学泡消火器",
-      "蓄圧式の強化液消火器",
-      "ガス加圧式の粉末消火器",
-      "蓄圧式の機械泡消火器"
+      "サイホン管",
+      "逆流防止装置",
+      "粉上り防止用封板",
+      "ろ過網"
     ],
-    "answer": 0,
-    "explain": "レバーがなく押し金具があるのは破蓋転倒式の化学泡消火器(押し金具でカッターが封板を破ってから転倒させる)。押し金具がなければ転倒式。",
+    "answer": 3,
+    "explain": "薬剤導出管の本体容器側開口部に設け、異物を除いてホース・ノズルの詰まりを防ぐのはろ過網。現在ろ過網を設けるのは化学泡消火器のみ。",
     "whyWrong": [
-      "",
-      "強化液はレバーと指示圧力計がある",
-      "粉末はレバーのある加圧式",
-      "機械泡はレバーと発泡ノズルがある"
+      "サイホン管は薬剤を導く管(ろ過の部品ではない)",
+      "逆流防止装置はガス加圧式粉末のガス導入管に設ける",
+      "粉上り防止用封板はガス加圧式粉末のサイホン管に設ける",
+      ""
     ],
     "figure": null,
     "source": "教材ベース",
@@ -890,25 +1052,25 @@
           "options": [
             {
               "symbol": "ア",
-              "text": "本体の高さを測る"
+              "text": "指示圧力計の緑色範囲だけを見る"
             },
             {
               "symbol": "イ",
-              "text": "総質量を測る"
+              "text": "本体の高さを測る"
             },
             {
               "symbol": "ウ",
-              "text": "指示圧力計の緑色範囲だけを見る"
+              "text": "総質量を測る"
             }
           ],
           "answers": [
-            "イ"
+            "ウ"
           ],
           "explain": "二酸化炭素消火器では質量を測定して薬剤量を確認する。"
         },
         {
           "id": "reason",
-          "prompt": "二酸化炭素消火器の放射時に、指定された握り部を持つ理由を説明しなさい。",
+          "prompt": "この消火器の放射時に、指定された握り部を持つ理由を説明しなさい。",
           "kind": "text",
           "category": "reason",
           "answers": [
@@ -926,14 +1088,14 @@
               {
                 "label": "凍傷を防ぐ",
                 "patterns": [
-                  "(凍傷|低温やけど).{0,10}(防|避|予防)",
+                  "(凍傷|低温やけど).{0,10}(防|避|予防|ならないよう|しないよう|負わないよう)",
                   "(防|避).{0,8}凍傷"
                 ]
               }
             ],
             "contradictions": [
               "(ホーン|放射部).{0,10}(高温|熱く)",
-              "凍傷.{0,8}(起きない|発生しない|しない)"
+              "凍傷.{0,8}(起きない|発生しない|しない)(?!よう)"
             ]
           }
         }
@@ -942,217 +1104,7 @@
     }
   },
   {
-    "id": "m9-33-practical-v2",
-    "chapter": "6",
-    "topic": "鑑別等（図解・複数設問）",
-    "type": "choice",
-    "stem": "【鑑別】指示圧力計があり、ノズルの根元が太く、放射の瞬間に空気を吸い込んで泡を作る発泡ノズルを持つ手さげ式消火器がある。この消火器の種類はどれか。",
-    "choices": [
-      "化学泡消火器",
-      "蓄圧式機械泡消火器",
-      "二酸化炭素消火器",
-      "蓄圧式粉末消火器"
-    ],
-    "answer": 1,
-    "explain": "根元が太く空気を吸い込む発泡ノズルは機械泡の決め手。指示圧力計があるので蓄圧式と判断できる。",
-    "whyWrong": [
-      "化学泡は反応式でレバー・計器がなく発泡ノズルもない",
-      "",
-      "二酸化炭素はホーンが付き指示圧力計がない",
-      "粉末は先広がりノズルで発泡ノズルではない"
-    ],
-    "figure": null,
-    "source": "教材ベース",
-    "reviewed": false,
-    "practical": {
-      "stem": "図は蓄圧式消火器に取り付けられた部品を拡大したものである。Cの指針と緑色帯の位置を見て答えなさい。",
-      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><image href=\"https://content.safa-lang.com/fire6/figures/practical_gauges.jpg\" x=\"0\" y=\"0\" width=\"600\" height=\"400\"/></svg>",
-      "caption": "教材と共通の画風による自作図です。実物写真ではなく、製品によって形状が異なります。",
-      "parts": [
-        {
-          "id": "name",
-          "prompt": "図に示す部品全体の名称を記入しなさい。",
-          "kind": "text",
-          "category": "name",
-          "answers": [
-            "指示圧力計",
-            "圧力計",
-            "圧力ゲージ"
-          ],
-          "explain": "指示圧力計は、蓄圧式消火器の圧力の状態を示す。"
-        },
-        {
-          "id": "state",
-          "prompt": "図の指針の状態を選びなさい。",
-          "kind": "symbol",
-          "category": "selection",
-          "options": [
-            {
-              "symbol": "ア",
-              "text": "緑色範囲の上限より高い"
-            },
-            {
-              "symbol": "イ",
-              "text": "緑色範囲の下限より低い"
-            },
-            {
-              "symbol": "ウ",
-              "text": "緑色範囲内にある"
-            }
-          ],
-          "answers": [
-            "ア"
-          ],
-          "explain": "指針は「緑色範囲の上限より高い」。緑色範囲外の場合は異常の確認が必要である。"
-        },
-        {
-          "id": "reason",
-          "prompt": "指針が緑色範囲内でも、それだけで消火器全体を正常と判断できない理由を説明しなさい。",
-          "kind": "text",
-          "category": "reason",
-          "answers": [
-            "指示圧力計が示すのは圧力であり、薬剤量やホースの損傷などは別に点検する必要があるため。"
-          ],
-          "explain": "指示圧力計が示すのは圧力であり、薬剤量やホースの損傷などは別に点検する必要があるため。",
-          "rubric": {
-            "criteria": [
-              {
-                "label": "圧力の状態を示す計器である",
-                "patterns": [
-                  "(指示圧力計|圧力計|計器|指針).{0,15}(示す|確認|測る|測定).{0,10}圧力",
-                  "(指示圧力計|圧力計|計器|指針).{0,15}圧力.{0,10}(示|確認|測定)"
-                ]
-              },
-              {
-                "label": "薬剤量や外観等を別に点検する",
-                "patterns": [
-                  "(薬剤量|ホース|損傷|腐食|外観|ノズル).{0,18}(別に|別途|点検|確認)"
-                ]
-              }
-            ],
-            "contradictions": [
-              "(全体|すべて|全て).{0,8}(正常である|正常と判断できる)",
-              "(他|ほか|別).{0,8}点検.{0,8}(不要|必要ない)"
-            ]
-          }
-        }
-      ],
-      "imageAsset": "gauges"
-    }
-  },
-  {
-    "id": "m9-34-practical-v2",
-    "chapter": "6",
-    "topic": "鑑別等（図解・複数設問）",
-    "type": "choice",
-    "stem": "【鑑別】化学泡消火器の薬剤導出管の本体容器側の開口部に設けられ、薬剤中の異物を取り除いてホースやノズルの詰まりを防ぐ部品の名称はどれか。",
-    "choices": [
-      "サイホン管",
-      "逆流防止装置",
-      "粉上り防止用封板",
-      "ろ過網"
-    ],
-    "answer": 3,
-    "explain": "薬剤導出管の本体容器側開口部に設け、異物を除いてホース・ノズルの詰まりを防ぐのはろ過網。現在ろ過網を設けるのは化学泡消火器のみ。",
-    "whyWrong": [
-      "サイホン管は薬剤を導く管(ろ過の部品ではない)",
-      "逆流防止装置はガス加圧式粉末のガス導入管に設ける",
-      "粉上り防止用封板はガス加圧式粉末のサイホン管に設ける",
-      ""
-    ],
-    "figure": null,
-    "source": "教材ベース",
-    "reviewed": false,
-    "practical": {
-      "stem": "図は消火器の口金から取り外した部品の外観を示す。Bは側面に設けられた孔である。各設問に答えなさい。",
-      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><image href=\"https://content.safa-lang.com/fire6/figures/practical_cap.jpg\" x=\"0\" y=\"0\" width=\"600\" height=\"400\"/></svg>",
-      "caption": "教材と共通の画風による自作図です。実物写真ではなく、製品によって形状が異なります。",
-      "parts": [
-        {
-          "id": "name",
-          "prompt": "Aの部品名を記入しなさい。",
-          "kind": "text",
-          "category": "name",
-          "answers": [
-            "キャップ",
-            "消火器キャップ"
-          ],
-          "explain": "Aは本体容器の口金に取り付けるキャップである。"
-        },
-        {
-          "id": "hole",
-          "prompt": "Bの孔の名称を記入しなさい。",
-          "kind": "text",
-          "category": "name",
-          "answers": [
-            "減圧孔",
-            "減圧穴",
-            "げんあつこう"
-          ],
-          "explain": "Bはキャップを取り外す途中で内部圧力を逃がすための減圧孔である。"
-        },
-        {
-          "id": "function",
-          "prompt": "Bの主な目的を選びなさい。",
-          "kind": "symbol",
-          "category": "selection",
-          "options": [
-            {
-              "symbol": "ア",
-              "text": "薬剤量を目視で測定する"
-            },
-            {
-              "symbol": "イ",
-              "text": "キャップを外す途中で内部圧力を逃がす"
-            },
-            {
-              "symbol": "ウ",
-              "text": "消火薬剤を火元へ放射する"
-            }
-          ],
-          "answers": [
-            "イ"
-          ],
-          "explain": "キャップ等には取り外す途中で有効に減圧できる構造が必要である。実際の分解・整備は有資格者が適切な手順で行う。"
-        },
-        {
-          "id": "reason",
-          "prompt": "内部に圧力が残ったままキャップを外すと、どのような危険があるか説明しなさい。",
-          "kind": "text",
-          "category": "reason",
-          "answers": [
-            "容器内の残圧によってキャップが飛び出し、人に当たってけがをする危険がある。"
-          ],
-          "explain": "容器内の残圧によってキャップが飛び出し、人に当たってけがをする危険がある。",
-          "rubric": {
-            "criteria": [
-              {
-                "label": "残圧によるキャップの飛び出し",
-                "patterns": [
-                  "(残圧|内部.{0,3}圧力|容器内.{0,3}圧力).{0,18}キャップ.{0,10}(飛|吹き飛)"
-                ]
-              },
-              {
-                "label": "人への衝突・けが",
-                "patterns": [
-                  "(人|身体|顔).{0,8}(当た|衝突)",
-                  "(けが|怪我|負傷|傷害).{0,10}(する|危険|おそれ|恐れ)",
-                  "(けが|怪我|負傷)を(負|招)"
-                ]
-              }
-            ],
-            "contradictions": [
-              "キャップ.{0,10}(飛び出さない|飛ばない)",
-              "(けが|怪我).{0,5}(しない|ない)"
-            ]
-          }
-        }
-      ],
-      "imageAsset": "cap"
-    }
-  },
-  {
-    "id": "m9-35-practical-v2",
+    "id": "m9-35-practical-v3",
     "chapter": "6",
     "topic": "鑑別等（図解・複数設問）",
     "type": "choice",
@@ -1175,82 +1127,80 @@
     "source": "教材ベース",
     "reviewed": false,
     "practical": {
-      "stem": "図は消火器の点検・整備に使う器具の外観図である。記号Bに関する各設問に答えなさい。",
-      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><image href=\"https://content.safa-lang.com/fire6/figures/practical_tools.jpg\" x=\"0\" y=\"0\" width=\"600\" height=\"400\"/></svg>",
-      "caption": "教材と共通の画風による自作図です。実物写真ではなく、製品によって形状が異なります。",
+      "stem": "写真は点検時の外観である。文字盤の色帯と赤い指針を観察しなさい。",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><image href=\"https://content.safa-lang.com/fire6/figures/practical_photo09.jpg\" width=\"600\" height=\"400\" preserveAspectRatio=\"xMidYMid meet\"/></svg>",
+      "imageAsset": "photo09",
+      "caption": "写真出典　消防庁「自ら行う消火器の点検報告」。safaが教材用に抜粋・トリミング。",
+      "sourceUrl": "https://www.fdma.go.jp/mission/prevention/item/prevention001_04_shoukaki_pamphlet.pdf",
       "parts": [
         {
           "id": "name",
-          "prompt": "Bの器具名を記入しなさい。",
+          "prompt": "着目した部品の名称を記入しなさい。",
           "kind": "text",
           "category": "name",
           "answers": [
-            "キャップスパナ",
-            "キャップ用スパナ"
+            "指示圧力計",
+            "圧力計",
+            "圧力ゲージ"
           ],
-          "explain": "キャップスパナは「キャップを回して開閉する」ための器具である。"
+          "explain": "対象は指示圧力計です。指針の先は緑色帯の中にあります。ここから読み取れるのは圧力の状態です。"
         },
         {
-          "id": "purpose",
-          "prompt": "その器具の用途を語群から選びなさい。",
+          "id": "finding",
+          "prompt": "写真に基づく点検記録として最も適切なものを選びなさい。",
           "kind": "symbol",
           "category": "selection",
           "options": [
             {
               "symbol": "ア",
-              "text": "キャップを回して開閉する"
+              "text": "指示は上限を超過"
             },
             {
               "symbol": "イ",
-              "text": "消火器の質量を測る"
+              "text": "指針が欠損している"
             },
             {
               "symbol": "ウ",
-              "text": "指示圧力計の指示を比較点検する"
+              "text": "指示は使用圧力範囲内"
             },
             {
               "symbol": "エ",
-              "text": "本体容器を固定する"
+              "text": "指示は下限未満"
             }
           ],
           "answers": [
-            "ア"
+            "ウ"
           ],
-          "explain": "名称と用途を対応させる。キャップスパナは「キャップを回して開閉する」。"
+          "explain": "指針の先は緑色帯の中にあります。ここから読み取れるのは圧力の状態です。"
         },
         {
           "id": "reason",
-          "prompt": "消火器のキャップを取り外す整備では、なぜ先に内部圧力の有無を確認する必要があるか説明しなさい。",
           "kind": "text",
           "category": "reason",
+          "prompt": "この指示から薬剤の充てん量まで判断できるか、理由を説明しなさい。",
           "answers": [
-            "内部に残圧があると、キャップが飛び出してけがをする危険があるため。"
+            "指針が示すのは容器内の圧力で、薬剤量は別途確認する必要がある。"
           ],
-          "explain": "内部に残圧があると、キャップが飛び出してけがをする危険があるため。",
+          "explain": "指針が示すのは容器内の圧力で、薬剤量は別途確認する必要がある。",
           "rubric": {
             "criteria": [
               {
-                "label": "残圧がある可能性を考える",
+                "label": "指示する量は圧力",
                 "patterns": [
-                  "(内部|容器|本体).{0,10}(残圧|圧力.{0,5}残)",
-                  "(内部に)?残圧がある"
+                  "(指針|計器|圧力計).{0,20}圧力"
                 ]
               },
               {
-                "label": "キャップの飛び出しによる危険",
+                "label": "薬剤量を別に確認",
                 "patterns": [
-                  "キャップ.{0,10}(飛|吹き飛).{0,15}(けが|怪我|危険|負傷)"
+                  "薬剤量.{0,16}(別途|別に|確認)"
                 ]
               }
             ],
-            "contradictions": [
-              "(残圧|圧力).{0,8}(確認不要|関係ない)",
-              "キャップ.{0,10}(飛び出さない|飛ばない)"
-            ]
+            "contradictions": []
           }
         }
-      ],
-      "imageAsset": "tools"
+      ]
     }
   }
 ]

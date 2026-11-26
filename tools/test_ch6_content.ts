@@ -58,6 +58,11 @@ assert.ok(tables.ch6_t10.rows[4][2].includes('60%以上'));
 assert.ok(tables.ch6_t01.rows[1][1].includes('二酸化炭素・ハロン1301'));
 const exercises = checks.filter(c => c.title?.startsWith('練習'));
 assert.equal(exercises.length, 6);
+const exercisesBody = body.slice(body.indexOf('### 練習01'), body.indexOf('### 計算で迷ったとき'));
+const prompts = exercisesBody.replace(/\n---\n[\s\S]*?^:::/gm, '');
+for (const leak of ['ホーン握り','部品名と凍傷を防ぐ理由','ガス加圧式の内部','内部構造と封板','ろ過網の働きと寸法','指示圧力計の読み取り','薬剤名の表示は「二酸化炭素」']) {
+  assert.ok(!prompts.includes(leak), leak);
+}
 assert.equal(exercises.reduce((n, c) => n + (c.text.match(/^\d+\. /gm) || []).length, 0), 19);
 assert.ok(exercises.filter(c => c.text.includes('記号で')).length >= 2);
 const figures = (s: string) => [...s.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]);

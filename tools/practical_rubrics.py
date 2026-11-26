@@ -12,11 +12,11 @@ RUBRICS = [
          ('ガスの圧力で薬剤を押し出す', [r'(ガス|圧力).{0,18}(薬剤|消火剤).{0,12}(押し出|放射|放出)'])],
         [r'(圧力|ガス).{0,8}(不要|必要ない|蓄えない)', r'レバー.{0,10}(初めて|はじめて).{0,12}加圧']),
     (
-        '二酸化炭素消火器の放射時に、指定された握り部を持つ理由を説明しなさい。',
+        'この消火器の放射時に、指定された握り部を持つ理由を説明しなさい。',
         '放射によってホーンが低温になるため、指定された握り部を持って凍傷を防ぐ。',
         [('放射時の低温化', [r'(放射|放出|二酸化炭素|co2|ホーン).{0,18}(低温|冷え|冷却|温度.{0,3}下が)']),
-         ('凍傷を防ぐ', [r'(凍傷|低温やけど).{0,10}(防|避|予防)', r'(防|避).{0,8}凍傷'])],
-        [r'(ホーン|放射部).{0,10}(高温|熱く)', r'凍傷.{0,8}(起きない|発生しない|しない)']),
+         ('凍傷を防ぐ', [r'(凍傷|低温やけど).{0,10}(防|避|予防|ならないよう|しないよう|負わないよう)', r'(防|避).{0,8}凍傷'])],
+        [r'(ホーン|放射部).{0,10}(高温|熱く)', r'凍傷.{0,8}(起きない|発生しない|しない)(?!よう)']),
     (
         '指針が緑色範囲内でも、それだけで消火器全体を正常と判断できない理由を説明しなさい。',
         '指示圧力計が示すのは圧力であり、薬剤量やホースの損傷などは別に点検する必要があるため。',
@@ -24,7 +24,7 @@ RUBRICS = [
          ('薬剤量や外観等を別に点検する', [r'(薬剤量|ホース|損傷|腐食|外観|ノズル).{0,18}(別に|別途|点検|確認)'])],
         [r'(全体|すべて|全て).{0,8}(正常である|正常と判断できる)', r'(他|ほか|別).{0,8}点検.{0,8}(不要|必要ない)']),
     (
-        '内部に圧力が残ったままキャップを外すと、どのような危険があるか説明しなさい。',
+        '内部に圧力が残ったまま図の部品Aを外すと、どのような危険があるか説明しなさい。',
         '容器内の残圧によってキャップが飛び出し、人に当たってけがをする危険がある。',
         [('残圧によるキャップの飛び出し', [r'(残圧|内部.{0,3}圧力|容器内.{0,3}圧力).{0,18}キャップ.{0,10}(飛|吹き飛)']),
          ('人への衝突・けが', [r'(人|身体|顔).{0,8}(当た|衝突)', r'(けが|怪我|負傷|傷害).{0,10}(する|危険|おそれ|恐れ)', r'(けが|怪我|負傷)を(負|招)'])],
@@ -48,7 +48,7 @@ RUBRICS = [
          ('容器等の質量を差し引く', [r'(それら|容器|弁|薬剤を除く|風袋).{0,18}(差し引|引い|引く|減じ).{0,18}(薬剤|質量)', r'総質量.{0,15}(差し引|引く).{0,18}薬剤'])],
         [r'(容器|弁|風袋).{0,12}(足す|加える)', r'総質量.{0,10}(そのまま|すべて|全て).{0,5}薬剤']),
     (
-        '通電中の電気設備の火災では、消火器の適応表示を確認する必要がある理由を説明しなさい。',
+        '図の右端の現場で、消火器の適応表示を確認する必要がある理由を説明しなさい。',
         '感電の危険があるため、電気火災に適応する消火器を選んで使用する必要がある。',
         [('感電の危険を認識する', [r'感電.{0,8}(危険|おそれ|恐れ|リスク)', r'感電を(防|避)']),
          ('電気火災に適応した消火器を選ぶ', [r'(電気火災|c火災).{0,15}(適応|対応).{0,15}消火器.{0,10}(選|使用|使)'])],
@@ -61,3 +61,18 @@ def explanation(family):
     return dict(id='reason', prompt=prompt, kind='text', category='reason', answers=[answer],
                 explain=answer, rubric=dict(criteria=[dict(label=label, patterns=patterns) for label, patterns in criteria],
                                             contradictions=contradictions))
+
+SYMBOLS = 'アイウエオカ'
+
+
+def short(identifier, prompt, answers, explain):
+    return dict(id=identifier, prompt=prompt, kind='text', category='calculation' if identifier in ('ability', 'count', 'charge', 'distance', 'difference', 'area') else 'name', answers=answers, explain=explain)
+
+
+def symbol(identifier, prompt, options, correct, explain, rotation):
+    # Select the answer position independently of the targeted part.
+    offset = (options.index(correct) - rotation) % len(options)
+    shifted = options[offset:] + options[:offset]
+    return dict(id=identifier, prompt=prompt, kind='symbol', category='selection',
+        options=[dict(symbol=SYMBOLS[i], text=value) for i, value in enumerate(shifted)],
+        answers=[SYMBOLS[shifted.index(correct)]], explain=explain)

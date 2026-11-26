@@ -720,7 +720,7 @@
     "reviewed": false
   },
   {
-    "id": "m12-31-practical-v2",
+    "id": "m12-31-practical-v3",
     "chapter": "6",
     "topic": "鑑別等（図解・複数設問）",
     "type": "choice",
@@ -743,95 +743,83 @@
     "source": "教材ベース",
     "reviewed": false,
     "practical": {
-      "stem": "図の消火器の外観と放射部の形状を観察し、各設問に答えなさい。",
-      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><image href=\"https://content.safa-lang.com/fire6/figures/practical_co2.jpg\" x=\"0\" y=\"0\" width=\"600\" height=\"400\"/></svg>",
+      "stem": "図の右端の状況で発生している火災について答えなさい。電気設備は通電中とする。図は火災の状況であり、消火器本体の適応火災マークではない。",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><image href=\"https://content.safa-lang.com/fire6/figures/practical_fire_scenes.jpg\" x=\"0\" y=\"0\" width=\"600\" height=\"400\"/></svg>",
       "caption": "教材と共通の画風による自作図です。実物写真ではなく、製品によって形状が異なります。",
       "parts": [
         {
-          "id": "name",
-          "prompt": "Bで示す部分の名称を記入しなさい。",
+          "id": "fire",
+          "prompt": "右端の火災の区分名を記入しなさい。",
           "kind": "text",
           "category": "name",
           "answers": [
-            "本体容器",
-            "容器",
-            "消火器本体"
+            "電気火災",
+            "C火災",
+            "電気火災用"
           ],
-          "explain": "Bは本体容器である。Aはラッパ状の放射ホーン、Bは薬剤を収容する本体容器、Cは操作レバーを指す。"
+          "explain": "右端は電気火災に対応する。"
         },
         {
-          "id": "type",
-          "prompt": "この消火器の種類を記入しなさい。",
-          "kind": "text",
-          "category": "name",
-          "answers": [
-            "二酸化炭素消火器",
-            "CO2消火器",
-            "二酸化炭素"
-          ],
-          "explain": "二酸化炭素消火器には放射ホーンがあり、薬剤量は総質量等で確認する。"
-        },
-        {
-          "id": "method",
-          "prompt": "薬剤量の確認に用いる測定を選びなさい。",
+          "id": "unit",
+          "prompt": "右端の状況に対する適応表示と能力単位の扱いについて、正しいものを選びなさい。",
           "kind": "symbol",
           "category": "selection",
           "options": [
             {
               "symbol": "ア",
-              "text": "指示圧力計の緑色範囲だけを見る"
+              "text": "適応する場合は必ず能力単位3と表示する"
             },
             {
               "symbol": "イ",
-              "text": "本体の高さを測る"
+              "text": "一つの区分に適応すれば他の区分にも必ず使える"
             },
             {
               "symbol": "ウ",
-              "text": "総質量を測る"
+              "text": "適応の有無を示し、能力単位の数値は定めない"
             }
           ],
           "answers": [
             "ウ"
           ],
-          "explain": "二酸化炭素消火器では質量を測定して薬剤量を確認する。"
+          "explain": "A・Bの能力単位の数値と、Cの適応の有無は区別する。"
         },
         {
           "id": "reason",
-          "prompt": "二酸化炭素消火器の放射時に、指定された握り部を持つ理由を説明しなさい。",
+          "prompt": "図の右端の現場で、消火器の適応表示を確認する必要がある理由を説明しなさい。",
           "kind": "text",
           "category": "reason",
           "answers": [
-            "放射によってホーンが低温になるため、指定された握り部を持って凍傷を防ぐ。"
+            "感電の危険があるため、電気火災に適応する消火器を選んで使用する必要がある。"
           ],
-          "explain": "放射によってホーンが低温になるため、指定された握り部を持って凍傷を防ぐ。",
+          "explain": "感電の危険があるため、電気火災に適応する消火器を選んで使用する必要がある。",
           "rubric": {
             "criteria": [
               {
-                "label": "放射時の低温化",
+                "label": "感電の危険を認識する",
                 "patterns": [
-                  "(放射|放出|二酸化炭素|co2|ホーン).{0,18}(低温|冷え|冷却|温度.{0,3}下が)"
+                  "感電.{0,8}(危険|おそれ|恐れ|リスク)",
+                  "感電を(防|避)"
                 ]
               },
               {
-                "label": "凍傷を防ぐ",
+                "label": "電気火災に適応した消火器を選ぶ",
                 "patterns": [
-                  "(凍傷|低温やけど).{0,10}(防|避|予防)",
-                  "(防|避).{0,8}凍傷"
+                  "(電気火災|c火災).{0,15}(適応|対応).{0,15}消火器.{0,10}(選|使用|使)"
                 ]
               }
             ],
             "contradictions": [
-              "(ホーン|放射部).{0,10}(高温|熱く)",
-              "凍傷.{0,8}(起きない|発生しない|しない)"
+              "感電.{0,5}(しない|しません|ない)",
+              "(どの|どんな).{0,5}消火器.{0,5}(でも|も).{0,5}(使|使用)"
             ]
           }
         }
       ],
-      "imageAsset": "co2"
+      "imageAsset": "fire_scenes"
     }
   },
   {
-    "id": "m12-32-practical-v2",
+    "id": "m12-32-practical-v3",
     "chapter": "6",
     "topic": "鑑別等（図解・複数設問）",
     "type": "choice",
@@ -854,83 +842,84 @@
     "source": "教材ベース",
     "reviewed": false,
     "practical": {
-      "stem": "図は蓄圧式消火器に取り付けられた部品を拡大したものである。Bの指針と緑色帯の位置を見て答えなさい。",
-      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><image href=\"https://content.safa-lang.com/fire6/figures/practical_gauges.jpg\" x=\"0\" y=\"0\" width=\"600\" height=\"400\"/></svg>",
-      "caption": "教材と共通の画風による自作図です。実物写真ではなく、製品によって形状が異なります。",
+      "stem": "写真は点検時の外観である。銀色の部品のすぐ下にある赤い容器表面を観察しなさい。",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><image href=\"https://content.safa-lang.com/fire6/figures/practical_photo12.jpg\" width=\"600\" height=\"400\" preserveAspectRatio=\"xMidYMid meet\"/></svg>",
+      "imageAsset": "photo12",
+      "caption": "写真出典　消防庁「自ら行う消火器の点検報告」。safaが教材用に抜粋・トリミング。",
+      "sourceUrl": "https://www.fdma.go.jp/mission/prevention/item/prevention001_04_shoukaki_pamphlet.pdf",
       "parts": [
         {
           "id": "name",
-          "prompt": "図に示す部品全体の名称を記入しなさい。",
+          "prompt": "着目した部品の名称を記入しなさい。",
           "kind": "text",
           "category": "name",
           "answers": [
-            "指示圧力計",
-            "圧力計",
-            "圧力ゲージ"
+            "本体容器",
+            "本体",
+            "容器"
           ],
-          "explain": "指示圧力計は、蓄圧式消火器の圧力の状態を示す。"
+          "explain": "対象は本体容器です。容器肩部に著しい腐食が見られます。写真に写っている範囲を根拠に点検所見を書きます。"
         },
         {
-          "id": "state",
-          "prompt": "図の指針の状態を選びなさい。",
+          "id": "finding",
+          "prompt": "写真に基づく点検記録として最も適切なものを選びなさい。",
           "kind": "symbol",
           "category": "selection",
           "options": [
             {
               "symbol": "ア",
-              "text": "緑色範囲内にある"
+              "text": "容器底部にだけ穴が開いている"
             },
             {
               "symbol": "イ",
-              "text": "緑色範囲の上限より高い"
+              "text": "新しい均一な塗面が見える"
             },
             {
               "symbol": "ウ",
-              "text": "緑色範囲の下限より低い"
+              "text": "放射口が欠けている"
+            },
+            {
+              "symbol": "エ",
+              "text": "肩の部分に腐食が広がっている"
             }
           ],
           "answers": [
-            "ア"
+            "エ"
           ],
-          "explain": "指針は「緑色範囲内にある」。緑色範囲外の場合は異常の確認が必要である。"
+          "explain": "容器肩部に著しい腐食が見られます。写真に写っている範囲を根拠に点検所見を書きます。"
         },
         {
           "id": "reason",
-          "prompt": "指針が緑色範囲内でも、それだけで消火器全体を正常と判断できない理由を説明しなさい。",
           "kind": "text",
           "category": "reason",
+          "prompt": "この外観を見たとき、試しに操作して確認することが危険な理由を説明しなさい。",
           "answers": [
-            "指示圧力計が示すのは圧力であり、薬剤量やホースの損傷などは別に点検する必要があるため。"
+            "腐食により容器の強度が低下しているおそれがあり、内圧で破裂する危険がある。"
           ],
-          "explain": "指示圧力計が示すのは圧力であり、薬剤量やホースの損傷などは別に点検する必要があるため。",
+          "explain": "腐食により容器の強度が低下しているおそれがあり、内圧で破裂する危険がある。",
           "rubric": {
             "criteria": [
               {
-                "label": "圧力の状態を示す計器である",
+                "label": "腐食による強度低下",
                 "patterns": [
-                  "(指示圧力計|圧力計|計器|指針).{0,15}(示す|確認|測る|測定).{0,10}圧力",
-                  "(指示圧力計|圧力計|計器|指針).{0,15}圧力.{0,10}(示|確認|測定)"
+                  "腐食.{0,18}強度.{0,8}(低下|落ち|下が)"
                 ]
               },
               {
-                "label": "薬剤量や外観等を別に点検する",
+                "label": "容器の破裂のおそれ",
                 "patterns": [
-                  "(薬剤量|ホース|損傷|腐食|外観|ノズル).{0,18}(別に|別途|点検|確認)"
+                  "(内圧|容器).{0,25}破裂"
                 ]
               }
             ],
-            "contradictions": [
-              "(全体|すべて|全て).{0,8}(正常である|正常と判断できる)",
-              "(他|ほか|別).{0,8}点検.{0,8}(不要|必要ない)"
-            ]
+            "contradictions": []
           }
         }
-      ],
-      "imageAsset": "gauges"
+      ]
     }
   },
   {
-    "id": "m12-33-practical-v2",
+    "id": "m12-33-practical-v3",
     "chapter": "6",
     "topic": "鑑別等（図解・複数設問）",
     "type": "choice",
@@ -953,95 +942,65 @@
     "source": "教材ベース",
     "reviewed": false,
     "practical": {
-      "stem": "図は消火器の口金から取り外した部品の外観を示す。Bは側面に設けられた孔である。各設問に答えなさい。",
-      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><image href=\"https://content.safa-lang.com/fire6/figures/practical_cap.jpg\" x=\"0\" y=\"0\" width=\"600\" height=\"400\"/></svg>",
-      "caption": "教材と共通の画風による自作図です。実物写真ではなく、製品によって形状が異なります。",
+      "stem": "点検担当者の記録を照合し、各設問に答えなさい。",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><text x=\"24\" y=\"46\" font-family=\"sans-serif\" font-size=\"30\" text-anchor=\"start\" fill=\"#18374a\">機器点検票　台数の照合</text><rect x=\"16\" y=\"70\" width=\"568\" height=\"52\" fill=\"#d9e8ed\"/><text x=\"74\" y=\"105\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">区画</text><text x=\"232\" y=\"105\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">設置台数</text><text x=\"451\" y=\"105\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">確認済み台数</text><rect x=\"16\" y=\"123\" width=\"568\" height=\"52\" fill=\"#edf4f6\"/><text x=\"74\" y=\"158\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">80</text><text x=\"232\" y=\"158\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">5</text><text x=\"451\" y=\"158\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">5</text><rect x=\"16\" y=\"176\" width=\"568\" height=\"52\" fill=\"#fafafa\"/><text x=\"74\" y=\"211\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">81</text><text x=\"232\" y=\"211\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">8</text><text x=\"451\" y=\"211\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">8</text><rect x=\"16\" y=\"229\" width=\"568\" height=\"52\" fill=\"#edf4f6\"/><text x=\"74\" y=\"264\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">82</text><text x=\"232\" y=\"264\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">7</text><text x=\"451\" y=\"264\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">4</text><text x=\"24\" y=\"360\" font-family=\"sans-serif\" font-size=\"21\" text-anchor=\"start\" fill=\"#18374a\">同一日の記録。重複して数えた機器はない。</text></svg>",
+      "caption": "練習用に作成した点検記録の抜粋。",
       "parts": [
         {
-          "id": "name",
-          "prompt": "Aの部品名を記入しなさい。",
+          "id": "record",
+          "prompt": "設置した機器すべての確認が済んでいない区画番号を記入しなさい。",
           "kind": "text",
           "category": "name",
           "answers": [
-            "キャップ",
-            "消火器キャップ"
+            "82",
+            "82番"
           ],
-          "explain": "Aは本体容器の口金に取り付けるキャップである。"
+          "explain": "82番の差は3台。他の区画では設置・確認済みの台数が一致します。"
         },
         {
-          "id": "hole",
-          "prompt": "Bの孔の名称を記入しなさい。",
+          "id": "count",
+          "prompt": "その区画の未確認台数を求めなさい。",
           "kind": "text",
-          "category": "name",
+          "category": "calculation",
           "answers": [
-            "減圧孔",
-            "減圧穴",
-            "げんあつこう"
+            "3",
+            "3台"
           ],
-          "explain": "Bはキャップを取り外す途中で内部圧力を逃がすための減圧孔である。"
+          "explain": "82番の差は3台。他の区画では設置・確認済みの台数が一致します。"
         },
         {
-          "id": "function",
-          "prompt": "Bの主な目的を選びなさい。",
+          "id": "decision",
+          "prompt": "点検票を完成させるための対応を選びなさい。",
           "kind": "symbol",
           "category": "selection",
           "options": [
             {
               "symbol": "ア",
-              "text": "消火薬剤を火元へ放射する"
+              "text": "残った機器を特定して確認する"
             },
             {
               "symbol": "イ",
-              "text": "薬剤量を目視で測定する"
+              "text": "未確認分も良として記入する"
             },
             {
               "symbol": "ウ",
-              "text": "キャップを外す途中で内部圧力を逃がす"
+              "text": "未確認分はすべて不良として記入する"
+            },
+            {
+              "symbol": "エ",
+              "text": "別区画の結果を転記する"
             }
           ],
           "answers": [
-            "ウ"
+            "ア"
           ],
-          "explain": "キャップ等には取り外す途中で有効に減圧できる構造が必要である。実際の分解・整備は有資格者が適切な手順で行う。"
-        },
-        {
-          "id": "reason",
-          "prompt": "内部に圧力が残ったままキャップを外すと、どのような危険があるか説明しなさい。",
-          "kind": "text",
-          "category": "reason",
-          "answers": [
-            "容器内の残圧によってキャップが飛び出し、人に当たってけがをする危険がある。"
-          ],
-          "explain": "容器内の残圧によってキャップが飛び出し、人に当たってけがをする危険がある。",
-          "rubric": {
-            "criteria": [
-              {
-                "label": "残圧によるキャップの飛び出し",
-                "patterns": [
-                  "(残圧|内部.{0,3}圧力|容器内.{0,3}圧力).{0,18}キャップ.{0,10}(飛|吹き飛)"
-                ]
-              },
-              {
-                "label": "人への衝突・けが",
-                "patterns": [
-                  "(人|身体|顔).{0,8}(当た|衝突)",
-                  "(けが|怪我|負傷|傷害).{0,10}(する|危険|おそれ|恐れ)",
-                  "(けが|怪我|負傷)を(負|招)"
-                ]
-              }
-            ],
-            "contradictions": [
-              "キャップ.{0,10}(飛び出さない|飛ばない)",
-              "(けが|怪我).{0,5}(しない|ない)"
-            ]
-          }
+          "explain": "82番の差は3台。他の区画では設置・確認済みの台数が一致します。"
         }
-      ],
-      "imageAsset": "cap"
+      ]
     }
   },
   {
-    "id": "m12-34-practical-v2",
+    "id": "m12-34-practical-v3",
     "chapter": "6",
     "topic": "鑑別等（図解・複数設問）",
     "type": "choice",
@@ -1064,85 +1023,65 @@
     "source": "教材ベース",
     "reviewed": false,
     "practical": {
-      "stem": "図は消火器の点検・整備に使う器具の外観図である。記号Dに関する各設問に答えなさい。",
-      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><image href=\"https://content.safa-lang.com/fire6/figures/practical_tools.jpg\" x=\"0\" y=\"0\" width=\"600\" height=\"400\"/></svg>",
-      "caption": "教材と共通の画風による自作図です。実物写真ではなく、製品によって形状が異なります。",
+      "stem": "BとAに小型消火器を置き、四つの入口を確認する。四つの入口すべての距離は20 m以下、階全体の必要能力は100 m²当たり1単位とする。両区画は同じ算定条件で、付加設置・緩和は考えない。",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><text x=\"22\" y=\"37\" font-family=\"sans-serif\" font-size=\"27\" text-anchor=\"start\" fill=\"#18374a\">同一階の平面図　通行できる廊下</text><rect x=\"22\" y=\"54\" width=\"556\" height=\"244\" rx=\"5\" fill=\"#edf3f4\" stroke=\"#34596a\" stroke-width=\"3\"/><rect x=\"32\" y=\"63\" width=\"200\" height=\"35\" fill=\"white\" stroke=\"#839ca7\"/><text x=\"132\" y=\"89\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">作業室</text><line x1=\"132\" y1=\"98\" x2=\"132\" y2=\"139\" stroke=\"#7898a4\" stroke-width=\"3\"/><rect x=\"368\" y=\"63\" width=\"200\" height=\"35\" fill=\"white\" stroke=\"#839ca7\"/><text x=\"468\" y=\"89\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">倉庫</text><line x1=\"468\" y1=\"98\" x2=\"468\" y2=\"139\" stroke=\"#7898a4\" stroke-width=\"3\"/><rect x=\"32\" y=\"256\" width=\"200\" height=\"35\" fill=\"white\" stroke=\"#839ca7\"/><text x=\"132\" y=\"282\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">事務室</text><line x1=\"132\" y1=\"256\" x2=\"132\" y2=\"229\" stroke=\"#7898a4\" stroke-width=\"3\"/><rect x=\"368\" y=\"256\" width=\"200\" height=\"35\" fill=\"white\" stroke=\"#839ca7\"/><text x=\"468\" y=\"282\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">休憩室</text><line x1=\"468\" y1=\"256\" x2=\"468\" y2=\"229\" stroke=\"#7898a4\" stroke-width=\"3\"/><line x1=\"468\" y1=\"139\" x2=\"132\" y2=\"139\" stroke=\"#317188\" stroke-width=\"8\"/><rect x=\"268\" y=\"124\" width=\"64\" height=\"30\" fill=\"white\"/><text x=\"300\" y=\"148\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"middle\" fill=\"#18374a\">9 m</text><line x1=\"132\" y1=\"139\" x2=\"132\" y2=\"229\" stroke=\"#317188\" stroke-width=\"8\"/><rect x=\"100\" y=\"169\" width=\"64\" height=\"30\" fill=\"white\"/><text x=\"132\" y=\"193\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"middle\" fill=\"#18374a\">9 m</text><line x1=\"132\" y1=\"229\" x2=\"468\" y2=\"229\" stroke=\"#317188\" stroke-width=\"8\"/><rect x=\"268\" y=\"214\" width=\"64\" height=\"30\" fill=\"white\"/><text x=\"300\" y=\"238\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"middle\" fill=\"#18374a\">8 m</text><circle cx=\"132\" cy=\"139\" r=\"20\" fill=\"white\" stroke=\"#174c61\" stroke-width=\"3\"/><text x=\"132\" y=\"147\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"middle\" fill=\"#18374a\">A</text><circle cx=\"468\" cy=\"139\" r=\"20\" fill=\"white\" stroke=\"#174c61\" stroke-width=\"3\"/><text x=\"468\" y=\"147\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"middle\" fill=\"#18374a\">B</text><circle cx=\"132\" cy=\"229\" r=\"20\" fill=\"white\" stroke=\"#174c61\" stroke-width=\"3\"/><text x=\"132\" y=\"237\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"middle\" fill=\"#18374a\">C</text><circle cx=\"468\" cy=\"229\" r=\"20\" fill=\"white\" stroke=\"#174c61\" stroke-width=\"3\"/><text x=\"468\" y=\"237\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"middle\" fill=\"#18374a\">D</text><text x=\"23\" y=\"335\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"start\" fill=\"#18374a\">床面積　東区画 267 m²　西区画 233 m²</text><text x=\"23\" y=\"373\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#18374a\">各区画は廊下を含む。太線は歩行経路。</text></svg>",
+      "caption": "距離は太線に沿った実測値。図は縮尺を表しません。",
       "parts": [
         {
-          "id": "name",
-          "prompt": "Dの器具名を記入しなさい。",
+          "id": "distance",
+          "prompt": "各入口から近い方の消火器を使うとき、四つの入口の中で最も長くなる歩行距離を求めなさい（m）。",
           "kind": "text",
-          "category": "name",
+          "category": "calculation",
           "answers": [
-            "標準圧力計"
+            "17",
+            "17m"
           ],
-          "explain": "標準圧力計は「指示圧力計の指示を比較点検する」ための器具である。"
+          "explain": "A・B・C・Dから近い方の消火器までは順に0 m、0 m、9 m、17 m。最大は17 mです。"
         },
         {
-          "id": "purpose",
-          "prompt": "その器具の用途を語群から選びなさい。",
+          "id": "count",
+          "prompt": "能力単位2の消火器だけを使う場合、面積の条件に必要な最少本数を求めなさい。",
+          "kind": "text",
+          "category": "calculation",
+          "answers": [
+            "3",
+            "3本"
+          ],
+          "explain": "東西で500 m²。100で割って切り上げると必要能力は5単位、1本2単位なので3本です。"
+        },
+        {
+          "id": "conditions",
+          "prompt": "別案としてこの2か所に合計4単位を配分する。四つの入口すべての距離と階全体の能力のうち、満たす条件を選びなさい。",
           "kind": "symbol",
           "category": "selection",
           "options": [
             {
               "symbol": "ア",
-              "text": "指示圧力計の指示を比較点検する"
+              "text": "能力だけ満たす"
             },
             {
               "symbol": "イ",
-              "text": "本体容器を固定する"
+              "text": "どちらも満たさない"
             },
             {
               "symbol": "ウ",
-              "text": "キャップを回して開閉する"
+              "text": "距離・能力ともに満たす"
             },
             {
               "symbol": "エ",
-              "text": "消火器の質量を測る"
+              "text": "距離だけ満たす"
             }
           ],
           "answers": [
-            "ア"
+            "エ"
           ],
-          "explain": "名称と用途を対応させる。標準圧力計は「指示圧力計の指示を比較点検する」。"
-        },
-        {
-          "id": "reason",
-          "prompt": "消火器のキャップを取り外す整備では、なぜ先に内部圧力の有無を確認する必要があるか説明しなさい。",
-          "kind": "text",
-          "category": "reason",
-          "answers": [
-            "内部に残圧があると、キャップが飛び出してけがをする危険があるため。"
-          ],
-          "explain": "内部に残圧があると、キャップが飛び出してけがをする危険があるため。",
-          "rubric": {
-            "criteria": [
-              {
-                "label": "残圧がある可能性を考える",
-                "patterns": [
-                  "(内部|容器|本体).{0,10}(残圧|圧力.{0,5}残)",
-                  "(内部に)?残圧がある"
-                ]
-              },
-              {
-                "label": "キャップの飛び出しによる危険",
-                "patterns": [
-                  "キャップ.{0,10}(飛|吹き飛).{0,15}(けが|怪我|危険|負傷)"
-                ]
-              }
-            ],
-            "contradictions": [
-              "(残圧|圧力).{0,8}(確認不要|関係ない)",
-              "キャップ.{0,10}(飛び出さない|飛ばない)"
-            ]
-          }
+          "explain": "A・B・C・Dから近い方の消火器までは順に0 m、0 m、9 m、17 m。最大は17 mです。 上限は20 mです。能力は設置する4単位と必要な5単位を比較します。"
         }
-      ],
-      "imageAsset": "tools"
+      ]
     }
   },
   {
-    "id": "m12-35-practical-v2",
+    "id": "m12-35-practical-v3",
     "chapter": "6",
     "topic": "鑑別等（図解・複数設問）",
     "type": "choice",
@@ -1165,88 +1104,81 @@
     "source": "教材ベース",
     "reviewed": false,
     "practical": {
-      "stem": "図の階に設置する消火器について、必要な能力単位と最少本数を求めなさい。算定基準面積は図示の値とし、面積の緩和・付加能力・歩行距離による追加設置は考慮しない。",
-      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><rect x=\"44\" y=\"32\" width=\"512\" height=\"203\" fill=\"#f1f7fc\"/><path d=\"M250 235 H44 V32 H556 V235 H348\" fill=\"none\" stroke=\"#103e63\" stroke-width=\"4\"/><path d=\"M250 235 V165 M250 165 A70 70 0 0 1 320 235\" fill=\"none\" stroke=\"#7394ad\" stroke-width=\"2\"/><text x=\"189\" y=\"100\" font-size=\"28\" fill=\"#103e63\" font-family=\"sans-serif\">対象となる階</text><text x=\"145\" y=\"158\" font-size=\"34\" fill=\"#103e63\" font-family=\"sans-serif\">床面積 650 m²</text><text x=\"50\" y=\"294\" font-size=\"25\" fill=\"#103e63\" font-family=\"sans-serif\">算定基準面積：100 m²</text><text x=\"50\" y=\"346\" font-size=\"25\" fill=\"#103e63\" font-family=\"sans-serif\">消火器1本の能力単位：2</text></svg>",
+      "stem": "図の二酸化炭素消火器を測定したところ、総質量は11kgであった。薬剤を除いた容器・弁等の質量は8kgである。これらの測定値を用いて答えなさい。",
+      "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><image href=\"https://content.safa-lang.com/fire6/figures/practical_co2.jpg\" x=\"0\" y=\"0\" width=\"600\" height=\"400\"/></svg>",
       "caption": "教材と共通の画風による自作図です。実物写真ではなく、製品によって形状が異なります。",
       "parts": [
         {
-          "id": "ability",
-          "prompt": "必要な能力単位を整数で記入しなさい。",
+          "id": "charge",
+          "prompt": "現在の薬剤質量をkg単位で記入しなさい。",
           "kind": "text",
           "category": "calculation",
           "answers": [
-            "7",
-            "7単位"
+            "3",
+            "3.0",
+            "3kg",
+            "3.0kg",
+            "3キログラム"
           ],
-          "explain": "650÷100=6.5。切り上げて7単位。"
+          "explain": "総質量11kgから容器・弁等8kgを差し引き、3kg。"
         },
         {
-          "id": "count",
-          "prompt": "図の消火器を用いる場合の最少本数を記入しなさい。",
-          "kind": "text",
-          "category": "calculation",
-          "answers": [
-            "4",
-            "4本"
-          ],
-          "explain": "7÷2を切り上げ、4本となる。実際の設置は面積以外の条件も確認する。"
-        },
-        {
-          "id": "round",
-          "prompt": "計算で整数未満の端数が出る場合の処理を選びなさい。",
+          "id": "tool",
+          "prompt": "この測定に適した器具を選びなさい。",
           "kind": "symbol",
           "category": "selection",
           "options": [
             {
               "symbol": "ア",
-              "text": "切り上げる"
+              "text": "キャップスパナ"
             },
             {
               "symbol": "イ",
-              "text": "四捨五入する"
+              "text": "はかり"
             },
             {
               "symbol": "ウ",
-              "text": "切り捨てる"
+              "text": "標準圧力計"
             }
           ],
           "answers": [
-            "ア"
+            "イ"
           ],
-          "explain": "必要量を下回る端数処理はできない。必要能力単位と本数は、整数未満の端数を切り上げる。"
+          "explain": "質量の確認にははかりを用い、圧力計とは区別する。"
         },
         {
           "id": "reason",
-          "prompt": "最少本数の計算で、小数点以下を切り捨ててはいけない理由を説明しなさい。",
+          "prompt": "二酸化炭素消火器の薬剤量を確認するため、総質量だけでなく薬剤を除く質量も必要な理由を説明しなさい。",
           "kind": "text",
           "category": "reason",
           "answers": [
-            "切り捨てると設置する消火器の能力単位の合計が必要量を下回るため、端数を切り上げる。"
+            "総質量には容器や弁の質量も含まれるため、それらを差し引いて薬剤だけの質量を求める。"
           ],
-          "explain": "切り捨てると設置する消火器の能力単位の合計が必要量を下回るため、端数を切り上げる。",
+          "explain": "総質量には容器や弁の質量も含まれるため、それらを差し引いて薬剤だけの質量を求める。",
           "rubric": {
             "criteria": [
               {
-                "label": "切り捨てると必要量を下回る",
+                "label": "総質量には容器・弁なども含む",
                 "patterns": [
-                  "切り捨て.{0,30}(必要量|必要.{0,5}能力|能力単位).{0,12}(下回|不足|満たせない)",
-                  "切り捨て.{0,25}(不足|下回)"
+                  "総質量.{0,15}(容器|弁|本体).{0,12}(含|入)"
                 ]
               },
               {
-                "label": "端数を切り上げる",
+                "label": "容器等の質量を差し引く",
                 "patterns": [
-                  "(端数|小数|本数).{0,10}切り上げ"
+                  "(それら|容器|弁|薬剤を除く|風袋).{0,18}(差し引|引い|引く|減じ).{0,18}(薬剤|質量)",
+                  "総質量.{0,15}(差し引|引く).{0,18}薬剤"
                 ]
               }
             ],
             "contradictions": [
-              "(切り捨て|四捨五入).{0,8}(よい|良い|問題ない|十分)",
-              "切り上げ.{0,5}(ない|不要)"
+              "(容器|弁|風袋).{0,12}(足す|加える)",
+              "総質量.{0,10}(そのまま|すべて|全て).{0,5}薬剤"
             ]
           }
         }
-      ]
+      ],
+      "imageAsset": "co2"
     }
   }
 ]
