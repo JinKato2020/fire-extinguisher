@@ -12,13 +12,12 @@ const pool = recallCandidates(mixed);
 assert.deepEqual(pool.map(b => b.answer), ['用語', '30', '条件']);
 assert.equal(pool[0].id, 'b1:q0:3');
 assert.equal(pool[1].id, 'b2:0');
-assert.deepEqual(chooseRecall(pool, 'trap', 0).map(b => b.answer), ['条件']);
-assert.deepEqual(chooseRecall(pool, 'num', 10).map(b => b.answer), ['30']);
+assert.deepEqual(chooseRecall(pool, 0).map(b => b.answer), ['用語', '30', '条件']);
 const many = Array.from({length: 30}, (_, i) => ({id: String(i), field: 'f' + Math.floor(i / 3), answer: String(i), category: 'key' as const, start: i}));
-assert.equal(chooseRecall(many, 'all', 0).length, 10);
-assert.ok(chooseRecall(many, 'all', 0).filter(b => b.field === 'f0').length <= 2);
-assert.notDeepEqual(chooseRecall(many, 'all', 0), chooseRecall(many, 'all', 1));
-assert.deepEqual(chooseRecall([], 'all', 9), []);
+assert.equal(chooseRecall(many, 0).length, 10);
+assert.ok(chooseRecall(many, 0).filter(b => b.field === 'f0').length <= 2);
+assert.notDeepEqual(chooseRecall(many, 0), chooseRecall(many, 1));
+assert.deepEqual(chooseRecall([], 9), []);
 for (const malformed of [
   '@choice: 5\nQuestion\n1. A\n2. B', '@choice: 1\n1. A\n2. B',
   '@choice: 3\nQuestion\n1. A\n2. B', '@choice: 1\nQuestion\n1. A\n3. B',
@@ -62,12 +61,15 @@ for (let n = 1; n <= 6; n++) {
       const index = Number(b.field.match(/^b(\d+)/)![1]);
       assert.ok(!sections.find(s => s.blocks.some(item => item.index === index))?.title?.startsWith('具体例'), 'Examples remain hints');
     }
-    for (const category of ['all', 'key', 'num', 'trap'] as const) {
-      const selected = chooseRecall(candidates, category, 0);
+    const asked = new Set<string>();
+    for (let round = 0; round < candidates.length; round++) {
+      const selected = chooseRecall(candidates, round);
       assert.ok(selected.length <= 10);
       assert.equal(new Set(selected.map(b => b.id)).size, selected.length);
       for (const field of new Set(selected.map(b => b.field))) assert.ok(selected.filter(b => b.field === field).length <= 2);
+      for (const b of selected) asked.add(b.id);
     }
+    assert.equal(asked.size, candidates.length, 'Every authored cue is reachable without a filter');
     count += candidates.length;
   }
   const qs = blocks.filter(b => b.type === 'check');

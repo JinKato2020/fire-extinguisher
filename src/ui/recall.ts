@@ -2,7 +2,6 @@ import type { MarkdownBlock } from './markdown';
 
 export type RecallCategory = 'key' | 'num' | 'trap';
 export type RecallBlank = { id: string; field: string; answer: string; category: RecallCategory; start: number };
-export const RECALL_LABELS = { all: 'すべて', key: '用語・式', num: '数値', trap: '条件・例外' };
 export const RECALL_LIMIT = 10;
 export const markerPattern = () => /\{\{([^{}\n]+?)::(key|num|trap)\}\}/g;
 export const unmask = (raw: string) => raw.replace(markerPattern(), '$1');
@@ -25,12 +24,11 @@ export function recallCandidates(blocks: MarkdownBlock[]): RecallBlank[] {
   });
 }
 
-export function chooseRecall(pool: RecallBlank[], category: RecallCategory | 'all', round: number): RecallBlank[] {
-  const eligible = pool.filter(b => category === 'all' || b.category === category);
+export function chooseRecall(pool: RecallBlank[], round: number): RecallBlank[] {
   const counts: Record<string, number> = {};
   const result: RecallBlank[] = [];
-  for (let i = 0; i < eligible.length && result.length < RECALL_LIMIT; i++) {
-    const b = eligible[(i + Math.max(0, round)) % eligible.length];
+  for (let i = 0; i < pool.length && result.length < RECALL_LIMIT; i++) {
+    const b = pool[(i + Math.max(0, round)) % pool.length];
     if ((counts[b.field] ?? 0) >= 2) continue;
     counts[b.field] = (counts[b.field] ?? 0) + 1; result.push(b);
   }

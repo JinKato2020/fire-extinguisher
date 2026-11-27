@@ -139,10 +139,12 @@ export function StudyCheck({ title, question, answer, choice, checkId = title, o
   const answerInk = resolved === 'light' ? '#167443' : c.good;
   const warnInk = resolved === 'light' ? '#A93226' : '#FFB3A6';
   const links = onLessonLink ? answer.match(/→ Lesson ([\d・]+)/)?.[1].split('・').map(Number) ?? [] : [];
-  const submit = () => {
-    if (selected === null || !choice) return;
-    setSubmitted(true); setOpen(true);
-    recall?.report(checkId, selected === choice.correct ? 'correct' : 'incorrect');
+  const toggleExplanation = () => {
+    if (!open && !submitted && choice && selected !== null) {
+      setSubmitted(true);
+      recall?.report(checkId, selected === choice.correct ? 'correct' : 'incorrect');
+    }
+    setOpen(!open);
   };
   return <View style={{ borderWidth: 1, borderColor: c.line, borderRadius: 14, backgroundColor: c.card, padding: 16, marginBottom: 16, gap: 12 }}>
     {choice ? <Text style={{ color: c.muted, fontSize: 13, lineHeight: 22 }}>選んで確認</Text> : null}
@@ -150,31 +152,27 @@ export function StudyCheck({ title, question, answer, choice, checkId = title, o
     {(choice?.prompt ?? question).split('\n').map((line, i) => <Text key={i} style={{ color: c.fg, fontSize: 16, lineHeight: 28 }}><Inline text={line} /></Text>)}
     {choice ? <View accessibilityRole="radiogroup" accessibilityLabel={title + 'の選択肢'} style={{ gap: 8 }}>
       {choice.options.map((option, index) => <Pressable key={index} accessibilityRole="radio" accessibilityLabel={`${index + 1} ${option}`}
-        accessibilityState={{ checked: selected === index, disabled: submitted }} disabled={submitted} onPress={() => setSelected(index)}
+        accessibilityState={{ checked: selected === index, disabled: open || submitted }} disabled={open || submitted} onPress={() => setSelected(index)}
         style={{ minHeight: 48, borderWidth: selected === index ? 2 : 1, borderColor: selected === index ? c.accent2 : c.line,
           backgroundColor: submitted && index === choice.correct ? c.goodSoft : selected === index ? c.accentSoft : c.card2, borderRadius: 10, padding: 12 }}>
         <Text style={{ color: c.fg, fontSize: 16, lineHeight: 27 }}><Inline text={`${index + 1}. ${option}`} />{submitted && index === choice.correct ? '　✓ 正解' : ''}</Text>
       </Pressable>)}
-      {!submitted ? <Pressable accessibilityRole="button" accessibilityLabel={title + 'の回答を確認'} disabled={selected === null}
-        accessibilityState={{ disabled: selected === null }} onPress={submit}
-        style={{ minHeight: 48, padding: 12, borderRadius: 10, backgroundColor: c.accentSoft, opacity: selected === null ? 0.45 : 1 }}>
-        <Text style={{ color: c.accent2, fontSize: 16, lineHeight: 26, textAlign: 'center', fontWeight: '800' }}>回答を確認する</Text>
-      </Pressable> : <>
-        <Text accessibilityLiveRegion="polite" style={{ color: selected === choice.correct ? answerInk : warnInk, fontSize: 16, lineHeight: 27, fontWeight: '800' }}>{selected === choice.correct ? '✓ 正解です。理由も確認しましょう。' : 'もう一度整理しましょう。下の解説で違いを確認できます。'}</Text>
-        <Pressable accessibilityRole="button" accessibilityLabel={title + 'をもう一度解く'} onPress={() => { setSelected(null); setSubmitted(false); setOpen(false); recall?.report(checkId, null); }} style={{ minHeight: 44, paddingVertical: 10 }}>
-          <Text style={{ color: c.accent2, fontSize: 15, lineHeight: 24 }}>もう一度解く ↻</Text>
-        </Pressable>
-      </>}
     </View> : null}
     <Pressable accessibilityRole="button" accessibilityState={{ expanded: open }} accessibilityLabel={title + (open ? 'の解答・解説を閉じる' : 'の解答・解説を開く')}
-      onPress={() => setOpen(previous => !previous)} style={({ pressed }) => ({ backgroundColor: c.accentSoft, padding: 12, minHeight: 48, borderRadius: 10, opacity: pressed ? 0.7 : 1 })}>
+      onPress={toggleExplanation} style={({ pressed }) => ({ backgroundColor: c.accentSoft, padding: 12, minHeight: 48, borderRadius: 10, opacity: pressed ? 0.7 : 1 })}>
       <Text style={{ color: c.accent2, fontSize: 15, lineHeight: 24, fontWeight: '700', textAlign: 'center' }}>{open ? '解答・解説を閉じる −' : '解答・解説を開く ＋'}</Text>
     </Pressable>
     {open ? <View style={{ borderLeftWidth: 3, borderLeftColor: answerInk, backgroundColor: c.goodSoft, padding: 12, borderRadius: 8 }}>
+      {submitted && choice ? <Text accessibilityLiveRegion="polite" style={{ color: selected === choice.correct ? answerInk : warnInk, fontSize: 16, lineHeight: 27, fontWeight: '800' }}>
+        {selected === choice.correct ? '✓ 正解です' : '不正解です'}
+      </Text> : null}
       <Text style={{ color: c.fg, fontSize: 16, lineHeight: 28 }}><Inline text={links.length ? answer.replace(/→ Lesson [\d・]+/, '').trim() : answer} /></Text>
       {links.map(number => <Pressable key={number} accessibilityRole="button" onPress={() => onLessonLink?.(number)} style={{ minHeight: 44, paddingTop: 12 }}>
         <Text style={{ color: c.accent2, fontSize: 15, lineHeight: 25, fontWeight: '700' }}>{`Lesson ${String(number).padStart(2, '0')}で復習する ›`}</Text>
       </Pressable>)}
+      {submitted ? <Pressable accessibilityRole="button" accessibilityLabel={title + 'をもう一度解く'} onPress={() => { setSelected(null); setSubmitted(false); setOpen(false); recall?.report(checkId, null); }} style={{ minHeight: 44, paddingVertical: 10 }}>
+        <Text style={{ color: c.accent2, fontSize: 15, lineHeight: 24 }}>もう一度解く ↻</Text>
+      </Pressable> : null}
     </View> : null}
   </View>;
 }

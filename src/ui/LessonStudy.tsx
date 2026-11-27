@@ -3,7 +3,7 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useTheme } from '../theme/ThemeContext';
 import { Markdown } from './LessonMarkdown';
 import { parseMarkdown } from './markdown';
-import { chooseRecall, readingSections, recallCandidates, RECALL_LABELS, type RecallCategory } from './recall';
+import { chooseRecall, readingSections, recallCandidates } from './recall';
 import { StudyRecallContext, type CheckResult } from './StudyRecallContext';
 import { recordActivity } from '../data/studyActivity';
 import { EmphasisLegend } from './ImportantText';
@@ -20,7 +20,6 @@ export function LessonStudy({ body, onLessonLink, children, studyId, initialScro
   const checks = blocks.filter(b => b.type === 'check').length;
   const title = ['h1', 'h2'].includes(blocks[0]?.type) ? blocks[0].text : '教材';
   const [active, setActive] = useState(false);
-  const [category, setCategory] = useState<RecallCategory | 'all'>('all');
   const [round, setRound] = useState(0);
   const [revealed, setRevealed] = useState(new Set<string>());
   const [results, setResults] = useState<Record<string, CheckResult>>({});
@@ -31,15 +30,14 @@ export function LessonStudy({ body, onLessonLink, children, studyId, initialScro
   const bodyY = useRef(0);
   const positions = useRef<Record<number, number>>({});
   useEffect(() => {
-    setActive(false); setCategory('all'); setRound(0); setRevealed(new Set()); setResults({}); setOutline(false);
+    setActive(false); setRound(0); setRevealed(new Set()); setResults({}); setOutline(false);
     restored.current = false;
     scroll.current?.scrollTo({ y: initialScrollOffset, animated: false });
   }, [body]);
-  const selected = useMemo(() => chooseRecall(candidates, category, round), [candidates, category, round]);
+  const selected = useMemo(() => chooseRecall(candidates, round), [candidates, round]);
   const selectedMap = useMemo(() => new Map((active ? selected : []).map(b => [b.id, b])), [active, selected]);
   const opened = selected.filter(b => revealed.has(b.id)).length;
   const allOpen = selected.length > 0 && opened === selected.length;
-  const poolSize = candidates.filter(b => category === 'all' || b.category === category).length;
   const ink = resolved === 'light' ? '#225D84' : '#9BCBF2';
   const jump = (start: number) => scroll.current?.scrollTo({ y: bodyY.current + (positions.current[start] ?? 0), animated: true });
   const toggle = (id: string) => setRevealed(prev => { const next = new Set(prev); if (next.has(id)) next.delete(id); else next.add(id); return next; });
@@ -67,14 +65,7 @@ export function LessonStudy({ body, onLessonLink, children, studyId, initialScro
               {button('暗記クイズ', () => { setActive(true); setRevealed(new Set()); }, active)}
             </View>
             <Text style={{ color: c.muted, fontSize: 14, lineHeight: 24 }}>{active ? '空欄を頭の中で答え、タップして確認。もう一度タップすると隠せます。' : '用語や数値を思い出したいときは「暗記クイズ」を選べます。'}</Text>
-            {active ? <>
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-                {(Object.keys(RECALL_LABELS) as (RecallCategory | 'all')[]).filter(key => key === 'all' || candidates.some(b => b.category === key)).map(key => <React.Fragment key={key}>
-                  {button(RECALL_LABELS[key], () => { setCategory(key); setRound(0); setRevealed(new Set()); }, category === key)}
-                </React.Fragment>)}
-              </View>
-              <Text style={{ color: c.muted, fontSize: 13, lineHeight: 22 }}>1回に最大10か所。見出し・図・具体例はヒントとして読めます。</Text>
-            </> : null}
+            {active ? <Text style={{ color: c.muted, fontSize: 13, lineHeight: 22 }}>1回に最大10か所。見出し・図・具体例はヒントとして読めます。</Text> : null}
           </View> : null}
           {sections.some(s => s.title) ? <View style={{ backgroundColor: c.card2, borderRadius: 12, marginBottom: 16, padding: 12 }}>
             <Pressable accessibilityRole="button" accessibilityLabel="このレッスンの目次" accessibilityState={{ expanded: outline }} onPress={() => setOutline(v => !v)} style={{ minHeight: 44, justifyContent: 'center' }}>
@@ -108,7 +99,7 @@ export function LessonStudy({ body, onLessonLink, children, studyId, initialScro
             const section = sections.filter(s => s.start <= index).at(-1);
             if (section) jump(section.start);
           }, undefined, '次の空欄へ') : null}
-          {poolSize > selected.length ? button('別の出題', () => { setRound(v => v + 1); setRevealed(new Set()); }) : null}
+          {candidates.length > selected.length ? button('別の出題', () => { setRound(v => v + 1); setRevealed(new Set()); }) : null}
         </View>
       </View> : null}
     </View>
