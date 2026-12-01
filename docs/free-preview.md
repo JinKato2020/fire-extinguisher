@@ -13,4 +13,4 @@
 - 本番購入のユーザーには開発用設定は表示されません。
 
 検証: `node tools/test_free_preview.cjs` / `npm run tsc`
-画面・ロジック更新のため、端末へはiOSコードOTA（EAS Update）で配信します。
+互換性のある画面・ロジックはR2の本番配信で「iOS画面も配信する」を選んで公開できます。

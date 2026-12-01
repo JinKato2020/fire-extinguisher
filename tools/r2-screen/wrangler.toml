@@ -1,0 +1,10 @@
+name = "fire6-app-update"
+main = "worker.mjs"
+compatibility_date = "2025-12-01"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "content.safa-lang.com/fire6/app-update", zone_name = "safa-lang.com" }]
+
+[[r2_buckets]]
+binding = "CONTENT"
+bucket_name = "safa-content"

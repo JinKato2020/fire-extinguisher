@@ -18,7 +18,7 @@ export function getContent<T = unknown>(key: string): T | null {
 }
 
 // ---- 図(figures)：OTAで落とした画像の asset名→ローカルURI の対応表 ----
-// 画像はテキストと違い require 同梱しない（R2配信のみ）。DL前は未登録＝本文では「準備中」表示。
+// 教材図と鑑別写真の更新はこの表を使う。鑑別では未取得時に同梱画像を使える。
 let figures: Record<string, string> = {};
 
 /** 起動時に、端末キャッシュから読んだ図(asset名→ファイルURI)をセットする。 */

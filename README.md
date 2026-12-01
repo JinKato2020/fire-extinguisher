@@ -3,7 +3,7 @@
 CAE・JLPTと同じ方式（**Expo(React Native/TypeScript)** を **GitHub Actions 上で `expo prebuild`→`xcodebuild`→TestFlight(altool)** でビルド）の iOSアプリ。参考デザイン「ミッドナイトキャンパス」に沿ったホーム画面を実装。
 
 - バンドルID（iOS）: `com.safa.FE`
-- リポジトリ想定: `JinKato2020/fire6-exam-app`
+- GitHub リポジトリ: `JinKato2020/fire-extinguisher`
 - まずは **iOS先行**（Androidは将来、CAEの `build-android` ジョブを移植して追加）
 
 ## 画面構成（現状）
@@ -26,7 +26,7 @@ pwsh tools/build_fire6.ps1            # iOSビルド → TestFlight 提出
 pwsh tools/build_fire6.ps1 -NoSubmit  # ビルドのみ
 pwsh tools/build_fire6.ps1 -ForceIos  # 1日上限ガードを無視
 ```
-- Build番号 = `1 + commit数`（CIが CFBundleVersion と設定画面表示に反映）。
+- Build番号 = `999 + commit数`。変更を先に main へ push してから起動する。
 - **1日ビルド上限ガード**（Apple error 90382対策）を CI に実装済み（既定: 1日5回で提出ブロック）。
 
 ## 「鍵（署名）」について — CAE/JLPTと同じものを使う
@@ -47,7 +47,7 @@ iOSの署名は EAS managed ではなく、**証明書／プロファイルを G
 ## あなた（本人）がやる作業
 不可逆・アカウント権限が要るため、以下はご自身で。
 1. **App Store Connect**: `com.safa.FE` で App を新規作成 → 同バンドルIDの**プロビジョニングプロファイルを新規発行** → base64化して Secret `IOS_PROVISIONING_PROFILE_FIRE6_BASE64` に登録。
-2. **GitHub**: `JinKato2020/fire6-exam-app` を作成（public推奨＝Actions無料）。この `fire6-exam-app/` 一式を push。
+2. **GitHub**: `JinKato2020/fire-extinguisher` の main へこのアプリを push。
 3. **Secrets登録**: 上表のうち証明書3種＋ASC APIキー3種は CAE/JLPT と同じ値を再登録。プロファイルのみ新規。
 4. 以上が済んだら `pwsh tools/build_fire6.ps1` で TestFlight まで出せる。
 
@@ -65,7 +65,7 @@ python tools/gen_content_json.py --check  # changed=0 / missing=0 を確認
 python tools/content_manifest.py     # 指紋台帳を再生成（CIでも自動実行される）
 python tools/gen_bundled.py          # 同梱baselineを更新（次の土台ビルド用）
 ```
-→ そのうえで GitHub Actions の **「消防6類 コンテンツ配信 (R2 / OTA)」** を手動実行するだけ。ユーザーの次回起動で反映。
+生成結果を main へ push し、GitHub Actions の **「消防6類 本番配信 (R2)」** を実行する。ユーザーの端末は起動時に差分を取得する。鑑別写真は通常表示・拡大ともにR2の更新を優先し、初回オフラインでは同梱写真を使う。
 
 ### 必要 Secrets（R2・4個）— CAEと同じ値を再登録
 | Secret 名 | 中身 |
@@ -77,24 +77,19 @@ python tools/gen_bundled.py          # 同梱baselineを更新（次の土台ビ
 
 > **重要**: OTAの“仕組み”はビルドに焼き込まれるため、**この機構を入れた「土台ビルド」を1本出してから**でないとOTA配信は効かない。
 
-## コードのOTA（EAS Update）— 画面・ロジックを審査/ビルドなしで更新
-教材などの「コンテンツ」はR2で配るが、**画面やロジック（JS/TS）**はR2では運べない。これは **EAS Update**（CAEと同じ）で配る。
+## main からの本番配信
 
-- Expoプロジェクト: `@jinkato1914/fire6-exam-app`（projectId は app.json の `extra.eas.projectId`）
-- 仕組み: `app.json` の `updates.url`＋`runtimeVersion: "1.0.0"`＋`requestHeaders.expo-channel-name: "production"`。土台ビルド（**1004以降＝expo-updates入り**）を入れたアプリが、起動時に最新JSを取得して差し替える。
-- 発行:
-```powershell
-pwsh tools/update_fire6.ps1 "変更内容のメモ"
-# 中身: CI=1 npx eas update --branch production --platform ios --message "..."
-```
-> **注意**: 必ず `--platform ios`（app.json に `web` があるため `all` だと web依存で export 失敗）。反映は**実機アプリの再起動**時。土台ビルドに expo-updates が入っている必要がある（1002/1003は未搭載、**1004以降が対象**）。
-
-### 使い分け早見
-| 変えたもの | 配信方法 |
+| 配信する変更 | GitHub Actions を起動するコマンド |
 |---|---|
-| 問題・教材・図（`content/*.json`） | GitHub Actions「消防6類 コンテンツ配信 (R2/OTA)」 |
-| 画面・ロジック（`App.tsx` などJS/TS） | `pwsh tools/update_fire6.ps1 "..."`（EAS Update） |
-| ネイティブ依存の追加・アイコン変更など | TestFlightビルド（`pwsh tools/build_fire6.ps1`） |
+| 教材・用語・模試・教材図・鑑別写真をR2へ配信 | `gh workflow run deploy-content-fire6.yml --ref main` |
+| 上記と互換性のあるiOS画面・ボタン・表示ロジックをR2へ配信 | `pwsh tools/update_fire6.ps1 "変更内容"` |
+| 最新画面を含むiOSアプリをビルドしてTestFlightへ提出 | `pwsh tools/build_fire6.ps1` |
+
+画面更新を含めると、CIがiOS用のJSと画像を生成し、R2へアップロードする。全ファイルの配置後に対象ランタイムのマニフェストを切り替え、公開URLから全ファイルのハッシュを検証する。アプリは起動時に更新を取得し、取得完了後の起動で使用する。更新の受信にはアプリ内の `expo-updates` を使う。
+
+画面更新の受付は `https://content.safa-lang.com/fire6/app-update`。専用のCloudflare WorkerがiOS・production・端末のランタイムに合うマニフェストをR2から返す。受付自体を変更するときは `npx wrangler@4.54.0 deploy --config tools/r2-screen/wrangler.toml` で反映する。
+
+R2の画面更新はランタイム `2.0.0` の移行ビルドから有効になる。旧版を使用中の端末は新しいアプリのインストール後に切り替わる。ネイティブ依存や設定を変更して互換性が変わる場合は `app.json` の `expo.runtimeVersion` を更新してビルドする。画面更新を戻す場合は、同じランタイムで動作する修正版または以前の画面をmainから新しい更新として配信する。
 
 ## まだ入れていないもの（将来）
 - Android 対応（CAEの `build-android` ジョブ移植）

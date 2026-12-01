@@ -1,11 +1,27 @@
-name: 消防6類 コンテンツ配信 (R2 / OTA)
-run-name: "消防6類 教材を棚(R2)へ配信"
+name: 消防6類 本番配信 (R2)
+run-name: ${{ inputs.include_screen && '消防6類 教材・iOS画面をR2へ配信' || '消防6類 教材をR2へ配信' }}
 
 # 手動実行のみ（push では走らない＝安全）。教材(content/*.json)を直したら、これを1回まわすだけで
 # アプリに配信される（ビルド不要・審査不要。反映はユーザーの次回起動）。
 # 前提: OTA機構入りの「土台ビルド」を1本入れたアプリがインストールされていること。
 on:
   workflow_dispatch:
+    inputs:
+      include_screen:
+        description: '教材と一緒に互換iOS画面も配信する'
+        type: boolean
+        default: false
+      release_note:
+        description: '変更内容のメモ（任意）'
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fire6-production-r2
+  cancel-in-progress: false
 
 # 配信先レイアウト（CAE/JLPTと同じ量産方式: 1バケットに アプリID prefix で相乗り）:
 #   r2:<R2_BUCKET>/fire6/_manifest.json
@@ -26,6 +42,30 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Setup Node.js for screen update
+        if: inputs.include_screen
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Prepare iOS screen update
+        if: inputs.include_screen
+        env:
+          EXPO_NO_TELEMETRY: '1'
+        run: |
+          set -euo pipefail
+          python tools/r2_screen.py check-endpoint
+          npm ci
+          npm run tsc
+          node tools/test_figure_ota.cjs
+          node tools/test_practical.cjs
+          node --test tools/r2-screen/worker.test.mjs
+          mkdir -p tmp
+          npx --no-install expo config --type public --json > tmp/expo-public.json
+          npx --no-install expo export --platform ios --output-dir dist
+          python tools/r2_screen.py prepare
+
       # 配信する実ファイルに合わせて _manifest.json（指紋台帳）を作り直す＝常に整合。
       - name: Rebuild content manifest
         run: |
@@ -41,6 +81,8 @@ jobs:
           RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          INCLUDE_SCREEN: ${{ inputs.include_screen }}
+          RELEASE_NOTE: ${{ inputs.release_note }}
         run: |
           set -euo pipefail
           if [ -z "${RCLONE_CONFIG_R2_ACCESS_KEY_ID:-}" ] || [ -z "${R2_BUCKET:-}" ]; then
@@ -65,4 +107,14 @@ jobs:
           fi
           rclone copy content/_manifest.json "$DEST" "${FLAGS[@]}"
 
+          if [[ "$INCLUDE_SCREEN" == "true" ]]; then
+            RUNTIME=$(jq -er .runtimeVersion tmp/r2-screen/manifest.json)
+            rclone copy tmp/r2-screen/objects "$DEST/updates/objects" --immutable --checksum --s3-no-check-bucket \
+              --header-upload 'Cache-Control: public, max-age=31536000, immutable'
+            rclone copyto tmp/r2-screen/manifest.json "$DEST/updates/ios/$RUNTIME/manifest.json" \
+              --s3-no-check-bucket --ignore-times --header-upload 'Cache-Control: no-store'
+            python tools/r2_screen.py verify
+          fi
+
           echo "::notice::配信完了 → https://content.safa-lang.com/fire6/_manifest.json"
+          if [[ -n "$RELEASE_NOTE" ]]; then printf '%s\n' "$RELEASE_NOTE" >> "$GITHUB_STEP_SUMMARY"; fi

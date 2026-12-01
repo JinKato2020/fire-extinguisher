@@ -8,7 +8,7 @@
 - 画像が未生成の図はスキップ(スロットを作らない)。再実行しても安全。
 使い方: python figures-tools/build_figures.py   (fire6-exam-app 直下で実行)
 ※ 反映後、同梱/配信へ乗せるには: python tools/gen_bundled.py && python tools/content_manifest.py
-   実機配信は GitHub Actions「消防6類 コンテンツ配信 (R2/OTA)」を手動実行。
+   実機配信は GitHub Actions「消防6類 本番配信 (R2)」を手動実行。
 """
 import argparse, json, os
 from PIL import Image

@@ -12,8 +12,8 @@
    - 本文(`content/chapters/chN.json`)に図マーカー `[[fig:asset|caption]]` を挿入/更新。
    - 画像が無い図・anchor不一致は安全にスキップ（本文を壊さない）。
 6. **同梱＆指紋更新** … `python tools/gen_bundled.py && python tools/content_manifest.py`
-7. **配信** … GitHub Actions **「消防6類 コンテンツ配信 (R2/OTA)」** を手動実行 → 画像(`figures/*`)と本文がR2へ。ユーザーの次回起動で反映（ビルド・審査不要）。
-   - ※ `Markdown`描画や`contentOta`等の**画面コード**を変えた場合のみ `eas update`（または土台ビルド）が別途必要。図の追加だけならR2配信で足りる。
+7. **配信** … GitHub Actions **「消防6類 本番配信 (R2)」** を手動実行 → 画像(`figures/*`)と本文がR2へ。ユーザーの次回起動で反映（ビルド・審査不要）。
+   - 更新先をR2に切り替えた版では、教材図・鑑別写真とも同じR2配信で更新する。互換性のある画面コードも変えた場合は、同じワークフローの「教材と一緒に互換iOS画面も配信する」を選ぶ。画面変更は次のiOSビルドにも含まれる。
 
 ## 配信・表示のしくみ（fire6特有）
 - 本文は `content/chapters/chN.json` の `body`(Markdown)。描画は App.tsx の軽量 `Markdown`。

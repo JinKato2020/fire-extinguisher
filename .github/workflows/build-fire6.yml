@@ -26,7 +26,7 @@ on:
   workflow_dispatch:
     inputs:
       build_number:
-        description: 'Build番号(=1+commit数)。空ならジョブ内で計算(空だとタイトルに番号は出ない)'
+        description: 'Build番号(=999+commit数)。空ならジョブ内で計算(空だとタイトルに番号は出ない)'
         required: false
         default: ''
         type: string

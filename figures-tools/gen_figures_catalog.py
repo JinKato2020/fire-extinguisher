@@ -71,7 +71,7 @@ def main():
             })
     cfg = {
         "_about": "消防6類 図の正本。build_figures.py で content/chapters/chN.json 本文へ反映。手順=README_図の仕組み.md",
-        "_howto": "①draw:true にした図の prompt を ChatGPT に渡して作図 → ②生成PNGを drop_dir に <asset>.png で保存 → ③anchor を本文の見出し語に合わせる → ④python figures-tools/build_figures.py → ⑤配信は『消防6類 コンテンツ配信』ワークフロー。",
+        "_howto": "①draw:true にした図の prompt を ChatGPT に渡して作図 → ②生成PNGを drop_dir に <asset>.png で保存 → ③anchor を本文の見出し語に合わせる → ④python figures-tools/build_figures.py → ⑤配信は『消防6類 本番配信 (R2)』ワークフロー。",
         "style_a_3d": STYLE_A,
         "style_b_2d": STYLE_B,
         "drop_dir": "C:/Users/jwpsa/Documents/desktop/claude/消防設備士6類/教材画像",

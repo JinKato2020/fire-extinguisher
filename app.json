@@ -9,9 +9,9 @@
     "userInterfaceStyle": "automatic",
     "backgroundColor": "#0a1524",
     "newArchEnabled": true,
-    "runtimeVersion": "1.1.0",
+    "runtimeVersion": "2.0.0",
     "updates": {
-      "url": "https://u.expo.dev/05864276-1a7b-426f-aae8-3e7615b70cf6",
+      "url": "https://content.safa-lang.com/fire6/app-update",
       "requestHeaders": {
         "expo-channel-name": "production"
       }
@@ -36,12 +36,6 @@
     },
     "web": {
       "bundler": "metro"
-    },
-    "extra": {
-      "eas": {
-        "projectId": "05864276-1a7b-426f-aae8-3e7615b70cf6"
-      }
-    },
-    "owner": "jinkato1914"
+    }
   }
 }

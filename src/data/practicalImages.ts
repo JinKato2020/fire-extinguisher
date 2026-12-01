@@ -1,6 +1,6 @@
 import type { ImageSourcePropType } from 'react-native';
 
-// Included in the Expo update, so question images also work without a network.
+// Offline fallback before the first R2 sync. The question view prefers the downloaded revision.
 export const practicalImages: Record<string, ImageSourcePropType> = {
   powder: require('../../assets/figures/practical_powder.jpg'),
   co2: require('../../assets/figures/practical_co2.jpg'),

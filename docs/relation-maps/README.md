@@ -57,8 +57,7 @@ requirements and exceptions.
 
 ## Delivery
 
-These diagrams and their UI are bundled JavaScript/SVG content. Publish through
-**EAS Update / production / iOS / runtime 1.1.0**, not the R2 lesson manifest.
+These diagrams and their UI are bundled JavaScript/SVG content. This release used EAS Update on iOS runtime 1.1.0. For current releases, use the R2 screen-update workflow documented in the project README.
 No native dependency or configuration changed, so this change does not require a
 new TestFlight binary. Server publication is verified separately from installation
 on a physical device; physical-device rendering and gestures remain unverified.

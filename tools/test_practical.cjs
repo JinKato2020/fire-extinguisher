@@ -146,18 +146,29 @@ const host = tag => ({ children, style: styles, value, placeholder, editable, ..
 const colors = load('src/theme/colors.ts');
 const styles = load('src/ui/styles.ts', { 'react-native': { StyleSheet: { create: s => s } } });
 let theme = colors.light;
+const cachedFigures = new Map();
+const bundledAssets = Object.fromEntries(fs.readdirSync('assets/figures').filter(name => name.startsWith('practical_'))
+  .map(name => ['../../assets/figures/' + name, '../assets/figures/' + name]));
+const imageModule = load('src/data/practicalImages.ts', bundledAssets);
+let inspectZoom = false;
 const { PracticalQuestion } = load('src/ui/PracticalQuestion.tsx', {
   react: React,
-  'react-native': { Image: ({ source, style: st }) => React.createElement('img', { src: source, style: style(st) }), View: host('div'), Text: host('div'), Pressable: host('div'), ScrollView: host('div'), TextInput: props => props.multiline ? host('textarea')(props) : host('input')(props), Modal: ({ visible, children }) => visible ? children : null },
+  'react-native': { Image: ({ source, style: st }) => React.createElement('img', { src: source.uri ?? source, style: style(st) }), View: host('div'), Text: host('div'), Pressable: host('div'), ScrollView: host('div'), TextInput: props => props.multiline ? host('textarea')(props) : host('input')(props), Modal: ({ visible, children }) => visible || inspectZoom ? children : null },
   'react-native-svg': { SvgXml: ({ xml, height }) => React.createElement('div', { style: { height }, dangerouslySetInnerHTML: { __html: xml.replace('<svg ', '<svg width="100%" height="100%" ') } }) },
   '../data/practical': rules,
-  '../data/practicalImages': { practicalImages: Object.fromEntries(['powder','co2','gauges','cap','tools','fires'].map(key => [key, '../assets/figures/practical_' + key + '.jpg'])) },
+  '../data/contentStore': { getFigureUri: key => cachedFigures.get(key) ?? null },
+  '../data/practicalImages': imageModule,
   '../theme/ThemeContext': { useTheme: () => ({ c: theme }), useStyles: () => styles.makeStyles(theme) },
 });
 const practical = qs.find(q => q.practical).practical;
 const render = props => renderToStaticMarkup(React.createElement(PracticalQuestion, { practical, ...props }));
 const initial = render({});
 assert.ok(initial.includes('<img'));
+const figureKey = 'practical_' + practical.imageAsset;
+cachedFigures.set(figureKey, 'file:///updated-figure.jpg');
+assert.ok(render({}).includes('src="file:///updated-figure.jpg"'));
+cachedFigures.delete(figureKey);
+assert.ok(render({}).includes('src="../assets/figures/' + figureKey + '.jpg"'));
 assert.ok(initial.includes('<input'));
 assert.ok(!initial.includes('◯ 正解'));
 assert.ok(!initial.includes('解答例：'));
@@ -174,6 +185,13 @@ assert.ok(render({ ...requireReview, review:true, selfReviewed:{reason:1} }).inc
 const sourcedPhotos = sets.flat().map(q => q.practical).filter(p => p?.sourceUrl);
 assert.equal(sourcedPhotos.length, 12);
 for (const photo of sourcedPhotos) {
+  const key = 'practical_' + photo.imageAsset;
+  inspectZoom = true;
+  assert.equal(render({ practical: photo }).split('src="../assets/figures/' + key + '.jpg"').length - 1, 2);
+  cachedFigures.set(key, 'file:///download/' + key + '.jpg');
+  assert.equal(render({ practical: photo }).split('src="file:///download/' + key + '.jpg"').length - 1, 2);
+  inspectZoom = false;
+  cachedFigures.delete(key);
   for (const mode of [{}, { revealed: true }, { review: true }]) {
     const screen = render({ practical: photo, ...mode });
     assert.ok(!screen.includes(photo.caption) && !screen.includes('原資料を開く'));
