@@ -3,7 +3,7 @@ run-name: "${{ inputs.build_number && format('消防6類 v{0} ({1}) — iOS ビ�
 
 # =============================================================================
 # 消防設備士6類アプリ — CAE(build-cae.yml)を土台に iOS専用へ簡素化。
-#   build-ios : 手動時 → iOS ビルド & TestFlight 提出 (com.safa.fire6)
+#   build-ios : 手動時 → iOS ビルド & TestFlight 提出 (com.safa.FE)
 #   Android は iOS先行のため未設定。将来は CAE の build-android ジョブを移植する。
 #
 # 版番号(CLAUDE.md E2): run-name の先頭に必ず番号を出す。
@@ -18,7 +18,7 @@ run-name: "${{ inputs.build_number && format('消防6類 v{0} ({1}) — iOS ビ�
 #   署名証明書・Team ID・ASC APIキーは CAE/JLPT と同じ値を再登録してよい(アカウント共通):
 #     IOS_DIST_CERT_BASE64 / IOS_DIST_CERT_PASSWORD / IOS_TEAM_ID
 #     APP_STORE_CONNECT_KEY_ID / APP_STORE_CONNECT_ISSUER_ID / APP_STORE_CONNECT_API_KEY_BASE64
-#   プロビジョニングプロファイルのみ新規(bundleId=com.safa.fire6 専用を発行):
+#   プロビジョニングプロファイルのみ新規(bundleId=com.safa.FE 専用を発行):
 #     IOS_PROVISIONING_PROFILE_FIRE6_BASE64
 # =============================================================================
 
