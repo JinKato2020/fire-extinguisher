@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Image, Linking, Modal, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { Image, Modal, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 import type { Practical } from '../data/questions';
 import { assessPart } from '../data/practical';
@@ -23,7 +23,7 @@ export function PracticalQuestion({ practical, draft = {}, onChange, revealed = 
       </View>
       <Text style={[s.guideBody, { color: c.accent, marginTop: 4 }]}>図をタップして拡大</Text>
     </Pressable>
-    <Text style={[s.guideBody, { color: c.muted }]}>{practical.caption}{practical.sourceUrl && (review || revealed) ? <Text accessibilityRole="link" style={{ color: c.accent }} onPress={() => { void Linking.openURL(practical.sourceUrl!); }}>　原資料を開く</Text> : null}</Text>
+    {!practical.sourceUrl && practical.caption ? <Text style={[s.guideBody, { color: c.muted }]}>{practical.caption}</Text> : null}
     {practical.parts.map((part, i) => {
       const scored = assessPart(part, draft[part.id] ?? '');
       const correct = scored.earned === scored.total;

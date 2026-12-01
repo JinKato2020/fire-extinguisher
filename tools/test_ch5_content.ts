@@ -9,7 +9,7 @@ const lessons = parseLessons(body);
 assert.deepEqual(lessons.map(l => l.key), ['intro', ...Array.from({ length: 6 }, (_, i) => `l${i}`), 'review']);
 const checks = lessons.flatMap((lesson, i) => {
   const blocks = parseMarkdown(lesson.body).filter(b => b.type === 'check');
-  assert.equal(blocks.length, lesson.key === 'review' ? 21 : 0);
+  assert.equal(blocks.length, lesson.key === 'review' ? 23 : 0);
   if (i > 0 && i < 7) assert.ok(lesson.body.includes('### 具体例で考える'));
   for (const b of blocks) {
     assert.ok(b.answer?.trim());
@@ -20,8 +20,8 @@ const checks = lessons.flatMap((lesson, i) => {
   }
   return blocks;
 });
-assert.equal(checks.length, 21);
-assert.equal((data.body.match(/^> \[!NOTE\] 解答・解説/gm) || []).length, 21);
+assert.equal(checks.length, 23);
+assert.equal((data.body.match(/^> \[!NOTE\] 解答・解説/gm) || []).length, 23);
 assert.ok(!data.body.includes(':::'));
 for (const unwanted of ['要原本確認', '市販テキスト', '㊿', '現行製品なし', '確実な得点源']) assert.ok(!body.includes(unwanted));
 
@@ -42,6 +42,13 @@ for (const [, id, title, text] of entries) {
 // Independent numeric oracles from the regulation: avoid the former 1/4-turn error,
 // mixing different pressure tests, and rounding B capability instead of flooring it.
 const answer = (topic: string) => checks.find(c => c.title?.endsWith('　' + topic))!.answer!;
+const review = parseMarkdown(lessons[lessons.length - 1].body);
+const gaugeQuestion = review.findIndex(b => b.type === 'check' && b.title?.startsWith('問23　'));
+assert.ok(gaugeQuestion > 0);
+assert.equal(review[gaugeQuestion - 1].type, 'fig');
+assert.equal(review[gaugeQuestion - 1].text.split('\u0001')[0], 'ch6_f09');
+assert.ok(answer('圧力計の試験記録を照合する').includes((9.8 * 0.1 * 2).toFixed(2) + 'MPa'));
+assert.ok(answer('圧力計の試験記録を照合する').includes('30分以上'));
 assert.ok(answer('A火災の能力単位').startsWith(`**答え：${2 * 3 + 1}。`));
 assert.ok(answer('B火災の端数処理').startsWith(`**答え：${Math.floor((8 + 3 + 2 + 2) / 2)}。`));
 assert.ok(answer('バルブを全開にする角度').startsWith(`**答え：${1 + 1 / 4}回転、${(1 + 1 / 4) * 360}°。`));
@@ -62,4 +69,4 @@ const figures = (s: string) => [...s.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[
 assert.deepEqual(figures(data.body), figures(body));
 assert.equal(figures(body).filter(id => id.startsWith('ch5_f')).length, 5);
 for (const id of figures(body)) assert.ok(fs.existsSync(`assets/figures/${id}.jpg`), id);
-console.log('PASS: chapter 5: 8 entries, 21 chapter-end checks, 23 canonical tables, 5 illustrations; capability, pressure, valve and filter calculations verified');
+console.log('PASS: chapter 5: 8 entries, 23 chapter-end checks, 23 canonical tables, 5 chapter illustrations and a shared gauge figure; capability, pressure, valve and filter calculations verified');

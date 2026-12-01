@@ -171,9 +171,25 @@ const requireReview = { practical: co2.practical, draft: ambiguous, onSelfReview
 assert.ok(!render(requireReview).includes('採点保留'));
 assert.ok(render({ ...requireReview, review:true }).includes('採点保留'));
 assert.ok(render({ ...requireReview, review:true, selfReviewed:{reason:1} }).includes('自己確認済み'));
-const photoCase = sets[0].find(q => q.practical?.imageAsset?.startsWith('photo')).practical;
-assert.ok(!render({practical:photoCase}).includes('原資料を開く'));
-assert.ok(render({practical:photoCase, review:true}).includes('原資料を開く'));
+const sourcedPhotos = sets.flat().map(q => q.practical).filter(p => p?.sourceUrl);
+assert.equal(sourcedPhotos.length, 12);
+for (const photo of sourcedPhotos) {
+  for (const mode of [{}, { revealed: true }, { review: true }]) {
+    const screen = render({ practical: photo, ...mode });
+    assert.ok(!screen.includes(photo.caption) && !screen.includes('原資料を開く'));
+    assert.ok(screen.includes(photo.parts[0].prompt));
+  }
+}
+const plan = sets[0].find(q => q.practical?.caption.includes('縮尺')).practical;
+assert.ok(render({ practical: plan }).includes(plan.caption));
+const { PracticalPhotoCredits } = load('src/ui/PracticalPhotoCredits.tsx', {
+  react: React, 'react-native': { View: host('div'), Text: host('div') },
+  '../data/questions': { getAllQuestions: () => sets.flat() },
+  '../theme/ThemeContext': { useTheme: () => ({ c: theme }), useStyles: () => styles.makeStyles(theme) },
+});
+const credits = renderToStaticMarkup(React.createElement(PracticalPhotoCredits));
+assert.equal(credits.split(sourcedPhotos[0].caption).length - 1, 1);
+assert.equal(credits.split('role="link"').length - 1, 1);
 const { PracticalAssessment } = load('src/ui/PracticalAssessment.tsx', { react: React, 'react-native': { View: host('div'), Text: host('div') }, '../data/practical': rules, '../theme/ThemeContext': { useStyles: () => styles.makeStyles(theme) } });
 const report = renderToStaticMarkup(React.createElement(PracticalAssessment, { summary }));
 assert.ok(report.includes('理由・働きの説明'));

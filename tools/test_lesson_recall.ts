@@ -83,6 +83,6 @@ for (let n = 1; n <= 6; n++) {
   checks += qs.length; choices += qs.filter(b => b.choice).length; blanks += count;
   perChapter.push({chapter:n, lessons:entries.length - 2, blanks:count, checks:qs.length, choices:qs.filter(b => b.choice).length});
 }
-assert.equal(lessons, 49); assert.equal(blanks, 357); assert.equal(checks, 109); assert.equal(choices, 16);
+assert.equal(lessons, 49); assert.equal(blanks, 357); assert.equal(checks, 113); assert.equal(choices, 18);
 console.table(perChapter);
-console.log('PASS: 49 lessons, 357 authored recall cues, 109 chapter-end checks, correct choice metadata, stable navigation and both legacy formats');
+console.log('PASS: 49 lessons, 357 authored recall cues, 113 chapter-end checks, correct choice metadata, stable navigation and both legacy formats');

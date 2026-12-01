@@ -10,7 +10,9 @@ class ExamGuideTests(unittest.TestCase):
         self.assertEqual(data['body'].count('60%以上::num'), 2)
         self.assertIn('参考採点::key', data['body'])
         self.assertIn('提出までは正誤・解説を表示しません::trap', data['body'])
-        self.assertEqual(data['body'].count('https://www.shoubo-shiken.or.jp/'), 2)
+        self.assertNotIn('exercise.html', data['body'])
+        for path in ('annai/way.html', 'annai/subject.html'):
+            self.assertIn(f'https://www.shoubo-shiken.or.jp/shoubou/{path}', data['body'])
 
     def test_reject_invalid_metadata(self):
         source = SOURCE.read_text(encoding='utf8')

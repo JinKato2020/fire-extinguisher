@@ -31,5 +31,5 @@ if __name__ == '__main__':
             raise SystemExit('FAIL: overview JSON differs from canonical Markdown')
         print('PASS: overview matches canonical Markdown')
     else:
-        OUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
+        OUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf8', newline='\n')
         print('Generated content/exam-guide.json from canonical Markdown')

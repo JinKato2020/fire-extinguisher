@@ -9,7 +9,7 @@ const lessons = parseLessons(body);
 assert.deepEqual(lessons.map(l => l.key), ['intro', 'l0', 'l1', 'l2', 'review']);
 const checks = lessons.flatMap((lesson, i) => {
   const blocks = parseMarkdown(lesson.body).filter(b => b.type === 'check');
-  assert.equal(blocks.length, lesson.key === 'review' ? 17 : 0);
+  assert.equal(blocks.length, lesson.key === 'review' ? 19 : 0);
   if (i > 0 && i < 4) assert.ok(lesson.body.includes('### 具体例で考える'));
   for (const b of blocks) {
     assert.ok(b.answer?.trim());
@@ -20,8 +20,8 @@ const checks = lessons.flatMap((lesson, i) => {
   }
   return blocks;
 });
-assert.equal(checks.length, 17);
-assert.equal((data.body.match(/^> \[!NOTE\] 解答・解説/gm) || []).length, 17);
+assert.equal(checks.length, 19);
+assert.equal((data.body.match(/^> \[!NOTE\] 解答・解説/gm) || []).length, 19);
 assert.ok(!data.body.includes(':::'));
 for (const block of parseMarkdown(body)) assert.ok(!/\[![A-Z]+\]/.test(block.text), 'Callout markup leaked into visible text');
 for (const unwanted of ['要原本確認', '市販テキスト', '満点を取れる', 'すべて連鎖的に落とします', 'ここでは断定しません']) assert.ok(!body.includes(unwanted));
@@ -42,6 +42,7 @@ for (const [, id, title, text] of entries) {
 
 // Independent oracles for numerical exercises and the formerly incorrect boundaries.
 const answer = (topic: string) => checks.find(c => c.title?.endsWith('　' + topic))!.answer!;
+assert.ok(answer('ホースの不良をどう記録するか').startsWith('**答え：判定は1。'));
 assert.ok(answer('圧力の基準を換える').startsWith(`**答え：${(0.8 + 0.1).toFixed(2)}MPa。`));
 assert.ok(answer('総質量から薬剤量を求める').startsWith(`**答え：${(12.4 - 7.2).toFixed(1)}kg。`));
 assert.ok(answer('名称・対象・網目の計算').includes(`3は${8 * 3 / 4}mm以下。`));
@@ -81,4 +82,4 @@ const figures = (s: string) => [...s.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[
 assert.deepEqual(figures(data.body), figures(body));
 assert.deepEqual(figures(body).filter(id => id.startsWith('ch6_f')).sort(), Array.from({ length: 25 }, (_, i) => `ch6_f${String(i + 1).padStart(2, '0')}`));
 for (const id of figures(body)) assert.ok(fs.existsSync(`assets/figures/${id}.jpg`), id);
-console.log('PASS: chapter 6: 5 entries, 17 chapter-end answer groups, 6 exercises / 19 subquestions, 12 canonical tables, 25 illustrations; classification, thresholds and calculations checked');
+console.log('PASS: chapter 6: 5 entries, 19 chapter-end answer groups, 6 exercises / 19 subquestions, 12 canonical tables, 25 illustrations; classification, thresholds and calculations checked');
