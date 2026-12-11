@@ -14,7 +14,16 @@ function load(file, mocks = {}) {
   return module.exports;
 }
 const rules = load('src/data/practical.ts');
-const sets = Array.from({ length: 12 }, (_, i) => JSON.parse(fs.readFileSync(`content/questions/mock${i + 1}.json`, 'utf8')));
+const sets = JSON.parse(fs.readFileSync('content/quizzes.json', 'utf8')).sets.map(s => JSON.parse(fs.readFileSync(s.file, 'utf8')));
+assert.equal(sets.length, 8);
+const chapterGroups = JSON.parse(fs.readFileSync('content/practice/ch6.json', 'utf8')).sections.flatMap(s => s.questions);
+const visualSets = [...sets];
+for (let exam = 9; exam <= 12; exam++) {
+  const group = Array.from({ length: 5 }, (_, i) =>
+    chapterGroups.find(q => q.formerMockIds?.includes(`m${exam}-${31 + i}-practical-v3`)));
+  assert.ok(group.every(q => q?.practical));
+  visualSets.push(group);
+}
 const ids = new Set();
 let groups = 0, parts = 0;
 for (const qs of sets) {
@@ -46,9 +55,9 @@ for (const qs of sets) {
     assert.equal(rules.gradePractical(q, draft).earned, rules.practicalTotal(q) - 1);
   }
 }
-assert.equal(groups, 60);
+assert.equal(groups, 40);
 const photoKeys = new Set(), plans = new Set(), sheets = new Set();
-for (const set of sets) {
+for (const set of visualSets) {
   const cases = set.filter(q => q.practical).map(q => q.practical);
   const photo = cases.filter(q => q.imageAsset?.startsWith('photo'));
   const floor = cases.filter(q => q.image.includes('同一階の平面図'));
@@ -79,7 +88,7 @@ const walks = [23,28,15,27,27,22,14,24,14,18,14,17];
 const records = [['12','0.08'],['16','2.8'],['17','受付前'],['21','1'],
   ['41','0.05'],['45','3.6'],['49','階段前'],['50','2'],
   ['73','0.01'],['74','4.4'],['78','西廊下'],['82','3']];
-sets.forEach((set,i) => {
+visualSets.forEach((set,i) => {
   const cases = set.filter(q => q.practical).map(q => q.practical);
   const walk = cases.find(q => q.parts.some(p => p.id === 'distance'));
   assert.equal(Number(walk.parts[0].answers[0]), walks[i]);
@@ -87,7 +96,7 @@ sets.forEach((set,i) => {
   assert.deepEqual(sheet.parts.slice(0,2).map(p => p.answers[0]), records[i]);
 });
 const selectionPositions = new Map();
-for (const q of sets.flat().filter(q => q.practical)) {
+for (const q of visualSets.flat().filter(q => q.practical)) {
   for (const p of q.practical.parts.filter(p => p.kind === 'symbol')) {
     const key = (q.practical.imageAsset || 'document') + '/' + p.id;
     if (!selectionPositions.has(key)) selectionPositions.set(key, new Set());
@@ -121,7 +130,7 @@ assert.equal(summary.reviewCount, 0);
 for (const entry of Object.values(summary.categories)) assert.equal(entry.earned, entry.total);
 assert.equal(rules.assessmentSummary(qs, {}).categories.reason.earned, 0);
 assert.ok(rules.assessmentSummary(qs, {}).categories.reason.total > 0);
-const nameAnswers = new Set(sets.flatMap(set => set.flatMap(q => q.practical?.parts.filter(p => p.id === 'name').map(p => p.answers[0]) ?? [])));
+const nameAnswers = new Set(visualSets.flatMap(set => set.flatMap(q => q.practical?.parts.filter(p => p.id === 'name').map(p => p.answers[0]) ?? [])));
 for (const name of ['安全栓', '指示圧力計', 'ホース', 'ノズル', '本体容器', 'レバー', 'クランプ台', 'キャップスパナ', 'はかり', '標準圧力計']) assert.ok(nameAnswers.has(name), name);
 for (const set of sets) {
   assert.equal(set.filter(q => !q.practical).length, 30);
@@ -182,7 +191,7 @@ const requireReview = { practical: co2.practical, draft: ambiguous, onSelfReview
 assert.ok(!render(requireReview).includes('採点保留'));
 assert.ok(render({ ...requireReview, review:true }).includes('採点保留'));
 assert.ok(render({ ...requireReview, review:true, selfReviewed:{reason:1} }).includes('自己確認済み'));
-const sourcedPhotos = sets.flat().map(q => q.practical).filter(p => p?.sourceUrl);
+const sourcedPhotos = visualSets.flat().map(q => q.practical).filter(p => p?.sourceUrl);
 assert.equal(sourcedPhotos.length, 12);
 for (const photo of sourcedPhotos) {
   const key = 'practical_' + photo.imageAsset;
@@ -203,6 +212,7 @@ assert.ok(render({ practical: plan }).includes(plan.caption));
 const { PracticalPhotoCredits } = load('src/ui/PracticalPhotoCredits.tsx', {
   react: React, 'react-native': { View: host('div'), Text: host('div') },
   '../data/questions': { getAllQuestions: () => sets.flat() },
+  '../data/chapterPractice': { getPracticeChapters: () => [{ sections: [{ questions: chapterGroups }] }] },
   '../theme/ThemeContext': { useTheme: () => ({ c: theme }), useStyles: () => styles.makeStyles(theme) },
 });
 const credits = renderToStaticMarkup(React.createElement(PracticalPhotoCredits));
@@ -252,5 +262,5 @@ fs.writeFileSync('tmp/practical-ui-preview.html', `<!doctype html><meta charset=
   assert.equal(history.getRec('old-client-practical-v2').lastPoints.reviewCount, 1);
   assert.equal(history.getRec('old-client-practical-v2').lastPoints.categories.reason.earned, 1);
   assert.equal(history.getRec('old-client-practical-v2').lastPoints.answers.reason, '本体容器内に常時圧力を蓄える。');
-  console.log(`PASS: 12 mocks, ${groups} image groups/${parts} subquestions, aliases, partial credit, separate section scoring, history persistence and actual component rendering`);
+  console.log(`PASS: 8 mocks, ${groups} image groups/${parts} subquestions, 20 relocated groups, partial credit, history persistence and rendering`);
 })().catch(error => { console.error(error); process.exitCode = 1; });

@@ -1,13 +1,15 @@
 import React from 'react';
 import { Alert, Linking, Text, View } from 'react-native';
 import { getAllQuestions } from '../data/questions';
+import { getPracticeChapters } from '../data/chapterPractice';
 import { useStyles, useTheme } from '../theme/ThemeContext';
 
 export function PracticalPhotoCredits() {
   const { c } = useTheme();
   const s = useStyles();
   const credits = new Map<string, { caption: string; url: string }>();
-  for (const { practical } of getAllQuestions()) {
+  const practice = getPracticeChapters().flatMap(ch => ch.sections.flatMap(s => s.questions));
+  for (const { practical } of [...getAllQuestions(), ...practice]) {
     if (practical?.sourceUrl) {
       const { sourceUrl: url, caption } = practical;
       credits.set(JSON.stringify([url, caption]), { url, caption });

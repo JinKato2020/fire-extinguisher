@@ -21,6 +21,8 @@ import { useReadingActivity } from './src/ui/useStudyActivity';
 import { PracticalAssessment } from './src/ui/PracticalAssessment';
 import { PracticalQuestion } from './src/ui/PracticalQuestion';
 import { PracticalPhotoCredits } from './src/ui/PracticalPhotoCredits';
+import { ChapterPracticeScreen, HomeNotice, NoticeScreen, PracticeExercise } from './src/ui/ChapterPracticeScreen';
+import { getNotices, getPracticeChapters, loadProgress, type DrillChapter, type DrillQuestion, type Notice } from './src/data/chapterPractice';
 import { assessmentSummary, gradePractical, type Points, questionStem, sectionScores, practicePassed } from './src/data/practical';
 import { ExamAttempt, type ExamAnswer } from './src/data/examAttempt';
 import { EXAM_DURATION_SECONDS, remainingSeconds, formatExamTime } from './src/data/examTiming';
@@ -34,7 +36,7 @@ import { getQuizSets, getQuestions, getAllQuestions, type Question, type QuizSet
 import { loadHistory, recordAnswer, updateReviewedPoints, selectReview, overallStats, getRec } from './src/data/history';
 import { GlossaryScreen } from './src/ui/GlossaryScreen';
 import {
-  loadBookmarks, isBookmarked, toggleBookmark, bookmarkedIds, bookmarkCount,
+  loadBookmarks, isBookmarked, toggleBookmark, bookmarkedIds,
 } from './src/data/bookmarks';
 import { loadExamDate, daysLeft, examDateText } from './src/data/examDate';
 import {
@@ -49,7 +51,7 @@ import { Icon, Ring, Tag, RadarChart, StreakBars, Segmented, type RadarAxis, typ
 import { RelationMapScreen } from './src/ui/RelationMapScreen';
 
 type TabKey = 'home' | 'learn' | 'terms' | 'mock' | 'set';
-type ModalKey = 'bookmarks' | 'relation' | 'guide' | 'paywall' | 'examdate' | null;
+type ModalKey = 'bookmarks' | 'relation' | 'guide' | 'paywall' | 'examdate' | 'practice' | 'news' | null;
 
 const QLABEL = ['1', '2', '3', '4', '5'];
 
@@ -63,18 +65,17 @@ function tagColors(kind: NonNullable<Chapter['tagKind']>, c: Colors): { bg: stri
 }
 
 // ---- 分野別レーダー(現在+2週前+1ヶ月前) ----
-function SubjectRadar({ compact }: { compact?: boolean }) {
+function SubjectRadar({ compact, stats }: { compact?: boolean; stats: ReturnType<typeof chapterStats> }) {
   const { c } = useTheme();
   const s = useStyles();
-  const stats = chapterStats();
-  const answered = Object.values(stats).reduce((a, x) => a + x.answered, 0);
+  const answered = Object.values(stats).reduce((a, x) => a + x.graded, 0);
   if (answered === 0) {
     return <Text style={s.radarEmpty}>{'問題を解くと、分野ごとの実力が\nここにレーダーで表示されます。'}</Text>;
   }
   const axes: RadarAxis[] = ['1', '2', '3', '4', '5', '6'].map((k) => ({
     key: k, label: CHAPTER_SHORT[k], color: subjectColor(k, c),
   }));
-  const cur = currentAccMap();
+  const cur = currentAccMap(stats);
   const w2 = snapAsOf(14);
   const m1 = snapAsOf(30);
   const series: RadarSeries[] = [];
@@ -118,7 +119,7 @@ function freeLessonEntries(_chapterNo: string, lessons: Lesson[]): number {
 }
 
 // ---- ホーム ----
-function HomeScreen({ onGo, onModal, onFavTerms, ver }: { onGo: (t: TabKey) => void; onModal: (m: ModalKey) => void; onFavTerms: () => void; ver: number }) {
+function HomeScreen({ onGo, onModal, onFavTerms, ver, notices, practiceChapters }: { onGo: (t: TabKey) => void; onModal: (m: ModalKey) => void; onFavTerms: () => void; ver: number; notices: Notice[]; practiceChapters: DrillChapter[] }) {
   const { c, resolved } = useTheme();
   const s = useStyles();
   const { width } = useWindowDimensions();
@@ -127,16 +128,16 @@ function HomeScreen({ onGo, onModal, onFavTerms, ver }: { onGo: (t: TabKey) => v
   const heroH = heroW * (888 / 853);
   const [heroUnderStatusBar, setHeroUnderStatusBar] = useState(true);
 
-  const stats = useMemo(() => overallStats(), [ver]);
   const left = useMemo(() => daysLeft(), [ver]);
   const dateText = useMemo(() => examDateText(), [ver]);
   const streak = useMemo(() => studyStreak(), [ver]);
   const recent = useMemo(() => recentDaily(14), [ver]);
-  const bmCount = useMemo(() => bookmarkCount(), [ver]);
-  const cs = useMemo(() => chapterStats(), [ver]);
-  const answeredAny = stats.answered > 0;
-  const weak = Object.values(cs).some((x) => x.answered > 0 && x.acc <= 40);
-  const allPass = answeredAny && !weak && stats.accuracy >= 60;
+  const bmCount = useMemo(() => bookmarkedIds(practiceChapters).size, [ver, practiceChapters]);
+  const cs = useMemo(() => chapterStats(practiceChapters), [ver, practiceChapters]);
+  const subjectScores = Object.values(cs);
+  const answered = subjectScores.reduce((sum, ch) => sum + ch.answered, 0);
+  const graded = subjectScores.reduce((sum, ch) => sum + ch.graded, 0);
+  const correct = subjectScores.reduce((sum, ch) => sum + ch.correct, 0);
   const guideImg = resolved === 'light'
     ? require('./assets/examguide-light.png')
     : require('./assets/examguide-dark.png');
@@ -172,6 +173,7 @@ function HomeScreen({ onGo, onModal, onFavTerms, ver }: { onGo: (t: TabKey) => v
 
       <View style={s.pad}>
         {/* 試験日カウントダウン */}
+        <HomeNotice notices={notices} onOpen={() => onModal('news')} />
         <Pressable accessibilityRole="button" accessibilityLabel="試験日を設定" style={({ pressed }) => [s.countCard, pressed && s.pressed]} onPress={() => onModal('examdate')}>
           <Icon name="calendar" size={30} color={c.accent} />
           <View style={s.countLeft}>
@@ -192,21 +194,21 @@ function HomeScreen({ onGo, onModal, onFavTerms, ver }: { onGo: (t: TabKey) => v
         <View style={s.radarCard}>
           <View style={s.radarHead}>
             <Text style={s.cardTitle}>分野ごとの実力</Text>
-            {answeredAny ? (
-              <View style={[s.radarBadge, { backgroundColor: allPass ? c.goodSoft : c.warnSoft }]}>
-                <Text style={[s.radarBadgeTxt, { color: allPass ? c.good : c.warn }]}>{allPass ? '合格圏' : '弱点あり'}</Text>
+            {graded > 0 ? (
+              <View style={[s.radarBadge, { backgroundColor: c.card2 }]}>
+                <Text style={[s.radarBadgeTxt, { color: c.fg }]}>全体正答率 {Math.round(100 * correct / graded)}%</Text>
               </View>
             ) : null}
           </View>
-          <SubjectRadar compact />
-          {answeredAny ? <Text style={s.radarHelp}>各分野40%以上・全体60%以上が合格の目安です。40%以下の分野は要注意。</Text> : null}
+          <SubjectRadar compact stats={cs} />
+          <Text style={s.radarHelp}>模試と章ごとの問題で、採点が確定した解答の正答率を表示します。</Text>
         </View>
 
         {/* メニュー6カード(2列×3段) */}
         <View style={s.grid}>
           <MenuTile icon="book" title="教材で学ぶ" sub={'基礎から\nしっかり学ぶ'} onPress={() => onGo('learn')} />
           <MenuTile icon="terms" title="用語" sub={'重要用語を\n確認する'} onPress={() => onGo('terms')} />
-          <MenuTile icon="doc" title="模試試験" sub={'本番形式で\n実力を試す'} onPress={() => onGo('mock')} />
+          <MenuTile icon="doc" title="章ごとの問題" sub={'苦手分野の\n集中トレーニング'} badge="新機能" onPress={() => onModal('practice')} />
           <MenuTile icon="map" title="相関図" sub={'用語のつながり\nを見る'} onPress={() => onModal('relation')} />
           <MenuTile icon="star" title="お気に入りの用語" sub={'★をつけた\n用語を見返す'} onPress={onFavTerms} />
           <MenuTile icon="bookmark" title="ブックマーク" sub={'気になる問題を\n見返す'} badge={bmCount > 0 ? String(bmCount) : undefined} onPress={() => onModal('bookmarks')} />
@@ -245,7 +247,7 @@ function HomeScreen({ onGo, onModal, onFavTerms, ver }: { onGo: (t: TabKey) => v
             </View>
             <View style={{ alignItems: 'flex-end' }}>
               <Text style={s.streakLbl}>のべ解答</Text>
-              <Text style={s.streakNum}>{stats.answered}</Text>
+              <Text style={s.streakNum}>{answered}</Text>
             </View>
           </View>
           <StreakBars data={recent} />
@@ -274,7 +276,7 @@ function MenuTile({ icon, title, sub, onPress, badge, soon }: { icon: string; ti
   const { c } = useTheme();
   const s = useStyles();
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={title} style={({ pressed }) => [s.tile, pressed && s.pressed]} onPress={onPress}>
+    <Pressable accessibilityRole="button" accessibilityLabel={badge ? title+'、'+badge : title} style={({ pressed }) => [s.tile, pressed && s.pressed]} onPress={onPress}>
       <View style={s.tileIco}><Icon name={icon} size={20} color={c.accent} /></View>
       <Text style={s.tileTitle}>{title}</Text>
       <Text style={s.tileSub}>{sub}</Text>
@@ -1029,13 +1031,18 @@ function SettingsScreen({ onModal, onSync, syncing, pro }: { onModal: (m: ModalK
 }
 
 // ---- モーダル: ブックマーク一覧 ----
-function BookmarksScreen({ onClose, onBump }: { onClose: () => void; onBump: () => void }) {
+function BookmarksScreen({ chapters, onClose, onBump }: { chapters: DrillChapter[]; onClose: () => void; onBump: () => void }) {
   const s = useStyles();
   const [detail, setDetail] = useState<Question | null>(null);
   const all = getAllQuestions();
-  const ids = new Set(bookmarkedIds());
+  const ids = bookmarkedIds(chapters);
   const list = all.filter((q) => ids.has(q.id));
+  const [drill, setDrill] = useState<{ question: DrillQuestion; number: number } | null>(null);
+  const practice = chapters.flatMap(ch => ch.sections.flatMap(sec => sec.questions.flatMap((q, i) =>
+    ids.has(q.id) ? [{ question: q, number: i+1, chapter: ch.number, section: sec.title }] : [])));
 
+  if (drill) return <PracticeExercise q={drill.question} number={drill.number} onBack={() => setDrill(null)}
+    backLabel="ブックマーク一覧" onBump={onBump} />;
   if (detail) return <QuestionDetail question={detail} onBack={() => setDetail(null)} onBump={onBump} />;
 
   return (
@@ -1045,10 +1052,18 @@ function BookmarksScreen({ onClose, onBump }: { onClose: () => void; onBump: () 
         <Text style={s.modalTitle}>ブックマーク</Text>
         <View style={{ width: 56 }} />
       </View>
-      {list.length === 0 ? (
+      {list.length === 0 && practice.length === 0 ? (
         <View style={s.soon}><Text style={s.soonBig}>まだありません</Text><Text style={s.soonTxt}>問題を解くときに「ブックマーク」を押すと、ここに集まります。</Text></View>
       ) : (
         <ScrollView style={{ flex: 1 }} contentContainerStyle={[s.pad, { paddingTop: 12, paddingBottom: 28, gap: 10 }]} showsVerticalScrollIndicator={false}>
+          {practice.length > 0 && <Text style={s.cardTitle}>章ごとの問題</Text>}
+          {practice.map(item => <Pressable key={item.question.id} accessibilityRole="button"
+            style={({ pressed }) => [s.ch, pressed && s.pressed]} onPress={() => setDrill(item)}>
+            <View style={{ flex: 1 }}><Text style={s.chSub}>第{item.chapter}章 · {item.section} · 問題{item.number}</Text>
+              <Text style={s.chTitle} numberOfLines={2}>{item.question.stem}</Text></View>
+            <Text style={s.chGo}>›</Text>
+          </Pressable>)}
+          {list.length > 0 && <Text style={s.cardTitle}>模試</Text>}
           {list.map((q) => (
             <Pressable key={q.id} style={({ pressed }) => [s.ch, pressed && s.pressed]} onPress={() => setDetail(q)}>
               <View style={s.chNo}><Text style={s.chNoTxt}>{q.chapter}</Text></View>
@@ -1131,7 +1146,7 @@ function QuestionDetail({ question: q, onBack, onBump, review }: {
         </View>
         </>}
         <Pressable
-          onPress={() => { void toggleBookmark(q.id).then(() => { setTick((t) => t + 1); onBump(); }); }}
+          onPress={() => { void toggleBookmark(q.id).then(() => { setTick((t) => t + 1); onBump(); }).catch(() => Alert.alert('ブックマークを保存できませんでした', 'もう一度お試しください。')); }}
           style={[s.bmBtn, marked && s.bmBtnOn]}
         >
           <Icon name="bookmark" size={15} color={marked ? c.accent : c.muted} />
@@ -1210,7 +1225,7 @@ function PaywallScreen({ onClose, onBump }: { onClose: () => void; onBump: () =>
   }
 
   const features = [
-    '模試②以降をすべて解放(本番形式 全12回)',
+    '模試②以降をすべて解放(本番形式 全8回)',
     '教材の全レッスン・用語集の全用語・全章の相関図を解放',
     '弱点復習で、誤答や自信なしを集中特訓',
     '買い切り・1回のお支払いでずっと使える',
@@ -1309,7 +1324,7 @@ function Main() {
 
   useEffect(() => {
     void (async () => {
-      await Promise.all([loadHistory(), loadBookmarks(), loadExamDate(), loadStats(), initActivity()]);
+      await Promise.all([loadHistory(), loadBookmarks(), loadExamDate(), loadStats(), initActivity(), loadProgress().catch(() => {})]);
       bump();
       await recordSnapshotIfNeeded();
     })();
@@ -1324,6 +1339,8 @@ function Main() {
   }, []);
 
   const chapters = useMemo(() => getChapters(), [contentVersion]);
+  const practiceChapters = useMemo(() => getPracticeChapters(), [contentVersion]);
+  const notices = useMemo(() => getNotices(practiceChapters), [practiceChapters]);
   const openChapter = openNo ? (chapters.find((x) => x.no === openNo) ?? null) : null;
 
   const goTab = (t: TabKey) => { setTab(t); if (t !== 'learn') { setOpenNo(null); setLessonIdx(null); } if (t === 'terms') setTermsFav(false); };
@@ -1349,7 +1366,9 @@ function Main() {
         <View style={{ flex: 1, paddingTop: topPad }}>
           {showModal ? (
             <>
-              {modal === 'bookmarks' && <BookmarksScreen onClose={() => setModal(null)} onBump={bump} />}
+              {modal === 'bookmarks' && <BookmarksScreen chapters={practiceChapters} onClose={() => setModal(null)} onBump={bump} />}
+              {modal === 'practice' && <ChapterPracticeScreen chapters={practiceChapters} onClose={() => setModal(null)} onBump={bump} />}
+              {modal === 'news' && <NoticeScreen notices={notices} onClose={() => setModal(null)} onPractice={() => setModal('practice')} />}
               {modal === 'relation' && <RelationMapScreen onClose={() => setModal(null)} pro={pro} onPaywall={() => { setModal('paywall'); }} chapters={chapters}
                 renderLesson={(target, onBack, onNav) => <LessonReader backLabel="相関図に戻る" chapters={chapters} chapterNo={target.chapterNo} lessonIdx={target.lessonIdx}
                   onBack={onBack} onNav={onNav} pro={pro} onPaywall={() => setModal('paywall')} />} />}
@@ -1359,7 +1378,7 @@ function Main() {
             </>
           ) : (
             <>
-              {tab === 'home' && <HomeScreen onGo={goTab} onModal={setModal} onFavTerms={goFavTerms} ver={dataVersion} />}
+              {tab === 'home' && <HomeScreen onGo={goTab} onModal={setModal} onFavTerms={goFavTerms} ver={dataVersion} notices={notices} practiceChapters={practiceChapters} />}
               {tab === 'learn' && (openChapter
                 ? (lessonIdx === null
                     ? <LessonListScreen chapter={openChapter} chapters={chapters} onOpenLesson={(i) => setLessonIdx(i)} onBack={() => setOpenNo(null)} onNavChapter={(no) => { setOpenNo(no); setLessonIdx(null); }} pro={pro} onPaywall={() => setModal('paywall')} />

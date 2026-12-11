@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "chapters": [
+    {
+      "id": "c1",
+      "number": 1,
+      "title": "消防関係法令（共通）",
+      "file": "content/practice/ch1.json"
+    },
+    {
+      "id": "c2",
+      "number": 2,
+      "title": "消防関係法令（第6類）",
+      "file": "content/practice/ch2.json"
+    },
+    {
+      "id": "c3",
+      "number": 3,
+      "title": "機械に関する基礎的知識",
+      "file": "content/practice/ch3.json"
+    },
+    {
+      "id": "c4",
+      "number": 4,
+      "title": "消火器の構造・機能・整備",
+      "file": "content/practice/ch4.json"
+    },
+    {
+      "id": "c5",
+      "number": 5,
+      "title": "消火器の規格",
+      "file": "content/practice/ch5.json"
+    },
+    {
+      "id": "c6",
+      "number": 6,
+      "title": "実技試験（鑑別等）",
+      "file": "content/practice/ch6.json"
+    }
+  ]
+}

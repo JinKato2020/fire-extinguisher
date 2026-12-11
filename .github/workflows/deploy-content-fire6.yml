@@ -58,6 +58,7 @@ jobs:
           python tools/r2_screen.py check-endpoint
           npm ci
           npm run tsc
+          node tools/test_chapter_practice.cjs
           node tools/test_figure_ota.cjs
           node tools/test_practical.cjs
           node --test tools/r2-screen/worker.test.mjs
@@ -69,6 +70,7 @@ jobs:
       # 配信する実ファイルに合わせて _manifest.json（指紋台帳）を作り直す＝常に整合。
       - name: Rebuild content manifest
         run: |
+          python tools/check_chapter_practice.py
           python tools/content_manifest.py
           echo "::notice::manifest 再生成完了"
 

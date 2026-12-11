@@ -43,7 +43,8 @@ type QuizzesFile = { sets: QuizSet[] };
 /** 問題セットの目次（章別）。 */
 export function getQuizSets(): QuizSet[] {
   const q = getContent<QuizzesFile>('content/quizzes.json');
-  return q?.sets ?? [];
+  // An older R2 catalogue may still be cached when the eight-exam build is installed.
+  return (q?.sets ?? []).filter(s => !['mock9', 'mock10', 'mock11', 'mock12'].includes(s.id));
 }
 
 /** 1セット分の問題配列を引く（file はセットの file キー）。 */

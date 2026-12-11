@@ -1,0 +1,88 @@
+"""Validate the OTA chapter bank and announcements before they reach learners."""
+import json
+from pathlib import Path
+from datetime import date
+from xml.etree import ElementTree
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def read(key):
+    return json.loads((ROOT / key).read_bytes())
+
+
+def check():
+    index = read('content/practice/index.json')
+    assert index['schema'] == 1 and index['chapters']
+    seen, stems, section_ids, chapter_ids = set(), set(), set(), set()
+    former_ids = set()
+    counts, practical_count = [], 0
+    for entry in index['chapters']:
+        assert entry['id'] not in chapter_ids and entry['title'].strip()
+        chapter_ids.add(entry['id'])
+        path = entry['file']
+        assert path.startswith('content/practice/') and '..' not in path
+        chapter = read(path)
+        assert chapter['schema'] == 1 and chapter['sections']
+        count = 0
+        for section in chapter['sections']:
+            assert section['id'] not in section_ids and section['title'].strip() and section['questions']
+            section_ids.add(section['id'])
+            for q in section['questions']:
+                normalized = ' '.join(q['stem'].split())
+                assert q['id'] and q['id'] not in seen and normalized, q['id']
+                seen.add(q['id'])
+                for old_id in q.get('formerMockIds', []):
+                    assert old_id and old_id not in former_ids, old_id
+                    former_ids.add(old_id)
+                practical = q.get('practical')
+                # The same prompt can ask about different choices, figures or subquestions.
+                identity = (normalized,
+                            (practical['image'], practical.get('imageAsset'), json.dumps(practical['parts'], sort_keys=True))
+                            if practical else tuple(sorted(q['choices'])))
+                assert identity not in stems, q['id']
+                stems.add(identity)
+                if practical:
+                    practical_count += 1
+                    assert ElementTree.fromstring(practical['image']).tag.endswith('svg')
+                    assert len(practical['parts']) >= 2
+                    if practical.get('imageAsset'):
+                        assert (ROOT/'assets/figures'/('practical_'+practical['imageAsset']+'.jpg')).is_file()
+                    part_ids = set()
+                    for part in practical['parts']:
+                        assert part['id'] not in part_ids and part['prompt'] and part['explain']
+                        part_ids.add(part['id'])
+                        assert part['answers'] and all(a.strip() for a in part['answers'])
+                        if part['kind'] == 'symbol':
+                            options = part['options']
+                            assert len({o['text'] for o in options}) == len({o['symbol'] for o in options}) == len(options)
+                            assert set(part['answers']) <= {o['symbol'] for o in options}
+                        else:
+                            assert part['kind'] == 'text'
+                else:
+                    assert len(q['choices']) == len(set(q['choices'])) == 4
+                    assert q['answer'] in range(4) and q['explain'].strip(), q['id']
+                count += 1
+        counts.append(count)
+    for exam in range(9, 13):
+        for number in range(1, 36):
+            suffix = '-practical-v3' if number > 30 else ''
+            assert f'm{exam}-{number}{suffix}' in former_ids, (exam, number)
+    active = read('content/quizzes.json')['sets']
+    assert [s['id'] for s in active] == [f'mock{i}' for i in range(1, 9)]
+    active_ids = {q['id'] for s in active for q in read(s['file'])}
+    assert not (active_ids & (seen | former_ids))
+    news = read('content/announcements.json')
+    assert news['schema'] == 1
+    ids = set()
+    for item in news['items']:
+        assert item['id'] and item['id'] not in ids and item['title'].strip() and item['body'].strip()
+        ids.add(item['id'])
+        date.fromisoformat(item['date'])
+        assert item.get('destination') in (None, 'practice')
+        assert 0 <= item.get('minQuestions', 0) <= len(seen)
+    print(f'{len(seen)} questions, {len(section_ids)} sections, {practical_count} visual groups; per chapter {counts}')
+
+
+if __name__ == '__main__':
+    check()

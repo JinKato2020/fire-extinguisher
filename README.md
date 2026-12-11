@@ -79,6 +79,16 @@ python tools/gen_bundled.py          # 同梱baselineを更新（次の土台ビ
 
 ## main からの本番配信
 
+### 章別問題とお知らせを追加する
+
+`content/practice/index.json` に章と配信ファイルを登録し、各章のJSONの `sections[].questions` に問題を追加する。表示番号は節内の順序で決まり、回答履歴は固定の問題IDに結び付く。既存問題のIDは維持し、内容を別問題に置き換えるときは新しいIDを付ける。鑑別は画像と複数小問を含む1組を1問と数える。
+
+`content/announcements.json` の各記事には固有ID、掲載日、タイトル、本文を指定する。`destination: "practice"` は章別問題へのボタンを表示し、`minQuestions` は指定件数が端末で利用可能になった時点で記事を表示する。既読は詳細を開いた端末に保存される。
+
+模試は第1〜8回。第9〜12回から移した問題は各章のJSONで編集する。`formerMockIds` は旧ブックマークと模試の解答履歴に結び付くため維持する。同じ設問に複数の旧IDがある場合もブックマーク一覧には1件だけ表示する。章別問題は直近2回の正誤・回答日と、レーダー集計用の累計回答数・正解数を端末に保存する。
+
+変更後に `python tools/check_chapter_practice.py`、`python tools/gen_bundled.py`、`python tools/content_manifest.py` を実行する。対応する画面が入った端末には下表の教材用コマンドで問題とお知らせを配信できる。
+
 | 配信する変更 | GitHub Actions を起動するコマンド |
 |---|---|
 | 教材・用語・模試・教材図・鑑別写真をR2へ配信 | `gh workflow run deploy-content-fire6.yml --ref main` |

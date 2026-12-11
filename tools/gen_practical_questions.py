@@ -106,7 +106,7 @@ def main():
     check = argparse.ArgumentParser(); check.add_argument('--check', action='store_true'); args = check.parse_args()
     changed = 0
     variants = {(mock, i): q for mock, i, q in question_variants()}
-    for mock in range(1, 13):
+    for mock in range(1, 9):
         path = ROOT / 'content' / 'questions' / f'mock{mock}.json'
         questions = json.loads(path.read_text(encoding='utf-8'))
         practical = [q for q in questions if str(q['chapter']) == '6']
@@ -115,18 +115,23 @@ def main():
             q['id'] = q['id'].split('-practical-v')[0] + '-practical-v3'
             q['practical'] = variants[mock, i]
             q['topic'] = '鑑別等（図解・複数設問）'
-        generated = json.dumps(questions, ensure_ascii=False, indent=2 if mock >= 9 else None,
-                               separators=None if mock >= 9 else (',', ':')) + '\n'
+        generated = json.dumps(questions, ensure_ascii=False, separators=(',', ':')) + '\n'
         if path.read_text(encoding='utf-8') != generated:
             changed += 1
             if not args.check: path.write_bytes(generated.encode('utf-8'))
-    print(f'practical: 12 mocks / 60 groups, changed={changed}')
+    print(f'practical: 8 mocks / 40 groups, changed={changed}')
     if args.check and changed: raise SystemExit(1)
     if not args.check:
         cards = []
+        retired = {}
+        chapter = json.loads((ROOT / 'content/practice/ch6.json').read_bytes())
+        for section in chapter['sections']:
+            for question in section['questions']:
+                for old_id in question.get('formerMockIds', []):
+                    retired[old_id] = question['practical']
         for mock in range(1, 13):
             for i in range(5):
-                q = variants[mock, i]
+                q = variants[mock, i] if mock <= 8 else retired[f'm{mock}-{31+i}-practical-v3']
                 questions = []
                 for part in q['parts']:
                     choices = ''.join('<li>' + html.escape(o['symbol']+'　'+o['text']) + '</li>' for o in part.get('options', []))
@@ -136,7 +141,8 @@ def main():
                 credit = html.escape(q['caption'])
                 if q.get('sourceUrl'):
                     credit += ' <a href="' + html.escape(q['sourceUrl']) + '">原資料</a>'
-                cards.append(f'<article><h2>第{mock}回・鑑別{i+1}</h2><p>' + html.escape(q['stem']) + '</p>' + art + '<small>' + credit + '</small><ol>' + ''.join(questions) + '</ol></article>')
+                location = f'第{mock}回' if mock <= 8 else f'章別（旧第{mock}回）'
+                cards.append(f'<article><h2>{location}・鑑別{i+1}</h2><p>' + html.escape(q['stem']) + '</p>' + art + '<small>' + credit + '</small><ol>' + ''.join(questions) + '</ol></article>')
         page = '<!doctype html><meta charset="utf-8"><title>鑑別60大問・全図レビュー</title><style>body{font:16px Meiryo;margin:20px;background:#edf1f6}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}article{background:white;border-radius:12px;padding:16px;break-inside:avoid}h2{margin:0;font-size:18px}svg,img{width:100%;height:auto}p,li{line-height:1.8}details{color:#36536b}summary{cursor:pointer}</style><h1>鑑別60大問・全図レビュー</h1><p>オリジナル練習問題。公式問題の写真・図の転載ではありません。</p><main>' + ''.join(cards) + '</main>'
         (ROOT / 'docs' / 'practical-figures-review.html').write_bytes(page.encode('utf-8'))
 

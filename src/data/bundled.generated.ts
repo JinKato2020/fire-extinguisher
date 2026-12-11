@@ -3,6 +3,7 @@
 // キーは manifest と同じ相対パス。値は require（Metro が JSON をバンドルする）。
 export const BUNDLED: Record<string, unknown> = {
   'content/access-policy.json': require('../../content/access-policy.json'),
+  'content/announcements.json': require('../../content/announcements.json'),
   'content/chapters/ch1.json': require('../../content/chapters/ch1.json'),
   'content/chapters/ch2.json': require('../../content/chapters/ch2.json'),
   'content/chapters/ch3.json': require('../../content/chapters/ch3.json'),
@@ -13,10 +14,14 @@ export const BUNDLED: Record<string, unknown> = {
   'content/glossary.json': require('../../content/glossary.json'),
   'content/index.json': require('../../content/index.json'),
   'content/lesson-tables.json': require('../../content/lesson-tables.json'),
+  'content/practice/ch1.json': require('../../content/practice/ch1.json'),
+  'content/practice/ch2.json': require('../../content/practice/ch2.json'),
+  'content/practice/ch3.json': require('../../content/practice/ch3.json'),
+  'content/practice/ch4.json': require('../../content/practice/ch4.json'),
+  'content/practice/ch5.json': require('../../content/practice/ch5.json'),
+  'content/practice/ch6.json': require('../../content/practice/ch6.json'),
+  'content/practice/index.json': require('../../content/practice/index.json'),
   'content/questions/mock1.json': require('../../content/questions/mock1.json'),
-  'content/questions/mock10.json': require('../../content/questions/mock10.json'),
-  'content/questions/mock11.json': require('../../content/questions/mock11.json'),
-  'content/questions/mock12.json': require('../../content/questions/mock12.json'),
   'content/questions/mock2.json': require('../../content/questions/mock2.json'),
   'content/questions/mock3.json': require('../../content/questions/mock3.json'),
   'content/questions/mock4.json': require('../../content/questions/mock4.json'),
@@ -24,6 +29,5 @@ export const BUNDLED: Record<string, unknown> = {
   'content/questions/mock6.json': require('../../content/questions/mock6.json'),
   'content/questions/mock7.json': require('../../content/questions/mock7.json'),
   'content/questions/mock8.json': require('../../content/questions/mock8.json'),
-  'content/questions/mock9.json': require('../../content/questions/mock9.json'),
   'content/quizzes.json': require('../../content/quizzes.json'),
 };

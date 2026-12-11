@@ -4,6 +4,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getAllQuestions } from './questions';
 import { getRec } from './history';
+import { getPracticeChapters, progress } from './chapterPractice';
 
 const DAILY_KEY = 'fire6:daily:v1'; // { "YYYY-MM-DD": 解答数 }
 const SNAP_KEY = 'fire6:snap:v1';   // [{ d:"YYYY-MM-DD", ch:{ "1":acc,... } }]
@@ -34,29 +35,39 @@ export async function loadStats(): Promise<void> {
 }
 
 // ---- 分野別正答率(現在値。履歴から都度算出) ----
-export type ChStat = { answered: number; correct: number; acc: number };
+export type ChStat = { answered: number; graded: number; correct: number; acc: number };
 
-export function chapterStats(): Record<string, ChStat> {
+export function chapterStats(chapters = getPracticeChapters()): Record<string, ChStat> {
   const out: Record<string, ChStat> = {};
-  for (const q of getAllQuestions()) {
-    const r = getRec(q.id);
-    if (!r || r.seen === 0) continue;
-    const o = out[q.chapter] ?? { answered: 0, correct: 0, acc: 0 };
-    o.answered += r.seen;
-    o.correct += r.correct;
-    out[q.chapter] = o;
+  function add(chapter: string, answered: number, correct: number, pending = 0) {
+    if (!answered) return;
+    const stat = out[chapter] ??= { answered: 0, graded: 0, correct: 0, acc: 0 };
+    stat.answered += answered;
+    stat.graded += answered - pending;
+    stat.correct += correct;
   }
-  for (const k of Object.keys(out)) {
-    out[k].acc = out[k].answered > 0 ? Math.round((out[k].correct / out[k].answered) * 100) : 0;
+  function addMock(chapter: string, id: string) {
+    const r = getRec(id);
+    if (r) add(chapter, r.seen, r.correct, r.pendingAttempts ?? 0);
   }
+  for (const q of getAllQuestions()) addMock(q.chapter, q.id);
+  const { totals } = progress();
+  for (const chapter of chapters) {
+    const key = String(chapter.number);
+    for (const section of chapter.sections) for (const q of section.questions) {
+      const tally = totals[q.id];
+      if (tally) add(key, tally.answered, tally.correct);
+      for (const oldId of q.formerMockIds ?? []) addMock(key, oldId);
+    }
+  }
+  for (const s of Object.values(out)) s.acc = s.graded ? Math.round(100 * s.correct / s.graded) : 0;
   return out;
 }
 
 /** 現在の分野別正答率マップ(chapter→acc%)。 */
-export function currentAccMap(): Record<string, number> {
-  const st = chapterStats();
+export function currentAccMap(st = chapterStats()): Record<string, number> {
   const m: Record<string, number> = {};
-  for (const k of Object.keys(st)) m[k] = st[k].acc;
+  for (const k of Object.keys(st)) if (st[k].graded) m[k] = st[k].acc;
   return m;
 }
 
