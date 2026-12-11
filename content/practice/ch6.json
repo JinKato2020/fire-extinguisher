@@ -3026,6 +3026,209 @@
             ],
             "imageAsset": "fire_scenes"
           }
+        },
+        {
+          "id": "drill-case-two-fire-labels",
+          "stem": "消火器台帳の2台を見比べ、紙の保管庫と通電中の配電盤への適応を判定しなさい。",
+          "practical": {
+            "stem": "消火器台帳の2台を見比べ、紙の保管庫と通電中の配電盤への適応を判定しなさい。",
+            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 440\"><rect x=\"0\" y=\"0\" width=\"660\" height=\"440\" rx=\"0\" fill=\"white\"/><rect x=\"12\" y=\"15\" width=\"636\" height=\"58\" rx=\"8\" fill=\"#153747\"/><text x=\"31\" y=\"54\" font-family=\"sans-serif\" font-size=\"27\" text-anchor=\"start\" fill=\"white\">備品台帳から抜粋</text><rect x=\"16\" y=\"89\" width=\"628\" height=\"69\" rx=\"4\" fill=\"#dbe9e6\"/><text x=\"27\" y=\"133\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">器具</text><text x=\"142\" y=\"133\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">普通火災</text><text x=\"307\" y=\"133\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">油火災</text><text x=\"447\" y=\"133\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">電気火災</text><rect x=\"16\" y=\"162\" width=\"628\" height=\"69\" rx=\"4\" fill=\"#edf3f4\"/><text x=\"27\" y=\"206\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">P</text><text x=\"142\" y=\"206\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">A-3</text><text x=\"307\" y=\"206\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">B-7</text><text x=\"447\" y=\"206\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">適応あり</text><rect x=\"16\" y=\"235\" width=\"628\" height=\"69\" rx=\"4\" fill=\"#f4f7f8\"/><text x=\"27\" y=\"279\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">Q</text><text x=\"142\" y=\"279\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">表示なし</text><text x=\"307\" y=\"279\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">B-5</text><text x=\"447\" y=\"279\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">適応あり</text></svg>",
+            "caption": "練習用の自作資料。寸法・数値は図中の表示を使う。",
+            "parts": [
+              {
+                "id": "paper",
+                "prompt": "紙の普通火災に対する能力単位が表示されている器具の記号を書きなさい。",
+                "kind": "text",
+                "category": "name",
+                "answers": [
+                  "P"
+                ],
+                "explain": "PにはA-3の表示がある。QのB-5は油火災の能力単位である。"
+              },
+              {
+                "id": "electric",
+                "prompt": "2台の電気火災への適応について、台帳から判断できるものを選びなさい。",
+                "kind": "symbol",
+                "category": "selection",
+                "options": [
+                  {
+                    "symbol": "ア",
+                    "text": "PがQの3倍の能力を持つ"
+                  },
+                  {
+                    "symbol": "イ",
+                    "text": "PとQはどちらも適応する"
+                  },
+                  {
+                    "symbol": "ウ",
+                    "text": "Qだけが適応する"
+                  },
+                  {
+                    "symbol": "エ",
+                    "text": "Pだけが適応する"
+                  }
+                ],
+                "answers": [
+                  "イ"
+                ],
+                "explain": "電気火災への適応は両方に示されている。AやBの数値で電気火災への能力の大小を表すことはできない。"
+              }
+            ]
+          }
+        },
+        {
+          "id": "drill-case-horn-and-charge",
+          "stem": "図の外観を手掛かりに消火器の種類を特定し、薬剤の残量を調べる方法を答えなさい。",
+          "practical": {
+            "stem": "図の外観を手掛かりに消火器の種類を特定し、薬剤の残量を調べる方法を答えなさい。",
+            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><image href=\"https://content.safa-lang.com/fire6/figures/practical_co2.jpg\" x=\"0\" y=\"0\" width=\"600\" height=\"400\"/></svg>",
+            "caption": "教材と共通の画風による自作図です。実物写真ではなく、製品によって形状が異なります。",
+            "parts": [
+              {
+                "id": "agent",
+                "prompt": "図のAのようなホーンを持ち、液化した不燃性ガスを薬剤とする消火器の名称を書きなさい。",
+                "kind": "text",
+                "category": "name",
+                "answers": [
+                  "二酸化炭素消火器",
+                  "CO2消火器",
+                  "炭酸ガス消火器",
+                  "二酸化炭素"
+                ],
+                "explain": "黒色の放射ホーンを備えた二酸化炭素消火器である。"
+              },
+              {
+                "id": "measurement",
+                "prompt": "同じ付属品を装着したまま薬剤の残量を調べるのに適した組合せを選びなさい。",
+                "kind": "symbol",
+                "category": "selection",
+                "options": [
+                  {
+                    "symbol": "ア",
+                    "text": "圧力計・文字盤の緑色帯"
+                  },
+                  {
+                    "symbol": "イ",
+                    "text": "温度計・使用温度範囲"
+                  },
+                  {
+                    "symbol": "ウ",
+                    "text": "はかり・薬剤以外の質量"
+                  },
+                  {
+                    "symbol": "エ",
+                    "text": "流量計・ノズルの開口面積"
+                  }
+                ],
+                "answers": [
+                  "ウ"
+                ],
+                "explain": "はかりで測った総質量から、同じ付属品条件での薬剤以外の質量を差し引く。"
+              }
+            ],
+            "imageAsset": "co2"
+          }
+        },
+        {
+          "id": "drill-case-foam-liquid-path",
+          "stem": "図は異なる薬液を分けておく構造である。各設問に答えなさい。",
+          "practical": {
+            "stem": "図は異なる薬液を分けておく構造である。各設問に答えなさい。",
+            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 440\"><rect x=\"0\" y=\"0\" width=\"660\" height=\"440\" rx=\"0\" fill=\"white\"/><rect x=\"12\" y=\"15\" width=\"636\" height=\"58\" rx=\"8\" fill=\"#153747\"/><text x=\"31\" y=\"54\" font-family=\"sans-serif\" font-size=\"27\" text-anchor=\"start\" fill=\"white\">二液を収めた器具の断面</text><rect x=\"95\" y=\"111\" width=\"230\" height=\"260\" rx=\"24\" fill=\"#466574\"/><rect x=\"105\" y=\"121\" width=\"210\" height=\"239\" rx=\"22\" fill=\"#edf4f4\"/><rect x=\"110\" y=\"215\" width=\"200\" height=\"137\" rx=\"8\" fill=\"#99c7c8\"/><rect x=\"174\" y=\"137\" width=\"74\" height=\"150\" rx=\"7\" fill=\"#496878\"/><rect x=\"183\" y=\"146\" width=\"56\" height=\"131\" rx=\"5\" fill=\"#f4dca7\"/><line x1=\"211\" y1=\"177\" x2=\"390\" y2=\"130\" stroke=\"#497284\" stroke-width=\"4\"/><text x=\"399\" y=\"138\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"start\" fill=\"#173846\">甲　内筒の液</text><line x1=\"144\" y1=\"310\" x2=\"388\" y2=\"283\" stroke=\"#497284\" stroke-width=\"4\"/><text x=\"398\" y=\"291\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"start\" fill=\"#173846\">乙　外筒の液</text><text x=\"330\" y=\"406\" font-family=\"sans-serif\" font-size=\"21\" text-anchor=\"middle\" fill=\"#173846\">使用前の簡略断面</text></svg>",
+            "caption": "練習用の自作資料。寸法・数値は図中の表示を使う。",
+            "parts": [
+              {
+                "id": "type",
+                "prompt": "二液を混合したときの反応で泡を生じる消火器の名称を書きなさい。",
+                "kind": "text",
+                "category": "name",
+                "answers": [
+                  "化学泡消火器",
+                  "化学泡"
+                ],
+                "explain": "内筒と外筒に分けた薬液の反応で二酸化炭素が生じ、泡を生成する。"
+              },
+              {
+                "id": "inner",
+                "prompt": "甲に入る薬液と、乙の薬液の組合せはどれか。",
+                "kind": "symbol",
+                "category": "selection",
+                "options": [
+                  {
+                    "symbol": "ア",
+                    "text": "甲は酸性、乙はアルカリ性"
+                  },
+                  {
+                    "symbol": "イ",
+                    "text": "甲はアルカリ性、乙は酸性"
+                  },
+                  {
+                    "symbol": "ウ",
+                    "text": "甲は泡水溶液、乙は圧縮空気"
+                  },
+                  {
+                    "symbol": "エ",
+                    "text": "甲は二酸化炭素、乙は泡水溶液"
+                  }
+                ],
+                "answers": [
+                  "ア"
+                ],
+                "explain": "甲は内筒の酸性のB剤、乙は外筒のアルカリ性のA剤に当たる。"
+              }
+            ]
+          }
+        },
+        {
+          "id": "drill-case-gas-path-record",
+          "stem": "試料甲・乙はどちらも粉末消火器である。放射圧力の得方を、点検時の構造票から読み取りなさい。",
+          "practical": {
+            "stem": "試料甲・乙はどちらも粉末消火器である。放射圧力の得方を、点検時の構造票から読み取りなさい。",
+            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 440\"><rect x=\"0\" y=\"0\" width=\"660\" height=\"440\" rx=\"0\" fill=\"white\"/><rect x=\"12\" y=\"15\" width=\"636\" height=\"58\" rx=\"8\" fill=\"#153747\"/><text x=\"31\" y=\"54\" font-family=\"sans-serif\" font-size=\"27\" text-anchor=\"start\" fill=\"white\">構造票　作動前の状態</text><rect x=\"16\" y=\"89\" width=\"628\" height=\"69\" rx=\"4\" fill=\"#dbe9e6\"/><text x=\"27\" y=\"133\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">確認した項目</text><text x=\"273\" y=\"133\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">甲</text><text x=\"463\" y=\"133\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">乙</text><rect x=\"16\" y=\"162\" width=\"628\" height=\"69\" rx=\"4\" fill=\"#edf3f4\"/><text x=\"27\" y=\"206\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">本体内の圧力</text><text x=\"273\" y=\"206\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">大気圧相当</text><text x=\"463\" y=\"206\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">常時加圧</text><rect x=\"16\" y=\"235\" width=\"628\" height=\"69\" rx=\"4\" fill=\"#f4f7f8\"/><text x=\"27\" y=\"279\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">別のガス容器</text><text x=\"273\" y=\"279\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">あり</text><text x=\"463\" y=\"279\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">なし</text><rect x=\"16\" y=\"308\" width=\"628\" height=\"69\" rx=\"4\" fill=\"#edf3f4\"/><text x=\"27\" y=\"352\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">薬剤の状態</text><text x=\"273\" y=\"352\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">粉末</text><text x=\"463\" y=\"352\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">粉末</text></svg>",
+            "caption": "練習用の自作資料。寸法・数値は図中の表示を使う。",
+            "parts": [
+              {
+                "id": "system",
+                "prompt": "甲の方式を「○○式」で書きなさい。",
+                "kind": "text",
+                "category": "name",
+                "answers": [
+                  "ガス加圧式",
+                  "加圧式",
+                  "ガス加圧"
+                ],
+                "explain": "甲は本体と別の容器に加圧用ガスを貯蔵している。"
+              },
+              {
+                "id": "observe",
+                "prompt": "乙について、この構造票だけから確定できる事項はどれか。",
+                "kind": "symbol",
+                "category": "selection",
+                "options": [
+                  {
+                    "symbol": "ア",
+                    "text": "普通火災の能力単位は甲より大きい"
+                  },
+                  {
+                    "symbol": "イ",
+                    "text": "薬剤は必ず炭酸水素ナトリウム系である"
+                  },
+                  {
+                    "symbol": "ウ",
+                    "text": "本体内の薬剤量は規定値を満たしている"
+                  },
+                  {
+                    "symbol": "エ",
+                    "text": "使用前から本体内に放射用の圧力がある"
+                  }
+                ],
+                "answers": [
+                  "エ"
+                ],
+                "explain": "乙の「常時加圧」は蓄圧式の特徴。薬剤の組成・量や能力単位は別の資料が必要である。"
+              }
+            ]
+          }
         }
       ]
     },
@@ -5914,6 +6117,188 @@
               }
             ]
           }
+        },
+        {
+          "id": "drill-case-split-outlet",
+          "stem": "写真の放射側先端に着目し、部品と外観を記録しなさい。",
+          "practical": {
+            "stem": "写真の放射側先端に着目し、部品と外観を記録しなさい。",
+            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><image href=\"https://content.safa-lang.com/fire6/figures/practical_photo04.jpg\" width=\"600\" height=\"400\" preserveAspectRatio=\"xMidYMid meet\"/></svg>",
+            "imageAsset": "photo04",
+            "caption": "写真出典　消防庁「自ら行う消火器の点検報告」。safaが教材用に抜粋・トリミング。",
+            "sourceUrl": "https://www.fdma.go.jp/mission/prevention/item/prevention001_04_shoukaki_pamphlet.pdf",
+            "parts": [
+              {
+                "id": "name",
+                "prompt": "金属の接続部分より先にある、黒い放射用部品の名称を書きなさい。",
+                "kind": "text",
+                "category": "name",
+                "answers": [
+                  "ノズル",
+                  "放射ノズル"
+                ],
+                "explain": "ホースの先端で薬剤を放射する部分をノズルという。"
+              },
+              {
+                "id": "finding",
+                "prompt": "写真から直接読み取れる所見を選びなさい。",
+                "kind": "symbol",
+                "category": "selection",
+                "options": [
+                  {
+                    "symbol": "ア",
+                    "text": "ノズル内部に粉末が固着した"
+                  },
+                  {
+                    "symbol": "イ",
+                    "text": "黒い先端部に割れがある"
+                  },
+                  {
+                    "symbol": "ウ",
+                    "text": "ホース接続部が本体から外れた"
+                  },
+                  {
+                    "symbol": "エ",
+                    "text": "本体の圧力が使用範囲を下回った"
+                  }
+                ],
+                "answers": [
+                  "イ"
+                ],
+                "explain": "黒い先端部が縦に裂けている。写真だけから内部の詰まりや本体内圧まで断定できない。"
+              }
+            ]
+          }
+        },
+        {
+          "id": "drill-case-pin-handle",
+          "stem": "写真の黄色いリングと、その下の金属製の操作部を区別して答えなさい。",
+          "practical": {
+            "stem": "写真の黄色いリングと、その下の金属製の操作部を区別して答えなさい。",
+            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><image href=\"https://content.safa-lang.com/fire6/figures/practical_photo08.jpg\" width=\"600\" height=\"400\" preserveAspectRatio=\"xMidYMid meet\"/></svg>",
+            "imageAsset": "photo08",
+            "caption": "写真出典　消防庁「自ら行う消火器の点検報告」。safaが教材用に抜粋・トリミング。",
+            "sourceUrl": "https://www.fdma.go.jp/mission/prevention/item/prevention001_04_shoukaki_pamphlet.pdf",
+            "parts": [
+              {
+                "id": "lock",
+                "prompt": "黄色いリングに続き、操作部の不用意な作動を防ぐ部品は何か。",
+                "kind": "text",
+                "category": "name",
+                "answers": [
+                  "安全栓",
+                  "安全ピン"
+                ],
+                "explain": "安全栓は、作動前にレバーが不用意に操作されるのを防ぐ。"
+              },
+              {
+                "id": "handle",
+                "prompt": "この機種で、放射のために手で握り合わせる操作部の名称を書きなさい。",
+                "kind": "text",
+                "category": "name",
+                "answers": [
+                  "レバー",
+                  "上下レバー",
+                  "操作レバー",
+                  "上レバーと下レバー"
+                ],
+                "explain": "上下のレバーを握り合わせて操作する。安全栓やその封とは別の部品である。"
+              }
+            ]
+          }
+        },
+        {
+          "id": "drill-case-tools-log",
+          "stem": "図の器具を、次の二つの点検記録に割り当てなさい。器具はA〜Dで示している。",
+          "practical": {
+            "stem": "図の器具を、次の二つの点検記録に割り当てなさい。器具はA〜Dで示している。",
+            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><image href=\"https://content.safa-lang.com/fire6/figures/practical_tools.jpg\" x=\"0\" y=\"0\" width=\"600\" height=\"400\"/></svg>",
+            "caption": "教材と共通の画風による自作図です。実物写真ではなく、製品によって形状が異なります。",
+            "parts": [
+              {
+                "id": "reference",
+                "prompt": "機器側の圧力計の指示を、基準となる圧力計の指示と比較した。図の基準側の器具の記号を書きなさい。",
+                "kind": "text",
+                "category": "name",
+                "answers": [
+                  "D"
+                ],
+                "explain": "Dは標準圧力計。Cは質量を測るはかりである。"
+              },
+              {
+                "id": "scale",
+                "prompt": "もう一つの記録では、同じ付属品条件で消火器の総質量を測った。用いた器具の記号を書きなさい。",
+                "kind": "text",
+                "category": "name",
+                "answers": [
+                  "C"
+                ],
+                "explain": "Cのはかりを使う。クランプ台やキャップスパナでは質量を測れない。"
+              },
+              {
+                "id": "net",
+                "prompt": "総質量7.35 kg、薬剤以外の質量4.50 kgと記載されている。薬剤の質量をkgで求めなさい。",
+                "kind": "text",
+                "category": "calculation",
+                "answers": [
+                  "2.85",
+                  "2.85kg"
+                ],
+                "explain": "7.35－4.50＝2.85 kg。差を求める両方の値で、含む付属品がそろっていることが条件になる。"
+              }
+            ],
+            "imageAsset": "tools"
+          }
+        },
+        {
+          "id": "drill-case-pressure-dial",
+          "stem": "図の指針を読み取り、この機器に指定された圧力範囲と比較しなさい。",
+          "practical": {
+            "stem": "図の指針を読み取り、この機器に指定された圧力範囲と比較しなさい。",
+            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 440\"><rect x=\"0\" y=\"0\" width=\"660\" height=\"440\" rx=\"0\" fill=\"white\"/><rect x=\"12\" y=\"15\" width=\"636\" height=\"58\" rx=\"8\" fill=\"#153747\"/><text x=\"31\" y=\"54\" font-family=\"sans-serif\" font-size=\"27\" text-anchor=\"start\" fill=\"white\">点検時の文字盤</text><path d=\"M 179.0 309.0 A 151 151 0 0 1 481.0 309.0\" fill=\"none\" stroke=\"#677d87\" stroke-width=\"6\"/><path d=\"M 228.2 207.2 A 144 144 0 0 1 431.8 207.2\" fill=\"none\" stroke=\"#30816d\" stroke-width=\"19\"/><line x1=\"184.0\" y1=\"309.0\" x2=\"169.0\" y2=\"309.0\" stroke=\"#497284\" stroke-width=\"3\"/><text x=\"143.0\" y=\"315.0\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"middle\" fill=\"#173846\">0.60</text><line x1=\"195.1\" y1=\"253.1\" x2=\"181.3\" y2=\"247.4\" stroke=\"#497284\" stroke-width=\"3\"/><line x1=\"226.8\" y1=\"205.8\" x2=\"216.2\" y2=\"195.2\" stroke=\"#497284\" stroke-width=\"3\"/><text x=\"197.8\" y=\"182.8\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"middle\" fill=\"#173846\">0.70</text><line x1=\"274.1\" y1=\"174.1\" x2=\"268.4\" y2=\"160.3\" stroke=\"#497284\" stroke-width=\"3\"/><line x1=\"330.0\" y1=\"163.0\" x2=\"330.0\" y2=\"148.0\" stroke=\"#497284\" stroke-width=\"3\"/><text x=\"330.0\" y=\"128.0\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"middle\" fill=\"#173846\">0.80</text><line x1=\"385.9\" y1=\"174.1\" x2=\"391.6\" y2=\"160.3\" stroke=\"#497284\" stroke-width=\"3\"/><line x1=\"433.2\" y1=\"205.8\" x2=\"443.8\" y2=\"195.2\" stroke=\"#497284\" stroke-width=\"3\"/><text x=\"462.2\" y=\"182.8\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"middle\" fill=\"#173846\">0.90</text><line x1=\"464.9\" y1=\"253.1\" x2=\"478.7\" y2=\"247.4\" stroke=\"#497284\" stroke-width=\"3\"/><line x1=\"476.0\" y1=\"309.0\" x2=\"491.0\" y2=\"309.0\" stroke=\"#497284\" stroke-width=\"3\"/><text x=\"517.0\" y=\"315.0\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"middle\" fill=\"#173846\">1.00</text><line x1=\"330\" y1=\"309\" x2=\"453.8\" y2=\"257.7\" stroke=\"#ab4337\" stroke-width=\"7\"/><circle cx=\"330\" cy=\"309\" r=\"10\" fill=\"#213b4a\"/><text x=\"330\" y=\"357\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"middle\" fill=\"#173846\">MPa　／　1目盛 0.05 MPa</text><text x=\"330\" y=\"405\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"middle\" fill=\"#173846\">使用圧力範囲　0.70〜0.90 MPa</text></svg>",
+            "caption": "練習用の自作資料。寸法・数値は図中の表示を使う。",
+            "parts": [
+              {
+                "id": "reading",
+                "prompt": "指針が示す値をMPaで書きなさい。",
+                "kind": "text",
+                "category": "calculation",
+                "answers": [
+                  "0.95",
+                  "0.95MPa"
+                ],
+                "explain": "指針は0.90と1.00の間の目盛にある。1目盛が0.05 MPaなので0.95 MPaである。"
+              },
+              {
+                "id": "compare",
+                "prompt": "指定された上限・下限との関係について、最も正確な記録を選びなさい。",
+                "kind": "symbol",
+                "category": "selection",
+                "options": [
+                  {
+                    "symbol": "ア",
+                    "text": "下限より0.05 MPa低い"
+                  },
+                  {
+                    "symbol": "イ",
+                    "text": "上限にちょうど等しい"
+                  },
+                  {
+                    "symbol": "ウ",
+                    "text": "上限より0.05 MPa高い"
+                  },
+                  {
+                    "symbol": "エ",
+                    "text": "上限より0.10 MPa高い"
+                  }
+                ],
+                "answers": [
+                  "ウ"
+                ],
+                "explain": "上限は0.90 MPa。0.95－0.90＝0.05 MPaだけ高い。"
+              }
+            ]
+          }
         }
       ]
     },
@@ -8133,6 +8518,222 @@
               }
             ],
             "imageAsset": "co2"
+          }
+        },
+        {
+          "id": "drill-case-t-corridor",
+          "stem": "同一階のT字廊下を示す。AとBに置いた小型消火器のうち、行き止まりCから近い方までを検討しなさい。",
+          "practical": {
+            "stem": "同一階のT字廊下を示す。AとBに置いた小型消火器のうち、行き止まりCから近い方までを検討しなさい。",
+            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 440\"><rect x=\"0\" y=\"0\" width=\"660\" height=\"440\" rx=\"0\" fill=\"white\"/><rect x=\"12\" y=\"15\" width=\"636\" height=\"58\" rx=\"8\" fill=\"#153747\"/><text x=\"31\" y=\"54\" font-family=\"sans-serif\" font-size=\"27\" text-anchor=\"start\" fill=\"white\">配置図　縮尺は一定ではない</text><line x1=\"68\" y1=\"220\" x2=\"327\" y2=\"220\" stroke=\"#497284\" stroke-width=\"9\"/><line x1=\"327\" y1=\"220\" x2=\"569\" y2=\"220\" stroke=\"#497284\" stroke-width=\"9\"/><line x1=\"327\" y1=\"220\" x2=\"327\" y2=\"352\" stroke=\"#497284\" stroke-width=\"9\"/><circle cx=\"68\" cy=\"220\" r=\"23\" fill=\"#f0f6f5\" stroke=\"#345768\" stroke-width=\"3\"/><text x=\"68\" y=\"228\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#173846\">A</text><circle cx=\"327\" cy=\"220\" r=\"23\" fill=\"#f0f6f5\" stroke=\"#345768\" stroke-width=\"3\"/><text x=\"327\" y=\"228\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#173846\">J</text><circle cx=\"569\" cy=\"220\" r=\"23\" fill=\"#f0f6f5\" stroke=\"#345768\" stroke-width=\"3\"/><text x=\"569\" y=\"228\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#173846\">B</text><circle cx=\"327\" cy=\"352\" r=\"23\" fill=\"#f0f6f5\" stroke=\"#345768\" stroke-width=\"3\"/><text x=\"327\" y=\"360\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#173846\">C</text><text x=\"194\" y=\"197\" font-family=\"sans-serif\" font-size=\"25\" text-anchor=\"middle\" fill=\"#173846\">13 m</text><text x=\"449\" y=\"197\" font-family=\"sans-serif\" font-size=\"25\" text-anchor=\"middle\" fill=\"#173846\">11 m</text><text x=\"347\" y=\"296\" font-family=\"sans-serif\" font-size=\"25\" text-anchor=\"start\" fill=\"#173846\">8 m</text><text x=\"330\" y=\"412\" font-family=\"sans-serif\" font-size=\"21\" text-anchor=\"middle\" fill=\"#173846\">A・Bに小型消火器　／　線は通行できる経路</text></svg>",
+            "caption": "練習用の自作資料。寸法・数値は図中の表示を使う。",
+            "parts": [
+              {
+                "id": "nearest",
+                "prompt": "Cから歩行距離が短い方の消火器の記号を書きなさい。",
+                "kind": "text",
+                "category": "name",
+                "answers": [
+                  "B"
+                ],
+                "explain": "CからJを経由してAまで21 m、Bまで19 mなのでBが近い。"
+              },
+              {
+                "id": "distance",
+                "prompt": "Cから近い方の消火器までの歩行距離をmで求めなさい。",
+                "kind": "text",
+                "category": "calculation",
+                "answers": [
+                  "19",
+                  "19m"
+                ],
+                "explain": "C–Jの8 mとJ–Bの11 mを足して19 m。"
+              },
+              {
+                "id": "move",
+                "prompt": "Bの消火器だけを廊下の先へ3 m遠ざけた。Cから近い方への距離と、20 m以下という条件の判定はどれか。",
+                "kind": "symbol",
+                "category": "selection",
+                "options": [
+                  {
+                    "symbol": "ア",
+                    "text": "22 m・適合"
+                  },
+                  {
+                    "symbol": "イ",
+                    "text": "21 m・適合"
+                  },
+                  {
+                    "symbol": "ウ",
+                    "text": "22 m・不適合"
+                  },
+                  {
+                    "symbol": "エ",
+                    "text": "21 m・不適合"
+                  }
+                ],
+                "answers": [
+                  "エ"
+                ],
+                "explain": "移動後はBまで22 mとなり、Aまでの21 mの方が短い。それでも上限の20 mを超える。"
+              }
+            ]
+          }
+        },
+        {
+          "id": "drill-case-stock-and-area",
+          "stem": "次の台帳は同じ算定基準を適用する一つの売場のものである。台帳を読み、不足する能力を求めなさい。",
+          "practical": {
+            "stem": "次の台帳は同じ算定基準を適用する一つの売場のものである。台帳を読み、不足する能力を求めなさい。",
+            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 440\"><rect x=\"0\" y=\"0\" width=\"660\" height=\"440\" rx=\"0\" fill=\"white\"/><rect x=\"12\" y=\"15\" width=\"636\" height=\"58\" rx=\"8\" fill=\"#153747\"/><text x=\"31\" y=\"54\" font-family=\"sans-serif\" font-size=\"27\" text-anchor=\"start\" fill=\"white\">売場の改装後の計画</text><rect x=\"16\" y=\"89\" width=\"628\" height=\"63\" rx=\"4\" fill=\"#dbe9e6\"/><text x=\"27\" y=\"130\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">項目</text><text x=\"262\" y=\"130\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">記載内容</text><rect x=\"16\" y=\"156\" width=\"628\" height=\"63\" rx=\"4\" fill=\"#edf3f4\"/><text x=\"27\" y=\"197\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">対象面積</text><text x=\"262\" y=\"197\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">735 m²</text><rect x=\"16\" y=\"223\" width=\"628\" height=\"63\" rx=\"4\" fill=\"#f4f7f8\"/><text x=\"27\" y=\"264\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">算定基準面積</text><text x=\"262\" y=\"264\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">100 m² ／ 単位</text><rect x=\"16\" y=\"290\" width=\"628\" height=\"63\" rx=\"4\" fill=\"#edf3f4\"/><text x=\"27\" y=\"331\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">既設の能力</text><text x=\"262\" y=\"331\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">A-3が1本、A-2が2本</text><rect x=\"16\" y=\"357\" width=\"628\" height=\"63\" rx=\"4\" fill=\"#f4f7f8\"/><text x=\"27\" y=\"398\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">附加・減少措置</text><text x=\"262\" y=\"398\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">なし</text></svg>",
+            "caption": "練習用の自作資料。寸法・数値は図中の表示を使う。",
+            "parts": [
+              {
+                "id": "required",
+                "prompt": "整数の能力単位を持つ器具で設けるとき、必要な普通火災の能力単位の合計は最小いくつか。",
+                "kind": "text",
+                "category": "calculation",
+                "answers": [
+                  "8",
+                  "8単位"
+                ],
+                "explain": "735÷100＝7.35。必要量以上となる最小の整数は8。"
+              },
+              {
+                "id": "shortage",
+                "prompt": "既設分を合計したとき、不足する普通火災の能力は何単位か。",
+                "kind": "text",
+                "category": "calculation",
+                "answers": [
+                  "1",
+                  "1単位"
+                ],
+                "explain": "既設は3＋2×2＝7単位。必要な8単位との差は1。"
+              }
+            ]
+          }
+        },
+        {
+          "id": "drill-case-accessory-mass",
+          "stem": "同一の二酸化炭素消火器について、計量時に含めた付属品が異なる2枚の記録がある。条件をそろえて計算しなさい。",
+          "practical": {
+            "stem": "同一の二酸化炭素消火器について、計量時に含めた付属品が異なる2枚の記録がある。条件をそろえて計算しなさい。",
+            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 440\"><rect x=\"0\" y=\"0\" width=\"660\" height=\"440\" rx=\"0\" fill=\"white\"/><rect x=\"12\" y=\"15\" width=\"636\" height=\"58\" rx=\"8\" fill=\"#153747\"/><text x=\"31\" y=\"54\" font-family=\"sans-serif\" font-size=\"27\" text-anchor=\"start\" fill=\"white\">計量記録　単位はkg</text><rect x=\"16\" y=\"89\" width=\"628\" height=\"69\" rx=\"4\" fill=\"#dbe9e6\"/><text x=\"27\" y=\"133\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">記録</text><text x=\"511\" y=\"133\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">質量</text><rect x=\"16\" y=\"162\" width=\"628\" height=\"69\" rx=\"4\" fill=\"#edf3f4\"/><text x=\"27\" y=\"206\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">現在の総質量（ホース等を含む）</text><text x=\"511\" y=\"206\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">9.65</text><rect x=\"16\" y=\"235\" width=\"628\" height=\"69\" rx=\"4\" fill=\"#f4f7f8\"/><text x=\"27\" y=\"279\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">薬剤なしの容器・弁（ホース等を除く）</text><text x=\"511\" y=\"279\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">6.20</text><rect x=\"16\" y=\"308\" width=\"628\" height=\"69\" rx=\"4\" fill=\"#edf3f4\"/><text x=\"27\" y=\"352\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">上で除いたホース等</text><text x=\"511\" y=\"352\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">0.45</text></svg>",
+            "caption": "練習用の自作資料。寸法・数値は図中の表示を使う。",
+            "parts": [
+              {
+                "id": "tare",
+                "prompt": "現在の計量条件にそろえた「薬剤以外の質量」をkgで求めなさい。",
+                "kind": "text",
+                "category": "calculation",
+                "answers": [
+                  "6.65",
+                  "6.65kg"
+                ],
+                "explain": "6.20 kgに除いていたホース等0.45 kgを戻す。6.65 kgが同じ条件の値。"
+              },
+              {
+                "id": "net",
+                "prompt": "現在の薬剤の質量をkgで求めなさい。",
+                "kind": "text",
+                "category": "calculation",
+                "answers": [
+                  "3",
+                  "3kg"
+                ],
+                "explain": "9.65－6.65＝3.00 kg。付属品をそろえないまま差を取ると、その分だけ薬剤を多く見積もる。"
+              },
+              {
+                "id": "explain",
+                "prompt": "9.65 kgから6.20 kgをそのまま引くと薬剤量を多く見積もる理由を説明しなさい。",
+                "kind": "text",
+                "category": "reason",
+                "answers": [
+                  "総質量にはホース等が含まれ、その質量まで薬剤として数えるため。"
+                ],
+                "explain": "総質量にだけ含まれる0.45 kgを、差引き前に薬剤以外の質量へ加える必要がある。",
+                "rubric": {
+                  "criteria": [
+                    {
+                      "label": "二つの付属品条件が違う",
+                      "patterns": [
+                        "(総質量|現在).{0,14}(ホース|付属品).{0,12}(含|付)",
+                        "(ホース|付属品).{0,14}(有無|条件が違|条件が異)"
+                      ]
+                    },
+                    {
+                      "label": "付属品の質量を薬剤量に含めてしまう",
+                      "patterns": [
+                        "(その質量|ホース|付属品).{0,15}薬剤.{0,12}(数え|加|含|扱|見積)"
+                      ]
+                    }
+                  ],
+                  "contradictions": [
+                    "薬剤.{0,6}(少なく|過小)"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "drill-case-inspection-coverage",
+          "stem": "点検担当者が、管理台帳と現場記録を照合している。すべての設置台数が確認済みかを判定しなさい。",
+          "practical": {
+            "stem": "点検担当者が、管理台帳と現場記録を照合している。すべての設置台数が確認済みかを判定しなさい。",
+            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 440\"><rect x=\"0\" y=\"0\" width=\"660\" height=\"440\" rx=\"0\" fill=\"white\"/><rect x=\"12\" y=\"15\" width=\"636\" height=\"58\" rx=\"8\" fill=\"#153747\"/><text x=\"31\" y=\"54\" font-family=\"sans-serif\" font-size=\"27\" text-anchor=\"start\" fill=\"white\">機器番号を照合した結果</text><rect x=\"16\" y=\"89\" width=\"628\" height=\"69\" rx=\"4\" fill=\"#dbe9e6\"/><text x=\"27\" y=\"133\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">区画</text><text x=\"207\" y=\"133\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">台帳上の台数</text><text x=\"419\" y=\"133\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">現場で確認済み</text><rect x=\"16\" y=\"162\" width=\"628\" height=\"69\" rx=\"4\" fill=\"#edf3f4\"/><text x=\"27\" y=\"206\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">北倉庫</text><text x=\"207\" y=\"206\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">8台</text><text x=\"419\" y=\"206\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">8台</text><rect x=\"16\" y=\"235\" width=\"628\" height=\"69\" rx=\"4\" fill=\"#f4f7f8\"/><text x=\"27\" y=\"279\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">南倉庫</text><text x=\"207\" y=\"279\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">7台</text><text x=\"419\" y=\"279\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">5台</text><rect x=\"16\" y=\"308\" width=\"628\" height=\"69\" rx=\"4\" fill=\"#edf3f4\"/><text x=\"27\" y=\"352\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">事務棟</text><text x=\"207\" y=\"352\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">4台</text><text x=\"419\" y=\"352\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#173846\">4台</text></svg>",
+            "caption": "練習用の自作資料。寸法・数値は図中の表示を使う。",
+            "parts": [
+              {
+                "id": "room",
+                "prompt": "台帳との照合を追加で行う必要がある区画名を書きなさい。",
+                "kind": "text",
+                "category": "name",
+                "answers": [
+                  "南倉庫"
+                ],
+                "explain": "北倉庫と事務棟は台帳の台数と一致する。南倉庫は台帳7台、確認済み5台。"
+              },
+              {
+                "id": "left",
+                "prompt": "この記録で未確認の機器は合計何台か。",
+                "kind": "text",
+                "category": "calculation",
+                "answers": [
+                  "2",
+                  "2台"
+                ],
+                "explain": "(8－8)＋(7－5)＋(4－4)＝2台。"
+              },
+              {
+                "id": "finding",
+                "prompt": "この段階で点検票に記載できる内容はどれか。",
+                "kind": "symbol",
+                "category": "selection",
+                "options": [
+                  {
+                    "symbol": "ア",
+                    "text": "南倉庫の2台は本体の腐食で不良"
+                  },
+                  {
+                    "symbol": "イ",
+                    "text": "南倉庫の2台は点検状況を要確認"
+                  },
+                  {
+                    "symbol": "ウ",
+                    "text": "南倉庫の2台は使用済みで撤去済み"
+                  },
+                  {
+                    "symbol": "エ",
+                    "text": "南倉庫は確認済み5台だけで全数良好"
+                  }
+                ],
+                "answers": [
+                  "イ"
+                ],
+                "explain": "台数差が示すのは照合の未完了である。機器番号と所在を再確認するまで、撤去や故障などの原因は判断できない。"
+              }
+            ]
           }
         }
       ]

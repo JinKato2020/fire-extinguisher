@@ -27,6 +27,12 @@ const instance = () => load('src/data/chapterPractice.ts', {
   const chapters=store.getPracticeChapters();
   const questions=chapters.flatMap(ch => ch.sections.flatMap(section => section.questions));
   const news=store.getNotices(chapters), article=news.find(n=>n.id==='chapter-practice-931');
+  const thousand = news.find(n => n.id === 'chapter-practice-1000');
+  assert.ok(thousand && thousand.minQuestions === 1000 && thousand.destination === 'practice');
+  assert.ok(questions.length >= thousand.minQuestions);
+  const forCount = n => store.getNotices([{sections:[{questions:questions.slice(0,n)}]}]).map(item=>item.id);
+  assert.ok(!forCount(999).includes(thousand.id));
+  assert.ok(forCount(1000).includes(thousand.id));
   assert.ok(article && article.destination==='practice' && article.minQuestions===931);
   assert.ok(!store.getNotices([]).some(n=>n.id===article.id));
   const qid=questions[0].id;
