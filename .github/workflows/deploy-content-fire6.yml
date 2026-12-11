@@ -1,5 +1,5 @@
 name: 消防6類 本番配信 (R2)
-run-name: ${{ inputs.include_screen && '消防6類 教材・iOS画面をR2へ配信' || '消防6類 教材をR2へ配信' }}
+run-name: ${{ inputs.announcements_only && '消防6類 お知らせをR2へ配信' || inputs.include_screen && '消防6類 教材・iOS画面をR2へ配信' || '消防6類 教材をR2へ配信' }}
 
 # 手動実行のみ（push では走らない＝安全）。教材(content/*.json)を直したら、これを1回まわすだけで
 # アプリに配信される（ビルド不要・審査不要。反映はユーザーの次回起動）。
@@ -7,6 +7,10 @@ run-name: ${{ inputs.include_screen && '消防6類 教材・iOS画面をR2へ配
 on:
   workflow_dispatch:
     inputs:
+      announcements_only:
+        description: 'お知らせだけを配信する（教材・図・iOS画面の公開版は維持）'
+        type: boolean
+        default: false
       include_screen:
         description: '教材と一緒に互換iOS画面も配信する'
         type: boolean
@@ -43,14 +47,14 @@ jobs:
           python-version: '3.12'
 
       - name: Setup Node.js for screen update
-        if: inputs.include_screen
+        if: inputs.include_screen && !inputs.announcements_only
         uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
 
       - name: Prepare iOS screen update
-        if: inputs.include_screen
+        if: inputs.include_screen && !inputs.announcements_only
         env:
           EXPO_NO_TELEMETRY: '1'
         run: |
@@ -84,9 +88,14 @@ jobs:
           RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           R2_BUCKET: ${{ secrets.R2_BUCKET }}
           INCLUDE_SCREEN: ${{ inputs.include_screen }}
+          ANNOUNCEMENTS_ONLY: ${{ inputs.announcements_only }}
           RELEASE_NOTE: ${{ inputs.release_note }}
         run: |
           set -euo pipefail
+          if [[ "$ANNOUNCEMENTS_ONLY" == "true" && "$INCLUDE_SCREEN" == "true" ]]; then
+            echo "::error::お知らせ単独配信とiOS画面の配信は同時に指定できません。"
+            exit 1
+          fi
           if [ -z "${RCLONE_CONFIG_R2_ACCESS_KEY_ID:-}" ] || [ -z "${R2_BUCKET:-}" ]; then
             echo "::error::R2 secrets 未設定（R2_ACCESS_KEY_ID / R2_SECRET_ACCESS_KEY / R2_ENDPOINT / R2_BUCKET）。CAEと同じ値を登録してください。"
             exit 1
@@ -97,6 +106,24 @@ jobs:
 
           DEST="r2:${R2_BUCKET}/fire6"
           FLAGS=(--s3-no-check-bucket --transfers 32 --checkers 32 --fast-list --header-upload "Cache-Control: no-cache")
+
+          if [[ "$ANNOUNCEMENTS_ONLY" == "true" ]]; then
+            NOTICE_KEY=content/announcements.json
+            mkdir -p tmp
+            # 公開中の台帳を基準に、対象の1件だけを置き換える。
+            rclone cat "$DEST/_manifest.json" --s3-no-check-bucket > tmp/live-manifest.json
+            jq -e --arg key "$NOTICE_KEY" --slurpfile local content/_manifest.json '
+              select(.appId == "fire6" and .schema == 1 and (.files | type == "object" and length > 0))
+              | select($local[0].files[$key].sha256 | type == "string")
+              | .files[$key] = $local[0].files[$key]
+              | .generatedAt = $local[0].generatedAt
+            ' tmp/live-manifest.json > tmp/announcement-manifest.json
+            rclone copyto "$NOTICE_KEY" "$DEST/$NOTICE_KEY" --ignore-times "${FLAGS[@]}"
+            rclone copyto tmp/announcement-manifest.json "$DEST/_manifest.json" --ignore-times "${FLAGS[@]}"
+            echo "::notice::お知らせ配信完了"
+            if [[ -n "$RELEASE_NOTE" ]]; then printf '%s\n' "$RELEASE_NOTE" >> "$GITHUB_STEP_SUMMARY"; fi
+            exit 0
+          fi
 
           # ① 先に実ファイル(content本体＋図)を上げ、② 最後に manifest を上げる
           #    （manifestが指すのにまだ無いファイル、を配信中に作らない＝DL失敗を防ぐ）。
