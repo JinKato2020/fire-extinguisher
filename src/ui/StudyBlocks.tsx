@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { Alert, Linking, Pressable, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
+import { Alert, Keyboard, Linking, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../theme/ThemeContext';
 import { useStudyRecall } from './StudyRecallContext';
 import type { MarkdownBlock } from './markdown';
@@ -35,19 +36,28 @@ export function Inline({ text, field, offset = 0 }: { text: string; field?: stri
 
 export type StudyTableData = { title: string; headers: string[]; rows: string[][] };
 
-type TableProps = { table: StudyTableData; uri: string | null; onZoom: (uri: string) => void };
+type TablePreviewProps = { table: StudyTableData; onShowFull: () => void };
 
 export function isApplicabilityMatrix(table: StudyTableData) {
   return table.headers.length > 6 && table.rows.length > 0 && table.rows.every(row =>
     row.length === table.headers.length && row.slice(1).every(cell => /^(○|－)$/.test(cell.replace(/\*\*/g, ''))));
 }
 
-export function StudyTable(props: TableProps) {
-  return isApplicabilityMatrix(props.table) ? <StudyMatrix {...props} /> : <StudyTableCards {...props} />;
+export function StudyTable({ table }: { table: StudyTableData }) {
+  const [showFull, setShowFull] = useState(false);
+  const matrix = isApplicabilityMatrix(table);
+  const onShowFull = () => {
+    Keyboard.dismiss();
+    setShowFull(true);
+  };
+  return <>
+    {matrix ? <StudyMatrix table={table} onShowFull={onShowFull} /> : <StudyTableCards table={table} onShowFull={onShowFull} />}
+    {showFull ? <FullStudyTable table={table} matrix={matrix} onClose={() => setShowFull(false)} /> : null}
+  </>;
 }
 
 /** A wide legal matrix stays readable without shrinking text or hiding columns. */
-function StudyMatrix({ table, uri, onZoom }: TableProps) {
+function StudyMatrix({ table, onShowFull }: TablePreviewProps) {
   const { c, resolved } = useTheme();
   const [selected, setSelected] = useState(0);
   const [choosing, setChoosing] = useState(false);
@@ -90,14 +100,11 @@ function StudyMatrix({ table, uri, onZoom }: TableProps) {
         {no.map(label => <Text key={label} style={{ color: c.fg, fontSize: 16, lineHeight: 27 }}>・{label}</Text>)}
       </View>
     </View>
-    {uri ? <Pressable onPress={() => onZoom(uri)} accessibilityRole="button" accessibilityLabel={table.title + 'の全体表を拡大'}
-      style={({ pressed }) => ({ minHeight: 48, padding: 12, opacity: pressed ? 0.7 : 1 })}>
-      <Text style={{ color: c.accent2, fontSize: 14, lineHeight: 24, fontWeight: '700', textAlign: 'center' }}>全体表を拡大 ↗</Text>
-    </Pressable> : null}
+    <FullTableButton title={table.title} onPress={onShowFull} />
   </View>;
 }
 
-function StudyTableCards({ table, uri, onZoom }: TableProps) {
+function StudyTableCards({ table, onShowFull }: TablePreviewProps) {
   const { c } = useTheme();
   const [expanded, setExpanded] = useState(false);
   const [query, setQuery] = useState('');
@@ -131,11 +138,65 @@ function StudyTableCards({ table, uri, onZoom }: TableProps) {
       style={({ pressed }) => ({ padding: 12, minHeight: 48, borderRadius: 10, backgroundColor: c.accentSoft, opacity: pressed ? 0.7 : 1 })}>
       <Text style={{ color: c.accent2, fontSize: 15, lineHeight: 24, fontWeight: '700', textAlign: 'center' }}>{`全${table.rows.length}項目を読む ＋`}</Text>
     </Pressable> : null}
-    {uri ? <Pressable onPress={() => onZoom(uri)} accessibilityRole="button" accessibilityLabel={table.title + 'の全体表を拡大'}
-      style={({ pressed }) => ({ minHeight: 44, paddingVertical: 10, opacity: pressed ? 0.7 : 1 })}>
-      <Text style={{ color: c.accent2, fontSize: 14, lineHeight: 24, fontWeight: '700', textAlign: 'center' }}>全体表を拡大 ↗</Text>
-    </Pressable> : <Text style={{ color: c.muted, fontSize: 12, lineHeight: 20 }}>比較用の画像はコンテンツ取得後に拡大できます。</Text>}
+    {table.rows.length ? <FullTableButton title={table.title} onPress={onShowFull} /> : null}
   </View>;
+}
+
+function FullTableButton({ title, onPress }: { title: string; onPress: () => void }) {
+  const { c } = useTheme();
+  return <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={title + 'の全体表を表示'}
+    style={({ pressed }) => ({ minHeight: 44, paddingVertical: 10, borderRadius: 8, backgroundColor: c.card2, opacity: pressed ? 0.7 : 1 })}>
+    <Text style={{ color: c.accent2, fontSize: 14, lineHeight: 24, fontWeight: '700', textAlign: 'center' }}>全体表を表示</Text>
+  </Pressable>;
+}
+
+function FullStudyTable({ table, matrix, onClose }: { table: StudyTableData; matrix: boolean; onClose: () => void }) {
+  const { c } = useTheme();
+  const { width, fontScale } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
+  const available = Math.max(1, width - insets.left - insets.right - 24);
+  const uses = table.headers[0] === '項' && table.headers.length === 3;
+  const minimums = table.headers.map((_, i) => {
+    if (matrix) return i === 0 ? 160 : 92;
+    if (uses) return i === 1 ? 156 : 62;
+    if (table.headers.length === 2) return i === 0 ? 158 : 112;
+    return 136;
+  }).map(min => min * Math.max(1, fontScale));
+  const minWidth = minimums.reduce((sum, min) => sum + min, 0);
+  const extra = Math.max(0, available - minWidth);
+  const widths = minimums.map((min, i) => min + (uses ? (i === 1 ? extra : 0) : extra / minimums.length));
+  const grid = <View style={{ width: Math.max(available, minWidth) }}>
+    {[table.headers, ...table.rows].map((row, rowIndex) => <View key={rowIndex} style={{ flexDirection: 'row',
+      backgroundColor: rowIndex % 2 === 0 ? c.card2 : c.card, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: c.line }}>
+      {table.headers.map((_, columnIndex) => <Text key={columnIndex} accessibilityRole={rowIndex === 0 ? 'header' : undefined}
+        style={{ width: widths[columnIndex], color: c.fg, paddingHorizontal: 8, paddingVertical: 7,
+          borderLeftWidth: columnIndex === 0 ? 0 : StyleSheet.hairlineWidth, borderColor: c.line,
+          fontSize: 15, lineHeight: 23, fontWeight: rowIndex === 0 || columnIndex === 0 ? '700' : '400',
+          textAlign: matrix && rowIndex > 0 && columnIndex > 0 ? 'center' : 'left' }}>
+        <Inline text={row[columnIndex] || '―'} />
+      </Text>)}
+    </View>)}
+  </View>;
+
+  return <Modal visible onRequestClose={onClose} animationType="fade" supportedOrientations={['portrait', 'landscape']}>
+    <View accessibilityViewIsModal style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top,
+      paddingBottom: insets.bottom, paddingLeft: insets.left, paddingRight: insets.right }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, backgroundColor: c.panel }}>
+        <Text accessibilityRole="header" style={{ flex: 1, color: c.fg, fontSize: 18, lineHeight: 26, fontWeight: '800' }}>
+          <Inline text={table.title.replace(/^\d+\.\s+/, '')} />
+        </Text>
+        <Pressable accessibilityRole="button" onPress={onClose} style={{ minHeight: 44, justifyContent: 'center', paddingHorizontal: 10 }}>
+          <Text style={{ color: c.accent2, fontSize: 15, fontWeight: '700' }}>閉じる</Text>
+        </Pressable>
+      </View>
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: 12, paddingTop: 8, paddingBottom: 16 }}>
+        {minWidth > available ? <>
+          <Text style={{ color: c.muted, fontSize: 13, marginBottom: 8 }}>横にスクロールして続きの列を表示</Text>
+          <ScrollView horizontal nestedScrollEnabled>{grid}</ScrollView>
+        </> : grid}
+      </ScrollView>
+    </View>
+  </Modal>;
 }
 
 function UseClassificationTable({ itemHeader, rows }: { itemHeader: string; rows: string[][] }) {

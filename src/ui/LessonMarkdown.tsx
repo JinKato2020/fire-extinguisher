@@ -24,10 +24,9 @@ export function Markdown({ body, onLessonLink, hideTitle = false, onSectionLayou
         if (hideTitle && i === 0 && (b.type === 'h1' || b.type === 'h2')) return null;
         if (b.type === 'fig') {
           const [asset, cap] = b.text.split('\u0001');
-          const uri = getFigureUri(asset);
           const table = tables[asset.replace(/_(?:full|\d+)$/, '')];
-          if (table) return <StudyTable key={asset} table={table} uri={uri} onZoom={setZoomUri} />;
-          return <ResponsiveFigure key={i} uri={uri} caption={cap} onZoom={setZoomUri} />;
+          if (table) return <StudyTable key={asset} table={table} />;
+          return <ResponsiveFigure key={i} uri={getFigureUri(asset)} caption={cap} onZoom={setZoomUri} />;
         }
         if (b.type === 'check') return <StudyCheck key={i + b.text} title={b.title!} question={b.text} answer={b.answer!} choice={b.choice} checkId={'check'+i} onLessonLink={onLessonLink} />;
         if (b.type === 'steps') return <StudySteps key={i} title={b.title!} items={b.items!} />;

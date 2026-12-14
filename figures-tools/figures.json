@@ -366,13 +366,17 @@
       "anchor": "**{{権原::key}}（けんげん）** は、所有や契約などに基づいて、その措置を行える根拠です。",
       "position": 1,
       "source": "docs/image-review/masters/ch1_f24.png",
-      "caption": "権原を有する者。貸し店舗の所有者と借主の例",
-      "legend": [],
+      "caption": "テナントビルの所有者・管理者・占有者。措置を行える範囲は契約などで決まる",
+      "legend": [
+        "所有者：建物の修繕を決める",
+        "管理者：任された共用部を管理する",
+        "占有者：借りた店舗を使う"
+      ],
       "labels": [],
       "draw": true,
-      "prompt": "Create one entirely original landscape 1536x1024 illustrated plate for the same Japanese fire safety study app. The attached reference is for visual STYLE ONLY: pure white margins, steel-blue navy crisp architectural outline, pale powder-blue fill, restrained muted tan for furniture, small vermilion accents for the key learning point, neat flat 2D cutaway drawing and semi-bold navy Japanese sans-serif. Same visual language as the reference, no reuse of its subjects or wording. Use very spacious panels and sufficiently large text readable on 360px mobile width. Two equal illustrations side by side, clean rounded header strips and generous typography. No watermarks, no English, no chibi, no facial closeups, no prompts printed. Text only the exact Japanese displayed labels specified; preserve all characters with clear conventional forms. Exact title top left「権原を有する者」. Small navy subtitle「貸し店舗の契約例」. Both illustrations depict roles in the same single-story leased café, without arrows between panels. Left blue header「建物の所有者」. A simply drawn owner with a document and keys next to a front-elevation building cutaway with the fixed structural wall subtly indicated. Under left picture, centered navy label「建物の改修を決める」. Right blue header「店舗の借主」. A tenant in a plain blue apron inside the same café, beside movable shelves and neatly arranged merchandise, visually obvious lease document and counter. Under right picture centered label「店内の物品を管理する」. Bottom centered subtle blue-gray strip with exact phrase「何をできるかは、契約などで決まる」, emphasize 契約 in red only. Draw two clearly different roles. Do not add a green check or red cross suggesting only one qualifies. Avoid incidental lettering or unreadable simulated text on the document. The question is what each role legally can do, not who is more senior.",
+      "prompt": "Create one new original Japanese textbook figure in the established Fire Equipment Officer Type 6 app illustration style: landscape 1536×1024, opaque white, clear navy and muted steel-blue linework, light blue fills and warm tan interiors, restrained red emphasis, crisp friendly Japanese editorial 2D drawings, large readable text suitable for a phone, and generous margins. Exact title at top 「権原を有する者」 and smaller subtitle 「テナントビルの例」. Exactly THREE equally wide adjacent scenes of the same Japanese retail building, with clearly distinct adult characters and their actual role. LEFT panel header exactly 「所有者」. A building owner in a charcoal jacket with a key and a building plan showing a section of the building; bottom text exactly 「建物の修繕を決める」. MIDDLE panel header exactly 「管理者」. An on-site building operations manager in a muted blue work jacket holding a clipboard, clearly looking after an unobstructed shared hallway and stairs with a green exit pictogram; bottom text exactly 「任された共用部を管理」. RIGHT panel header exactly 「占有者」. A shop tenant in a warm ochre apron arranging boxes or merchandise behind the counter in their rented premises; bottom text exactly 「借りた店舗を使う」. Match the floor colors so the three scenes read as parts of one property. At bottom, one aligned blue footer spanning all panels, with exact wording 「措置できる範囲は契約などで決まる」. Use exactly these role labels; pay especially close attention to correct glyphs 所有者、管理者、占有者、権原. No logo, arrows between roles, actors in firefighting uniform, extra print, or decorative numbering.",
       "style": "style_b_2d",
-      "revision": "v1"
+      "revision": "v2"
     },
     {
       "asset": "ch1_f25",
@@ -437,10 +441,10 @@
     {
       "asset": "ch1_f28",
       "chapter": 1,
-      "anchor": "ゲームセンターなどの **遊技場は(2)ロ**",
+      "anchor": "#### 遊技場とサウナ浴場",
       "position": 1,
       "source": "docs/image-review/masters/ch1_f28.png",
-      "caption": "遊技場(2)ロとサウナ浴場(9)イの例",
+      "caption": "遊技場(2)ロとサウナ浴場(9)イ。どちらも特定防火対象物",
       "legend": [
         "遊技場 (2)ロ",
         "サウナ浴場 (9)イ"
@@ -454,10 +458,10 @@
     {
       "asset": "ch1_f29",
       "chapter": 1,
-      "anchor": "- **準地下街(16の3)**。建築物の **地階**",
+      "anchor": "#### 地下街と準地下街",
       "position": 1,
       "source": "docs/image-review/masters/ch1_f29.png",
-      "caption": "地下街(16の2)と準地下街(16の3)。地下道に面する店舗と建物の地階を比較",
+      "caption": "地下街(16の2)と準地下街(16の3)。地下道に連続して面する店舗と建物の地階を比較",
       "legend": [
         "地下街 (16の2)",
         "準地下街 (16の3)"
