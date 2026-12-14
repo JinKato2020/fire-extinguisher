@@ -43,8 +43,8 @@ for (const block of review.filter(b => b.type === 'check')) {
 const source = fs.readFileSync('../教材解説/第1章_図表データ.md', 'utf8').replace(/\r\n/g, '\n');
 const tables = JSON.parse(fs.readFileSync('content/lesson-tables.json', 'utf8'));
 const matches = [...source.matchAll(/^## (ch1_t\d+)\|([^\n]+)\n\n(.*?)(?=^## |$(?![\s\S]))/gms)];
-assert.equal(matches.length, 27);
-assert.equal(Object.keys(tables).filter(key => key.startsWith('ch1_')).length, 27);
+assert.equal(matches.length, 26);
+assert.equal(Object.keys(tables).filter(key => key.startsWith('ch1_')).length, 26);
 for (const [, id, title, text] of matches) {
   const rows = text.split('\n').filter(line => line.startsWith('|')).map(line => line.split('|').slice(1, -1).map(s => s.trim()))
     .filter(row => !row.every(cell => /^:?-+:?$/.test(cell)));
@@ -66,17 +66,11 @@ for (const [item, , classification] of useRows) {
   assert.equal(classification, specificUse.test(item) ? '特定' : '非特定', item);
 }
 assert.equal(useRows.filter(([, , classification]) => classification === '特定').length, 18);
-const detailedUses = tables.ch1_t27.rows as string[][];
-assert.deepEqual(detailedUses.map(([item]) => item), [
-  '(6)イ(1)', '(6)イ(2)', '(6)イ(3)', '(6)イ(4)',
-  '(6)ロ(1)', '(6)ロ(2)', '(6)ロ(3)', '(6)ロ(4)', '(6)ロ(5)',
-  '(6)ハ(1)', '(6)ハ(2)', '(6)ハ(3)', '(6)ハ(4)', '(6)ハ(5)',
-]);
-assert.ok(detailedUses.every(([, description, classification]) => description && classification === '特定'));
-assert.match(detailedUses[1][1], /四人以上の患者を入院させるための施設/);
-assert.match(detailedUses.at(-1)![1], /就労選択支援/);
+assert.equal(tables.ch1_t27, undefined);
+assert.ok(!body.includes('ch1_t27'));
+assert.ok(useRows.every(([, description]) => !description.includes('細区分表')));
 for (let n = 2; n <= 6; n++) {
   const other = JSON.parse(fs.readFileSync(`content/chapters/ch${n}.json`, 'utf8')).body;
   assert.equal(parseLessons(other).filter(l => /^l\d+$/.test(l.key)).length, (other.match(/^## Lesson /gm) || []).length);
 }
-console.log('PASS: 19 entries, 15 chapter-end checks, 27 canonical tables, all 35 use classifications and 14 detailed clauses');
+console.log('PASS: 19 entries, 15 chapter-end checks, 26 canonical tables, and all 35 basic use classifications');

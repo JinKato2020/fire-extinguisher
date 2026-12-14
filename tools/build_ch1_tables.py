@@ -20,10 +20,10 @@ FULL_TABLE_WIDTHS = {
     'ch1_t01': [180, 780, 180],
     'ch1_t05': [190, 1100, 190],
     'ch1_t06': [430, 500, 740],
+    'ch1_t11': [760, 376],
     'ch1_t12': [160, 400, 850],
     'ch1_t15': [370, 390, 1100],
     'ch1_t23': [230, 900, 420],
-    'ch1_t27': [230, 1060, 190],
     'ch2_t01': [160, 400, 1200],
     'ch2_t09': [480] + [200] * 13,
     'ch3_t02': [300, 440, 300],
@@ -105,7 +105,7 @@ def build_chapter(chapter, args):
         headers, data = rows[0], rows[1:]
         if any(len(row) != len(headers) for row in data):
             raise ValueError(f'{asset}: 列数が一致しません')
-        classification_table = asset in ('ch1_t05', 'ch1_t27')
+        classification_table = asset == 'ch1_t05'
         if chapter in (1, 2, 3, 4, 5, 6):
             # Preserve the exact authored cells (including emphasis), independently
             # of raster dimensions. The reader can reflow these at the user's font size.
@@ -122,9 +122,6 @@ def build_chapter(chapter, args):
         for indices in column_groups:
             group_headers = [headers[i] for i in indices]
             group_data = [[row[i] for i in indices] for row in data]
-            if asset == 'ch1_t27':
-                for row in group_data:
-                    row[1] = re.sub(r'　(?=（ｉ{1,2}）)', '\n', row[1])
             pages.extend(layout_pages(group_headers, group_data, font, bold,
                                       full_table=full_table, no_split=chapter in (1, 2, 3, 4, 5, 6),
                                       widths=FULL_TABLE_WIDTHS.get(asset)))

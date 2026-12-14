@@ -120,7 +120,7 @@
     {
       "asset": "ch1_f08",
       "chapter": 1,
-      "anchor": "たき火が火災予防上危険なら、",
+      "anchor": "**屋外は第3条、防火対象物での措置は第5条の3**。",
       "position": 1,
       "source": "docs/image-review/masters/ch1_f08.png",
       "caption": "屋外の火災予防措置。たき火の中止と通路の荷物の除去",
@@ -134,7 +134,7 @@
     {
       "asset": "ch1_f09",
       "chapter": 1,
-      "anchor": "- 消防団員に立入検査をさせる場合は、**消防対象物および期日・期間を指定** して行います(常勤の消防団員に市町村長が行わせる場合を除く)。",
+      "anchor": "消防長・消防署長は、火災予防上必要なとき、資料の提出を命じたり、報告を求めたりできます。",
       "position": 1,
       "source": "C:/Users/jwpsa/Documents/desktop/claude/消防設備士6類/図/第1章/ch1_f09_立入検査・質問.png",
       "caption": "立入検査・質問",
@@ -199,17 +199,20 @@
     {
       "asset": "ch1_f13",
       "chapter": 1,
-      "anchor": "**特定1階段等防火対象物** とは、特定用途の部分が避難階以外の階(1階・2階を除く)にあり、避難階または地上に直通する **階段が1つしかない** ものです。ただし、その階段が **屋外** に設けられていれば該当しません。階段が1つだと、そこが火災で使えなくなると避難が困難になるため、特別に点検が求められます。",
+      "anchor": "飲食店から反対側の階段Bへは移れないので、飲食店から使える直通階段はAだけです。",
       "position": 1,
-      "source": "C:/Users/jwpsa/Documents/desktop/claude/消防設備士6類/図/第1章/ch1_f13_特定1階段等防火対象物の例.png",
-      "caption": "特定1階段等防火対象物の例",
-      "legend": [],
+      "source": "docs/image-review/masters/ch1_f13.png",
+      "caption": "避難上有効な開口部のない壁で区切られ、飲食店からは階段Aだけを使える例",
+      "legend": [
+        "3階の飲食店と事務所",
+        "避難上有効な開口部のない壁",
+        "飲食店から使える直通階段はAだけ"
+      ],
       "labels": [],
       "draw": true,
-      "prompt": "Create ONE finished original Japanese textbook figure. Use supplied reference ONLY for approved typography, restrained visual language, whitespace and color; DO NOT copy its subject/content. Landscape 1536×1024, opaque white background. Calm smart editorial design: compact left-aligned title 42px; regular-to-medium Japanese sans-serif, NOT heavy bold; main labels 34–40px, notes 27–30px, generous line spacing, at least 60px outer margins. Muted steel blue/navy for text and thin 2–3px consistent lines, small muted red accents only on key distinctions. Restrained pale blue-gray fills, no gradients/shiny text/shadows on text, no giant red sentences, no decorative banners. Use space efficiently while preserving mobile readability. Correct Japanese glyphs, no misspellings, no watermarks. Part callouts use thin elbow-shaped leaders aligned neatly. Preserve all specified factual/logical relationships. The requested figure's content follows: Title:「特定1階段等防火対象物の例」. Two sectional building diagrams on white. Left 4F,3F,2F,1F,B1F and exactly one indoor stair linking all levels. Tint 4F,3F,B1F pale red; 1F marked 避難階. Label 屋内階段が1つ. Right building 3F,2F,1F,B1F with two vertical stair routes separated by an unbroken wall with NO connecting doors. Tint 3F and B1F; label 避難上有効な開口部のない壁. Small legend 淡い赤＝特定用途部分. Footer 避難階・1階・2階以外の特定用途からの避難経路に注目. Small note 屋外階段のみの場合は除く. No flames blocking routes, no invented second stair on left.",
-      "official_page": 42,
+      "prompt": "Create one finished original Japanese textbook instructional diagram, landscape 1536×1024, opaque white, clean flat navy/steel-blue architectural schematic, restrained pastel rose and slate-blue fills, bright generous margins, bold legible Japanese typography matching the Fire Equipment Officer Type 6 study app. The exact main title is 「階段が2つあっても片側からは1つ」. Under it put a small subtitle exactly 「3階の平面図」. Show one single wide TOP-DOWN plan, deliberately schematic: a LEFT room in pale rose labelled 「飲食店」, a RIGHT independent room in pale blue labelled 「事務所」. One thick continuous navy/gray VERTICAL WALL from top edge to bottom edge of the plan separating the two rooms, absolutely no gap or door in this central wall. Show two clearly separate stairs inside this building, as small top-down symbols with treads: 「階段A」 at the far left accessible only from the left room, and 「階段B」 at far right accessible only from the right room. Add one short clear red arrow from the restaurant toward stair A ONLY; no arrow crossing, no extra staircase. One high-contrast callout in the white margin with text exactly 「避難上有効な開口部のない壁」 and a thin leader pointing only to the central wall. Bottom caption exactly 「飲食店から使える直通階段はAだけ」. No people or exterior windows that look like wall openings, no entry/door symbols in the central wall, no cross arrows, no English apart from stair A and B. The central solid wall is the teaching focus. No other text, tiny words or irrelevant badges.",
       "style": "style_b_2d",
-      "design": "pilot-v2-approved"
+      "revision": "v2"
     },
     {
       "asset": "ch1_f14",
@@ -360,7 +363,7 @@
     {
       "asset": "ch1_f24",
       "chapter": 1,
-      "anchor": "**{{権原::key}}（けんげん）** は、その行為を行える法律上の根拠です。",
+      "anchor": "**{{権原::key}}（けんげん）** は、所有や契約などに基づいて、その措置を行える根拠です。",
       "position": 1,
       "source": "docs/image-review/masters/ch1_f24.png",
       "caption": "権原を有する者。貸し店舗の所有者と借主の例",
@@ -374,7 +377,7 @@
     {
       "asset": "ch1_f25",
       "chapter": 1,
-      "anchor": "どちらも **{{消防長・消防署長::key}}** が、原則として **権原を有する関係者** に命じます。",
+      "anchor": "#### 建物への改修・使用禁止等の命令",
       "position": 1,
       "source": "docs/image-review/masters/ch1_f25.png",
       "caption": "建物への措置命令と使用禁止命令。避難階段の改修と建物の使用禁止を比較",
@@ -480,6 +483,173 @@
       "labels": [],
       "draw": true,
       "prompt": "Create one 1536x1024 original Japanese fire-safety textbook plate matching this reference's restrained navy/steel-blue architectural cutaway outlines, pale blue and muted rose color blocks, warm beige furniture, crisp Japanese sans-serif on an opaque pure white canvas. Title exactly 「消防同意を要しない住宅」. Two clear visual columns. LEFT show a front-cutaway of ONE single detached Japanese house with a gabled roof, upper residential living rooms pastel light blue, and a smaller clearly delineated neighborhood shop part on ground floor shaded pale muted rose with visual shelves and a counter. Show no separate building, no unrelated street. Put two large labels within their correct parts, EXACT 「住宅部分 70 m²」 on the blue living area and 「店舗部分 50 m²」 on the rose shop area, and below the diagram in navy 「延べ面積 120 m²の例」. RIGHT contains a neat narrow pale blue header 「すべての条件を満たす」, then three concise numbered checklist rows in readable dark navy: ① exactly 「防火地域・準防火地域の外」; ② exactly 「一戸建ての住宅」; ③ exactly 「住宅以外の部分の合計」 then on two lines 「延べ面積の1/2未満」 and 「かつ 50 m²以下」. Use deep muted red only for 1/2未満 and 50 m²以下 to help compare strict vs inclusive. At very bottom under both panels one centered thin pale blue strip EXACT 「建築確認後に消防へ通知」. Avoid any other Japanese text, arrows, wrong labels, decorative numbering besides the three checklist items, logos, humans, English and watermark. Match the reference's professional textbook illustration style. Double-check every numeral and every axis label; there must be no replacement of 未満 with 以下 for the 1/2 rule, nor of 以下 with 未満 for 50 m². Do not imply that 50 m² is the area of the whole building.\nPrecise single text correction of this existing image. Preserve the complete illustration, color, white margins, dimensions, split house colors, every number 70, 50, 120, thresholds, and text in the heading and checklist, pixel-faithful as much as possible. In the pale blue footer strip at the very bottom, replace the full existing text with exactly 「確認申請を受けた後、遅滞なく消防へ通知」. This exact Japanese sentence is the only change. Use bold navy Japanese sans-serif, centered on the existing strip and fit the entire sentence on one line with comfortable margins. Double-check the difficult kanji 申請 and 遅滞. Above the footer, preserve the wording 「延べ面積の1/2未満」 and 「かつ 50 m²以下」 exactly. Do not add any other text.",
+      "style": "style_b_2d",
+      "revision": "v1"
+    },
+    {
+      "asset": "ch1_f31",
+      "chapter": 1,
+      "anchor": "防火管理者は **消防計画を作って消防機関に届け出**",
+      "position": 1,
+      "source": "docs/image-review/masters/ch1_f31.png",
+      "caption": "防火管理者の仕事。消防計画、訓練、設備、火気と避難経路の管理",
+      "legend": [
+        "消防計画の作成・届出",
+        "消火・通報・避難の訓練",
+        "設備の点検・整備",
+        "火気・避難経路の管理"
+      ],
+      "labels": [],
+      "draw": true,
+      "prompt": "Create one finished ORIGINAL Japanese textbook illustration for a Japanese Fire Equipment Officer Type 6 study app. Landscape 1536×1024, generous white margins, bright white opaque background, clean flat 2D architectural illustrations, crisp dark navy and steel-blue outlines, pastel blue and warm ochre wood fills, muted rose and deep red only for emphasis, readable Japanese sans-serif, strongly legible at phone width. Use a concise dark-navy title at the top, balanced composition, no logo, no decorative numbering, no circled digits, no explanatory English, and no extra words beyond the exact requested labels. Use simple friendly editorial people with professional proportions. Represent prevention and drills only, no actual emergency. Title exactly 「防火管理者の仕事」. A tidy two-by-two image grid with matching sizes, large readable dark navy labels. Upper left exact label 「消防計画の作成・届出」 with a building staff member in a navy cardigan writing a plan on a clipboard, and a document-handling pictogram, no pseudo-writing. Upper right exact label 「消火・通報・避難の訓練」 with one staff coordinator, a dry training extinguisher aimed down in a designated training area, a second person simulating a call on a phone, and background staff practicing walking toward a green emergency exit icon, no flames or spraying. Lower left label exactly 「設備の点検・整備」 with a staff coordinator comparing a wall-mounted red extinguisher and simple ceiling detector against a clipboard; no disassembly. Lower right label exactly 「火気・避難経路の管理」 with part of a tidy restaurant kitchen (stove off) and an adjacent clear corridor ending in a green exit sign, a staff member checking it. Each panel has one label only, use wide cell margins, no unrelated text, enough contrast, avoid lines passing through glyphs.",
+      "style": "style_b_2d",
+      "revision": "v1"
+    },
+    {
+      "asset": "ch1_f32",
+      "chapter": 1,
+      "anchor": "選任の要否は、まず **建物の用途と収容人員**",
+      "position": 1,
+      "source": "docs/image-review/masters/ch1_f32.png",
+      "caption": "防火管理者が必要になる目安。老人短期入所施設10人、飲食店30人、事務所50人",
+      "legend": [
+        "老人短期入所施設：10人以上",
+        "飲食店：30人以上",
+        "事務所：50人以上"
+      ],
+      "labels": [],
+      "draw": true,
+      "prompt": "Create ONE original Japanese fire-protection study app textbook plate, landscape 1536×1024 on opaque white. Clean flat 2D educational architectural style, precise dark navy and steel-blue outlines, very light blue-gray accents, warm tan wood, muted rose panels with red only for threshold numerals, legible Japanese typography, large labels, plenty of white margin. Top heading exactly 「防火管理者が必要になる目安」 and subtitle exactly 「建物全体の収容人員」. Show exactly THREE equal side-by-side illustration panels. Left: an assisted care facility for short stays, with simple white/blue building, recognizable older person with a wheelchair and caregiver near entrance, label exactly 「老人短期入所施設」 and large red 「10人以上」. Center: a standalone Japanese restaurant with simple awning, food pictogram, and seating visible through the window, label exactly 「飲食店」 and red 「30人以上」. Right: standalone office with workers and desks through window, label exactly 「事務所」 and red 「50人以上」. Keep the building icons same style, visually distinct without printed signage, no other people needed. Use only six panel labels plus heading and subtitle. Do not put any circled numbers, English, badges marked 特定 or 非特定, word 不要, table, source note, or other text. This is three specific building type examples, not a list of every applicable use. Ensure exact Japanese including 員 and each 以上.",
+      "style": "style_b_2d",
+      "revision": "v1"
+    },
+    {
+      "asset": "ch1_f33",
+      "chapter": 1,
+      "anchor": "図の物販店は、どちらも **収容人員40人**",
+      "position": 1,
+      "source": "docs/image-review/masters/ch1_f33.png",
+      "caption": "甲種防火対象物と乙種防火対象物。同じ用途と収容人員で物販店の延べ面積を比較",
+      "legend": [
+        "延べ300㎡：甲種防火対象物",
+        "延べ280㎡：乙種防火対象物"
+      ],
+      "labels": [],
+      "draw": true,
+      "prompt": "Create one finished ORIGINAL Japanese textbook illustration for a Japanese Fire Equipment Officer Type 6 study app. Landscape 1536×1024, generous white margins, bright white opaque background, clean flat 2D architectural illustrations, crisp dark navy and steel-blue outlines, pastel blue and warm ochre wood fills, muted rose and deep red only for emphasis, readable Japanese sans-serif, strongly legible at phone width. Use a concise dark-navy title at the top, balanced composition, no logo, no decorative numbering, no circled digits, no explanatory English, and no extra words beyond the exact requested labels. Use simple friendly editorial people with professional proportions. Represent prevention and drills only, no actual emergency. Title exactly 「甲種防火対象物と乙種防火対象物」, subtitle exactly 「同じ用途・収容人員の物販店で比較」. Two large symmetrical illustrated side-by-side panels showing DIFFERENT standalone Japanese retail stores with ordinary stocked shelves and building facades. Left heading exactly 「甲種防火対象物」, with a slightly larger two-floor light rose retail storefront and large dark red label 「延べ300㎡」 plus dark-navy label 「収容人員40人」, bottom banner exactly 「甲種が必要」. Right heading exactly 「乙種防火対象物」, a slightly smaller light blue retail storefront, navy label 「延べ280㎡」 plus navy label 「収容人員40人」, bottom banner exactly 「甲種・乙種どちらでも可」. Both stores have no registered brand, and any shop signs are just graphical pictograms. Make the number 300 especially readable in dark red. Do not include any other numbers, a scale, a legend, badges, a footnote or other words. Focus on the exact comparison 300㎡ vs 280㎡. Check exact uppercase kanji 甲 and 乙, and both bottom labels.",
+      "style": "style_b_2d",
+      "revision": "v1"
+    },
+    {
+      "asset": "ch1_f34",
+      "chapter": 1,
+      "anchor": "たとえば、地上3階・収容人員60人で、飲食店・物販店・事務所がそれぞれ別の事業者に運営されているビルです。",
+      "position": 1,
+      "source": "docs/image-review/masters/ch1_f34.png",
+      "caption": "統括防火管理者。テナントごとに管理が分かれたビルの消防計画・訓練をまとめる",
+      "legend": [
+        "管理権原者が協議して選任",
+        "建物全体の消防計画・訓練",
+        "共用階段"
+      ],
+      "labels": [],
+      "draw": true,
+      "prompt": "Create one finished ORIGINAL Japanese textbook illustration for a Japanese Fire Equipment Officer Type 6 study app. Landscape 1536×1024, generous white margins, bright white opaque background, clean flat 2D architectural illustrations, crisp dark navy and steel-blue outlines, pastel blue and warm ochre wood fills, muted rose and deep red only for emphasis, readable Japanese sans-serif, strongly legible at phone width. Use a concise dark-navy title at the top, balanced composition, no logo, no decorative numbering, no circled digits, no explanatory English, and no extra words beyond the exact requested labels. Use simple friendly editorial people with professional proportions. Represent prevention and drills only, no actual emergency. Title exactly 「統括防火管理者」. On the left two thirds, show a single cutaway of a three-floor tenant building, all floors visibly connected by one shared pale-blue enclosed stairwell. Label each floor exactly once 「飲食店」 (ground floor, tables), 「物販店」 (middle, shelves) and 「事務所」 (upper, desks). Put an obvious pale blue stairwell callout below, reading exactly 「共用階段」 and pointing only to the shared stair. A simple dark navy bracket next to the cutaway must clearly span ALL THREE floors to indicate whole-building scope, not just one floor. On the right, show a building-wide coordinator holding a plan and title them exactly 「統括防火管理者」. Above the coordinator, show three small distinct business representatives at a table, with label exactly 「管理権原者が協議して選任」 in one or two balanced lines, followed by a single arrow down to the coordinator (no other arrows). Below the coordinator picture put a single pale-blue label, exactly 「建物全体の消防計画・訓練」. Make trustworthy, clear role diagram for a single building, ensure no additional role labels, never portray these people as uniformed firefighters. No floor numbers, no small fake writing.",
+      "style": "style_b_2d",
+      "revision": "v1"
+    },
+    {
+      "asset": "ch1_f35",
+      "chapter": 1,
+      "anchor": "たとえば、事務所の背の高い棚を固定し、避難通路をふさがないようにします。",
+      "position": 1,
+      "source": "docs/image-review/masters/ch1_f35.png",
+      "caption": "防災管理者の仕事。消防計画、家具の転倒防止、地震を想定した避難訓練",
+      "legend": [
+        "消防計画の作成・届出",
+        "家具の転倒防止",
+        "地震を想定した避難訓練",
+        "防火管理の仕事も担当"
+      ],
+      "labels": [],
+      "draw": true,
+      "prompt": "Create ONE finished original Japanese textbook figure in the same established Fire Equipment Officer Type 6 study app visual family: landscape 1536×1024, opaque white background and ample margins, crisp friendly flat 2D line art with Japanese people and buildings, dark navy sans-serif, restrained slate-blue and pale blue-gray surfaces, muted warm cream furnishings and restrained red emphasis. Strong visual hierarchy and large readable Japanese lettering for a smartphone, no invented jargon, no extra labels, no watermark, no logos, no Roman text other than requested numerical units. No decorative numbering. Draw a coherent original composition, not a photo. Calmer study material, avoid dramatic alarms or flames. Exact heading 「防災管理者の仕事」. Three equal wide columns of clear everyday scenes. Left: a designated building employee in a navy cardigan writes a plan with simple route diagram on a desk; label exactly 「消防計画の作成・届出」. Middle: another building staff member checks an anchored tall office cabinet, with a clearly drawn small fixing bracket at the top attaching to the wall; label exactly 「家具の転倒防止」. Right: a navy-clad employee calmly guides a small group towards a green emergency exit pictogram during practice; label exactly 「地震を想定した避難訓練」. Below, one pale blue banner exactly 「防火管理の仕事も担当」. No text on paperwork or signs (green exit only pictogram). Each panel simple, labels on whitespace, no damage or disaster aftermath.",
+      "style": "style_b_2d",
+      "revision": "v1"
+    },
+    {
+      "asset": "ch1_f36",
+      "chapter": 1,
+      "anchor": "たとえば地階を除く階数が{{11以上::num}}なら、延べ面積 **1万m²以上** が基準です。",
+      "position": 1,
+      "source": "docs/image-review/masters/ch1_f36.png",
+      "caption": "防災管理対象物の規模。単一用途の建物の階数と延べ面積、地下街の面積",
+      "legend": [
+        "地上11階以上・延べ1万㎡以上",
+        "地上5〜10階・延べ2万㎡以上",
+        "地上4階以下・延べ5万㎡以上",
+        "地下街・延べ1,000㎡以上"
+      ],
+      "labels": [],
+      "draw": true,
+      "prompt": "Create ONE finished original Japanese textbook figure in the same established Fire Equipment Officer Type 6 study app visual family: landscape 1536×1024, opaque white background and ample margins, crisp friendly flat 2D line art with Japanese people and buildings, dark navy sans-serif, restrained slate-blue and pale blue-gray surfaces, muted warm cream furnishings and restrained red emphasis. Strong visual hierarchy and large readable Japanese lettering for a smartphone, no invented jargon, no extra labels, no watermark, no logos, no Roman text other than requested numerical units. No decorative numbering. Draw a coherent original composition, not a photo. Calmer study material, avoid dramatic alarms or flames. Exact heading 「防災管理対象物の規模」. Two by two grid of panels, equally prominent. Short subtitle exactly 「単一用途の建物と地下街」. Three symbolic building silhouettes and one small underground mall cutaway. Buildings should have distinctive uses but use smooth facades, no countable rows of floors, so illustrations are only symbolic. Top-left slim office tower with glazed blue facade and two exact lines 「地上11階以上」 and 「延べ1万㎡以上」. Top-right freestanding hotel silhouette with entrance canopy and bed pictogram and two exact lines 「地上5〜10階」 and 「延べ2万㎡以上」. Bottom-left sprawling low commercial mall with simple storefront sketches and two exact lines 「地上4階以下」 and 「延べ5万㎡以上」. Bottom-right architectural cutaway: little road at ground level over dedicated below-ground shops facing a walkable below-ground passage, and two exact lines 「地下街」 and 「延べ1,000㎡以上」. Draw no other labels or notes, no fake text on buildings. Exact numbers 11, 5〜10, 4, 1万, 2万, 5万 and 1,000. Accent only area values in muted red.",
+      "style": "style_b_2d",
+      "revision": "v1"
+    },
+    {
+      "asset": "ch1_f37",
+      "chapter": 1,
+      "anchor": "選任や解任をしたときは、遅滞なく所轄の消防長または消防署長へ届け出ます。",
+      "position": 1,
+      "source": "docs/image-review/masters/ch1_f37.png",
+      "caption": "防災管理者の選任。管理権原者が資格と立場を確認して選ぶ",
+      "legend": [
+        "管理権原者が選任",
+        "所定の資格",
+        "管理・監督できる立場",
+        "選任・解任の届出"
+      ],
+      "labels": [],
+      "draw": true,
+      "prompt": "Create ONE finished original Japanese textbook figure in the same established Fire Equipment Officer Type 6 study app visual family: landscape 1536×1024, opaque white background and ample margins, crisp friendly flat 2D line art with Japanese people and buildings, dark navy sans-serif, restrained slate-blue and pale blue-gray surfaces, muted warm cream furnishings and restrained red emphasis. Strong visual hierarchy and large readable Japanese lettering for a smartphone, no invented jargon, no extra labels, no watermark, no logos, no Roman text other than requested numerical units. No decorative numbering. Draw a coherent original composition, not a photo. Calmer study material, avoid dramatic alarms or flames. Exact heading 「防災管理者の選任」. Top strip text exactly 「防災管理対象物では選任が必要」. Across the upper-middle a left-to-right diagram with two small editorial people scenes. LEFT a responsible business owner holding a building plan with exact label 「管理権原者」; a single large arrow to the right labelled 「選任」; RIGHT a responsible qualified site manager with exact label 「防災管理者」. NO reverse arrow, NO arrow from an agency. Lower half draw two short clearly separated parallel requirement cards for the person on the right, titled exactly 「所定の資格」 and 「管理・監督できる立場」. One short additional below-heading within the qualifications card exactly 「講習ルートの例」 with following exact label in balanced two lines 「甲種防火管理講習」 「＋ 防災管理講習」. One footer spanning both cards exactly 「選任・解任は所轄の消防機関へ届出」. Keep all long labels legible, no signing clutter, no extraneous roles or wording.",
+      "style": "style_b_2d",
+      "revision": "v1"
+    },
+    {
+      "asset": "ch1_f38",
+      "chapter": 1,
+      "anchor": "設置義務を負う権原者が複数なら、共同で設置します。",
+      "position": 1,
+      "source": "docs/image-review/masters/ch1_f38.png",
+      "caption": "自衛消防組織。統括管理者が初期消火、情報収集・伝達、避難誘導、救出・救護をまとめる",
+      "legend": [
+        "統括管理者",
+        "初期消火",
+        "情報収集・伝達",
+        "避難誘導",
+        "救出・救護"
+      ],
+      "labels": [],
+      "draw": true,
+      "prompt": "Create ONE finished original Japanese textbook figure in the same established Fire Equipment Officer Type 6 study app visual family: landscape 1536×1024, opaque white background and ample margins, crisp friendly flat 2D line art with Japanese people and buildings, dark navy sans-serif, restrained slate-blue and pale blue-gray surfaces, muted warm cream furnishings and restrained red emphasis. Strong visual hierarchy and large readable Japanese lettering for a smartphone, no invented jargon, no extra labels, no watermark, no logos, no Roman text other than requested numerical units. No decorative numbering. Draw a coherent original composition, not a photo. Calmer study material, avoid dramatic alarms or flames. Exact heading 「自衛消防組織」 and subtitle exactly 「建物内で初動対応するチーム」. Show an on-site employee team leader centered above four small separate illustrated roles, leader label exactly 「統括管理者」. Use neat connectors down to the four illustrated tiles with exact headings, left to right: 「初期消火」, 「情報収集・伝達」, 「避難誘導」, 「救出・救護」. Under heading one, a staff member with a red portable extinguisher standing by a cone during dry drill, no flames. Two, an employee at a building control panel holding a phone. Three, a staff member gesturing towards a pictogram evacuation door while an office worker follows. Four, an employee with a first aid bag and a second employee helping a seated uninjured adult, no blood. Dress all as Japanese workplace employees with inconspicuous high-visibility vests or office clothes, no public firefighting uniforms, no firefighters, vehicles or weapon-like props. Very readable with generous labels and unambiguous grouping. No additional labels, no tiny captions.",
+      "style": "style_b_2d",
+      "revision": "v1"
+    },
+    {
+      "asset": "ch1_f39",
+      "chapter": 1,
+      "anchor": "または次の **所定の構造を持つ階段** が1つ以上あれば、特定1階段等の階段数の条件から外れます。",
+      "position": 1,
+      "source": "docs/image-review/masters/ch1_f39.png",
+      "caption": "屋外の直通階段、所定の屋内避難階段、特別避難階段の構造の例",
+      "legend": [
+        "屋外の直通階段",
+        "所定の屋内避難階段",
+        "特別避難階段"
+      ],
+      "labels": [],
+      "draw": true,
+      "prompt": "Create one finished original Japanese textbook figure, landscape 1536×1024, white background, neat flat 2D architectural educational illustrations like the app's existing blue-line architectural style, consistent dark navy and steel-blue linework, pale blue and warm tan accents, muted red for key links only, highly legible Japanese on phone, three wide orderly panels. Title exactly 「直通階段が1つでも除外される例」, subtitle exactly 「特定1階段等の階段数判定」. Three distinct panels, each with the printed headings and no other text beyond described. LEFT header 「屋外の直通階段」, side elevation of a building with visibly external open-air metal staircase descending along its outer wall to the ground. Bottom label 「建物の外を通って地上へ」. MIDDLE header 「所定の屋内避難階段」, cutaway of a protected internal concrete stair enclosure with a large OPEN unglazed rectangular high vent near an outside wall, a tiny blue arrow that points OUT through the high vent, and a solid fire door marking the boundary with the indoor corridor, no balcony. Bottom label 「階段室から外気に排煙」. RIGHT header 「特別避難階段」, top-down schematic corridor zone, a distinct pale-blue buffer room between two door lines, then a stair room with stair treads, with a simple short arrow passing through the buffer room toward stair, never skipping the buffer room. Bottom label 「付室などを通って階段室へ」. Show key structural characteristics only and nothing implying that any vent or generic room is sufficient. No numbering, no confusing upward arrows, no extra doors in middle, no other print.",
       "style": "style_b_2d",
       "revision": "v1"
     },
