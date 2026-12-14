@@ -36,28 +36,34 @@ export function Inline({ text, field, offset = 0 }: { text: string; field?: stri
 
 export type StudyTableData = { title: string; headers: string[]; rows: string[][] };
 
-type TablePreviewProps = { table: StudyTableData; onShowFull: () => void };
+type TablePreviewProps = { table: StudyTableData; hideTitle: boolean };
+
+const tableTitle = (title: string) => title.replace(/^\d+\.\s+/, '').trim();
 
 export function isApplicabilityMatrix(table: StudyTableData) {
   return table.headers.length > 6 && table.rows.length > 0 && table.rows.every(row =>
     row.length === table.headers.length && row.slice(1).every(cell => /^(○|－)$/.test(cell.replace(/\*\*/g, ''))));
 }
 
-export function StudyTable({ table }: { table: StudyTableData }) {
+export function StudyTable({ table, sectionTitle }: { table: StudyTableData; sectionTitle?: string }) {
   const [showFull, setShowFull] = useState(false);
   const matrix = isApplicabilityMatrix(table);
+  const hideTitle = sectionTitle !== undefined && tableTitle(sectionTitle) === tableTitle(table.title);
+  // Reserve a separate grid for tables with enough rows and columns to compare side by side.
+  const compare = matrix || (table.headers.length > 3 && table.rows.length > 6);
   const onShowFull = () => {
     Keyboard.dismiss();
     setShowFull(true);
   };
   return <>
-    {matrix ? <StudyMatrix table={table} onShowFull={onShowFull} /> : <StudyTableCards table={table} onShowFull={onShowFull} />}
+    {matrix ? <StudyMatrix table={table} hideTitle={hideTitle} onShowFull={onShowFull} /> :
+      <StudyTableCards table={table} hideTitle={hideTitle} onShowFull={compare ? onShowFull : undefined} />}
     {showFull ? <FullStudyTable table={table} matrix={matrix} onClose={() => setShowFull(false)} /> : null}
   </>;
 }
 
 /** A wide legal matrix stays readable without shrinking text or hiding columns. */
-function StudyMatrix({ table, onShowFull }: TablePreviewProps) {
+function StudyMatrix({ table, hideTitle, onShowFull }: TablePreviewProps & { onShowFull: () => void }) {
   const { c, resolved } = useTheme();
   const [selected, setSelected] = useState(0);
   const [choosing, setChoosing] = useState(false);
@@ -70,7 +76,7 @@ function StudyMatrix({ table, onShowFull }: TablePreviewProps) {
   const yes = table.headers.slice(1).filter((_, index) => clean(row[index + 1]) === '○');
   const no = table.headers.slice(1).filter((_, index) => clean(row[index + 1]) === '－');
   return <View style={{ marginVertical: 12, borderRadius: 14, borderWidth: 1, borderColor: c.line, backgroundColor: c.card, padding: 14, gap: 12 }}>
-    <Text accessibilityRole="header" style={{ color: c.fg, fontSize: 16, lineHeight: 27, fontWeight: '800' }}>{table.title}</Text>
+    {hideTitle ? null : <Text accessibilityRole="header" style={{ color: c.fg, fontSize: 16, lineHeight: 27, fontWeight: '800' }}>{table.title}</Text>}
     <Text style={{ color: c.muted, fontSize: 14, lineHeight: 24 }}>対象物を1つ選ぶと、消火器具の適応性を確認できます。</Text>
     <Text style={{ color: c.fg, fontSize: 17, lineHeight: 28, fontWeight: '800' }}><Inline text={row[0]} /></Text>
     <Pressable accessibilityRole="button" accessibilityState={{ expanded: choosing }} accessibilityLabel="適応性を確認する対象物を選ぶ"
@@ -100,15 +106,14 @@ function StudyMatrix({ table, onShowFull }: TablePreviewProps) {
         {no.map(label => <Text key={label} style={{ color: c.fg, fontSize: 16, lineHeight: 27 }}>・{label}</Text>)}
       </View>
     </View>
-    <FullTableButton title={table.title} onPress={onShowFull} />
+    <TableComparisonButton title={table.title} onPress={onShowFull} />
   </View>;
 }
 
-function StudyTableCards({ table, onShowFull }: TablePreviewProps) {
+function StudyTableCards({ table, hideTitle, onShowFull }: TablePreviewProps & { onShowFull?: () => void }) {
   const { c } = useTheme();
   const [expanded, setExpanded] = useState(false);
   const [query, setQuery] = useState('');
-  const large = table.rows.length > 6;
   const detailedUse = table.headers[0] === '細区分';
   const useClassification = (table.headers[0] === '項' || detailedUse) && table.headers.length === 3 &&
     table.rows.every(row => row[2] === '特定' || row[2] === '非特定');
@@ -118,9 +123,11 @@ function StudyTableCards({ table, onShowFull }: TablePreviewProps) {
     return !needle || row.join(' ').normalize('NFKC').toLocaleLowerCase().includes(needle);
   }), [table, needle, useClassification]);
   const previewCount = useClassification && !detailedUse ? 11 : 3;
+  const large = table.rows.length > Math.max(6, previewCount);
   const visible = large && !expanded && !needle ? filtered.slice(0, previewCount) : filtered;
+  const hasMore = visible.length < filtered.length;
   return <View style={useClassification ? classificationStyles.panel : { marginVertical: 12, borderRadius: 14, borderWidth: 1, borderColor: c.line, backgroundColor: c.card, padding: 14, gap: 12 }}>
-    <Text accessibilityRole="header" style={{ color: c.fg, fontSize: 16, lineHeight: 26, fontWeight: '800' }}><Inline text={table.title.replace(/^\d+\.\s+/, '')} /></Text>
+    {hideTitle ? null : <Text accessibilityRole="header" style={{ color: c.fg, fontSize: 16, lineHeight: 26, fontWeight: '800' }}><Inline text={tableTitle(table.title)} /></Text>}
     {table.rows.length > 10 ? <TextInput accessibilityLabel={table.title + 'の項目を検索'} value={query} onChangeText={setQuery}
       placeholder="項目・キーワードで検索" placeholderTextColor={c.muted} returnKeyType="search"
       style={{ color: c.fg, backgroundColor: c.card2, borderColor: c.line, borderWidth: 1, borderRadius: 10, padding: 12, minHeight: 48, fontSize: 16 }} /> : null}
@@ -134,19 +141,19 @@ function StudyTableCards({ table, onShowFull }: TablePreviewProps) {
       </View>)}
     </View>)}
     {!filtered.length ? <Text style={{ color: c.muted, fontSize: 15, lineHeight: 25 }}>一致する項目がありません。別のキーワードで検索してください。</Text> : null}
-    {large && !expanded && !needle ? <Pressable onPress={() => setExpanded(true)} accessibilityRole="button" accessibilityState={{ expanded: false }}
+    {hasMore && onShowFull ? <TableComparisonButton title={table.title} onPress={onShowFull} /> : null}
+    {hasMore && !onShowFull ? <Pressable onPress={() => setExpanded(true)} accessibilityRole="button" accessibilityState={{ expanded: false }}
       style={({ pressed }) => ({ padding: 12, minHeight: 48, borderRadius: 10, backgroundColor: c.accentSoft, opacity: pressed ? 0.7 : 1 })}>
       <Text style={{ color: c.accent2, fontSize: 15, lineHeight: 24, fontWeight: '700', textAlign: 'center' }}>{`全${table.rows.length}項目を読む ＋`}</Text>
     </Pressable> : null}
-    {table.rows.length ? <FullTableButton title={table.title} onPress={onShowFull} /> : null}
   </View>;
 }
 
-function FullTableButton({ title, onPress }: { title: string; onPress: () => void }) {
+function TableComparisonButton({ title, onPress }: { title: string; onPress: () => void }) {
   const { c } = useTheme();
-  return <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={title + 'の全体表を表示'}
+  return <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={tableTitle(title) + 'を一覧で比較'}
     style={({ pressed }) => ({ minHeight: 44, paddingVertical: 10, borderRadius: 8, backgroundColor: c.card2, opacity: pressed ? 0.7 : 1 })}>
-    <Text style={{ color: c.accent2, fontSize: 14, lineHeight: 24, fontWeight: '700', textAlign: 'center' }}>全体表を表示</Text>
+    <Text style={{ color: c.accent2, fontSize: 14, lineHeight: 24, fontWeight: '700', textAlign: 'center' }}>一覧で比較する</Text>
   </Pressable>;
 }
 
@@ -155,16 +162,13 @@ function FullStudyTable({ table, matrix, onClose }: { table: StudyTableData; mat
   const { width, fontScale } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const available = Math.max(1, width - insets.left - insets.right - 24);
-  const uses = table.headers[0] === '項' && table.headers.length === 3;
   const minimums = table.headers.map((_, i) => {
-    if (matrix) return i === 0 ? 160 : 92;
-    if (uses) return i === 1 ? 156 : 62;
-    if (table.headers.length === 2) return i === 0 ? 158 : 112;
-    return 136;
-  }).map(min => min * Math.max(1, fontScale));
+    const minimum = matrix ? (i === 0 ? 160 : 92) : 136;
+    return minimum * Math.max(1, fontScale);
+  });
   const minWidth = minimums.reduce((sum, min) => sum + min, 0);
   const extra = Math.max(0, available - minWidth);
-  const widths = minimums.map((min, i) => min + (uses ? (i === 1 ? extra : 0) : extra / minimums.length));
+  const widths = minimums.map(min => min + extra / minimums.length);
   const grid = <View style={{ width: Math.max(available, minWidth) }}>
     {[table.headers, ...table.rows].map((row, rowIndex) => <View key={rowIndex} style={{ flexDirection: 'row',
       backgroundColor: rowIndex % 2 === 0 ? c.card2 : c.card, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: c.line }}>
@@ -183,7 +187,7 @@ function FullStudyTable({ table, matrix, onClose }: { table: StudyTableData; mat
       paddingBottom: insets.bottom, paddingLeft: insets.left, paddingRight: insets.right }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, backgroundColor: c.panel }}>
         <Text accessibilityRole="header" style={{ flex: 1, color: c.fg, fontSize: 18, lineHeight: 26, fontWeight: '800' }}>
-          <Inline text={table.title.replace(/^\d+\.\s+/, '')} />
+          <Inline text={tableTitle(table.title)} />
         </Text>
         <Pressable accessibilityRole="button" onPress={onClose} style={{ minHeight: 44, justifyContent: 'center', paddingHorizontal: 10 }}>
           <Text style={{ color: c.accent2, fontSize: 15, fontWeight: '700' }}>閉じる</Text>

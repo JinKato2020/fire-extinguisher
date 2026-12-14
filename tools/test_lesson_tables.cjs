@@ -1,0 +1,79 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const React = require('react');
+const { renderToStaticMarkup } = require('react-dom/server');
+const { transformSync } = require('esbuild');
+
+const tables = require('../content/lesson-tables.json');
+const { files } = require('../content/_manifest.json');
+
+function load(file, dependencies = {}) {
+  const module = { exports: {} };
+  const loader = file.endsWith('.tsx') ? 'tsx' : 'ts';
+  const { code } = transformSync(fs.readFileSync(file, 'utf8'), { loader, format: 'cjs', jsx: 'transform' });
+  vm.runInNewContext(code, { module, exports: module.exports, require: id => dependencies[id] });
+  return module.exports;
+}
+
+const host = tag => ({ children }) => React.createElement(tag, null, children);
+const native = {
+  Text: host('span'), View: host('div'), Pressable: host('button'), ScrollView: host('div'),
+  TextInput: host('input'), Modal: host('dialog'),
+  StyleSheet: { create: value => value, hairlineWidth: 1 },
+  useWindowDimensions: () => ({ width: 390, fontScale: 1 }),
+};
+const shared = {
+  react: React, 'react-native': native,
+  '../theme/ThemeContext': { useTheme: () => ({ c: {}, resolved: 'light' }), useStyles: () => ({}) },
+};
+const study = load('src/ui/StudyBlocks.tsx', {
+  ...shared, './emphasis': { emphasisStyle: () => ({}) }, './StudyRecallContext': { useStudyRecall: () => undefined },
+});
+const { parseMarkdown } = load('src/ui/markdown.ts');
+const { parseLessons } = load('src/ui/lessons.ts');
+const { Markdown } = load('src/ui/LessonMarkdown.tsx', {
+  ...shared, './markdown': { parseMarkdown }, './recall': load('src/ui/recall.ts'), './StudyBlocks': study,
+  '../data/contentStore': { getContent: () => tables, getFigureUri: asset => `figures/${asset}.jpg` },
+  './LessonFigure': { LessonFigure: host('figure') }, './ImageZoom': { ImageZoom: host('dialog') },
+});
+
+const count = (html, text) => html.split(text).length - 1;
+const compare = '一覧で比較する';
+const expand = /全\d+項目を読む/g;
+const legacy = /全体表を(?:表示|拡大)|比較用の画像|表の全体画像/;
+const comparisonIds = new Set(['ch2_t09', 'ch4_t19']);
+let audited = 0;
+for (let chapter = 1; chapter <= 6; chapter++) {
+  const content = require(`../content/chapters/ch${chapter}.json`);
+  const body = content.bodyV3 ?? content.bodyV2 ?? content.body;
+  const ids = [...parseMarkdown(body)].filter(block => block.type === 'fig').map(block => block.text.split('\u0001')[0]);
+  const referencedTables = ids.map(asset => asset.replace(/_(?:full|\d+)$/, '')).filter(id => tables[id]).sort();
+  assert.deepEqual(referencedTables, Object.keys(tables).filter(id => id.startsWith(`ch${chapter}_`)).sort());
+  for (const id of ids) assert.ok(files[`figures/${id}.jpg`], `${id} must have a legacy or illustration asset`);
+  for (const id of referencedTables) {
+    const table = tables[id];
+    const html = renderToStaticMarkup(React.createElement(study.StudyTable, { table }));
+    const previewLimit = table.headers[0] === '項' ? 11 : 6;
+    assert.doesNotMatch(html, legacy, id);
+    assert.equal(count(html, compare), comparisonIds.has(id) ? 1 : 0, id);
+    assert.equal((html.match(expand) ?? []).length, !comparisonIds.has(id) && table.rows.length > previewLimit ? 1 : 0, id);
+    audited++;
+  }
+  for (const version of [content.body, content.bodyV2, content.bodyV3].filter(Boolean)) assert.doesNotMatch(version, legacy);
+}
+
+const chapter1 = require('../content/chapters/ch1.json');
+const lesson2 = parseLessons(chapter1.bodyV3).find(lesson => lesson.key === 'l1');
+const lessonHtml = renderToStaticMarkup(React.createElement(Markdown, { body: lesson2.body }));
+assert.equal(count(lessonHtml, '2つの定義は「最後の一語」だけが違う'), 1);
+assert.match(lessonHtml, /若しくはこれらに属する物/);
+assert.match(lessonHtml, /又は物件/);
+assert.doesNotMatch(lessonHtml, expand);
+assert.equal(count(lessonHtml, compare), 0);
+
+const shortClassification = { ...tables.ch1_t05, rows: tables.ch1_t05.rows.slice(0, 8) };
+const classificationHtml = renderToStaticMarkup(React.createElement(study.StudyTable, { table: shortClassification }));
+assert.doesNotMatch(classificationHtml, expand);
+assert.equal(count(classificationHtml, '特定</span>'), 8);
+console.log(`PASS: ${audited} tables across all six chapters, one control where needed, no legacy instructions or duplicate definition heading`);

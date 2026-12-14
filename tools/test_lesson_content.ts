@@ -30,6 +30,21 @@ for (let n = 1; n <= 17; n++) {
 }
 const review = parseMarkdown(lessons.at(-1)!.body);
 assert.equal(review.filter(b => b.type === 'check').length, 15);
+for (const version of [data.body, data.bodyV2, data.bodyV3]) {
+  const lesson4 = parseMarkdown(parseLessons(version)[4].body);
+  const positions: [string, RegExp, RegExp][] = [
+    ['ch1_f24', /権原を有する者とは/, /所有や契約/],
+    ['ch1_f08', /危険な行為・物件への命令/, /屋外の火災予防措置/],
+    ['ch1_f25', /建物への改修・使用禁止等の命令/, /第5条の措置命令.*第5条の2/],
+    ['ch1_f09', /立入検査の注意点/, /立入検査や質問は消防職員/],
+  ];
+  for (const [asset, heading, introduction] of positions) {
+    const index = lesson4.findIndex(block => block.type === 'fig' && block.text.split('\u0001')[0] === asset);
+    assert.ok(index > 1, asset);
+    assert.match(lesson4[index - 2].text, heading);
+    assert.match(lesson4[index - 1].text, introduction);
+  }
+}
 for (const block of parseMarkdown(body).filter(b => b.type === 'check')) {
   assert.ok(block.answer?.trim());
   assert.ok(!block.text.includes('**答え：'), 'Answers must not leak into the question');

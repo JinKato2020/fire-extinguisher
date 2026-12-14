@@ -20,12 +20,12 @@ export function Markdown({ body, onLessonLink, hideTitle = false, onSectionLayou
   const tables = getContent<Record<string, StudyTableData>>('content/lesson-tables.json') ?? {};
   const [zoomUri, setZoomUri] = useState<string | null>(null);
 
-  const renderBlock = (b: MarkdownBlock, i: number) => {
+  const renderBlock = (b: MarkdownBlock, i: number, sectionTitle?: string) => {
         if (hideTitle && i === 0 && (b.type === 'h1' || b.type === 'h2')) return null;
         if (b.type === 'fig') {
           const [asset, cap] = b.text.split('\u0001');
           const table = tables[asset.replace(/_(?:full|\d+)$/, '')];
-          if (table) return <StudyTable key={asset} table={table} />;
+          if (table) return <StudyTable key={asset} table={table} sectionTitle={sectionTitle} />;
           return <ResponsiveFigure key={i} uri={getFigureUri(asset)} caption={cap} onZoom={setZoomUri} />;
         }
         if (b.type === 'check') return <StudyCheck key={i + b.text} title={b.title!} question={b.text} answer={b.answer!} choice={b.choice} checkId={'check'+i} onLessonLink={onLessonLink} />;
@@ -78,7 +78,7 @@ export function Markdown({ body, onLessonLink, hideTitle = false, onSectionLayou
           borderWidth: check ? 0 : 1, borderColor: c.line }}>
         {check ? null : <Text style={{ color: c.muted, fontSize: 12, lineHeight: 21, fontWeight: '700', marginBottom: 6 }}>{example ? '使って理解する' : '理解する'}</Text>}
         <Text accessibilityRole="header" style={{ color: ink, fontSize: 19, lineHeight: 30, fontWeight: '800', marginBottom: 16 }}>{section.title}</Text>
-        {section.blocks.map(({block, index}) => renderBlock(block, index))}
+        {section.blocks.map(({block, index}) => renderBlock(block, index, section.title))}
       </View>;
     })}
       {zoomUri ? <ImageZoom uri={zoomUri} onClose={() => setZoomUri(null)} /> : null}
