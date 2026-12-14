@@ -98,20 +98,55 @@ function StudyMatrix({ table, uri, onZoom }: TableProps) {
 }
 
 function StudyTableCards({ table, uri, onZoom }: TableProps) {
-  const { c } = useTheme();
+  const { c, resolved } = useTheme();
   const [expanded, setExpanded] = useState(false);
   const [query, setQuery] = useState('');
   const large = table.rows.length > 6;
+  const detailedUse = table.headers[0] === '細区分';
+  const useClassification = (table.headers[0] === '項' || detailedUse) && table.headers.length === 3 &&
+    table.rows.every(row => row[2] === '特定' || row[2] === '非特定');
   const needle = query.trim().normalize('NFKC').toLocaleLowerCase();
-  const filtered = useMemo(() => table.rows.filter(row => !needle || row.join(' ').normalize('NFKC').toLocaleLowerCase().includes(needle)), [table, needle]);
-  const visible = large && !expanded && !needle ? filtered.slice(0, 3) : filtered;
+  const filtered = useMemo(() => table.rows.filter(row => {
+    if (useClassification && (needle === '特定' || needle === '非特定')) return row[2] === needle;
+    return !needle || row.join(' ').normalize('NFKC').toLocaleLowerCase().includes(needle);
+  }), [table, needle, useClassification]);
+  const previewCount = useClassification && !detailedUse ? 11 : 3;
+  const visible = large && !expanded && !needle ? filtered.slice(0, previewCount) : filtered;
+  const itemWidth = detailedUse ? 70 : 52;
   return <View style={{ marginVertical: 12, borderRadius: 14, borderWidth: 1, borderColor: c.line, backgroundColor: c.card, padding: 14, gap: 12 }}>
     <Text accessibilityRole="header" style={{ color: c.fg, fontSize: 16, lineHeight: 26, fontWeight: '800' }}><Inline text={table.title.replace(/^\d+\.\s+/, '')} /></Text>
     {table.rows.length > 10 ? <TextInput accessibilityLabel={table.title + 'の項目を検索'} value={query} onChangeText={setQuery}
       placeholder="項目・キーワードで検索" placeholderTextColor={c.muted} returnKeyType="search"
       style={{ color: c.fg, backgroundColor: c.card2, borderColor: c.line, borderWidth: 1, borderRadius: 10, padding: 12, minHeight: 48, fontSize: 16 }} /> : null}
     {large ? <Text accessibilityLiveRegion="polite" style={{ color: c.muted, fontSize: 13, lineHeight: 21 }}>{needle ? `${filtered.length}件の検索結果` : `${visible.length} / ${table.rows.length}項目を表示`}</Text> : null}
-    {visible.map((row, ri) => <View key={ri} style={{ backgroundColor: c.card2, borderRadius: 10, padding: 12, gap: 8 }}>
+    {useClassification && visible.length > 0 ? <View style={{ borderWidth: 1, borderColor: c.line, borderRadius: 10, overflow: 'hidden' }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 8, paddingVertical: 8, gap: 8, backgroundColor: c.card2 }}>
+        <Text style={{ width: itemWidth, color: c.muted, fontSize: 13, fontWeight: '700' }}>{table.headers[0]}</Text>
+        <Text style={{ flex: 1, color: c.muted, fontSize: 13, fontWeight: '700' }}>用途</Text>
+        <Text style={{ width: 60, textAlign: 'center', color: c.muted, fontSize: 13, fontWeight: '700' }}>区分</Text>
+      </View>
+      {visible.map(([item, use, classification], index) => {
+        const specific = classification === '特定';
+        const fullWidth = detailedUse || use.length > 46;
+        const description = <Text style={{ flex: fullWidth ? undefined : 1, color: c.fg, fontSize: 16, lineHeight: 24 }}>
+          <Inline text={use.replace(/　(?=（ｉ{1,2}）)/g, '\n')} />
+        </Text>;
+        return <View key={item} style={{ paddingHorizontal: 8, paddingVertical: 10,
+          gap: 8, borderTopWidth: 1, borderTopColor: c.line, backgroundColor: index % 2 === 0 ? c.card : c.card2 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <Text style={{ width: itemWidth, color: c.fg, fontSize: 14, fontWeight: '800' }}>{item}</Text>
+            {fullWidth ? <View style={{ flex: 1 }} /> : description}
+            <View style={{ width: 60, borderRadius: 7, paddingHorizontal: 4, paddingVertical: 4,
+              backgroundColor: specific ? c.accentSoft : resolved === 'light' ? '#DFEEFC' : '#243B55' }}>
+              <Text style={{ textAlign: 'center', fontSize: 13, fontWeight: '800',
+                color: specific ? c.accent2 : resolved === 'light' ? '#184775' : '#B9D9F9' }}>{classification}</Text>
+            </View>
+          </View>
+          {fullWidth ? description : null}
+        </View>;
+      })}
+    </View> : null}
+    {!useClassification && visible.map((row, ri) => <View key={ri} style={{ backgroundColor: c.card2, borderRadius: 10, padding: 12, gap: 8 }}>
       <Text style={{ color: c.fg, fontSize: 16, lineHeight: 27, fontWeight: '700' }}><Inline text={row[0]} /></Text>
       {row.slice(1).map((cell, ci) => <View key={ci} style={{ gap: 2 }}>
         <Text style={{ color: c.muted, fontSize: 13, lineHeight: 21 }}>{table.headers[ci + 1]}</Text>

@@ -23,6 +23,7 @@ FULL_TABLE_WIDTHS = {
     'ch1_t12': [160, 400, 850],
     'ch1_t15': [370, 390, 1100],
     'ch1_t23': [230, 900, 420],
+    'ch1_t27': [230, 1060, 190],
     'ch2_t01': [160, 400, 1200],
     'ch2_t09': [480] + [200] * 13,
     'ch3_t02': [300, 440, 300],
@@ -44,6 +45,10 @@ def clean(text):
 def wrap(text, font, width):
     lines, line = [], ''
     for char in clean(text):
+        if char == '\n':
+            lines.append(line)
+            line = ''
+            continue
         if line and font.getlength(line + char) > width:
             lines.append(line)
             line = ''
@@ -88,13 +93,19 @@ def build_chapter(chapter, args):
     MASTER.mkdir(parents=True, exist_ok=True)
     count = 0
     readable = {}
-    for asset, title, table in re.findall(rf'^## ({prefix}\d+)\|([^\n]+)\n\n(.*?)(?=^## |\Z)', SOURCE.read_text(encoding='utf-8'), re.M | re.S):
+    entries = re.findall(rf'^## ({prefix}\d+)\|([^\n]+)\n\n(.*?)(?=^## |\Z)', SOURCE.read_text(encoding='utf-8'), re.M | re.S)
+    if args.table:
+        entries = [entry for entry in entries if entry[0] == args.table]
+        if not entries:
+            raise ValueError(f'{args.table}: 表が見つかりません')
+    for asset, title, table in entries:
         rows = [[c.strip() for c in line.split('|')[1:-1]]
                 for line in table.splitlines() if line.startswith('|')]
         rows = [r for r in rows if not all(re.fullmatch(r':?-+:?', c) for c in r)]
         headers, data = rows[0], rows[1:]
         if any(len(row) != len(headers) for row in data):
             raise ValueError(f'{asset}: 列数が一致しません')
+        classification_table = asset in ('ch1_t05', 'ch1_t27')
         if chapter in (1, 2, 3, 4, 5, 6):
             # Preserve the exact authored cells (including emphasis), independently
             # of raster dimensions. The reader can reflow these at the user's font size.
@@ -111,6 +122,9 @@ def build_chapter(chapter, args):
         for indices in column_groups:
             group_headers = [headers[i] for i in indices]
             group_data = [[row[i] for i in indices] for row in data]
+            if asset == 'ch1_t27':
+                for row in group_data:
+                    row[1] = re.sub(r'　(?=（ｉ{1,2}）)', '\n', row[1])
             pages.extend(layout_pages(group_headers, group_data, font, bold,
                                       full_table=full_table, no_split=chapter in (1, 2, 3, 4, 5, 6),
                                       widths=FULL_TABLE_WIDTHS.get(asset)))
@@ -132,6 +146,13 @@ def build_chapter(chapter, args):
                 x = 32
                 for ci, (lines, w) in enumerate(zip(cells, widths)):
                     draw.rectangle((x, y, x+w, y+h), fill='#153852' if ri == 0 else ('#edf5fa' if ri % 2 else '#ffffff'), outline='#cedbe5', width=2)
+                    if classification_table and ci == 2 and ri > 0:
+                        label = lines[0]
+                        fill, ink = ('#FDE8E6', '#942826') if label == '特定' else ('#DCECFB', '#184775')
+                        draw.rounded_rectangle((x + 16, y + 12, x + w - 16, y + 57), radius=12, fill=fill)
+                        draw.text((x + w / 2, y + 34), label, font=bold, fill=ink, anchor='mm')
+                        x += w
+                        continue
                     for j, line in enumerate(lines):
                         face = bold if ri == 0 else font
                         center = full_table and ri > 0 and ci > 0 and len(lines) == 1 and line in ('○', '●', '－', '―', '□', '×')
@@ -155,13 +176,13 @@ def build_chapter(chapter, args):
         target = APP / 'content' / 'lesson-tables.json'
         existing = json.loads(target.read_text(encoding='utf-8')) if target.exists() else {}
         # Rebuilding one chapter must preserve the other chapters' readable tables.
-        merged = {key: value for key, value in existing.items() if not key.startswith(prefix)}
+        merged = existing if args.table else {key: value for key, value in existing.items() if not key.startswith(prefix)}
         merged.update(readable)
         target.write_text(
             json.dumps(dict(sorted(merged.items())), ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     # 正本の更新成功後、統合済みの旧分割JPEGだけを配信対象から除く。
     for asset in FULL_TABLE_WIDTHS:
-        if asset.startswith(prefix) and f'[[fig:{asset}_full|' in body:
+        if asset.startswith(prefix) and (not args.table or asset == args.table) and f'[[fig:{asset}_full|' in body:
             for old in OUT.glob(f'{asset}_[0-9][0-9].jpg'):
                 old.unlink()
     print(f'Chapter {chapter}: Generated {count} figures. Next: python tools/gen_content_json.py {chapter}')
@@ -194,8 +215,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('chapters', type=int, nargs='*', default=[1], choices=range(1, 7))
     parser.add_argument('--init', action='store_true')
+    parser.add_argument('--table', help='指定した表だけを再作図する（例: ch1_t05）')
     parser.add_argument('--font', default='C:/Windows/Fonts/meiryo.ttc')
     args = parser.parse_args()
+    if args.table and (args.init or len(args.chapters) != 1):
+        parser.error('--table は1章のみ指定し、--init とは併用しないでください')
     for chapter in args.chapters:
         build_chapter(chapter, args)
 

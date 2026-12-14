@@ -120,17 +120,16 @@
     {
       "asset": "ch1_f08",
       "chapter": 1,
-      "anchor": "ポイントは、**屋外の措置命令だけ「その他の消防吏員」まで命令権者が広がる** ことです。それ以外(防火対象物への措置命令・使用禁止・資料提出)は **消防長・消防署長に限られます**。「一般の消防吏員が防火対象物の改修を命じられる」という選択肢は誤りです。また、**都道府県知事はどの命令権者にも含まれません**(過去問の定番ひっかけ)。",
+      "anchor": "たき火が火災予防上危険なら、",
       "position": 1,
-      "source": "C:/Users/jwpsa/Documents/desktop/claude/消防設備士6類/図/第1章/ch1_f08_措置命令等の命令権者と受命者.png",
-      "caption": "措置命令等の命令権者と受命者",
+      "source": "docs/image-review/masters/ch1_f08.png",
+      "caption": "屋外の火災予防措置。たき火の中止と通路の荷物の除去",
       "legend": [],
       "labels": [],
       "draw": true,
-      "prompt": "Create ONE finished original Japanese textbook figure. Use supplied reference ONLY for approved typography, restrained visual language, whitespace and color; DO NOT copy its subject/content. Landscape 1536×1024, opaque white background. Calm smart editorial design: compact left-aligned title 42px; regular-to-medium Japanese sans-serif, NOT heavy bold; main labels 34–40px, notes 27–30px, generous line spacing, at least 60px outer margins. Muted steel blue/navy for text and thin 2–3px consistent lines, small muted red accents only on key distinctions. Restrained pale blue-gray fills, no gradients/shiny text/shadows on text, no giant red sentences, no decorative banners. Use space efficiently while preserving mobile readability. Correct Japanese glyphs, no misspellings, no watermarks. Part callouts use thin elbow-shaped leaders aligned neatly. Preserve all specified factual/logical relationships. The requested figure's content follows: Title:「措置命令等の命令権者と受命者」. Create a clean 3-row comparison table with columns 措置等 / 命令権者 / 受命者. Row1 屋外の火災予防措置 / 消防長・消防署長・その他の消防吏員 / 危険な行為者、または物件の所有者・管理者・占有者で権原を有する者. Row2 防火対象物への措置・使用禁止 / 消防長・消防署長 / 関係者で権原を有する者. Row3 資料提出・報告の要求 / 消防長・消防署長 / 関係者. Use restrained red only for その他の消防吏員 and 権原. Footnote 消防本部を置かない市町村では、消防長に代わり市町村長. Wrap descriptions across short readable lines; no icons.",
-      "official_page": 27,
+      "prompt": "Create one entirely original landscape 1536x1024 illustrated plate for the same Japanese fire safety study app. The attached reference is for visual STYLE ONLY: pure white margins, steel-blue navy crisp architectural outline, pale powder-blue fill, restrained muted tan for furniture, small vermilion accents for the key learning point, neat flat 2D cutaway drawing and semi-bold navy Japanese sans-serif. Same visual language as the reference, no reuse of its subjects or wording. Use very spacious panels and sufficiently large text readable on 360px mobile width. Two equal illustrations side by side, clean rounded header strips and generous typography. No watermarks, no English, no chibi, no facial closeups, no prompts printed. Text only the exact Japanese displayed labels specified; preserve all characters with clear conventional forms. Exact title top left「屋外の火災予防措置」. Left panel light blue header「危険なたき火」, simple generic open yard illustration: adult stands back from a small stylized flame in a contained visual symbol and a navy-uniformed fire official holds up a calm stop palm. No procedural details on how to set or use fire. A few dry leaves only to illustrate risk. Below the picture exact label「行為者に中止を命じる」. Right panel light blue header「通路をふさぐ荷物」, simple outdoor side walkway seen in two-dimensional architectural style, plain cardboard boxes on the ground obstructing the outdoor path and a navy-uniformed fire official points to the obstruction while speaking to its plain-apron manager. Do not show an interior corridor; include small open sky and a single tree. Below exactly「管理者などに除去を命じる」. Emphasize 中止 and 除去 in vermilion within their respective bottom line. Along bottom centered thin plain footnote strip with exact short navy phrase「その他の消防吏員も命じられる」. No extra captions or minuscule text. Match the amount of detail and linework of the reference.",
       "style": "style_b_2d",
-      "design": "pilot-v2-approved"
+      "revision": "v3"
     },
     {
       "asset": "ch1_f09",
@@ -354,6 +353,114 @@
       "official_page": 77,
       "style": "style_b_2d",
       "design": "pilot-v2-approved"
+    },
+    {
+      "asset": "ch1_f24",
+      "chapter": 1,
+      "anchor": "**{{権原::key}}（けんげん）** は、その行為を行える法律上の根拠です。",
+      "position": 1,
+      "source": "docs/image-review/masters/ch1_f24.png",
+      "caption": "権原を有する者。貸し店舗の所有者と借主の例",
+      "legend": [],
+      "labels": [],
+      "draw": true,
+      "prompt": "Create one entirely original landscape 1536x1024 illustrated plate for the same Japanese fire safety study app. The attached reference is for visual STYLE ONLY: pure white margins, steel-blue navy crisp architectural outline, pale powder-blue fill, restrained muted tan for furniture, small vermilion accents for the key learning point, neat flat 2D cutaway drawing and semi-bold navy Japanese sans-serif. Same visual language as the reference, no reuse of its subjects or wording. Use very spacious panels and sufficiently large text readable on 360px mobile width. Two equal illustrations side by side, clean rounded header strips and generous typography. No watermarks, no English, no chibi, no facial closeups, no prompts printed. Text only the exact Japanese displayed labels specified; preserve all characters with clear conventional forms. Exact title top left「権原を有する者」. Small navy subtitle「貸し店舗の契約例」. Both illustrations depict roles in the same single-story leased café, without arrows between panels. Left blue header「建物の所有者」. A simply drawn owner with a document and keys next to a front-elevation building cutaway with the fixed structural wall subtly indicated. Under left picture, centered navy label「建物の改修を決める」. Right blue header「店舗の借主」. A tenant in a plain blue apron inside the same café, beside movable shelves and neatly arranged merchandise, visually obvious lease document and counter. Under right picture centered label「店内の物品を管理する」. Bottom centered subtle blue-gray strip with exact phrase「何をできるかは、契約などで決まる」, emphasize 契約 in red only. Draw two clearly different roles. Do not add a green check or red cross suggesting only one qualifies. Avoid incidental lettering or unreadable simulated text on the document. The question is what each role legally can do, not who is more senior.",
+      "style": "style_b_2d",
+      "revision": "v1"
+    },
+    {
+      "asset": "ch1_f25",
+      "chapter": 1,
+      "anchor": "どちらも **{{消防長・消防署長::key}}** が、原則として **権原を有する関係者** に命じます。",
+      "position": 1,
+      "source": "docs/image-review/masters/ch1_f25.png",
+      "caption": "建物への措置命令と使用禁止命令。避難階段の改修と建物の使用禁止を比較",
+      "legend": [],
+      "labels": [],
+      "draw": true,
+      "prompt": "Create one entirely original landscape 1536x1024 illustrated plate for the same Japanese fire safety study app. The attached reference is for visual STYLE ONLY: pure white margins, steel-blue navy crisp architectural outline, pale powder-blue fill, restrained muted tan for furniture, small vermilion accents for the key learning point, neat flat 2D cutaway drawing and semi-bold navy Japanese sans-serif. Same visual language as the reference, no reuse of its subjects or wording. Use very spacious panels and sufficiently large text readable on 360px mobile width. Two equal illustrations side by side, clean rounded header strips and generous typography. No watermarks, no English, no chibi, no facial closeups, no prompts printed. Text only the exact Japanese displayed labels specified; preserve all characters with clear conventional forms. Exact title top left「建物への措置命令と使用禁止命令」. The two panels depict the same storefront blueprint in different example situations, never connected by an arrow. Left pale-blue header「措置命令」 with smaller clear text underneath「消防法 第5条」. Draw a one-story shop cutaway showing a side emergency staircase, with only a broken guardrail or the affected staircase segment highlighted by a tiny red elbow line with no text, and a maintenance worker in plain work clothes near the affected stairs. Under drawing exact label「避難階段の改修を命じる」. Right restrained pale rose header「使用禁止命令」 with smaller clear text underneath「消防法 第5条の2」. Draw the same shop front, doors shut, with a large red and white sign on the closed entrance saying exactly「使用禁止」, and a few customers outside the entrance facing the sign, not inside. No fire and no dangerous activity. Under drawing exact label「危険が残る建物を使わせない」. Bottom strip centered exact navy phrase「どちらも消防長・消防署長が命じる」. Do not include sequencing, a flow arrow, additional warning labels, orange alert banners or text about unsafe ways to access the shop. No accidental malformed kana.",
+      "style": "style_b_2d",
+      "revision": "v1"
+    },
+    {
+      "asset": "ch1_f26",
+      "chapter": 1,
+      "anchor": "2枚の上段は左から、",
+      "position": 1,
+      "source": "docs/image-review/masters/ch1_f26.png",
+      "caption": "特定防火対象物の例。ホテル、幼稚園、映画館など8用途",
+      "legend": [
+        "ホテル (5)イ",
+        "幼稚園 (6)ニ",
+        "映画館 (1)イ",
+        "公会堂 (1)ロ",
+        "病院 (6)イ",
+        "飲食店 (3)ロ",
+        "百貨店 (4)",
+        "保育所 (6)ハ"
+      ],
+      "labels": [],
+      "draw": true,
+      "prompt": "Create ONE landscape 1536×1024 graphic for a Japanese fire safety textbook app. The supplied app illustration is only a visual style reference: match its crisp flat 2D front-elevation or architectural cutaway building drawings, navy/steel-blue outlines, light blue glazing, warm tan furniture, opaque white background, rounded borders, restrained color, and crisp dark navy Japanese sans-serif. No glossy 3D, no photorealism, no mascots, no decorative badge numbers beyond the official use codes specified. The heading is large and left-aligned with exact text below. Use exactly 8 equal panels as a perfectly aligned 4 columns by 2 rows grid, this reading order is mandatory. Inside each panel, a distinct recognizable detailed front-elevation/cutaway of the building above its own caption, with substantial blank padding. Fixed caption pattern: first line is the exact large Japanese building name in navy, second is the exact short official use code in the specified accent color, within each panel only. Make both captions very legible when zoomed out to mobile width. All building windows, signs and props must be pictorial only with no text so no repeated labels. Copy only the exact title, eight names, eight official codes. No footer, no English, no watermark, no other text. Use regular nuanced line drawing and mostly desaturated navy/blue-glass walls. Heading EXACT 「特定防火対象物の例」. Use pale pink caption areas and deep red text only for heading or codes. Grid TOP ROW left to right: 「ホテル」 then 「(5)イ」, draw a hotel entrance with reception desk and a wheeled suitcase; 「幼稚園」 then 「(6)ニ」, draw a low cheerful children’s building and a small playground slide; 「映画館」 then 「(1)イ」, draw a public cinema cutaway with a big blank projection screen and small rows of audience seats; 「公会堂」 then 「(1)ロ」, draw a civic hall facade with broad symmetrical public entrance and a tiny stage at the back. Grid BOTTOM ROW left to right: 「病院」 then 「(6)イ」, draw a hospital building with a hospital room and hospital bed; 「飲食店」 then 「(3)ロ」, draw a restaurant with a striped canopy and dining tables; 「百貨店」 then 「(4)」, draw a multilevel store cutaway with display shelves and an escalator; 「保育所」 then 「(6)ハ」, draw a nursery room with storage cubbies and small cots or toys. Triple check イ, ロ, ニ and ハ, especially 幼稚園 is (6)ニ and 保育所 is (6)ハ. Each single drawing depicts an individual use, not a multi-use combination.",
+      "style": "style_b_2d",
+      "revision": "v1"
+    },
+    {
+      "asset": "ch1_f27",
+      "chapter": 1,
+      "anchor": "[[fig:ch1_f26|特定防火対象物の例。ホテル、幼稚園、映画館など8用途]]",
+      "position": 1,
+      "source": "docs/image-review/masters/ch1_f27.png",
+      "caption": "非特定防火対象物の例。共同住宅、小学校、映画スタジオなど8用途",
+      "legend": [
+        "共同住宅 (5)ロ",
+        "小学校 (7)",
+        "映画スタジオ (12)ロ",
+        "事務所 (15)",
+        "図書館 (8)",
+        "工場 (12)イ",
+        "倉庫 (14)",
+        "自動車車庫 (13)イ"
+      ],
+      "labels": [],
+      "draw": true,
+      "prompt": "Create ONE landscape 1536×1024 graphic for a Japanese fire safety textbook app. The supplied app illustration is only a visual style reference: match its crisp flat 2D front-elevation or architectural cutaway building drawings, navy/steel-blue outlines, light blue glazing, warm tan furniture, opaque white background, rounded borders, restrained color, and crisp dark navy Japanese sans-serif. No glossy 3D, no photorealism, no mascots, no decorative badge numbers beyond the official use codes specified. The heading is large and left-aligned with exact text below. Use exactly 8 equal panels as a perfectly aligned 4 columns by 2 rows grid, this reading order is mandatory. Inside each panel, a distinct recognizable detailed front-elevation/cutaway of the building above its own caption, with substantial blank padding. Fixed caption pattern: first line is the exact large Japanese building name in navy, second is the exact short official use code in the specified accent color, within each panel only. Make both captions very legible when zoomed out to mobile width. All building windows, signs and props must be pictorial only with no text so no repeated labels. Copy only the exact title, eight names, eight official codes. No footer, no English, no watermark, no other text. Use regular nuanced line drawing and mostly desaturated navy/blue-glass walls. Heading EXACT 「非特定防火対象物の例」. Use pale blue caption areas and deep steel-blue codes. Grid TOP ROW left to right: 「共同住宅」 then 「(5)ロ」, draw a multi-unit apartment with rows of private balconies; 「小学校」 then 「(7)」, draw a Japanese school block with a clock and a schoolyard, no playground slide; 「映画スタジオ」 then 「(12)ロ」, draw the inside of a production soundstage with a camera tripod, ceiling lights and a small blank set, no public seats or cinema screen; 「事務所」 then 「(15)」, draw an office cutaway with desks and monitors. Grid BOTTOM ROW left to right: 「図書館」 then 「(8)」, draw bookshelves and a quiet reading desk; 「工場」 then 「(12)イ」, draw an industrial workshop and a small production machine; 「倉庫」 then 「(14)」, draw a loading bay and stacked packages; 「自動車車庫」 then 「(13)イ」, draw a dedicated building garage with two parked cars and open vehicle bays. Triple check イ vs ロ, especially 映画スタジオ is (12)ロ, 工場 is (12)イ, and 自動車車庫 is (13)イ. Do not add cinema audience seating or other uses to the film studio.",
+      "style": "style_b_2d",
+      "revision": "v1"
+    },
+    {
+      "asset": "ch1_f28",
+      "chapter": 1,
+      "anchor": "ゲームセンターなどの **遊技場は(2)ロ**",
+      "position": 1,
+      "source": "docs/image-review/masters/ch1_f28.png",
+      "caption": "遊技場(2)ロとサウナ浴場(9)イの例",
+      "legend": [
+        "遊技場 (2)ロ",
+        "サウナ浴場 (9)イ"
+      ],
+      "labels": [],
+      "draw": true,
+      "prompt": "Create exactly one original Japanese fire-safety textbook study plate, landscape 1536×1024. Match the visual style of the reference only: opaque white margins, crisp flat 2D architectural cutaway, fine navy and steel-blue linework, warm tan furniture, pale rose heading bars for both examples because both are specific-use, strong navy sans-serif and muted red for official codes. The top left heading must be exactly 「遊技場とサウナ浴場」. Two aligned equal panels, no other panels. LEFT panel header two lines exactly 「遊技場」 and 「(2)ロ」. Show a clean Japanese arcade interior as a cutaway with two arcade cabinets with simple pictorial displays, a claw machine, overhead lights and clear flooring. Left footer exactly 「ゲームセンターの例」. RIGHT panel header two lines exactly 「サウナ浴場」 and 「(9)イ」. Show a dry public sauna room as a simple cutaway with light wood-lined walls, two levels of wood benches, glass entrance door, a compact metal sauna heater with stones behind a protective guard, no open flame, no people, and no bath. Right footer exactly 「熱気浴場の例」. Both scenes should have the same scale, same caption style, and strong outline separation. No English, logos, extraneous labels, or watermark. All Japanese large, crisp and easily readable on a phone. Pay special attention to the exact kanji 遊技場 (技 and not 戯), サウナ浴場, and exact classification suffixes ロ and イ.",
+      "style": "style_b_2d",
+      "revision": "v1"
+    },
+    {
+      "asset": "ch1_f29",
+      "chapter": 1,
+      "anchor": "- **準地下街(16の3)**。建築物の **地階**",
+      "position": 1,
+      "source": "docs/image-review/masters/ch1_f29.png",
+      "caption": "地下街(16の2)と準地下街(16の3)。地下道に面する店舗と建物の地階を比較",
+      "legend": [
+        "地下街 (16の2)",
+        "準地下街 (16の3)"
+      ],
+      "labels": [],
+      "draw": true,
+      "prompt": "Make a revised study version of this existing Japanese architectural comparison illustration, 1536×1024, with the same clean line art composed in two aligned panels. Preserve the ground/underground geometry EXACTLY where possible because that distinction is the teaching objective. Pure white margin and navy/steel-blue thin strokes. Top title 「地下街と準地下街」. The left header reads 「地下街」 and official code 「(16の2)」 below in dark red. Keep a simple road surface without buildings directly above the standalone underground structure. Directly beneath the ground line, retain the dedicated underground structure containing a row of adjoining shops fronting the horizontal pedestrian passage. Place the visible label 「地下道」 pointing to the passage. The left footer is exactly 「地下の工作物内の店舗などと地下道」, with 「地下の工作物」 in muted red. The right header reads 「準地下街」 and official code 「(16の3)」 below in dark red. Keep separate above-ground buildings, each with a basement directly under it; the ground line must run above every shop and all shops must face the continuous underground pedestrian passage at the same underground level. Keep the vertical outer wall connections so it is clear each shop belongs to its own aboveground building. Keep the labels 「地階」 inside the building basements and 「地下道」 pointing to the shared corridor. The right footer is exactly 「建築物の地階と地下道」, with 「建築物の地階」 in muted red. Add no extra callouts except the original useful ground-level 「地上」 labels and store labels. The architecture is a schematic, avoid dramatic perspective, no unrelated buildings, no labels overlapping strokes, no extra arrow between the two diagrams. Strong Japanese typography with readable codes; inspect characters 準, 階, 築, and decimal-free numbers. The two panels are both examples of specific-use buildings, so apply the same palette to both.",
+      "style": "style_b_2d",
+      "revision": "v1"
     },
     {
       "asset": "ch2_f01",
