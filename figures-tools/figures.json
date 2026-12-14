@@ -149,18 +149,21 @@
     {
       "asset": "ch1_f10",
       "chapter": 1,
-      "anchor": "同意できない事由があるときは、この期限内にその事由を通知します。",
+      "anchor": "消防同意が必要な建築物では、**建築主事等が消防同意を得てから建築確認を行います**。",
       "position": 1,
-      "source": "C:/Users/jwpsa/Documents/desktop/claude/消防設備士6類/図/第1章/ch1_f10_建築確認と消防同意.png",
-      "caption": "建築確認と消防同意",
-      "legend": [],
+      "source": "docs/image-review/masters/ch1_f10.png",
+      "caption": "建築確認と消防同意の流れ。同意を求められた日から3日以内または7日以内",
+      "legend": [
+        "建築主から建築主事等への確認申請",
+        "建築主事等から消防長・消防署長への同意の求め",
+        "建築基準法第6条第1項第3号は3日以内、その他は7日以内"
+      ],
       "labels": [],
       "draw": true,
-      "prompt": "Create ONE finished original Japanese textbook figure. Use supplied reference ONLY for approved typography, restrained visual language, whitespace and color; DO NOT copy its subject/content. Landscape 1536×1024, opaque white background. Calm smart editorial design: compact left-aligned title 42px; regular-to-medium Japanese sans-serif, NOT heavy bold; main labels 34–40px, notes 27–30px, generous line spacing, at least 60px outer margins. Muted steel blue/navy for text and thin 2–3px consistent lines, small muted red accents only on key distinctions. Restrained pale blue-gray fills, no gradients/shiny text/shadows on text, no giant red sentences, no decorative banners. Use space efficiently while preserving mobile readability. Correct Japanese glyphs, no misspellings, no watermarks. Part callouts use thin elbow-shaped leaders aligned neatly. Preserve all specified factual/logical relationships. The requested figure's content follows: Title:「建築確認と消防同意」. Three equal actor boxes 建築主 / 建築主事等・指定確認検査機関 / 消防長・消防署長. Four thin numbered directional arrows laid out with no crossings: ①確認申請 from actor1 to actor2, ②同意を求める from actor2 to actor3, ③同意 from actor3 back to actor2, ④確認 from actor2 back to actor1. Use two clear arrow rows. Bottom small notes 一般建築物等：3日以内 / その他：7日以内 and 同意できない場合は、その事由を期限内に通知. Small footer 消防同意を求めるのは建築主事等. No arrow from actor1 directly to actor3.",
-      "official_page": 30,
+      "prompt": "Create a carefully revised Japanese mobile study figure from this chart. Same 1536×1024 layout and appearance as reference: white margin, navy type, muted steel blue lines, pale blue rectangles, vermilion only for key deadline numerals. Title exact 「建築確認と消防同意」. Below title small navy qualifier exact 「消防同意が必要な場合」. Keep the four arrow directions and three role boxes exactly correct. Role boxes left to right: 「建築主」 / two lines 「建築主事等・」「指定確認検査機関」 / two lines 「消防長・」「消防署長」. Top two arrows point right; from left box to center caption 「① 建築確認を申請」, from center to right caption 「② 消防同意を求める」. Bottom two arrows point left; from right box to center caption 「③ 同意を通知」, from center to left box caption 「④ 確認済証を交付」. No direct arrow between outside boxes. Allocate a full bottom third to deadlines, with center heading exactly 「同意を求められた日から」. Two aligned lower cards. LEFT card: two lines navy 「建築基準法」 and 「第6条第1項第3号」, followed by very clear vermilion 「3日以内」. RIGHT card: navy 「その他」 and vermilion 「7日以内」. This exact legal identifier replaces all old wording about zones or general buildings. Add final line at very bottom exactly 「同意できない場合も、期限内に理由を通知」. Single original professional textbook flowchart, no tiny labels; ensure no gibberish, no clipped lines or arrows. Keep correct type sizes and stroke style, align the two reading lanes sensibly, preserve arrow direction and statutory digits especially 第6条第1項第3号.",
       "style": "style_b_2d",
-      "design": "pilot-v2-approved",
-      "edit_prompt": "Make a precise wording correction only in lower timing notes. Replace 一般建築物等：3日以内 with two lines 都市計画区域・準都市計画区域の一般建築物等 then 同意を求められた日から3日以内. Replace その他：7日以内 with その他：同意を求められた日から7日以内. Keep all four actor-arrow directions and other content EXACTLY. Fit notes neatly using smaller regular-weight typography; do not enlarge title or make bold. Preserve restrained steel blue/red and white style."
+      "revision": "v3",
+      "official_page": 30
     },
     {
       "asset": "ch1_f11",
@@ -459,6 +462,24 @@
       "labels": [],
       "draw": true,
       "prompt": "Make a revised study version of this existing Japanese architectural comparison illustration, 1536×1024, with the same clean line art composed in two aligned panels. Preserve the ground/underground geometry EXACTLY where possible because that distinction is the teaching objective. Pure white margin and navy/steel-blue thin strokes. Top title 「地下街と準地下街」. The left header reads 「地下街」 and official code 「(16の2)」 below in dark red. Keep a simple road surface without buildings directly above the standalone underground structure. Directly beneath the ground line, retain the dedicated underground structure containing a row of adjoining shops fronting the horizontal pedestrian passage. Place the visible label 「地下道」 pointing to the passage. The left footer is exactly 「地下の工作物内の店舗などと地下道」, with 「地下の工作物」 in muted red. The right header reads 「準地下街」 and official code 「(16の3)」 below in dark red. Keep separate above-ground buildings, each with a basement directly under it; the ground line must run above every shop and all shops must face the continuous underground pedestrian passage at the same underground level. Keep the vertical outer wall connections so it is clear each shop belongs to its own aboveground building. Keep the labels 「地階」 inside the building basements and 「地下道」 pointing to the shared corridor. The right footer is exactly 「建築物の地階と地下道」, with 「建築物の地階」 in muted red. Add no extra callouts except the original useful ground-level 「地上」 labels and store labels. The architecture is a schematic, avoid dramatic perspective, no unrelated buildings, no labels overlapping strokes, no extra arrow between the two diagrams. Strong Japanese typography with readable codes; inspect characters 準, 階, 築, and decimal-free numbers. The two panels are both examples of specific-use buildings, so apply the same palette to both.",
+      "style": "style_b_2d",
+      "revision": "v1"
+    },
+    {
+      "asset": "ch1_f30",
+      "chapter": 1,
+      "anchor": "たとえば、延べ面積120m²のうち店舗が50m²なら、50m²は延べ面積の半分（60m²）より小さく、50m²以下にも該当します。",
+      "position": 1,
+      "source": "docs/image-review/masters/ch1_f30.png",
+      "caption": "消防同意を要しない住宅。区域・建物・住宅以外の床面積を確認",
+      "legend": [
+        "防火地域・準防火地域の外",
+        "一戸建て",
+        "住宅以外の床面積の合計が延べ面積の1/2未満かつ50m²以下"
+      ],
+      "labels": [],
+      "draw": true,
+      "prompt": "Create one 1536x1024 original Japanese fire-safety textbook plate matching this reference's restrained navy/steel-blue architectural cutaway outlines, pale blue and muted rose color blocks, warm beige furniture, crisp Japanese sans-serif on an opaque pure white canvas. Title exactly 「消防同意を要しない住宅」. Two clear visual columns. LEFT show a front-cutaway of ONE single detached Japanese house with a gabled roof, upper residential living rooms pastel light blue, and a smaller clearly delineated neighborhood shop part on ground floor shaded pale muted rose with visual shelves and a counter. Show no separate building, no unrelated street. Put two large labels within their correct parts, EXACT 「住宅部分 70 m²」 on the blue living area and 「店舗部分 50 m²」 on the rose shop area, and below the diagram in navy 「延べ面積 120 m²の例」. RIGHT contains a neat narrow pale blue header 「すべての条件を満たす」, then three concise numbered checklist rows in readable dark navy: ① exactly 「防火地域・準防火地域の外」; ② exactly 「一戸建ての住宅」; ③ exactly 「住宅以外の部分の合計」 then on two lines 「延べ面積の1/2未満」 and 「かつ 50 m²以下」. Use deep muted red only for 1/2未満 and 50 m²以下 to help compare strict vs inclusive. At very bottom under both panels one centered thin pale blue strip EXACT 「建築確認後に消防へ通知」. Avoid any other Japanese text, arrows, wrong labels, decorative numbering besides the three checklist items, logos, humans, English and watermark. Match the reference's professional textbook illustration style. Double-check every numeral and every axis label; there must be no replacement of 未満 with 以下 for the 1/2 rule, nor of 以下 with 未満 for 50 m². Do not imply that 50 m² is the area of the whole building.\nPrecise single text correction of this existing image. Preserve the complete illustration, color, white margins, dimensions, split house colors, every number 70, 50, 120, thresholds, and text in the heading and checklist, pixel-faithful as much as possible. In the pale blue footer strip at the very bottom, replace the full existing text with exactly 「確認申請を受けた後、遅滞なく消防へ通知」. This exact Japanese sentence is the only change. Use bold navy Japanese sans-serif, centered on the existing strip and fit the entire sentence on one line with comfortable margins. Double-check the difficult kanji 申請 and 遅滞. Above the footer, preserve the wording 「延べ面積の1/2未満」 and 「かつ 50 m²以下」 exactly. Do not add any other text.",
       "style": "style_b_2d",
       "revision": "v1"
     },
