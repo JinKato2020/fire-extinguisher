@@ -31,16 +31,16 @@
       "chapter": 1,
       "anchor": "- **消防団** … 地域住民の有志で構成され、有事に招集される消防機関。",
       "position": 1,
-      "source": "C:/Users/jwpsa/Documents/desktop/claude/消防設備士6類/図/第1章/ch1_f02_消防の組織.png",
-      "caption": "消防の組織",
+      "source": "docs/image-review/masters/ch1_f02.png",
+      "caption": "消防の組織とそれぞれの長",
       "legend": [],
       "labels": [],
       "draw": true,
-      "prompt": "Use case: scientific-educational. Create one finished Japanese study illustration, landscape 1536x1024, white background, clean 2D optimized educational diagram (not 3D), steel-blue outlines and text with red emphasis, ample spacing, large perfectly spelled Japanese labels. One figure per image. Clear hierarchy, no watermark, no English, no decorative page borders. Any part callouts use elbow-shaped leaders with aligned horizontal ends. This is a textbook illustration for 消防設備士6類.\nTitle 消防の組織. Organization chart: 市町村 at top center, branches to 消防本部 on left and 消防団 on right. ONLY 消防本部 branches down to three equal boxes each labelled 消防署. No connector from 消防団 to 消防署. Bottom note in red: 消防本部を置かない市町村には、必ず消防団を設置. This does not imply a municipality cannot have both. Use clean boxes and orthogonal connectors. Avoid extra labels.",
+      "prompt": "Create one 1536x1024 Japanese textbook organization chart. Title 消防の組織. White background, navy text and outlines, pale blue upper boxes, orthogonal connectors, and strong legibility on mobile. 市町村 at the top branches to 消防本部 on the left and 消防団 on the right. 消防本部 alone branches to three equal 消防署 boxes. Inside each organization box, put its role on a second line in red: 消防長 under 消防本部, 消防署長 under each 消防署, 消防団長 under 消防団. Bottom note 消防本部を置かない市町村には、必ず消防団を設置, with only the initial 消防本部 in red. Use generous spacing and exact Japanese characters.",
       "style": "style_b_2d",
       "official_page": 14,
-      "revision": "v2",
-      "edit_prompt": "Edit this existing Japanese textbook figure to feel restrained, smart, professionally typeset and visually calm. Preserve ALL Japanese wording, meaning, grouping, hierarchy, arrows and factual relationships exactly. Keep white background and landscape 1536x1024. Use flat 2D, restrained muted steel blue and a small amount of muted red. Replace all extra-heavy/blocky typography with a clean Japanese sans-serif in REGULAR or MEDIUM weight (Noto Sans JP Regular style); no heavy bold. Reduce the title dramatically to around 42px on this 1536px canvas, left aligned with the main diagram, generous top/side margins of 70px. Main labels around 34-40px regular/medium, subordinate labels 27-30px regular; clear readable at mobile size. Strong title/body size separation without huge text. Thin consistent 2-3px lines, small corner radius, white boxes or extremely subtle blue-gray fills, NO gradients, NO text texture/shadows/bevels. Space and align the diagram on a clear grid; balance the whitespace rather than fill every pixel. Footer explanatory text is small, regular, navy-gray; use red for only key terms or a thin accent, NEVER a whole loud red sentence or thick red box. Remove decorative divider strokes that add no information. This is an editorial textbook diagram, not a bold presentation slide. Keep all important content. For buildings preserve both building examples, all floor labels and classification, simplify furniture to quiet minimal line illustration, keep tiny callout leaders elbow shaped, remove busy colored room backgrounds. Do not add new text or icons. Exact Japanese characters must remain correct."
+      "revision": "v3",
+      "edit_prompt": "Preserve the existing organization chart, title and footer. Put 消防長 under 消防本部, 消防署長 under each 消防署 and 消防団長 under 消防団. Put each role inside its corresponding box in dark red. Enlarge the boxes vertically as needed and keep all connectors attached to their original boxes."
     },
     {
       "asset": "ch1_f03",
@@ -74,34 +74,32 @@
     {
       "asset": "ch1_f05",
       "chapter": 1,
-      "anchor": "- 防火対象物の「これらに属する物」とは、**舟車・船舶・建築物その他の工作物のいずれかに属するもの** という、限定された意味です。",
+      "anchor": "- 防火対象物の「これらに属する物」の「これら」は、",
       "position": 1,
-      "source": "C:/Users/jwpsa/Documents/desktop/claude/消防設備士6類/図/第1章/ch1_f05_防火対象物の定義.png",
-      "caption": "防火対象物の定義",
+      "source": "docs/image-review/masters/ch1_f05.png",
+      "caption": "防火対象物の定義と「これら」が指す範囲",
       "legend": [],
       "labels": [],
       "draw": true,
-      "prompt": "Use case: scientific-educational. Create one finished Japanese study illustration, landscape 1536x1024, white background, clean 2D optimized educational diagram (not 3D), steel-blue outlines and text with red emphasis, ample spacing, large perfectly spelled Japanese labels. One figure per image. Clear hierarchy, no watermark, no English, no decorative page borders. Any part callouts use elbow-shaped leaders with aligned horizontal ends. This is a textbook illustration for 消防設備士6類.\nTitle 防火対象物の定義. Exact logical structure must be unmistakable. Left tall isolated box 山林, then connector word または. On right a large outlined grouping frame holding four rows: 舟車 ; 船きょもしくはふ頭に繋留された船舶 ; 建築物その他の工作物 ; a red-emphasis row もしくは これらに属する物. The first three rows are grouped together with a brace pointing to the last row to show これら refers only to 舟車・船舶・建築物その他の工作物, excluding 山林. Bottom short note: 「これらに属する物」は、上の3種類に属する物. Use large legible Japanese, wrap long ship label into two lines. Do not add other legal definitions, photos or random arrows.",
+      "prompt": "1536x1024, white background, steel-blue 2D line icons and navy text. Title 防火対象物の定義. Top row: three numbered illustrated columns for 舟車 (vehicle), 船きょ・ふ頭に係留された船舶 (moored ship), 建築物その他の工作物 (building). Beneath them, a shared pale blue band with red これらに属する物 and navy 上の3種類に属する物. Below the band, separately put a forest pictogram and 山林も防火対象物に含まれる. Large exact Japanese lettering suited to mobile.",
       "style": "style_b_2d",
       "official_page": 18,
-      "revision": "v2",
-      "edit_prompt": "Edit this existing Japanese textbook figure to feel restrained, smart, professionally typeset and visually calm. Preserve ALL Japanese wording, meaning, grouping, hierarchy, arrows and factual relationships exactly. Keep white background and landscape 1536x1024. Use flat 2D, restrained muted steel blue and a small amount of muted red. Replace all extra-heavy/blocky typography with a clean Japanese sans-serif in REGULAR or MEDIUM weight (Noto Sans JP Regular style); no heavy bold. Reduce the title dramatically to around 42px on this 1536px canvas, left aligned with the main diagram, generous top/side margins of 70px. Main labels around 34-40px regular/medium, subordinate labels 27-30px regular; clear readable at mobile size. Strong title/body size separation without huge text. Thin consistent 2-3px lines, small corner radius, white boxes or extremely subtle blue-gray fills, NO gradients, NO text texture/shadows/bevels. Space and align the diagram on a clear grid; balance the whitespace rather than fill every pixel. Footer explanatory text is small, regular, navy-gray; use red for only key terms or a thin accent, NEVER a whole loud red sentence or thick red box. Remove decorative divider strokes that add no information. This is an editorial textbook diagram, not a bold presentation slide. Keep all important content. For buildings preserve both building examples, all floor labels and classification, simplify furniture to quiet minimal line illustration, keep tiny callout leaders elbow shaped, remove busy colored room backgrounds. Do not add new text or icons. Exact Japanese characters must remain correct."
+      "revision": "v3"
     },
     {
       "asset": "ch1_f06",
       "chapter": 1,
-      "anchor": "- 消防対象物の「物件」は、**山林〜工作物のどれでもない、それ以外のほとんどすべて** を含む、きわめて広い言葉です。",
+      "anchor": "- {{消防対象物::key}}には、",
       "position": 1,
-      "source": "C:/Users/jwpsa/Documents/desktop/claude/消防設備士6類/図/第1章/ch1_f06_消防対象物の定義.png",
-      "caption": "消防対象物の定義",
+      "source": "docs/image-review/masters/ch1_f06.png",
+      "caption": "防火対象物を含む消防対象物の範囲",
       "legend": [],
       "labels": [],
       "draw": true,
-      "prompt": "Use case: scientific-educational. Create one finished Japanese study illustration, landscape 1536x1024, white background, clean 2D optimized educational diagram (not 3D), steel-blue outlines and text with red emphasis, ample spacing, large perfectly spelled Japanese labels. One figure per image. Clear hierarchy, no watermark, no English, no decorative page borders. Any part callouts use elbow-shaped leaders with aligned horizontal ends. This is a textbook illustration for 消防設備士6類.\nTitle 消防対象物の定義. Use clean two-level diagram. Upper large steel-blue container includes four equal clear rounded boxes: 山林 ; 舟車 ; 船きょもしくはふ頭に繋留された船舶 ; 建築物その他の工作物. Below the large blue container place the connector word または, then a prominent red-outlined box labelled 物件. Red box sublabel: 上記以外のほとんどすべての物. Bottom note: 消防対象物は、防火対象物より範囲が広い. Show all four categories on same logical level, not nested. Wrap long labels. No other text.",
+      "prompt": "1536x1024, white background with a pale steel-blue outer set labeled 消防対象物. Title 消防対象物の範囲. Inside the outer set, put a white inset labeled 防火対象物 with pictograms of trees and a building. To its right, inside the outer set but outside the inset, put a stack of discarded boards with red 物件 and a caption 例：建物などに属さない廃材. Footer 消防対象物のほうが範囲が広い. Large exact Japanese lettering suited to mobile.",
       "style": "style_b_2d",
       "official_page": 19,
-      "revision": "v2",
-      "edit_prompt": "Edit this existing Japanese textbook figure to feel restrained, smart, professionally typeset and visually calm. Preserve ALL Japanese wording, meaning, grouping, hierarchy, arrows and factual relationships exactly. Keep white background and landscape 1536x1024. Use flat 2D, restrained muted steel blue and a small amount of muted red. Replace all extra-heavy/blocky typography with a clean Japanese sans-serif in REGULAR or MEDIUM weight (Noto Sans JP Regular style); no heavy bold. Reduce the title dramatically to around 42px on this 1536px canvas, left aligned with the main diagram, generous top/side margins of 70px. Main labels around 34-40px regular/medium, subordinate labels 27-30px regular; clear readable at mobile size. Strong title/body size separation without huge text. Thin consistent 2-3px lines, small corner radius, white boxes or extremely subtle blue-gray fills, NO gradients, NO text texture/shadows/bevels. Space and align the diagram on a clear grid; balance the whitespace rather than fill every pixel. Footer explanatory text is small, regular, navy-gray; use red for only key terms or a thin accent, NEVER a whole loud red sentence or thick red box. Remove decorative divider strokes that add no information. This is an editorial textbook diagram, not a bold presentation slide. Keep all important content. For buildings preserve both building examples, all floor labels and classification, simplify furniture to quiet minimal line illustration, keep tiny callout leaders elbow shaped, remove busy colored room backgrounds. Do not add new text or icons. Exact Japanese characters must remain correct."
+      "revision": "v3"
     },
     {
       "asset": "ch1_f07",
@@ -478,6 +476,17 @@
       "official_page": 114,
       "style": "style_b_2d",
       "design": "pilot-v2-approved"
+    },
+    {
+      "asset": "ch2_f09",
+      "chapter": 2,
+      "anchor": ":::check 問16　10階と11階で残す能力単位",
+      "source": "docs/chapter2-review/masters/ch2_f09.png",
+      "caption": "問16の資料。10階・11階とも通常分9単位、指定可燃物の附加分6単位。両階の保管場所全体が泡消火設備の有効範囲内にある。",
+      "legend": [],
+      "labels": [],
+      "draw": false,
+      "style": "style_b_2d"
     },
     {
       "asset": "ch3_f01",
@@ -989,6 +998,28 @@
       "design": "pilot-v2-approved"
     },
     {
+      "asset": "ch3_f35",
+      "chapter": 3,
+      "anchor": "### 滑車 ― 荷物を支えるロープを数える",
+      "source": "docs/chapter3-review/masters/ch3_f35.png",
+      "caption": "定滑車は力の向きを変える。右の動滑車は、荷物と一緒に動く軸をロープ2本分が支える。",
+      "legend": ["赤い矢印はロープを引く向き"],
+      "labels": [],
+      "draw": false,
+      "style": "style_b_2d"
+    },
+    {
+      "asset": "ch3_f36",
+      "chapter": 3,
+      "anchor": ":::check 問20　滑車の力と引く距離",
+      "source": "docs/chapter3-review/masters/ch3_f36.png",
+      "caption": "問20の資料。1本のロープは、荷物と一緒に動く枠の左端から上の定滑車、下の動滑車、もう一つの定滑車を通って、右端で下向きに引く。荷物の重さは450 N。",
+      "legend": ["赤い矢印は引く力F"],
+      "labels": [],
+      "draw": false,
+      "style": "style_b_2d"
+    },
+    {
       "asset": "ch4_f01",
       "chapter": 4,
       "anchor": "これに **④ 燃焼の継続(連鎖反応)** を加えて **燃焼の四要素** とすることもあります。",
@@ -1371,6 +1402,17 @@
       "design": "pilot-v2-approved"
     },
     {
+      "asset": "ch4_f27",
+      "chapter": 4,
+      "anchor": ":::check 問23　指示圧力計が緑帯の外にあるとき",
+      "source": "docs/chapter4-review/masters/ch4_f27.png",
+      "caption": "問23の資料。甲の針は緑帯の下限より下、乙の針は上限より上を指している。",
+      "legend": ["緑帯は使用圧力範囲"],
+      "labels": [],
+      "draw": false,
+      "style": "style_a_3d"
+    },
+    {
       "asset": "ch5_f01",
       "chapter": 5,
       "anchor": "**【図】検定合格表示(消火器=10mm、消火薬剤=15mm。文字が「証」と「印」で異なり、大きさも異なる)**",
@@ -1470,6 +1512,17 @@
       "style": "style_a_3d",
       "official_page": 262,
       "design": "pilot-v2-approved"
+    },
+    {
+      "asset": "ch5_f08",
+      "chapter": 5,
+      "anchor": ":::check 問24　操作部の位置と運搬方式",
+      "source": "docs/chapter5-review/masters/ch5_f08.png",
+      "caption": "問24の資料。アは本体とホースの接続部、イはノズルに操作部がある。",
+      "legend": ["赤い丸は操作部、矢印は薬剤の流れる向き"],
+      "labels": [],
+      "draw": false,
+      "style": "style_b_2d"
     },
     {
       "asset": "ch6_f01",

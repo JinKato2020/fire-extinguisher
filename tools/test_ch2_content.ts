@@ -11,7 +11,7 @@ assert.deepEqual(lessons.map(l => l.key), ['intro', 'l0', 'l1', 'l2', 'l3', 'l4'
 let totalChecks = 0;
 for (let index = 1; index < lessons.length; index++) {
   const checks = parseMarkdown(lessons[index].body).filter(b => b.type === 'check');
-  assert.equal(checks.length, lessons[index].key === 'review' ? 15 : 0);
+  assert.equal(checks.length, lessons[index].key === 'review' ? 16 : 0);
   if (index < 6) assert.ok(lessons[index].body.includes('### 具体例で考える'));
   for (const check of checks) {
     assert.ok(check.answer?.trim());
@@ -22,7 +22,7 @@ for (let index = 1; index < lessons.length; index++) {
   }
   totalChecks += checks.length;
 }
-assert.equal(totalChecks, 15);
+assert.equal(totalChecks, 16);
 assert.ok(!data.body.includes(':::'));
 assert.equal((data.body.match(/^#### 問/gm) || []).length, totalChecks);
 assert.equal((data.body.match(/^> \[!NOTE\] 解答・解説/gm) || []).length, totalChecks);
@@ -57,4 +57,13 @@ assert.deepEqual(tables.ch2_t09.rows.map((row: string[]) => row.slice(1).map(cel
 for (const match of body.matchAll(/^\[\[fig:([^|]+)/gm)) assert.ok(fs.existsSync(`assets/figures/${match[1]}.jpg`), match[1]);
 assert.ok(!body.includes('要原本確認'));
 assert.ok(!body.includes('書き起こし'));
-console.log('PASS: chapter 2 has 7 entries, 15 chapter-end checks, 15 complete canonical tables, 195 verified legal matrix cells, readable legacy fallback');
+const choiceBody = parseLessons(data.bodyV3).at(-1)!.body;
+const review = parseMarkdown(choiceBody);
+const reductionIndex = review.findIndex(b => b.type === 'check' && b.title?.endsWith('　10階と11階で残す能力単位'));
+assert.ok(reductionIndex > 0);
+assert.equal(review[reductionIndex - 1].type, 'fig');
+assert.equal(review[reductionIndex - 1].text.split('\u0001')[0], 'ch2_f09');
+const reduction = review[reductionIndex];
+assert.equal(reduction.choice?.correct, 2);
+assert.equal(reduction.choice?.options[2], `${9 + 6 - 6 / 3}単位・${9 + 6}単位`);
+console.log('PASS: chapter 2 has 7 entries, 16 chapter-end checks, 15 complete canonical tables, 195 verified legal matrix cells, readable legacy fallback');

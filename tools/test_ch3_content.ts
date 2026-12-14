@@ -9,7 +9,7 @@ const lessons = parseLessons(body);
 assert.deepEqual(lessons.map(l => l.key), ['intro', 'l0', 'l1', 'l2', 'l3', 'l4', 'l5', 'review']);
 const checks = lessons.flatMap((lesson, index) => {
   const list = parseMarkdown(lesson.body).filter(b => b.type === 'check');
-  assert.equal(list.length, lesson.key === 'review' ? 19 : 0);
+  assert.equal(list.length, lesson.key === 'review' ? 23 : 0);
   if (index > 0 && index < 7) assert.ok(lesson.body.includes('### 具体例で考える'));
   for (const check of list) {
     assert.ok(check.answer?.trim());
@@ -20,9 +20,9 @@ const checks = lessons.flatMap((lesson, index) => {
   }
   return list;
 });
-assert.equal(checks.length, 19);
+assert.equal(checks.length, 23);
 assert.ok(!data.body.includes(':::'));
-assert.equal((data.body.match(/^> \[!NOTE\] 解答・解説/gm) || []).length, 19);
+assert.equal((data.body.match(/^> \[!NOTE\] 解答・解説/gm) || []).length, 23);
 assert.ok(!body.includes('要原本確認'));
 assert.ok(!body.includes('```'), 'Formulae must reflow as text, not fixed-width code');
 
@@ -40,6 +40,14 @@ for (const [topic, value, unit] of expected) {
 assert.ok(answer('直角な2力').includes('10 N'));
 assert.ok(answer('静止摩擦力と最大値').includes('摩擦力は20 N'));
 assert.ok(answer('フックの法則の条件').includes('比例限度内'));
+assert.ok(answer('滑車の力と引く距離').startsWith(`**答え：3本分、${450 / 3} N、${(0.30 * 3).toFixed(2)} m。**`));
+const thinBar = 7850 / (3.14 * 5 ** 2);
+assert.ok(answer('直径の異なる丸棒の引張応力').startsWith(`**答え：直径10 mmは${thinBar} MPa、直径20 mmは${thinBar / 4} MPa。**`));
+const review = parseMarkdown(lessons.at(-1)!.body);
+const pulleyQuestion = review.findIndex(b => b.type === 'check' && b.title?.startsWith('問20　'));
+assert.ok(pulleyQuestion > 0);
+assert.equal(review[pulleyQuestion - 1].type, 'fig');
+assert.equal(review[pulleyQuestion - 1].text.split('\u0001')[0], 'ch3_f36');
 
 const source = fs.readFileSync('../教材解説/第3章_図表データ.md', 'utf8').replace(/\r\n/g, '\n');
 const tables = JSON.parse(fs.readFileSync('content/lesson-tables.json', 'utf8'));
@@ -58,6 +66,6 @@ for (const [, id, title, text] of entries) {
 }
 const figures = (text: string) => [...text.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]);
 assert.deepEqual(figures(data.body), figures(body));
-assert.equal(figures(body).filter(id => id.startsWith('ch3_f')).length, 20);
+assert.equal(figures(body).filter(id => id.startsWith('ch3_f')).length, 22);
 for (const id of figures(body)) assert.ok(fs.existsSync(`assets/figures/${id}.jpg`), id);
-console.log('PASS: chapter 3 has 8 entries, 19 chapter-end checks with verified calculations, 11 canonical tables, 20 diagrams, readable legacy fallback');
+console.log('PASS: chapter 3 has 8 entries, 23 chapter-end checks with verified calculations, 11 canonical tables, 22 diagrams, readable legacy fallback');

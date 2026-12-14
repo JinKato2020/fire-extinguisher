@@ -9,7 +9,7 @@ const lessons = parseLessons(body);
 assert.deepEqual(lessons.map(l => l.key), ['intro', ...Array.from({length: 12}, (_, i) => `l${i}`), 'review']);
 const checks = lessons.flatMap((lesson, i) => {
   const blocks = parseMarkdown(lesson.body).filter(b => b.type === 'check');
-  assert.equal(blocks.length, lesson.key === 'review' ? 22 : 0);
+  assert.equal(blocks.length, lesson.key === 'review' ? 25 : 0);
   if (i > 0 && i < 13) assert.ok(lesson.body.includes('### 具体例で考える'));
   for (const b of blocks) {
     assert.ok(b.answer?.trim());
@@ -20,16 +20,16 @@ const checks = lessons.flatMap((lesson, i) => {
   }
   return blocks;
 });
-assert.equal(checks.length, 22);
-assert.equal((data.body.match(/^> \[!NOTE\] 解答・解説/gm) || []).length, 22);
+assert.equal(checks.length, 25);
+assert.equal((data.body.match(/^> \[!NOTE\] 解答・解説/gm) || []).length, 25);
 assert.ok(!data.body.includes(':::'));
 for (const unwanted of ['要原本確認', '```', '[[fig:ch4_f17|']) assert.ok(!body.includes(unwanted));
 
 const source = fs.readFileSync('../教材解説/第4章_図表データ.md', 'utf8').replace(/\r\n/g, '\n');
 const tables = JSON.parse(fs.readFileSync('content/lesson-tables.json', 'utf8'));
 const entries = [...source.matchAll(/^## (ch4_t\d+)\|([^\n]+)\n\n(.*?)(?=^## |$(?![\s\S]))/gms)];
-assert.equal(entries.length, 21);
-assert.equal(Object.keys(tables).filter(k => k.startsWith('ch4_')).length, 21);
+assert.equal(entries.length, 22);
+assert.equal(Object.keys(tables).filter(k => k.startsWith('ch4_')).length, 22);
 for (const [, id, title, text] of entries) {
   const rows = text.split('\n').filter(l => l.startsWith('|')).map(l => l.split('|').slice(1, -1).map(c => c.trim()))
     .filter(row => !row.every(cell => /^:?-+:?$/.test(cell)));
@@ -46,6 +46,11 @@ assert.deepEqual(tables.ch4_t20.rows.slice(0, 4).map((r: string[]) => r.slice(1)
   ['**抜取り可能**', '**抜取り数の50%以上**'], ['**抜取り可能**', '**抜取り数の50%以上**'],
 ]);
 assert.deepEqual(tables.ch4_t10.rows.map((r: string[]) => r[1]), ['**1.5以上**', '**0.9以上**', '**0.7以上**']);
+assert.deepEqual(tables.ch4_t22.rows[2], ['2以上5未満', '**−100g**', '**＋300g**']);
+assert.ok(checks.find(c => c.title?.endsWith('　使用済表示装置の対象'))!.answer!.startsWith('**答え：乙・丙。**'));
+assert.ok(checks.find(c => c.title?.endsWith('　指示圧力計が緑帯の外にあるとき'))!.answer!.startsWith('**答え：圧力計の作動は甲・乙の両方、薬剤量は甲。**'));
+assert.ok(checks.find(c => c.title?.endsWith('　総質量の許容範囲'))!.answer!.startsWith(`**答え：${(6.2 - 0.1).toFixed(2)}〜${(6.2 + 0.3).toFixed(2)}kg。範囲外は甲。**`));
+assert.ok(checks.find(c => c.title?.endsWith('　内容積から薬剤量の上限を逆算する'))!.answer!.startsWith(`**答え：最大${(10500 / 1000 / 1.5).toFixed(1)} kg。7,200 gは条件を満たさない。**`));
 assert.ok(checks.find(c => c.title?.endsWith('　充てん比の計算'))!.answer!.startsWith(`**答え：${6 / 4}で`));
 assert.ok(checks.find(c => c.title?.endsWith('　過充てんの判定'))!.answer!.includes(`6÷5＝${6 / 5}`));
 assert.ok(checks.find(c => c.title?.endsWith('　放射試料の母数'))!.answer!.startsWith(`**答え：${Math.ceil(2 * .5)}本`));
@@ -56,8 +61,13 @@ for (const [i, t] of [0, -20, -30].entries()) {
 }
 const figures = (s: string) => [...s.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]);
 assert.deepEqual(figures(data.body), figures(body));
-assert.equal(figures(body).filter(id => id.startsWith('ch4_f')).length, 21);
+assert.equal(figures(body).filter(id => id.startsWith('ch4_f')).length, 22);
+const review = parseMarkdown(lessons.at(-1)!.body);
+const pressureIndex = review.findIndex(b => b.type === 'check' && b.title?.endsWith('　指示圧力計が緑帯の外にあるとき'));
+assert.ok(pressureIndex > 0);
+assert.equal(review[pressureIndex - 1].type, 'fig');
+assert.equal(review[pressureIndex - 1].text.split('\u0001')[0], 'ch4_f27');
 for (const id of figures(body)) assert.ok(fs.existsSync(`assets/figures/${id}.jpg`), id);
 const glossary = fs.readFileSync('content/glossary.json', 'utf8');
 assert.ok(!glossary.includes('ch4_f17'));
-console.log('PASS: chapter 4: 14 entries, 22 chapter-end checks, 21 canonical tables, 21 diagrams; sampling, filling ratio and pressure calculations verified');
+console.log('PASS: chapter 4: 14 entries, 25 chapter-end checks, 22 canonical tables, 22 diagrams; filling ratio, pressure and inspection thresholds verified');

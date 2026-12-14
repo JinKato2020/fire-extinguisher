@@ -9,7 +9,7 @@ const lessons = parseLessons(body);
 assert.deepEqual(lessons.map(l => l.key), ['intro', ...Array.from({ length: 6 }, (_, i) => `l${i}`), 'review']);
 const checks = lessons.flatMap((lesson, i) => {
   const blocks = parseMarkdown(lesson.body).filter(b => b.type === 'check');
-  assert.equal(blocks.length, lesson.key === 'review' ? 23 : 0);
+  assert.equal(blocks.length, lesson.key === 'review' ? 26 : 0);
   if (i > 0 && i < 7) assert.ok(lesson.body.includes('### 具体例で考える'));
   for (const b of blocks) {
     assert.ok(b.answer?.trim());
@@ -20,8 +20,8 @@ const checks = lessons.flatMap((lesson, i) => {
   }
   return blocks;
 });
-assert.equal(checks.length, 23);
-assert.equal((data.body.match(/^> \[!NOTE\] 解答・解説/gm) || []).length, 23);
+assert.equal(checks.length, 26);
+assert.equal((data.body.match(/^> \[!NOTE\] 解答・解説/gm) || []).length, 26);
 assert.ok(!data.body.includes(':::'));
 for (const unwanted of ['要原本確認', '市販テキスト', '㊿', '現行製品なし', '確実な得点源']) assert.ok(!body.includes(unwanted));
 
@@ -47,6 +47,14 @@ const gaugeQuestion = review.findIndex(b => b.type === 'check' && b.title?.start
 assert.ok(gaugeQuestion > 0);
 assert.equal(review[gaugeQuestion - 1].type, 'fig');
 assert.equal(review[gaugeQuestion - 1].text.split('\u0001')[0], 'ch6_f09');
+const nozzleQuestion = review.findIndex(b => b.type === 'check' && b.title?.startsWith('問24　'));
+assert.ok(nozzleQuestion > 0);
+assert.equal(review[nozzleQuestion - 1].type, 'fig');
+assert.equal(review[nozzleQuestion - 1].text.split('\u0001')[0], 'ch5_f08');
+assert.ok(answer('操作部の位置と運搬方式').startsWith('**答え：1はイ。2は据置式と背負式。3は0.3MPaを5分間。**'));
+assert.ok(answer('ホース省略の境界').includes('乙と丙は省略できる'));
+assert.ok(answer('銘板に必要な製造情報').includes('製造者名と型式番号は別の表示事項'));
+assert.ok(answer('銘板の表示案を点検する').includes('動作数では放射時間の代わりにならない'));
 assert.ok(answer('圧力計の試験記録を照合する').includes((9.8 * 0.1 * 2).toFixed(2) + 'MPa'));
 assert.ok(answer('圧力計の試験記録を照合する').includes('30分以上'));
 assert.ok(answer('A火災の能力単位').startsWith(`**答え：${2 * 3 + 1}。`));
@@ -67,6 +75,6 @@ assert.deepEqual(tables.ch5_t23.rows.map((r: string[]) => r.slice(1).map(c => c.
 ]);
 const figures = (s: string) => [...s.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]);
 assert.deepEqual(figures(data.body), figures(body));
-assert.equal(figures(body).filter(id => id.startsWith('ch5_f')).length, 5);
+assert.equal(figures(body).filter(id => id.startsWith('ch5_f')).length, 6);
 for (const id of figures(body)) assert.ok(fs.existsSync(`assets/figures/${id}.jpg`), id);
-console.log('PASS: chapter 5: 8 entries, 23 chapter-end checks, 23 canonical tables, 5 chapter illustrations and a shared gauge figure; capability, pressure, valve and filter calculations verified');
+console.log('PASS: chapter 5: 8 entries, 26 chapter-end checks, 23 canonical tables, 6 chapter illustrations and a shared gauge figure; pressure, nozzle and label checks verified');

@@ -9,7 +9,7 @@ const lessons = parseLessons(body);
 assert.deepEqual(lessons.map(l => l.key), ['intro', 'l0', 'l1', 'l2', 'review']);
 const checks = lessons.flatMap((lesson, i) => {
   const blocks = parseMarkdown(lesson.body).filter(b => b.type === 'check');
-  assert.equal(blocks.length, lesson.key === 'review' ? 19 : 0);
+  assert.equal(blocks.length, lesson.key === 'review' ? 22 : 0);
   if (i > 0 && i < 4) assert.ok(lesson.body.includes('### 具体例で考える'));
   for (const b of blocks) {
     assert.ok(b.answer?.trim());
@@ -20,8 +20,8 @@ const checks = lessons.flatMap((lesson, i) => {
   }
   return blocks;
 });
-assert.equal(checks.length, 19);
-assert.equal((data.body.match(/^> \[!NOTE\] 解答・解説/gm) || []).length, 19);
+assert.equal(checks.length, 22);
+assert.equal((data.body.match(/^> \[!NOTE\] 解答・解説/gm) || []).length, 22);
 assert.ok(!data.body.includes(':::'));
 for (const block of parseMarkdown(body)) assert.ok(!/\[![A-Z]+\]/.test(block.text), 'Callout markup leaked into visible text');
 for (const unwanted of ['要原本確認', '市販テキスト', '満点を取れる', 'すべて連鎖的に落とします', 'ここでは断定しません']) assert.ok(!body.includes(unwanted));
@@ -53,6 +53,11 @@ assert.ok(answer('圧力の単位換算').startsWith(`**答え：${0.85 * 1000}k
 assert.ok(answer('充てん比').startsWith(`**答え：${12 / 8}L/kg。`));
 assert.ok(answer('仕事の計算').startsWith(`**答え：${50 * 0.4}J。`));
 assert.ok(answer('大型の境界').startsWith('**答え：満たします。'));
+assert.ok(answer('泡ができる場所と薬剤表示').startsWith('**答え：1は機械泡消火器。2は油の表面'));
+assert.ok(answer('車輪のある消火器を分類する').startsWith('**答え：1は車載式。2は満たさない。3は第5種。**'));
+assert.ok(answer('車輪のある消火器を分類する').includes('50kg以上'));
+assert.ok(answer('車輪のある消火器を分類する').includes('B-20以上'));
+assert.ok(answer('計器のない消火器の点検記録').startsWith('**答え：1は一括して記録できない。2は質量を測定する。**'));
 assert.equal(tables.ch6_t11.rows.at(-1)[1], '**20kg以上**');
 assert.ok(tables.ch6_t04.rows.some((r: string[]) => r[0] === '**ろ過網**' && r[1].includes('手動ポンプ式の水') && r[1].includes('ガラスびん')));
 assert.ok(tables.ch6_t10.rows[4][2].includes('60%以上'));
@@ -82,4 +87,4 @@ const figures = (s: string) => [...s.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[
 assert.deepEqual(figures(data.body), figures(body));
 assert.deepEqual(figures(body).filter(id => id.startsWith('ch6_f')).sort(), Array.from({ length: 25 }, (_, i) => `ch6_f${String(i + 1).padStart(2, '0')}`));
 for (const id of figures(body)) assert.ok(fs.existsSync(`assets/figures/${id}.jpg`), id);
-console.log('PASS: chapter 6: 5 entries, 19 chapter-end answer groups, 6 exercises / 19 subquestions, 12 canonical tables, 25 illustrations; classification, thresholds and calculations checked');
+console.log('PASS: chapter 6: 5 entries, 22 chapter-end answer groups, 6 image exercises / 19 subquestions, 12 canonical tables, 25 illustrations; classification, inspection and calculations checked');
