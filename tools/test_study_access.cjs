@@ -1,0 +1,153 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const { transformSync } = require('esbuild');
+
+const read = file => fs.readFileSync(file, 'utf8');
+const json = file => JSON.parse(read(file));
+function load(source, dependencies = {}, globals = {}) {
+  const module = { exports: {} };
+  const { code } = transformSync(source, { loader: 'tsx', format: 'cjs', jsx: 'transform' });
+  vm.runInNewContext(code, { module, exports: module.exports, require: id => dependencies[id], ...globals });
+  return module.exports;
+}
+
+const access = load(read('src/data/studyAccess.ts'));
+const { canReadLesson, canAccessLessonNumber, FREE_MOCK_COUNT } = access;
+const { parseLessons } = load(read('src/ui/lessons.ts'));
+let freeQuestions = 0;
+const chapters = json('content/practice/index.json').chapters.map(chapter => {
+  const chapterData = json(`content/chapters/ch${chapter.number}.json`);
+  const lessons = parseLessons(chapterData.bodyV3 ?? chapterData.bodyV2 ?? chapterData.body);
+  assert.equal(lessons.filter(l => l.key !== 'intro' && canReadLesson(l, false)).length, 3);
+  for (const lesson of lessons) {
+    assert.equal(canReadLesson(lesson, false), lesson.key === 'intro' || /^Lesson 0[123] /.test(lesson.label));
+    assert.equal(canReadLesson(lesson, true), true);
+  }
+  const { sections } = json(chapter.file);
+  const free = sections.filter(section => canAccessLessonNumber(section.number, false));
+  assert.deepEqual(free.map(section => section.number), [1, 2, 3]);
+  freeQuestions += free.reduce((sum, section) => sum + section.questions.length, 0);
+  return { ...chapter, sections };
+});
+assert.equal(FREE_MOCK_COUNT, 1);
+assert.equal(json('content/access-policy.json').enrollmentOpen, false);
+
+const native = Object.fromEntries(['View', 'ScrollView', 'Text', 'Pressable'].map(tag => [tag, tag]));
+const theme = { useStyles: () => ({}), useTheme: () => ({ c: {} }) };
+function mount(factory, props) {
+  const state = [];
+  let cursor = 0;
+  const hooks = {
+    useState(init) {
+      const index = cursor++;
+      if (!(index in state)) state[index] = init;
+      return [state[index], value => { state[index] = value; }];
+    },
+    useEffect() {}, useRef: value => ({ current: value }), useSyncExternalStore: (_subscribe, getSnapshot) => getSnapshot(),
+  };
+  const React = { ...hooks, Fragment: 'Fragment', createElement: (type, props, ...children) => ({ type, props: { ...props, children } }) };
+  const Component = factory(React);
+  function render(changes) {
+    Object.assign(props, changes);
+    cursor = 0;
+    return Component(props);
+  }
+  return { render };
+}
+function descendants(node) {
+  if (Array.isArray(node)) return node.flatMap(descendants);
+  if (!node || typeof node !== 'object') return [];
+  if (typeof node.type === 'function' && node.type.name !== 'PracticeExercise') return descendants(node.type(node.props));
+  return [node, ...descendants(node.props.children)];
+}
+function text(node) {
+  if (Array.isArray(node)) return node.map(text).join('');
+  if (typeof node === 'string' || typeof node === 'number') return String(node);
+  return node?.props ? text(node.props.children) : '';
+}
+function tap(tree, pattern, index = 0) {
+  const button = descendants(tree).filter(node => node.type === 'Pressable' && pattern.test(text(node)))[index];
+  assert.ok(button && !button.props.disabled, String(pattern));
+  button.props.onPress();
+}
+
+let paywall = 0;
+const onPaywall = () => { paywall++; };
+const onBump = () => {};
+const sample = { ...chapters[0], sections: chapters[0].sections.slice(2, 4) };
+const [first, premium] = sample.sections.map(section => section.questions[0]);
+const answers = { [first.id]: [{correct: false, date: '2026-12-15'}], [premium.id]: [{correct: false, date: '2026-12-15'}] };
+const recentAnswers = question => answers[question.id] ?? [];
+function counts(items) {
+  const wrong = items.filter(q => recentAnswers(q).length).length;
+  return { correct: 0, wrong, pending: items.length - wrong };
+}
+const practice = mount(React => load(read('src/ui/ChapterPracticeScreen.tsx'), {
+  react: React, 'react-native': native, '../theme/ThemeContext': theme, '../data/studyAccess': access,
+  '../data/chapterPractice': { progress: () => ({ answers }), counts, recentAnswers },
+  '../data/bookmarks': { isBookmarked: () => false }, '../data/stats': {}, '../data/practical': {}, './PracticalQuestion': {},
+}).ChapterPracticeScreen, { chapters: [sample], pro: false, onPaywall, onBump });
+tap(practice.render(), /第1章/);
+tap(practice.render(), /第4節.*Pro/);
+assert.equal(paywall, 1);
+tap(practice.render(), /^要復習の1問$/);
+assert.equal(descendants(practice.render()).filter(node => node.type === 'Pressable' && /^問題/.test(text(node))).length, 1);
+tap(practice.render(), /^問題1/);
+let exercise = practice.render();
+assert.equal(exercise.props.q.id, first.id);
+assert.equal(exercise.props.onNext, undefined);
+exercise.props.onBack();
+tap(practice.render({ pro: true }), /^問題1/);
+exercise = practice.render();
+exercise.props.onNext();
+assert.equal(practice.render().props.q.id, premium.id);
+assert.notEqual(practice.render({ pro: false }).type.name, 'PracticeExercise');
+tap(practice.render(), /^‹ 節一覧$/);
+tap(practice.render(), /^‹ 節一覧$/);
+const unanswered = sample.sections[0].questions.length - 1;
+tap(practice.render(), new RegExp(`^未回答の${unanswered}問$`));
+assert.equal(descendants(practice.render()).filter(node => node.type === 'Pressable' && /^問題/.test(text(node))).length, unanswered);
+
+const app = read('App.tsx');
+const sets = json('content/quizzes.json').sets;
+const mockQuestions = sets.slice(0, 2).map(set => json(set.file)[0]);
+const byFile = new Map(sets.slice(0,2).map((set, i) => [set.file, [mockQuestions[i]]]));
+const mockData = { getQuizSets: () => sets, getQuestions: file => byFile.get(file) ?? [], getAllQuestions: () => mockQuestions };
+const bookmarksSource = app.slice(app.indexOf('function BookmarksScreen('), app.indexOf('type WrongQuestionReview'));
+const bookmarks = mount(React => load(bookmarksSource + '\nmodule.exports = BookmarksScreen;', {}, {
+  React, ...React, ...native, ...theme, ...access, ...mockData,
+  bookmarkedIds: () => new Set([first.id, premium.id, ...mockQuestions.map(q => q.id)]),
+  questionStem: q => q.stem, PracticeExercise: 'PracticeExercise', QuestionDetail: 'QuestionDetail',
+}), { chapters: [sample], pro: false, onPaywall, onBump });
+tap(bookmarks.render(), /措置命令・立入検査.*Pro/);
+assert.equal(paywall, 2);
+tap(bookmarks.render(), /防火対象物の区分/);
+assert.equal(bookmarks.render().props.q.id, first.id);
+bookmarks.render().props.onBack();
+tap(bookmarks.render(), /^\d+.*Pro$/);
+assert.equal(paywall, 3);
+tap(bookmarks.render({ pro: true }), /措置命令・立入検査/);
+assert.equal(bookmarks.render().props.q.id, premium.id);
+
+const scoreSource = app.slice(app.indexOf('function MockScoreScreen('), app.indexOf('function QuizPlayer('));
+const mocks = mount(React => load(scoreSource + '\nmodule.exports = MockScoreScreen;', {}, {
+  React, ...React, ...native, ...theme, ...access, ...mockData, isLaunchFreeActive: () => false,
+  selectReview: () => ({ weak: [], unseen: [] }), overallStats: () => ({}), EXAM_DURATION_SECONDS: 6300,
+  mockStat: () => ({ answered: 1, total: 35, assessment: {}, scores: {} }),
+  Alert: { alert: (_title, _message, buttons) => buttons[0].onPress() },
+  Icon: 'Icon', Ring: 'Ring', QuizPlayer: 'QuizPlayer', MockResult: 'MockResult',
+}), { pro: false, onPaywall, onBump });
+tap(mocks.render(), /^🔒 試験を始める$/);
+tap(mocks.render(), /^成績を確認する · Pro$/);
+assert.equal(paywall, 5);
+tap(mocks.render(), /^試験を始める$/);
+assert.equal(mocks.render().type, 'QuizPlayer');
+assert.equal(mocks.render().props.title, sets[0].title);
+mocks.render().props.onExit();
+tap(mocks.render({ pro: true }), /^成績を確認する$/, 1);
+assert.equal(mocks.render().type, 'MockResult');
+assert.equal(mocks.render().props.set.id, sets[1].id);
+assert.notEqual(mocks.render({ pro: false }).type, 'MockResult');
+
+console.log(`PASS: three lessons/sections per chapter, ${freeQuestions} free drill questions, one free mock, and locked shortcuts/reviews`);

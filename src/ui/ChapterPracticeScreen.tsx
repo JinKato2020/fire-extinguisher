@@ -5,6 +5,7 @@ import { counts, loadProgress, markNoticeRead, progress, recentAnswers, recordAn
 import { isBookmarked, toggleBookmark } from '../data/bookmarks';
 import { bumpDaily, recordSnapshotIfNeeded } from '../data/stats';
 import { assessPart } from '../data/practical';
+import { canAccessLessonNumber, FREE_LESSON_LIMIT } from '../data/studyAccess';
 import { PracticalQuestion } from './PracticalQuestion';
 
 function useProgress() {
@@ -17,11 +18,12 @@ function Action({ title, onPress, disabled = false }: { title: string; onPress: 
     style={[s.ghostBtn, { minHeight: 44, justifyContent: 'center', opacity: disabled ? 0.45 : 1 }]}>
     <Text style={s.ghostBtnTxt}>{title}</Text></Pressable>;
 }
-function Row({ title, detail, onPress, children }: { title: string; detail?: string; onPress: () => void; children?: React.ReactNode }) {
+function Row({ title, detail, locked = false, onPress, children }: { title: string; detail?: string; locked?: boolean; onPress: () => void; children?: React.ReactNode }) {
   const s = useStyles();
   return <Pressable accessibilityRole="button" onPress={onPress} style={({pressed}) => [s.card, pressed && s.pressed]}>
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-      <Text style={[s.cardTitle, { flex: 1 }]}>{title}</Text><Text style={s.backTxt}>›</Text>
+      <Text style={[s.cardTitle, { flex: 1 }]}>{title}</Text>
+      {locked ? <View style={s.proPill}><Text style={s.proPillTxt}>Pro</Text></View> : <Text style={s.backTxt}>›</Text>}
     </View>{detail ? <Text style={s.guideBody}>{detail}</Text> : null}{children}
   </Pressable>;
 }
@@ -111,18 +113,22 @@ export function PracticeExercise({ q, number, onBack, onNext, onBump, backLabel 
       <Action title={busy?'記録中…':revealed?'正誤を記録する':'採点する'} onPress={()=>void submit()} disabled={!ready || busy || (revealed && pending)} />}
   </ScrollView>;
 }
-export function ChapterPracticeScreen({ chapters, onClose, onBump }: { chapters: DrillChapter[]; onClose: () => void; onBump: () => void }) {
+export function ChapterPracticeScreen({ chapters, pro, onPaywall, onClose, onBump }: {
+  chapters: DrillChapter[]; pro: boolean; onPaywall: () => void; onClose: () => void; onBump: () => void;
+}) {
   const s = useStyles(), { c } = useTheme(), state = useProgress();
   const [chapterID,setChapter] = useState(''), [sectionID,setSection] = useState('');
   const [filter,setFilter] = useState<Filter>('all');
   const [selection,setSelection] = useState<{items: DrillQuestion[]; at:number} | null>(null);
   const ch=chapters.find(x=>x.id===chapterID), sec=ch?.sections.find(x=>x.id===sectionID);
+  const accessibleSections = ch?.sections.filter(t => canAccessLessonNumber(t.number, pro)) ?? [];
+  const sectionLocked = !!sec && !accessibleSections.includes(sec);
   const batch = !!ch && !sec && filter!=='all';
   const scroll = useRef<ScrollView>(null);
   const offsets = useRef<Record<string,number>>({});
   const location=[chapterID,sectionID,filter].join('/');
-  const all = ch?.sections.flatMap(t=>t.questions) ?? [];
-  const questions=sec?.questions ?? all;
+  const all = accessibleSections.flatMap(t=>t.questions);
+  const questions = sec ? (sectionLocked ? [] : sec.questions) : all;
   function matches(q: DrillQuestion) {
     if (filter === 'all') return true;
     const last = recentAnswers(q, state.answers)[0];
@@ -147,10 +153,12 @@ export function ChapterPracticeScreen({ chapters, onClose, onBump }: { chapters:
   }
   if(selection){
     const q=selection.items[selection.at];
-    const group=ch?.sections.find(g=>g.questions.some(v=>v.id===q.id));
-    const n=group?.questions.findIndex(v=>v.id===q.id) ?? -1;
-    return <PracticeExercise key={q.id} q={q} number={n >= 0 ? n+1 : selection.at+1} onBack={back} onBump={onBump}
-      onNext={selection.at+1<selection.items.length?()=>setSelection({...selection,at:selection.at+1}):undefined}/>;
+    const group=accessibleSections.find(g=>g.questions.some(v=>v.id===q.id));
+    if (group) {
+      const next = selection.items.findIndex((item, index) => index > selection.at && all.some(question => question.id === item.id));
+      return <PracticeExercise key={q.id} q={q} number={group.questions.findIndex(v=>v.id===q.id)+1} onBack={back} onBump={onBump}
+        onNext={next >= 0 ? () => setSelection({...selection,at:next}) : undefined}/>;
+    }
   }
   const score=counts(questions,state.answers);
   return <ScrollView key={location} ref={scroll} onScroll={e=>{offsets.current[location]=e.nativeEvent.contentOffset.y;}} scrollEventThrottle={80}
@@ -159,17 +167,21 @@ export function ChapterPracticeScreen({ chapters, onClose, onBump }: { chapters:
     <Action title={'‹ '+(sec||batch?'節一覧':ch?'章一覧':'ホーム')} onPress={back}/>
     <Text style={s.eyebrow}>{ch?'第'+ch.number+'章'+(sec?' · 第'+sec.number+'節':''):'苦手分野の集中トレーニング'}</Text>
     <Text style={s.viewH2}>{sec?.title ?? (batch?(filter==='wrong'?'要復習の問題':'未回答の問題'):ch?.title) ?? '章ごとの問題'}</Text>
-    {!ch && <><Text style={s.guideBody}>全{chapters.length}章 · {chapters.reduce((n,v)=>n+v.sections.reduce((a,t)=>a+t.questions.length,0),0)}問。練習したい章を選んでください。</Text>
+    {!ch && <><Text style={s.guideBody}>全{chapters.length}章 · {chapters.reduce((n,v)=>n+v.sections.reduce((a,t)=>a+t.questions.length,0),0)}問。{pro ? '練習したい章を選んでください。' : `各章の第${FREE_LESSON_LIMIT}節まで無料で練習できます。`}</Text>
       {chapters.map(v=><Row key={v.id} title={'第'+v.number+'章　'+v.title} detail={v.sections.length+'節 · '+v.sections.reduce((n,t)=>n+t.questions.length,0)+'問'}
-        onPress={()=>{setChapter(v.id);setFilter('all');}}><Summary items={v.sections.flatMap(t=>t.questions)} /></Row>)}</>}
+        onPress={()=>{setChapter(v.id);setFilter('all');}}><Summary items={v.sections.filter(t=>canAccessLessonNumber(t.number,pro)).flatMap(t=>t.questions)} /></Row>)}</>}
     {ch && !sec && !batch && <><Summary items={all}/><Action title={'要復習の'+score.wrong+'問'} onPress={()=>setFilter('wrong')} disabled={!score.wrong}/>
       <Action title={'未回答の'+score.pending+'問'} onPress={()=>setFilter('pending')} disabled={!score.pending}/>
-      {ch.sections.map(t=><Row key={t.id} title={'第'+t.number+'節　'+t.title}
-        detail={'全'+t.questions.length+'問 · 回答済み '+(t.questions.length-counts(t.questions,state.answers).pending)+'問'} onPress={()=>setSection(t.id)}/>)}</>}
-    {sec && <><View style={{flexDirection:'row',gap:8,flexWrap:'wrap'}}>{(['all','wrong','pending'] as const).map((v,i)=>
+      {ch.sections.map(t=>{
+        const locked = !accessibleSections.includes(t);
+        return <Row key={t.id} title={'第'+t.number+'節　'+t.title} locked={locked}
+          detail={'全'+t.questions.length+'問'+(locked ? '' : ' · 回答済み '+(t.questions.length-counts(t.questions,state.answers).pending)+'問')}
+          onPress={()=>locked ? onPaywall() : setSection(t.id)}/>;
+      })}</>}
+    {sectionLocked ? <Action title="この節をProで解放する" onPress={onPaywall} /> : sec && <><View style={{flexDirection:'row',gap:8,flexWrap:'wrap'}}>{(['all','wrong','pending'] as const).map((v,i)=>
       <Action key={v} title={(filter===v?'✓ ':'')+['すべて','要復習','未回答'][i]} onPress={()=>setFilter(v)}/>)}</View>{questionList(sec)}</>}
-    {batch && ch?.sections.filter(t=>t.questions.some(matches)).map(t=><View key={t.id} style={{gap:8}}>
+    {batch && accessibleSections.filter(t=>t.questions.some(matches)).map(t=><View key={t.id} style={{gap:8}}>
       <Text style={s.cardTitle}>第{t.number}節　{t.title}</Text>{questionList(t)}</View>)}
-    {(sec||batch)&&!visible.length&&<Text style={s.guideBody}>該当する問題はありません。</Text>}
+    {(sec||batch)&&!sectionLocked&&!visible.length&&<Text style={s.guideBody}>該当する問題はありません。</Text>}
   </ScrollView>;
 }
