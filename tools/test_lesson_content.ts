@@ -15,22 +15,22 @@ const data = JSON.parse(fs.readFileSync('content/chapters/ch1.json', 'utf8'));
 const body = data.bodyV2;
 assert.equal(typeof body, 'string');
 assert.ok(!data.body.includes(':::'));
-assert.equal((data.body.match(/^#### 問/gm) || []).length, 15);
-assert.equal((data.body.match(/^> \[!NOTE\] 解答・解説/gm) || []).length, 15);
+assert.doesNotMatch(data.body, /^#### 問|^> \[!NOTE\] 解答・解説/m);
 // Both delivery orders are safe: old JS sees regular Markdown; new JS prefers bodyV2.
 assert.deepEqual([...data.body.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), [...body.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]));
 const lessons = parseLessons(body);
-assert.equal(lessons.length, 19); // Intro, 17 lessons, separately reachable review.
+assert.equal(lessons.length, 18); // Intro and 17 lessons.
 assert.equal(lessons[0].key, 'intro');
-assert.equal(lessons.at(-1)?.key, 'review');
+assert.match(lessons[0].body, /ホームの「章ごとの問題」から第1章/);
+assert.match(lessons[0].body, /### 参照資料/);
 for (let n = 1; n <= 17; n++) {
   assert.equal(lessons[n].key, 'l' + (n - 1));
   assert.equal(parseMarkdown(lessons[n].body).filter(b => b.type === 'check').length, 0);
   assert.ok(lessons[n].body.includes('### 具体例で考える'));
 }
-const review = parseMarkdown(lessons.at(-1)!.body);
-assert.equal(review.filter(b => b.type === 'check').length, 15);
 for (const version of [data.body, data.bodyV2, data.bodyV3]) {
+  assert.deepEqual(parseLessons(version).map(l => l.key), lessons.map(l => l.key));
+  assert.doesNotMatch(version, /^:::check |章末の復習|章末の「復習」/m);
   const lesson4 = parseMarkdown(parseLessons(version)[4].body);
   const positions: [string, RegExp, RegExp][] = [
     ['ch1_f24', /権原を有する者とは/, /所有や契約/],
@@ -45,21 +45,12 @@ for (const version of [data.body, data.bodyV2, data.bodyV3]) {
     assert.match(lesson4[index - 1].text, introduction);
   }
 }
-for (const block of parseMarkdown(body).filter(b => b.type === 'check')) {
-  assert.ok(block.answer?.trim());
-  assert.ok(!block.text.includes('**答え：'), 'Answers must not leak into the question');
-}
-for (const block of review.filter(b => b.type === 'check')) {
-  const refs = block.answer!.match(/→ Lesson ([\d・]+)/)![1].split('・').map(Number);
-  for (const ref of refs) assert.ok(lessons.some(l => new RegExp('^Lesson\\s+0*' + ref + '\\s').test(l.label)));
-}
-
 // Generated card cells must be exactly the canonical table cells, with no missing rows.
 const source = fs.readFileSync('../教材解説/第1章_図表データ.md', 'utf8').replace(/\r\n/g, '\n');
 const tables = JSON.parse(fs.readFileSync('content/lesson-tables.json', 'utf8'));
 const matches = [...source.matchAll(/^## (ch1_t\d+)\|([^\n]+)\n\n(.*?)(?=^## |$(?![\s\S]))/gms)];
-assert.equal(matches.length, 24);
-assert.equal(Object.keys(tables).filter(key => key.startsWith('ch1_')).length, 24);
+assert.equal(matches.length, 16);
+assert.equal(Object.keys(tables).filter(key => key.startsWith('ch1_')).length, 16);
 for (const [, id, title, text] of matches) {
   const rows = text.split('\n').filter(line => line.startsWith('|')).map(line => line.split('|').slice(1, -1).map(s => s.trim()))
     .filter(row => !row.every(cell => /^:?-+:?$/.test(cell)));
@@ -92,9 +83,53 @@ for (const version of [data.body, data.bodyV2, data.bodyV3]) {
   assert.match(lesson11, /第8条第2号/);
   assert.match(lesson11, /設置命令違反.*1年以下の拘禁刑または100万円以下の罰金/);
   assert.match(lesson11, /維持命令違反.*30万円以下の罰金または拘留/);
+  const lesson12 = parseLessons(version)[12].body;
+  assert.deepEqual([...lesson12.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), ['ch1_f50', 'ch1_f51']);
+  assert.match(lesson12, /事務所をホテルに変えると.*ホテルの基準を適用/);
+  assert.match(lesson12, /1,000m²以上.*1\/2以上/);
+  const lesson13 = parseLessons(version)[13].body;
+  assert.deepEqual([...lesson13.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), ['ch1_f52', 'ch1_f53']);
+  assert.match(lesson13, /水バケツ.*乾燥砂/);
+  assert.match(lesson13, /携帯用拡声器.*手動式サイレン/);
+  assert.match(lesson13, /甲種消防設備士.*10日前.*消防長または消防署長/);
+  const lesson14 = parseLessons(version)[14].body;
+  assert.deepEqual([...lesson14.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), ['ch1_f54', 'ch1_f55', 'ch1_f56']);
+  assert.match(lesson14, /1,000㎡以上で.*消防長または消防署長の指定/);
+  assert.match(lesson14, /消火器具は機器点検のみ/);
+  assert.match(lesson14, /乙種第6類消防設備士.*第1種消防設備点検資格者/);
+  const lesson15 = parseLessons(version)[15].body;
+  assert.deepEqual([...lesson15.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), ['ch1_f57', 'ch1_f58', 'ch1_f59', 'ch1_f60']);
+  assert.match(lesson15, /二酸化炭素消火器の製品本体.*検定対象/);
+  assert.match(lesson15, /型式試験を担当した.*型式適合検定/);
+  assert.match(lesson15, /承認通知から2年以内.*引き続き2年以上/);
+  assert.match(lesson15, /すでに受けた型式適合検定の合格の効力も失われます/);
+  const lesson16 = parseLessons(version)[16].body;
+  assert.deepEqual([...lesson16.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), [
+    'ch1_t23_full', 'ch1_f61', 'ch1_t24_01', 'ch1_f62', 'ch1_t28_01',
+  ]);
+  const lesson17 = parseLessons(version)[17].body;
+  assert.deepEqual([...lesson17.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), ['ch1_f63', 'ch1_f64', 'ch1_f65']);
+  assert.match(lesson17, /発見から.*10日以内.*再交付をした知事/);
+  assert.match(lesson17, /2027年4月1日.*2029年3月31日/);
 }
 assert.equal(tables.ch1_t11, undefined);
 assert.equal(tables.ch1_t14, undefined);
+assert.equal(tables.ch1_t16, undefined);
+assert.equal(tables.ch1_t17, undefined);
+assert.equal(tables.ch1_t18, undefined);
+assert.equal(tables.ch1_t19, undefined);
+assert.equal(tables.ch1_t20, undefined);
+assert.equal(tables.ch1_t21, undefined);
+assert.equal(tables.ch1_t22, undefined);
+assert.equal(tables.ch1_t25, undefined);
+assert.equal(tables.ch1_t26, undefined);
+assert.deepEqual(tables.ch1_t23.rows.map(([category, , exclusion]: string[]) => [category, exclusion.replace(/\*\*/g, '')]), [
+  ['特類', '電源・水源・配管'], ['第1類', '電源・水源・配管'], ['第2類', '電源'], ['第3類', '電源'],
+  ['第4類', '電源'], ['第5類', '部位の除外なし'], ['第6類', '部位の除外なし'], ['第7類', '部位の除外なし'],
+]);
+assert.deepEqual(tables.ch1_t24.headers, ['類別', '甲種', '乙種']);
+assert.equal(tables.ch1_t24.rows[0][2], '該当なし');
+assert.equal(tables.ch1_t24.rows[2][1], '該当なし');
 assert.deepEqual(tables.ch1_t12.headers, ['類別', '性質', '代表例']);
 assert.deepEqual(tables.ch1_t12.rows.map((row: string[]) => row.slice(0, 2)), [
   ['第1類', '酸化性固体'], ['第2類', '可燃性固体'], ['第3類', '自然発火性物質及び禁水性物質'],
@@ -124,4 +159,4 @@ for (let n = 2; n <= 6; n++) {
   const other = JSON.parse(fs.readFileSync(`content/chapters/ch${n}.json`, 'utf8')).body;
   assert.equal(parseLessons(other).filter(l => /^l\d+$/.test(l.key)).length, (other.match(/^## Lesson /gm) || []).length);
 }
-console.log('PASS: 19 entries, 15 chapter-end checks, 24 canonical tables, and verified illustration order and classifications');
+console.log('PASS: 18 entries without a chapter-end review, 16 canonical tables, and verified illustration order and classifications');

@@ -36,7 +36,8 @@ for (let n = 1; n <= 6; n++) {
   for (const content of [data.bodyV3, data.bodyV2, data.body]) {
     const versions = parseLessons(content);
     assert.deepEqual(versions.map(l => l.key), entries.map(l => l.key));
-    assert.ok(versions.at(-1)?.key === 'review');
+    assert.equal(versions.some(entry => entry.key === 'review'), n !== 1);
+    if (n !== 1) assert.equal(versions.at(-1)?.key, 'review');
     for (const entry of versions) {
       const questions = content === data.body ? /^#### (問|練習)\d/m : /^:::check /m;
       assert.equal(questions.test(entry.body), entry.key === 'review');
@@ -81,8 +82,8 @@ for (let n = 1; n <= 6; n++) {
     assert.equal(b.choice.correct, actual, `${n}: ${b.title} answer mismatch`);
   }
   checks += qs.length; choices += qs.filter(b => b.choice).length; blanks += count;
-  perChapter.push({chapter:n, lessons:entries.length - 2, blanks:count, checks:qs.length, choices:qs.filter(b => b.choice).length});
+  perChapter.push({chapter:n, lessons:entries.filter(l => /^l\d+$/.test(l.key)).length, blanks:count, checks:qs.length, choices:qs.filter(b => b.choice).length});
 }
-assert.equal(lessons, 49); assert.equal(blanks, 367); assert.equal(checks, 127); assert.equal(choices, 21);
+assert.equal(lessons, 49); assert.equal(blanks, 367); assert.equal(checks, 112); assert.equal(choices, 6);
 console.table(perChapter);
 console.log(`PASS: ${lessons} lessons, ${blanks} authored recall cues, ${checks} chapter-end checks, correct choice metadata, stable navigation and both legacy formats`);

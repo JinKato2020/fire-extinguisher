@@ -119,14 +119,19 @@ function StudyTableCards({ table, hideTitle, onShowFull }: TablePreviewProps & {
     table.rows.every(row => row[2] === '特定' || row[2] === '非特定');
   const hazardClassification = table.headers.length === 3 && table.headers[0] === '類別' &&
     table.headers[1] === '性質' && table.headers[2] === '代表例';
-  const compact = useClassification || hazardClassification;
+  const headings = table.headers.join('|');
+  const exclusiveWork = headings === '類別|対象設備|除外部分';
+  const licenseScope = headings === '類別|甲種|乙種';
+  const exemptWork = headings === '作業|対象外となる例|条件・範囲';
+  const compactGrid = hazardClassification || exclusiveWork || licenseScope || exemptWork;
+  const compact = useClassification || compactGrid;
   const needle = query.trim().normalize('NFKC').toLocaleLowerCase();
   const filtered = useMemo(() => table.rows.filter(row => {
     if (useClassification && (needle === '特定' || needle === '非特定')) return row[2] === needle;
     return !needle || row.join(' ').normalize('NFKC').toLocaleLowerCase().includes(needle);
   }), [table, needle, useClassification]);
   const previewCount = useClassification && !detailedUse ? 11 : 3;
-  const large = table.rows.length > Math.max(6, previewCount);
+  const large = !exclusiveWork && !licenseScope && table.rows.length > Math.max(6, previewCount);
   const visible = large && !expanded && !needle ? filtered.slice(0, previewCount) : filtered;
   const hasMore = visible.length < filtered.length;
   return <View style={compact ? classificationStyles.panel : { marginVertical: 12, borderRadius: 14, borderWidth: 1, borderColor: c.line, backgroundColor: c.card, padding: 14, gap: 12 }}>
@@ -136,7 +141,9 @@ function StudyTableCards({ table, hideTitle, onShowFull }: TablePreviewProps & {
       style={{ color: c.fg, backgroundColor: c.card2, borderColor: c.line, borderWidth: 1, borderRadius: 10, padding: 12, minHeight: 48, fontSize: 16 }} /> : null}
     {large ? <Text accessibilityLiveRegion="polite" style={{ color: c.muted, fontSize: 13, lineHeight: 21 }}>{needle ? `${filtered.length}件の検索結果` : `${visible.length} / ${table.rows.length}項目を表示`}</Text> : null}
     {useClassification && visible.length > 0 ? <UseClassificationTable itemHeader={table.headers[0]} rows={visible} /> : null}
-    {hazardClassification && visible.length > 0 ? <HazardClassificationTable headers={table.headers} rows={visible} /> : null}
+    {compactGrid && visible.length > 0 ? <CompactThreeColumnTable headers={table.headers} rows={visible}
+      firstWidth={exemptWork ? 70 : licenseScope ? 64 : 48} lastWidth={exclusiveWork || exemptWork ? 90 : undefined}
+      emphasizedItem={hazardClassification ? '第4類' : undefined} /> : null}
     {!compact && visible.map((row, ri) => <View key={ri} style={{ backgroundColor: c.card2, borderRadius: 10, padding: 12, gap: 8 }}>
       <Text style={{ color: c.fg, fontSize: 16, lineHeight: 27, fontWeight: '700' }}><Inline text={row[0]} /></Text>
       {row.slice(1).map((cell, ci) => <View key={ci} style={{ gap: 2 }}>
@@ -242,24 +249,28 @@ function UseClassificationTable({ itemHeader, rows }: { itemHeader: string; rows
   </View>;
 }
 
-function HazardClassificationTable({ headers, rows }: { headers: string[]; rows: string[][] }) {
+function CompactThreeColumnTable({ headers, rows, firstWidth, lastWidth, emphasizedItem }: {
+  headers: string[]; rows: string[][]; firstWidth: number; lastWidth?: number; emphasizedItem?: string;
+}) {
   const { c } = useTheme();
   const { fontScale } = useWindowDimensions();
   const s = classificationStyles;
-  const itemColumn = { width: 48 * fontScale, maxWidth: '25%' } as const;
+  const itemColumn = { width: firstWidth * fontScale, maxWidth: '25%' } as const;
+  const lastColumn = lastWidth ? { width: lastWidth * fontScale, maxWidth: '36%' } as const : s.use;
+  const columns = [itemColumn, s.use, lastColumn];
   return <View style={[s.grid, { borderColor: c.line }]}>
     <View style={[s.row, s.columns, { backgroundColor: c.card2 }]}>
       {headers.map((heading, i) => <Text key={heading} accessibilityRole="header"
-        style={[i === 0 ? itemColumn : s.use, { color: c.muted, fontSize: 13, fontWeight: '700' }]}>{heading}</Text>)}
+        style={[columns[i], { color: c.muted, fontSize: 13, fontWeight: '700' }]}>{heading}</Text>)}
     </View>
-    {rows.map(([item, nature, examples], index) => {
-      const important = item === '第4類';
+    {rows.map(([item, middle, last], index) => {
+      const important = item === emphasizedItem;
       return <View key={item} style={[s.row, s.columns, s.rule, {
         borderTopColor: c.line, backgroundColor: important ? c.accentSoft : index % 2 === 0 ? c.card : c.card2,
       }]}>
         <Text style={[itemColumn, s.item, { color: important ? c.accent2 : c.fg }]}>{item}</Text>
-        <Text style={[s.use, s.description, { color: important ? c.accent2 : c.fg, fontWeight: '700' }]}>{nature}</Text>
-        <Text style={[s.use, s.description, { color: c.fg }]}>{examples}</Text>
+        <Text style={[s.use, s.description, { color: important ? c.accent2 : c.fg, fontWeight: emphasizedItem ? '700' : '400' }]}><Inline text={middle} /></Text>
+        <Text style={[lastColumn, s.description, { color: c.fg }]}><Inline text={last} /></Text>
       </View>;
     })}
   </View>;
