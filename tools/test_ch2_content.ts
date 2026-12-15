@@ -27,6 +27,20 @@ assert.ok(!data.body.includes(':::'));
 assert.equal((data.body.match(/^#### 問/gm) || []).length, totalChecks);
 assert.equal((data.body.match(/^> \[!NOTE\] 解答・解説/gm) || []).length, totalChecks);
 assert.deepEqual([...data.body.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), [...body.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]));
+for (const version of [data.body, data.bodyV2, data.bodyV3]) {
+  const lesson = parseLessons(version)[1].body;
+  assert.deepEqual([...lesson.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), [
+    'ch2_f10', 'ch2_t01_full', 'ch2_f11', 'ch2_f12', 'ch2_f13', 'ch2_f14',
+  ]);
+  assert.match(lesson, /地階・無窓階・3階以上の階/);
+  assert.match(lesson, /その階の.*床面積が50m²以上/);
+  const lesson2 = parseLessons(version)[2].body;
+  assert.deepEqual([...lesson2.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), [
+    'ch2_t02_01', 'ch2_f15', 'ch2_t03_01', 'ch2_f04', 'ch2_t04_01', 'ch2_f16', 'ch2_t05_01', 'ch2_f17',
+  ]);
+  assert.match(lesson2, /劇場は50m²、病院は100m²/);
+  assert.match(lesson2, /専用バケツはいずれも1個8L以上/);
+}
 
 const source = fs.readFileSync('../教材解説/第2章_図表データ.md', 'utf8').replace(/\r\n/g, '\n');
 const tables = JSON.parse(fs.readFileSync('content/lesson-tables.json', 'utf8'));
@@ -53,6 +67,15 @@ const official = [
   '1111111110111', '0001111110011', '1111100100100',
 ];
 assert.equal(tables.ch2_t09.headers.length, 14);
+assert.deepEqual(tables.ch2_t01.headers, ['区分', '設置基準', '主な用途']);
+assert.deepEqual(tables.ch2_t01.rows.map((row: string[]) => row.slice(0, 2)), [
+  ['①', '**面積を問わない**'], ['②', '**150m²以上**'], ['③', '**300m²以上**'],
+]);
+assert.deepEqual(tables.ch2_t02.rows.map((row: string[]) => row.slice(1)), [
+  ['面積を問わない', '**50m²**'], ['面積を問わない', '**100m²**'],
+  ['延べ150m²以上', '**100m²**'], ['延べ300m²以上', '**200m²**'],
+]);
+assert.deepEqual(tables.ch2_t05.rows.map((row: string[]) => row[1]), ['**5分間**', '**10分間**', '**20分間**']);
 assert.deepEqual(tables.ch2_t09.rows.map((row: string[]) => row.slice(1).map(cell => cell.replace(/\*\*/g, '') === '○' ? '1' : '0').join('')), official);
 for (const match of body.matchAll(/^\[\[fig:([^|]+)/gm)) assert.ok(fs.existsSync(`assets/figures/${match[1]}.jpg`), match[1]);
 assert.ok(!body.includes('要原本確認'));

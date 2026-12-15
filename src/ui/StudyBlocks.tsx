@@ -38,6 +38,20 @@ export type StudyTableData = { title: string; headers: string[]; rows: string[][
 
 type TablePreviewProps = { table: StudyTableData; hideTitle: boolean };
 
+type CompactColumns = {
+  firstWidth?: number; middleWidth?: number; lastWidth?: number; emphasizedItem?: string;
+};
+
+const compactColumns = new Map<string, CompactColumns>([
+  ['類別|性質|代表例', { firstWidth: 48, emphasizedItem: '第4類' }],
+  ['類別|対象設備|除外部分', { firstWidth: 48, lastWidth: 90 }],
+  ['類別|甲種|乙種', { firstWidth: 64 }],
+  ['作業|対象外となる例|条件・範囲', { firstWidth: 70, lastWidth: 90 }],
+  ['区分|設置基準|主な用途', { firstWidth: 30, middleWidth: 78 }],
+  ['区分・用途|設置義務|算定基準面積', { middleWidth: 78, lastWidth: 90 }],
+  ['材料|加熱時間|仕上げの例', { firstWidth: 68, middleWidth: 54 }],
+]);
+
 const tableTitle = (title: string) => title.replace(/^\d+\.\s+/, '').trim();
 
 export function isApplicabilityMatrix(table: StudyTableData) {
@@ -117,13 +131,7 @@ function StudyTableCards({ table, hideTitle, onShowFull }: TablePreviewProps & {
   const detailedUse = table.headers[0] === '細区分';
   const useClassification = (table.headers[0] === '項' || detailedUse) && table.headers.length === 3 &&
     table.rows.every(row => row[2] === '特定' || row[2] === '非特定');
-  const hazardClassification = table.headers.length === 3 && table.headers[0] === '類別' &&
-    table.headers[1] === '性質' && table.headers[2] === '代表例';
-  const headings = table.headers.join('|');
-  const exclusiveWork = headings === '類別|対象設備|除外部分';
-  const licenseScope = headings === '類別|甲種|乙種';
-  const exemptWork = headings === '作業|対象外となる例|条件・範囲';
-  const compactGrid = hazardClassification || exclusiveWork || licenseScope || exemptWork;
+  const compactGrid = compactColumns.get(table.headers.join('|'));
   const compact = useClassification || compactGrid;
   const needle = query.trim().normalize('NFKC').toLocaleLowerCase();
   const filtered = useMemo(() => table.rows.filter(row => {
@@ -131,7 +139,7 @@ function StudyTableCards({ table, hideTitle, onShowFull }: TablePreviewProps & {
     return !needle || row.join(' ').normalize('NFKC').toLocaleLowerCase().includes(needle);
   }), [table, needle, useClassification]);
   const previewCount = useClassification && !detailedUse ? 11 : 3;
-  const large = !exclusiveWork && !licenseScope && table.rows.length > Math.max(6, previewCount);
+  const large = !compactGrid && table.rows.length > Math.max(6, previewCount);
   const visible = large && !expanded && !needle ? filtered.slice(0, previewCount) : filtered;
   const hasMore = visible.length < filtered.length;
   return <View style={compact ? classificationStyles.panel : { marginVertical: 12, borderRadius: 14, borderWidth: 1, borderColor: c.line, backgroundColor: c.card, padding: 14, gap: 12 }}>
@@ -141,9 +149,7 @@ function StudyTableCards({ table, hideTitle, onShowFull }: TablePreviewProps & {
       style={{ color: c.fg, backgroundColor: c.card2, borderColor: c.line, borderWidth: 1, borderRadius: 10, padding: 12, minHeight: 48, fontSize: 16 }} /> : null}
     {large ? <Text accessibilityLiveRegion="polite" style={{ color: c.muted, fontSize: 13, lineHeight: 21 }}>{needle ? `${filtered.length}件の検索結果` : `${visible.length} / ${table.rows.length}項目を表示`}</Text> : null}
     {useClassification && visible.length > 0 ? <UseClassificationTable itemHeader={table.headers[0]} rows={visible} /> : null}
-    {compactGrid && visible.length > 0 ? <CompactThreeColumnTable headers={table.headers} rows={visible}
-      firstWidth={exemptWork ? 70 : licenseScope ? 64 : 48} lastWidth={exclusiveWork || exemptWork ? 90 : undefined}
-      emphasizedItem={hazardClassification ? '第4類' : undefined} /> : null}
+    {compactGrid && visible.length > 0 ? <CompactThreeColumnTable headers={table.headers} rows={visible} {...compactGrid} /> : null}
     {!compact && visible.map((row, ri) => <View key={ri} style={{ backgroundColor: c.card2, borderRadius: 10, padding: 12, gap: 8 }}>
       <Text style={{ color: c.fg, fontSize: 16, lineHeight: 27, fontWeight: '700' }}><Inline text={row[0]} /></Text>
       {row.slice(1).map((cell, ci) => <View key={ci} style={{ gap: 2 }}>
@@ -249,15 +255,15 @@ function UseClassificationTable({ itemHeader, rows }: { itemHeader: string; rows
   </View>;
 }
 
-function CompactThreeColumnTable({ headers, rows, firstWidth, lastWidth, emphasizedItem }: {
-  headers: string[]; rows: string[][]; firstWidth: number; lastWidth?: number; emphasizedItem?: string;
-}) {
+function CompactThreeColumnTable({ headers, rows, firstWidth, middleWidth, lastWidth, emphasizedItem }:
+  CompactColumns & { headers: string[]; rows: string[][] }) {
   const { c } = useTheme();
   const { fontScale } = useWindowDimensions();
   const s = classificationStyles;
-  const itemColumn = { width: firstWidth * fontScale, maxWidth: '25%' } as const;
+  const itemColumn = firstWidth ? { width: firstWidth * fontScale, maxWidth: '25%' } as const : s.use;
+  const middleColumn = middleWidth ? { width: middleWidth * fontScale, maxWidth: '32%' } as const : s.use;
   const lastColumn = lastWidth ? { width: lastWidth * fontScale, maxWidth: '36%' } as const : s.use;
-  const columns = [itemColumn, s.use, lastColumn];
+  const columns = [itemColumn, middleColumn, lastColumn];
   return <View style={[s.grid, { borderColor: c.line }]}>
     <View style={[s.row, s.columns, { backgroundColor: c.card2 }]}>
       {headers.map((heading, i) => <Text key={heading} accessibilityRole="header"
@@ -269,7 +275,7 @@ function CompactThreeColumnTable({ headers, rows, firstWidth, lastWidth, emphasi
         borderTopColor: c.line, backgroundColor: important ? c.accentSoft : index % 2 === 0 ? c.card : c.card2,
       }]}>
         <Text style={[itemColumn, s.item, { color: important ? c.accent2 : c.fg }]}>{item}</Text>
-        <Text style={[s.use, s.description, { color: important ? c.accent2 : c.fg, fontWeight: emphasizedItem ? '700' : '400' }]}><Inline text={middle} /></Text>
+        <Text style={[middleColumn, s.description, { color: important ? c.accent2 : c.fg, fontWeight: emphasizedItem ? '700' : '400' }]}><Inline text={middle} /></Text>
         <Text style={[lastColumn, s.description, { color: c.fg }]}><Inline text={last} /></Text>
       </View>;
     })}

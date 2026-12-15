@@ -43,7 +43,7 @@ const compare = '一覧で比較する';
 const expand = /全\d+項目を読む/g;
 const legacy = /全体表を(?:表示|拡大)|比較用の画像|表の全体画像/;
 const comparisonIds = new Set(['ch2_t09', 'ch4_t19']);
-const compactLicenseTables = ['ch1_t23', 'ch1_t24', 'ch1_t28'];
+const compactTables = ['ch1_t23', 'ch1_t24', 'ch1_t28', 'ch2_t01', 'ch2_t02', 'ch2_t05'];
 let audited = 0;
 for (let chapter = 1; chapter <= 6; chapter++) {
   const content = require(`../content/chapters/ch${chapter}.json`);
@@ -59,7 +59,7 @@ for (let chapter = 1; chapter <= 6; chapter++) {
     assert.doesNotMatch(html, legacy, id);
     assert.equal(count(html, compare), comparisonIds.has(id) ? 1 : 0, id);
     assert.equal((html.match(expand) ?? []).length,
-      !comparisonIds.has(id) && !compactLicenseTables.includes(id) && table.rows.length > previewLimit ? 1 : 0, id);
+      !comparisonIds.has(id) && !compactTables.includes(id) && table.rows.length > previewLimit ? 1 : 0, id);
     audited++;
   }
   for (const version of [content.body, content.bodyV2, content.bodyV3].filter(Boolean)) assert.doesNotMatch(version, legacy);
@@ -84,7 +84,7 @@ assert.equal(count(hazardHtml, '代表例</span>'), 1);
 assert.equal((hazardHtml.match(/第[1-6]類<\/span>/g) ?? []).length, 6);
 assert.doesNotMatch(hazardHtml, expand);
 assert.equal(count(hazardHtml, compare), 0);
-for (const id of compactLicenseTables) {
+for (const id of compactTables) {
   const table = tables[id];
   const html = renderToStaticMarkup(React.createElement(study.StudyTable, { table }));
   for (const heading of table.headers) assert.equal(count(html, `>${heading}</span>`), 1, id);
