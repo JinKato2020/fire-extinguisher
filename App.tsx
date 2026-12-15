@@ -317,12 +317,12 @@ function LearnScreen({ chapters, onOpen }: { chapters: Chapter[]; onOpen: (c: Ch
 }
 
 // ---- レッスン選択画面(章の中のレッスン一覧。左右スワイプで隣の章へ) ----
-function LessonListScreen({ chapter, chapters, onOpenLesson, onBack, onNavChapter, pro, onPaywall }: { chapter: Chapter; chapters: Chapter[]; onOpenLesson: (i: number) => void; onBack: () => void; onNavChapter: (no: string) => void; pro: boolean; onPaywall: () => void }) {
+function LessonListScreen({ chapter, chapters, onOpenLesson, onBack, onNavChapter, pro, onPaywall }: { chapter: Chapter; chapters: Chapter[]; onOpenLesson: (key: string) => void; onBack: () => void; onNavChapter: (no: string) => void; pro: boolean; onPaywall: () => void }) {
   const s = useStyles();
   const lessons = useMemo(() => parseLessons(chapter.body ?? ''), [chapter.body]);
-  const reviewIdx = lessons.findIndex(l => l.key === 'review');
-  const reviewChecks = (lessons[reviewIdx]?.body.match(/^:::check /gm) || []).length;
-  const reviewLocked = reviewIdx >= 0 && !canReadLesson(lessons[reviewIdx], pro);
+  const review = lessons.find(l => l.key === 'review');
+  const reviewChecks = (review?.body.match(/^:::check /gm) || []).length;
+  const reviewLocked = !!review && !canReadLesson(review, pro);
   const idx = chapters.findIndex((x) => x.no === chapter.no);
   const prev = idx > 0 ? chapters[idx - 1] : null;
   const next = idx >= 0 && idx < chapters.length - 1 ? chapters[idx + 1] : null;
@@ -354,8 +354,8 @@ function LessonListScreen({ chapter, chapters, onOpenLesson, onBack, onNavChapte
             <Text style={s.viewH2}>{chapter.title}</Text>
             <Text style={s.viewSub}>{pro ? 'レッスンを選んで読み進めましょう。左右スワイプで隣の章へ移動できます。' : `レッスン${FREE_LESSON_LIMIT}まで無料で読めます。`}</Text>
           </View>
-          {reviewIdx >= 0 ? <Pressable accessibilityRole="button"
-            onPress={() => reviewLocked ? onPaywall() : onOpenLesson(reviewIdx)}
+          {review ? <Pressable accessibilityRole="button"
+            onPress={() => reviewLocked ? onPaywall() : onOpenLesson(review.key)}
             style={({ pressed }) => [s.readerNavBtn, { marginTop: 16, flex: 0 }, pressed && s.pressed]}>
             <Text style={s.readerNavTxt}>{reviewLocked ? '章末の復習 · Pro' : '章末の復習へ ›'}</Text>
             {reviewChecks > 0 ? <Text style={[s.readerNavSub, { fontSize: 13, lineHeight: 22 }]}>{`応用問題 ${reviewChecks}問`}</Text> : null}
@@ -367,7 +367,7 @@ function LessonListScreen({ chapter, chapters, onOpenLesson, onBack, onNavChapte
               {lessons.map((l, i) => {
                 const locked = !canReadLesson(l, pro);
                 return (
-                  <Pressable key={l.key} style={({ pressed }) => [s.ch, locked && s.chLocked, pressed && s.pressed]} onPress={() => (locked ? onPaywall() : onOpenLesson(i))}>
+                  <Pressable key={l.key} style={({ pressed }) => [s.ch, locked && s.chLocked, pressed && s.pressed]} onPress={() => (locked ? onPaywall() : onOpenLesson(l.key))}>
                     <View style={s.chNo}><Text style={s.chNoTxt}>{l.key === 'intro' ? '序' : l.key === 'review' ? '復' : l.label.match(/^Lesson\s+(\d+)/i)?.[1] ?? i + 1}</Text></View>
                     <View style={{ flex: 1, minWidth: 0 }}>
                       <Text style={s.chTitle}>{l.label.replace(/^Lesson\s+\d+\s+/i, '')}</Text>
@@ -393,14 +393,14 @@ function LessonListScreen({ chapter, chapters, onOpenLesson, onBack, onNavChapte
 }
 
 // ---- レッスン本文(左右スワイプで隣のレッスンへ。章をまたいで連続) ----
-function LessonReader({ chapters, chapterNo, lessonIdx, onBack, onNav, pro, onPaywall, backLabel = 'レッスン一覧' }: { chapters: Chapter[]; chapterNo: string; lessonIdx: number; onBack: () => void; onNav: (chapterNo: string, lessonIdx: number) => void; pro: boolean; onPaywall: () => void; backLabel?: string }) {
+function LessonReader({ chapters, chapterNo, lessonKey, onBack, onNav, pro, onPaywall, backLabel = 'レッスン一覧' }: { chapters: Chapter[]; chapterNo: string; lessonKey: string; onBack: () => void; onNav: (chapterNo: string, lessonKey: string) => void; pro: boolean; onPaywall: () => void; backLabel?: string }) {
   const s = useStyles();
   const chapter = chapters.find((x) => x.no === chapterNo) ?? null;
   const lessons = useMemo(() => parseLessons(chapter?.body ?? ''), [chapter?.body]);
-  const safeIdx = Math.max(0, Math.min(lessonIdx, lessons.length - 1));
-  const lesson = lessons[safeIdx] ?? null;
+  const lessonIndex = lessons.findIndex(entry => entry.key === lessonKey);
+  const lesson = lessons[lessonIndex] ?? null;
   const locked = !!lesson && !canReadLesson(lesson, pro);
-  useStudyFeedback('lesson:' + chapterNo + ':' + safeIdx, !locked && !!lesson);
+  useStudyFeedback('lesson:' + chapterNo + ':' + lessonKey, !locked && !!lesson);
   const studyId = chapterNo + ':' + (lesson?.key ?? '');
   useReadingActivity('lessons', studyId, !locked && !!lesson);
   const tag = useMemo(() => bodyTag(lesson?.body ?? ''), [lesson?.body]);
@@ -420,25 +420,25 @@ function LessonReader({ chapters, chapterNo, lessonIdx, onBack, onNav, pro, onPa
   const chIdx = chapters.findIndex((x) => x.no === chapterNo);
 
   const prevTarget = (() => {
-    if (safeIdx > 0) return { no: chapterNo, i: safeIdx - 1 };
-    for (let k = chIdx - 1; k >= 0; k--) { const ls = parseLessons(chapters[k].body ?? ''); if (ls.length) return { no: chapters[k].no, i: ls.length - 1 }; }
+    if (lessonIndex > 0) return { no: chapterNo, key: lessons[lessonIndex - 1].key };
+    for (let k = chIdx - 1; k >= 0; k--) { const previous = parseLessons(chapters[k].body ?? '').at(-1); if (previous) return { no: chapters[k].no, key: previous.key }; }
     return null;
   })();
   const nextTarget = (() => {
-    if (safeIdx < lessons.length - 1) return { no: chapterNo, i: safeIdx + 1 };
-    for (let k = chIdx + 1; k < chapters.length; k++) { const ls = parseLessons(chapters[k].body ?? ''); if (ls.length) return { no: chapters[k].no, i: 0 }; }
+    if (lessonIndex < lessons.length - 1) return { no: chapterNo, key: lessons[lessonIndex + 1].key };
+    for (let k = chIdx + 1; k < chapters.length; k++) { const [next] = parseLessons(chapters[k].body ?? ''); if (next) return { no: chapters[k].no, key: next.key }; }
     return null;
   })();
 
-  const navRef = useRef<{ prev: { no: string; i: number } | null; next: { no: string; i: number } | null; go: (no: string, i: number) => void }>({ prev: prevTarget, next: nextTarget, go: onNav });
+  const navRef = useRef({ prev: prevTarget, next: nextTarget, go: onNav });
   navRef.current = { prev: prevTarget, next: nextTarget, go: onNav };
   const pan = useRef(
     PanResponder.create({
       onMoveShouldSetPanResponder: (_e, g) => Math.abs(g.dx) > 24 && Math.abs(g.dx) > Math.abs(g.dy) * 1.8,
       onPanResponderRelease: (_e, g) => {
         const { prev: p, next: n, go } = navRef.current;
-        if (g.dx <= -60 && n) go(n.no, n.i);
-        else if (g.dx >= 60 && p) go(p.no, p.i);
+        if (g.dx <= -60 && n) go(n.no, n.key);
+        else if (g.dx >= 60 && p) go(p.no, p.key);
       },
     }),
   ).current;
@@ -449,21 +449,21 @@ function LessonReader({ chapters, chapterNo, lessonIdx, onBack, onNav, pro, onPa
         <Pressable onPress={onBack} hitSlop={10} style={({ pressed }) => [s.backBtn, pressed && s.pressed]}>
           <Text style={s.backTxt}>{'‹ ' + backLabel}</Text>
         </Pressable>
-        <Text style={s.qProgress} numberOfLines={1}>{(chapter ? '第' + chapter.no + '章' : '') + (lessons.length ? '・' + (safeIdx + 1) + '/' + lessons.length : '')}</Text>
+        <Text style={s.qProgress} numberOfLines={1}>{(chapter ? '第' + chapter.no + '章' : '') + (lesson ? '・' + (lessonIndex + 1) + '/' + lessons.length : '')}</Text>
       </View>
-      <LessonStudy key={chapterNo + '-' + safeIdx} studyId={studyId} initialScrollOffset={initialOffset} onScrollPosition={y => { offset.current = y; }} body={!locked ? lesson?.body : undefined} onLessonLink={number => {
-        const target = lessons.findIndex(l => new RegExp('^Lesson\\s+0*' + number + '\\s').test(l.label));
-        if (target >= 0) onNav(chapterNo, target);
+      <LessonStudy key={studyId} studyId={studyId} initialScrollOffset={initialOffset} onScrollPosition={y => { offset.current = y; }} body={!locked ? lesson?.body : undefined} onLessonLink={number => {
+        const target = lessons.find(l => l.key === 'l' + (number - 1));
+        if (target) onNav(chapterNo, target.key);
       }}>
         {locked
           ? <ProCut onPaywall={onPaywall} title="この教材はProで読めます" sub={`無料で読めるのは各章のレッスン${FREE_LESSON_LIMIT}までです。`} />
           : lesson ? null : <View style={s.soon}><Text style={s.soonBig}>準備中</Text></View>}
         <View style={s.readerNav}>
-          <Pressable disabled={!prevTarget} onPress={() => prevTarget && onNav(prevTarget.no, prevTarget.i)} style={({ pressed }) => [s.readerNavBtn, !prevTarget && s.btnDisabled, pressed && s.pressed]}>
+          <Pressable disabled={!prevTarget} onPress={() => prevTarget && onNav(prevTarget.no, prevTarget.key)} style={({ pressed }) => [s.readerNavBtn, !prevTarget && s.btnDisabled, pressed && s.pressed]}>
             {prevTarget ? <Text style={s.readerNavTxt}>‹ 前のレッスン</Text> : null}
           </Pressable>
-          <Pressable disabled={!nextTarget} onPress={() => nextTarget && onNav(nextTarget.no, nextTarget.i)} style={({ pressed }) => [s.readerNavBtn, { alignItems: 'flex-end' }, !nextTarget && s.btnDisabled, pressed && s.pressed]}>
-            {nextTarget ? <Text style={s.readerNavTxt}>{nextTarget.no === chapterNo && lessons[nextTarget.i]?.key === 'review' ? '章末の復習へ ›' : '次のレッスン ›'}</Text> : null}
+          <Pressable disabled={!nextTarget} onPress={() => nextTarget && onNav(nextTarget.no, nextTarget.key)} style={({ pressed }) => [s.readerNavBtn, { alignItems: 'flex-end' }, !nextTarget && s.btnDisabled, pressed && s.pressed]}>
+            {nextTarget ? <Text style={s.readerNavTxt}>{nextTarget.no === chapterNo && nextTarget.key === 'review' ? '章末の復習へ ›' : '次のレッスン ›'}</Text> : null}
           </Pressable>
         </View>
       </LessonStudy>
@@ -1313,7 +1313,7 @@ function Main() {
   const [tab, setTab] = useState<TabKey>('home');
   const [termsFav, setTermsFav] = useState(false);
   const [openNo, setOpenNo] = useState<string | null>(null);
-  const [lessonIdx, setLessonIdx] = useState<number | null>(null);
+  const [lessonKey, setLessonKey] = useState<string | null>(null);
   const [modal, setModal] = useState<ModalKey>(null);
   const [syncing, setSyncing] = useState(false);
   const [pro, setPro] = useState(isProActive());
@@ -1344,8 +1344,8 @@ function Main() {
   const notices = useMemo(() => getNotices(practiceChapters), [practiceChapters]);
   const openChapter = openNo ? (chapters.find((x) => x.no === openNo) ?? null) : null;
 
-  const goTab = (t: TabKey) => { setTab(t); if (t !== 'learn') { setOpenNo(null); setLessonIdx(null); } if (t === 'terms') setTermsFav(false); };
-  const goFavTerms = () => { setOpenNo(null); setLessonIdx(null); setTermsFav(true); setTab('terms'); };
+  const goTab = (t: TabKey) => { setTab(t); if (t !== 'learn') { setOpenNo(null); setLessonKey(null); } if (t === 'terms') setTermsFav(false); };
+  const goFavTerms = () => { setOpenNo(null); setLessonKey(null); setTermsFav(true); setTab('terms'); };
 
   const doSync = () => {
     if (syncing) return;
@@ -1371,7 +1371,7 @@ function Main() {
               {modal === 'practice' && <ChapterPracticeScreen chapters={practiceChapters} pro={pro} onPaywall={() => setModal('paywall')} onClose={() => setModal(null)} onBump={bump} />}
               {modal === 'news' && <NoticeScreen notices={notices} onClose={() => setModal(null)} onPractice={() => setModal('practice')} />}
               {modal === 'relation' && <RelationMapScreen onClose={() => setModal(null)} pro={pro} onPaywall={() => { setModal('paywall'); }} chapters={chapters}
-                renderLesson={(target, onBack, onNav) => <LessonReader backLabel="相関図に戻る" chapters={chapters} chapterNo={target.chapterNo} lessonIdx={target.lessonIdx}
+                renderLesson={(target, onBack, onNav) => <LessonReader backLabel="相関図に戻る" chapters={chapters} chapterNo={target.chapterNo} lessonKey={target.lessonKey}
                   onBack={onBack} onNav={onNav} pro={pro} onPaywall={() => setModal('paywall')} />} />}
               {modal === 'examdate' && <ExamDateScreen onClose={() => setModal(null)} onSaved={bump} />}
               {modal === 'guide' && <ExamGuideScreen onClose={() => setModal(null)} />}
@@ -1381,12 +1381,12 @@ function Main() {
             <>
               {tab === 'home' && <HomeScreen onGo={goTab} onModal={setModal} onFavTerms={goFavTerms} ver={dataVersion} notices={notices} practiceChapters={practiceChapters} />}
               {tab === 'learn' && (openChapter
-                ? (lessonIdx === null
-                    ? <LessonListScreen chapter={openChapter} chapters={chapters} onOpenLesson={(i) => setLessonIdx(i)} onBack={() => setOpenNo(null)} onNavChapter={(no) => { setOpenNo(no); setLessonIdx(null); }} pro={pro} onPaywall={() => setModal('paywall')} />
-                    : <LessonReader chapters={chapters} chapterNo={openChapter.no} lessonIdx={lessonIdx} onBack={() => setLessonIdx(null)} onNav={(no, i) => { setOpenNo(no); setLessonIdx(i); }} pro={pro} onPaywall={() => setModal('paywall')} />)
-                : <LearnScreen chapters={chapters} onOpen={(x) => { setOpenNo(x.no); setLessonIdx(null); }} />)}
+                ? (lessonKey === null
+                    ? <LessonListScreen chapter={openChapter} chapters={chapters} onOpenLesson={setLessonKey} onBack={() => setOpenNo(null)} onNavChapter={(no) => { setOpenNo(no); setLessonKey(null); }} pro={pro} onPaywall={() => setModal('paywall')} />
+                    : <LessonReader chapters={chapters} chapterNo={openChapter.no} lessonKey={lessonKey} onBack={() => setLessonKey(null)} onNav={(no, key) => { setOpenNo(no); setLessonKey(key); }} pro={pro} onPaywall={() => setModal('paywall')} />)
+                : <LearnScreen chapters={chapters} onOpen={(x) => { setOpenNo(x.no); setLessonKey(null); }} />)}
               {tab === 'terms' && <GlossaryScreen onBump={bump} ver={contentVersion} favInit={termsFav} pro={pro} onPaywall={() => setModal('paywall')} chapters={chapters}
-                renderLesson={(target, onBack, onNav) => <LessonReader backLabel="用語に戻る" chapters={chapters} chapterNo={target.chapterNo} lessonIdx={target.lessonIdx}
+                renderLesson={(target, onBack, onNav) => <LessonReader backLabel="用語に戻る" chapters={chapters} chapterNo={target.chapterNo} lessonKey={target.lessonKey}
                   onBack={onBack} onNav={onNav} pro={pro} onPaywall={() => setModal('paywall')} />} />}
               {tab === 'mock' && <MockScoreScreen onBump={bump} pro={pro} onPaywall={() => setModal('paywall')} />}
               {tab === 'set' && <SettingsScreen onModal={setModal} onSync={doSync} syncing={syncing} pro={pro} />}

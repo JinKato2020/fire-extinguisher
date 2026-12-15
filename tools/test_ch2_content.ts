@@ -6,37 +6,26 @@ import { parseLessons } from '../src/ui/lessons';
 const data = JSON.parse(fs.readFileSync('content/chapters/ch2.json', 'utf8'));
 const body = data.bodyV2;
 const lessons = parseLessons(body);
-assert.equal(lessons.length, 7); // intro, five stable lesson IDs, independent review
-assert.deepEqual(lessons.map(l => l.key), ['intro', 'l0', 'l1', 'l2', 'l3', 'l4', 'review']);
-let totalChecks = 0;
-for (let index = 1; index < lessons.length; index++) {
-  const checks = parseMarkdown(lessons[index].body).filter(b => b.type === 'check');
-  assert.equal(checks.length, lessons[index].key === 'review' ? 16 : 0);
-  if (index < 6) assert.ok(lessons[index].body.includes('### 具体例で考える'));
-  for (const check of checks) {
-    assert.ok(check.answer?.trim());
-    assert.ok(!check.text.includes('**答え：'));
-    for (const ref of check.answer!.match(/→ Lesson ([\d・]+)/)![1].split('・').map(Number)) {
-      assert.ok(lessons.some(l => new RegExp('^Lesson\\s+0*' + ref + '\\s').test(l.label)));
-    }
-  }
-  totalChecks += checks.length;
-}
-assert.equal(totalChecks, 16);
+assert.deepEqual(lessons.map(l => l.key), ['intro', 'l0', 'l1', 'l2', 'l3', 'l4']);
+for (const lesson of lessons.slice(1)) assert.ok(lesson.body.includes('### 具体例で考える'));
 assert.ok(!data.body.includes(':::'));
-assert.equal((data.body.match(/^#### 問/gm) || []).length, totalChecks);
-assert.equal((data.body.match(/^> \[!NOTE\] 解答・解説/gm) || []).length, totalChecks);
+for (const version of [data.body, body, data.bodyV3, data.bodyV4]) {
+  assert.ok(!parseMarkdown(version).some(b => b.type === 'check'));
+  assert.doesNotMatch(version, /^## 復習|章末の「復習」|^#### 問\d+/m);
+  assert.match(version, /### 設置基準の早見表/);
+  assert.match(version, /### 根拠法令・確認資料/);
+}
 assert.deepEqual([...data.body.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), [...body.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]));
 for (const version of [data.body, data.bodyV2, data.bodyV3]) {
   const lesson = parseLessons(version)[1].body;
   assert.deepEqual([...lesson.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), [
-    'ch2_f10', 'ch2_t01_full', 'ch2_f11', 'ch2_f12', 'ch2_f13', 'ch2_f14',
+    'ch2_t01_full', 'ch2_f11', 'ch2_f12', 'ch2_f13', 'ch2_f10', 'ch2_f14',
   ]);
   assert.match(lesson, /地階・無窓階・3階以上の階/);
   assert.match(lesson, /その階の.*床面積が50m²以上/);
   const lesson2 = parseLessons(version)[2].body;
   assert.deepEqual([...lesson2.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), [
-    'ch2_t02_01', 'ch2_f15', 'ch2_t03_01', 'ch2_f04', 'ch2_t04_01', 'ch2_f16', 'ch2_t05_01', 'ch2_f17',
+    'ch2_t02_01', 'ch2_f15', 'ch2_t03_01', 'ch2_f04', 'ch2_t05_01', 'ch2_f17', 'ch2_t04_01', 'ch2_f16',
   ]);
   assert.match(lesson2, /劇場は50m²、病院は100m²/);
   assert.match(lesson2, /専用バケツはいずれも1個8L以上/);
@@ -80,13 +69,11 @@ assert.deepEqual(tables.ch2_t09.rows.map((row: string[]) => row.slice(1).map(cel
 for (const match of body.matchAll(/^\[\[fig:([^|]+)/gm)) assert.ok(fs.existsSync(`assets/figures/${match[1]}.jpg`), match[1]);
 assert.ok(!body.includes('要原本確認'));
 assert.ok(!body.includes('書き起こし'));
-const choiceBody = parseLessons(data.bodyV3).at(-1)!.body;
-const review = parseMarkdown(choiceBody);
-const reductionIndex = review.findIndex(b => b.type === 'check' && b.title?.endsWith('　10階と11階で残す能力単位'));
-assert.ok(reductionIndex > 0);
-assert.equal(review[reductionIndex - 1].type, 'fig');
-assert.equal(review[reductionIndex - 1].text.split('\u0001')[0], 'ch2_f09');
-const reduction = review[reductionIndex];
-assert.equal(reduction.choice?.correct, 2);
-assert.equal(reduction.choice?.options[2], `${9 + 6 - 6 / 3}単位・${9 + 6}単位`);
-console.log('PASS: chapter 2 has 7 entries, 16 chapter-end checks, 15 complete canonical tables, 195 verified legal matrix cells, readable legacy fallback');
+const bank = JSON.parse(fs.readFileSync('content/practice/ch2.json', 'utf8'));
+const migratedNumbers = (section: { questions: { id: string }[] }) => section.questions
+  .filter(q => q.id.startsWith('drill-lesson-review-c2-')).map(q => Number(q.id.slice(-2)));
+assert.deepEqual(bank.sections.map(migratedNumbers), [[1, 2, 3], [4, 5, 6], [7, 8, 9, 10, 16], [11, 12, 13], [14, 15]]);
+const reduction = bank.sections[2].questions.at(-1);
+assert.equal(reduction.figure.asset, 'ch2_f09');
+assert.equal(reduction.choices[reduction.answer], `${9 + 6 - 6 / 3}単位・${9 + 6}単位`);
+console.log('PASS: chapter 2, 16 review questions moved into practice, 15 canonical tables and 195 legal matrix cells');

@@ -18,7 +18,7 @@ const { parseLessons } = load(read('src/ui/lessons.ts'));
 let freeQuestions = 0;
 const chapters = json('content/practice/index.json').chapters.map(chapter => {
   const chapterData = json(`content/chapters/ch${chapter.number}.json`);
-  const lessons = parseLessons(chapterData.bodyV3 ?? chapterData.bodyV2 ?? chapterData.body);
+  const lessons = parseLessons(chapterData.bodyV4 ?? chapterData.bodyV3 ?? chapterData.bodyV2 ?? chapterData.body);
   assert.equal(lessons.filter(l => l.key !== 'intro' && canReadLesson(l, false)).length, 3);
   for (const lesson of lessons) {
     assert.equal(canReadLesson(lesson, false), lesson.key === 'intro' || /^Lesson 0[123] /.test(lesson.label));
@@ -108,6 +108,22 @@ tap(practice.render(), /^‹ 節一覧$/);
 const unanswered = sample.sections[0].questions.length - 1;
 tap(practice.render(), new RegExp(`^未回答の${unanswered}問$`));
 assert.equal(descendants(practice.render()).filter(node => node.type === 'Pressable' && /^問題/.test(text(node))).length, unanswered);
+
+const illustrated = chapters[1].sections[2].questions.find(q => q.id === 'drill-lesson-review-c2-16');
+const exerciseWithFigure = mount(React => load(read('src/ui/ChapterPracticeScreen.tsx'), {
+  react: React, 'react-native': native, '../theme/ThemeContext': theme,
+  '../data/bookmarks': { isBookmarked: () => false },
+  '../data/contentStore': { getFigureUri: () => null },
+  '../data/contentOta': { publishedFigureUrl: asset => `https://content.safa-lang.com/fire6/figures/${asset}.jpg` },
+  './LessonFigure': { LessonFigure: 'LessonFigure' }, './ImageZoom': { ImageZoom: 'ImageZoom' },
+}).PracticeExercise, { q: illustrated, number: 1 });
+const layout = descendants(exerciseWithFigure.render()).find(el => el.props.onLayout);
+layout.props.onLayout({ nativeEvent: { layout: { width: 320 } } });
+const figure = descendants(exerciseWithFigure.render()).find(el => el.type === 'LessonFigure');
+assert.equal(figure.props.uri, 'https://content.safa-lang.com/fire6/figures/ch2_f09.jpg');
+assert.equal(figure.props.width, 320);
+figure.props.onZoom(figure.props.uri);
+assert.equal(descendants(exerciseWithFigure.render()).find(el => el.type === 'ImageZoom').props.uri, figure.props.uri);
 
 const app = read('App.tsx');
 const sets = json('content/quizzes.json').sets;

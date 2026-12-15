@@ -19,4 +19,4 @@ for (const t of glossary.terms) {
 const overlapping=emphasisRuns('圧力計は指示圧力計です。',{key:['指示圧力計','圧力計'],trap:['指示圧力計']});
 assert.equal(overlapping.map(r=>r.text).join(''),'圧力計は指示圧力計です。');
 for(const dark of [true,false])for(const kind of ['key','num','trap'] as const)assert.ok(emphasisStyle(dark,kind).color);
-console.log(`PASS: all 106 terms have selective emphasis (${highlighted} spans); text is unchanged, overlaps and density are bounded`);
+console.log(`PASS: all ${glossary.terms.length} terms have selective emphasis (${highlighted} spans); text is unchanged, overlaps and density are bounded`);

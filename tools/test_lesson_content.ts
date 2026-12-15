@@ -88,12 +88,12 @@ for (const version of [data.body, data.bodyV2, data.bodyV3]) {
   assert.match(lesson12, /事務所をホテルに変えると.*ホテルの基準を適用/);
   assert.match(lesson12, /1,000m²以上.*1\/2以上/);
   const lesson13 = parseLessons(version)[13].body;
-  assert.deepEqual([...lesson13.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), ['ch1_f52', 'ch1_f53']);
+  assert.deepEqual([...lesson13.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), ['ch1_f53', 'ch1_f52']);
   assert.match(lesson13, /水バケツ.*乾燥砂/);
   assert.match(lesson13, /携帯用拡声器.*手動式サイレン/);
   assert.match(lesson13, /甲種消防設備士.*10日前.*消防長または消防署長/);
   const lesson14 = parseLessons(version)[14].body;
-  assert.deepEqual([...lesson14.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), ['ch1_f54', 'ch1_f55', 'ch1_f56']);
+  assert.deepEqual([...lesson14.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), ['ch1_f55', 'ch1_f54', 'ch1_f56']);
   assert.match(lesson14, /1,000㎡以上で.*消防長または消防署長の指定/);
   assert.match(lesson14, /消火器具は機器点検のみ/);
   assert.match(lesson14, /乙種第6類消防設備士.*第1種消防設備点検資格者/);

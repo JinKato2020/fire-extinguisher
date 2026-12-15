@@ -1,5 +1,6 @@
 """Validate the OTA chapter bank and announcements before they reach learners."""
 import json
+import re
 from pathlib import Path
 from datetime import date
 from xml.etree import ElementTree
@@ -62,6 +63,9 @@ def check():
                 else:
                     assert len(q['choices']) == len(set(q['choices'])) == 4
                     assert q['answer'] in range(4) and q['explain'].strip(), q['id']
+                if figure := q.get('figure'):
+                    assert figure['caption'].strip() and re.fullmatch(r'ch[1-6]_f\d+', figure['asset']), q['id']
+                    assert (ROOT / 'assets/figures' / f"{figure['asset']}.jpg").is_file(), q['id']
                 count += 1
         counts.append(count)
     for exam in range(9, 13):

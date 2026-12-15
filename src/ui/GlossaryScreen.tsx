@@ -7,18 +7,17 @@ import { isFavTerm, toggleFavTerm } from '../data/bookmarks';
 import type { Chapter } from '../data/chapters';
 import { CHAPTER_SHORT } from '../theme/colors';
 import { useTheme } from '../theme/ThemeContext';
-import { parseLessons } from './lessons';
+import { parseLessons, type LessonTarget } from './lessons';
 import { LessonFigure } from './LessonFigure';
 import { ImageZoom } from './ImageZoom';
 import { useStudyFeedback } from './useStudyFeedback';
 import { useReadingActivity } from './useStudyActivity';
 import { ImportantText, EmphasisLegend } from './ImportantText';
 
-type LessonTarget = { chapterNo: string; lessonIdx: number };
 type Props = {
   onBump: () => void; ver: number; favInit?: boolean; pro: boolean; onPaywall: () => void;
   chapters: Chapter[];
-  renderLesson: (target: LessonTarget, onBack: () => void, onNav: (no: string, idx: number) => void) => React.ReactNode;
+  renderLesson: (target: LessonTarget, onBack: () => void, onNav: (no: string, key: string) => void) => React.ReactNode;
 };
 
 export function GlossaryScreen({ onBump, ver, favInit, pro, onPaywall, chapters, renderLesson }: Props) {
@@ -110,7 +109,7 @@ export function GlossaryScreen({ onBump, ver, favInit, pro, onPaywall, chapters,
           onLesson={setLesson} /> : button('Proの内容を確認', onPaywall)}
       </View>;
     })}
-    {lesson ? renderLesson(lesson, () => setLesson(null), (chapterNo, lessonIdx) => setLesson({ chapterNo, lessonIdx })) : null}
+    {lesson ? renderLesson(lesson, () => setLesson(null), (chapterNo, lessonKey) => setLesson({ chapterNo, lessonKey })) : null}
   </View>;
 }
 
@@ -132,7 +131,7 @@ function TermDetail({ term: t, terms, chapters, onRelated, onChange, onLesson }:
   const [zoom, setZoom] = useState<string | null>(null);
   const chapter = chapters.find(ch => ch.no === t.chapter);
   const lessons = parseLessons(chapter?.body ?? '');
-  const lessonIdx = t.lesson ? lessons.findIndex(l => l.key === 'l' + (t.lesson! - 1)) : -1;
+  const linkedLesson = t.lesson ? lessons.find(l => l.key === 'l' + (t.lesson! - 1)) : undefined;
   const section = (title: string, text: string | undefined, kind: 'plain' | 'blue' | 'green' | 'red') => {
     if (!text) return null;
     return <View style={{ padding: 16, borderRadius: 12, backgroundColor: c.card, borderWidth: 1, borderColor: c.line, gap: 8 }}>
@@ -168,11 +167,11 @@ function TermDetail({ term: t, terms, chapters, onRelated, onChange, onLesson }:
             </Pressable>)}
         </View>
       </View> : null}
-      {lessonIdx >= 0 ? <Pressable accessibilityRole="button" accessibilityLabel="関連する教材を読む"
-        onPress={() => onLesson({ chapterNo: t.chapter, lessonIdx })}
+      {linkedLesson ? <Pressable accessibilityRole="button" accessibilityLabel="関連する教材を読む"
+        onPress={() => onLesson({ chapterNo: t.chapter, lessonKey: linkedLesson.key })}
         style={{ borderWidth: 1, borderColor: c.line, borderRadius: 12, padding: 16, minHeight: 48, gap: 6 }}>
         <Text style={{ color: c.accent2, fontSize: 16, lineHeight: 26, fontWeight: '800' }}>教材で詳しく学ぶ ›</Text>
-        <Text style={{ color: c.muted, fontSize: 14, lineHeight: 24 }}>第{t.chapter}章 · {lessons[lessonIdx].label}</Text>
+        <Text style={{ color: c.muted, fontSize: 14, lineHeight: 24 }}>第{t.chapter}章 · {linkedLesson.label}</Text>
       </Pressable> : null}
     </ScrollView>
     {zoom ? <ImageZoom uri={zoom} onClose={() => setZoom(null)} /> : null}

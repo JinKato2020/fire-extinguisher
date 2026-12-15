@@ -52,7 +52,7 @@ const compactTables = [
 let audited = 0;
 for (let chapter = 1; chapter <= 6; chapter++) {
   const content = require(`../content/chapters/ch${chapter}.json`);
-  const body = content.bodyV3 ?? content.bodyV2 ?? content.body;
+  const body = content.bodyV4 ?? content.bodyV3 ?? content.bodyV2 ?? content.body;
   const ids = [...parseMarkdown(body)].filter(block => block.type === 'fig').map(block => block.text.split('\u0001')[0]);
   const referencedTables = ids.map(asset => asset.replace(/_(?:full|\d+)$/, '')).filter(id => tables[id]).sort();
   assert.deepEqual(referencedTables, Object.keys(tables).filter(id => id.startsWith(`ch${chapter}_`)).sort());
@@ -67,13 +67,13 @@ for (let chapter = 1; chapter <= 6; chapter++) {
       !comparisonIds.has(id) && !compactTables.includes(id) && table.rows.length > previewLimit ? 1 : 0, id);
     audited++;
   }
-  for (const version of [content.body, content.bodyV2, content.bodyV3].filter(Boolean)) assert.doesNotMatch(version, legacy);
+  for (const version of [content.body, content.bodyV2, content.bodyV3, content.bodyV4].filter(Boolean)) assert.doesNotMatch(version, legacy);
 }
 
 const chapter1 = require('../content/chapters/ch1.json');
-const lesson2 = parseLessons(chapter1.bodyV3).find(lesson => lesson.key === 'l1');
+const lesson2 = parseLessons(chapter1.bodyV4).find(lesson => lesson.key === 'l1');
 const lessonHtml = renderToStaticMarkup(React.createElement(Markdown, { body: lesson2.body }));
-assert.equal(count(lessonHtml, '2つの定義は「最後の一語」だけが違う'), 1);
+assert.equal(count(lessonHtml, '防火対象物と消防対象物の範囲'), 1);
 assert.match(lessonHtml, /若しくはこれらに属する物/);
 assert.match(lessonHtml, /又は物件/);
 assert.doesNotMatch(lessonHtml, expand);

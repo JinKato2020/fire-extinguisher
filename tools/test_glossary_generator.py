@@ -7,7 +7,7 @@ class GlossaryGeneratorTests(unittest.TestCase):
         self.body = SOURCE.read_text(encoding='utf8')
 
     def test_canonical_and_legacy(self):
-        self.assertEqual(len(generate(self.body)['terms']), 106)
+        self.assertEqual(len(generate(self.body)['terms']), 108)
         old = '版：1\n\n## old\n用語：旧用語\n章：1\n\n### 解説\n旧版の説明。\n'
         self.assertEqual(generate(old)['terms'][0]['def'], '旧版の説明。')
 

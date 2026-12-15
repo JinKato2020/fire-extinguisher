@@ -1,6 +1,7 @@
 export type Lesson = { key: string; label: string; body: string };
+export type LessonTarget = { chapterNo: string; lessonKey: string };
 
-/** Keep existing Lesson keys/order; an authored review heading gets its own entry. */
+/** Keep each lesson's key when its position changes; review stays a separate entry. */
 export function parseLessons(body: string): Lesson[] {
   if (!body) return [];
   const lines = body.replace(/\r\n/g, '\n').split('\n');
@@ -14,7 +15,10 @@ export function parseLessons(body: string): Lesson[] {
   starts.forEach((start, i) => {
     const label = lines[start].trim().replace(/^##\s+/, '');
     const review = /^復習(?:\s|$)/.test(label);
-    out.push({ key: review ? 'review' : 'l' + lesson++, label, body: lines.slice(start, starts[i + 1] ?? lines.length).join('\n') });
+    const number = Number(label.match(/^Lesson\s+(\d+)\s/i)?.[1]);
+    const key = review ? 'review' : 'l' + (number >= 1 ? number - 1 : lesson);
+    if (!review) lesson++;
+    out.push({ key, label, body: lines.slice(start, starts[i + 1] ?? lines.length).join('\n') });
   });
   return out;
 }

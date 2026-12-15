@@ -12,7 +12,7 @@ import { parseLessons } from '../src/ui/lessons';
 
 const chapters = content.chapters.map(c => {
   const data = JSON.parse(fs.readFileSync('content/chapters/ch' + c.chapter + '.json', 'utf8'));
-  return { no: String(c.chapter), title: c.title, sub: '', body: data.bodyV3 ?? data.bodyV2 ?? data.body };
+  return { no: String(c.chapter), title: c.title, sub: '', body: data.bodyV4 ?? data.bodyV3 ?? data.bodyV2 ?? data.body };
 });
 const code = transformSync(fs.readFileSync('src/ui/RelationMapScreen.tsx', 'utf8'), { loader: 'tsx', format: 'cjs' }).code;
 const styleModule = { exports: {} as any };
@@ -101,7 +101,8 @@ for (const chapter of content.chapters) {
         b.onPress(); assert.equal(v.render(), '<div>LESSON</div>');
         const lesson = v.lessons.at(-1)!;
         assert.equal(lesson.target.chapterNo, String(chapter.chapter));
-        assert.ok(chapters[chapter.chapter - 1].body);
+        const target = parseLessons(chapters[chapter.chapter - 1].body).find(l => l.key === lesson.target.lessonKey);
+        assert.equal(`教材を読む：${target?.label}`, b.accessibilityLabel);
         lesson.onBack(); v.render();
         assert.equal(v.state[1], i, 'return to same relationship');
         assert.equal(v.state[3], true, 'retain expanded terms');

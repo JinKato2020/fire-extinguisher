@@ -7,6 +7,10 @@ import { bumpDaily, recordSnapshotIfNeeded } from '../data/stats';
 import { assessPart } from '../data/practical';
 import { canAccessLessonNumber, FREE_LESSON_LIMIT } from '../data/studyAccess';
 import { PracticalQuestion } from './PracticalQuestion';
+import { getFigureUri } from '../data/contentStore';
+import { publishedFigureUrl } from '../data/contentOta';
+import { LessonFigure } from './LessonFigure';
+import { ImageZoom } from './ImageZoom';
 
 function useProgress() {
   useEffect(() => { void loadProgress().catch(() => {}); }, []);
@@ -71,6 +75,8 @@ export function PracticeExercise({ q, number, onBack, onNext, onBump, backLabel 
   const [revealed,setRevealed] = useState(false);
   const [stored,setStored] = useState(false);
   const [busy,setBusy] = useState(false);
+  const [figureWidth, setFigureWidth] = useState(0);
+  const [zoom, setZoom] = useState<string | null>(null);
   const lock = useRef(false);
   const practical = q.practical;
   const assessments = practical?.parts.map(p => assessPart(p,draft[p.id] ?? '')) ?? [];
@@ -99,6 +105,10 @@ export function PracticeExercise({ q, number, onBack, onNext, onBump, backLabel 
     <Action title={isBookmarked(q.id, q.formerMockIds) ? '★ ブックマークを解除' : '☆ ブックマークに追加'}
       onPress={() => { void toggleBookmark(q.id, q.formerMockIds).then(onBump).catch(() => Alert.alert('ブックマークを保存できませんでした', 'もう一度お試しください。')); }} />
     <Text style={s.qStem}>{q.stem}</Text>
+    {q.figure ? <View onLayout={e => setFigureWidth(e.nativeEvent.layout.width)}>
+      {figureWidth > 0 ? <LessonFigure uri={getFigureUri(q.figure.asset) ?? publishedFigureUrl(q.figure.asset)}
+        caption={q.figure.caption} width={figureWidth} onZoom={setZoom} /> : null}
+    </View> : null}
     {practical ? <><Text style={s.guideBody}>全小問に正解すると「正解」、復習する小問があれば「要復習」に記録します。</Text>
       <PracticalQuestion practical={practical} draft={draft} onChange={(id,v)=>setDraft(d=>({...d,[id]:v}))}
         revealed={revealed} review={revealed} selfReviewed={self}
@@ -111,6 +121,7 @@ export function PracticeExercise({ q, number, onBack, onNext, onBump, backLabel 
     {stored ? <><Text style={[s.cardTitle,{color:ok?c.good:c.warn}]}>{ok?'○ 正解':'× 不正解 · 要復習'}　記録済み</Text>
       {onNext && <Action title="次の問題へ ›" onPress={onNext} />}<Action title={backLabel+'へ'} onPress={onBack}/></> :
       <Action title={busy?'記録中…':revealed?'正誤を記録する':'採点する'} onPress={()=>void submit()} disabled={!ready || busy || (revealed && pending)} />}
+    {zoom ? <ImageZoom uri={zoom} onClose={() => setZoom(null)} /> : null}
   </ScrollView>;
 }
 export function ChapterPracticeScreen({ chapters, pro, onPaywall, onClose, onBump }: {

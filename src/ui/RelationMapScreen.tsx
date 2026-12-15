@@ -7,13 +7,12 @@ import type { Chapter } from '../data/chapters';
 import { CHAPTER_SHORT } from '../theme/colors';
 import { RELATION_MAPS } from '../data/relationMaps.generated';
 import content from '../../docs/relation-maps/structure.json';
-import { parseLessons } from './lessons';
+import { parseLessons, type LessonTarget } from './lessons';
 
-type Target = { chapterNo: string; lessonIdx: number };
 type Props = {
   onClose: () => void; pro: boolean; onPaywall: () => void;
   chapters: Chapter[];
-  renderLesson: (target: Target, onBack: () => void, onNav: (no: string, idx: number) => void) => React.ReactNode;
+  renderLesson: (target: LessonTarget, onBack: () => void, onNav: (no: string, key: string) => void) => React.ReactNode;
 };
 
 export function RelationMapScreen({ onClose, pro, onPaywall, chapters, renderLesson }: Props) {
@@ -27,7 +26,7 @@ export function RelationMapScreen({ onClose, pro, onPaywall, chapters, renderLes
   const [showTopics, setShowTopics] = useState(false);
   const [zoom, setZoom] = useState(false);
   const [zoomStep, setZoomStep] = useState(1);
-  const [lesson, setLesson] = useState<Target | null>(null);
+  const [lesson, setLesson] = useState<LessonTarget | null>(null);
   const map = content.chapters.find(m => m.chapter === ch)!;
   const diagram = map.diagrams[diagramIndex] ?? map.diagrams[0];
   const accessible = pro || ch <= 3;
@@ -54,7 +53,7 @@ export function RelationMapScreen({ onClose, pro, onPaywall, chapters, renderLes
       borderColor: c.line, backgroundColor: pressed ? c.card2 : c.card, opacity: disabled ? 0.4 : 1, justifyContent: 'center' })}>
     <Text style={{ color: c.fg, fontSize: 15, fontWeight: '700' }}>{label}</Text>
   </Pressable>;
-  if (lesson && accessible) return <>{renderLesson(lesson, () => setLesson(null), (chapterNo, lessonIdx) => setLesson({ chapterNo, lessonIdx }))}</>;
+  if (lesson && accessible) return <>{renderLesson(lesson, () => setLesson(null), (chapterNo, lessonKey) => setLesson({ chapterNo, lessonKey }))}</>;
 
   return <View style={{ flex: 1, backgroundColor: c.bg }}>
     <View style={s.modalBar}>
@@ -126,10 +125,10 @@ export function RelationMapScreen({ onClose, pro, onPaywall, chapters, renderLes
             <Text style={{ color: keyColor, fontSize: 18, fontWeight: '800', marginBottom: 6 }}>{t.name}</Text>
             {t.lines.map(line => <Text key={line} style={{ color: c.fg, fontSize: 16, lineHeight: 27, marginBottom: 5 }}>{line}</Text>)}
             {t.references.map(ref => {
-              const idx = lessons.findIndex(l => ref === 'はじめに' || ref === '準備' ? l.key === 'intro' : l.label.startsWith(ref + ' '));
-              return idx >= 0 ? <Pressable key={ref} accessibilityRole="button" accessibilityLabel={'教材を読む：' + lessons[idx].label}
-                onPress={() => setLesson({ chapterNo: String(ch), lessonIdx: idx })} style={{ minHeight: 44, justifyContent: 'center', paddingVertical: 8 }}>
-                <Text style={{ color: keyColor, fontSize: 15, lineHeight: 24 }}>教材：{lessons[idx].label} ›</Text>
+              const linkedLesson = lessons.find(l => ref === 'はじめに' || ref === '準備' ? l.key === 'intro' : l.label.startsWith(ref + ' '));
+              return linkedLesson ? <Pressable key={ref} accessibilityRole="button" accessibilityLabel={'教材を読む：' + linkedLesson.label}
+                onPress={() => setLesson({ chapterNo: String(ch), lessonKey: linkedLesson.key })} style={{ minHeight: 44, justifyContent: 'center', paddingVertical: 8 }}>
+                <Text style={{ color: keyColor, fontSize: 15, lineHeight: 24 }}>教材：{linkedLesson.label} ›</Text>
               </Pressable> : null;
             })}
           </View>)}
