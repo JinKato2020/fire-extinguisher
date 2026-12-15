@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Keyboard, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { getGlossary, freeTermIds, searchTerms, type Term } from '../data/glossary';
 import { getFigureUri } from '../data/contentStore';
-import { glossaryFigureUrl } from '../data/contentOta';
+import { publishedFigureUrl } from '../data/contentOta';
 import { isFavTerm, toggleFavTerm } from '../data/bookmarks';
 import type { Chapter } from '../data/chapters';
 import { CHAPTER_SHORT } from '../theme/colors';
@@ -154,7 +154,7 @@ function TermDetail({ term: t, terms, chapters, onRelated, onChange, onLesson }:
       {section('ひとことで', t.summary, 'blue')}
       {section('解説', t.explanation || t.def, 'plain')}
       {t.figure ? <View onLayout={e => setImageWidth(Math.max(1, e.nativeEvent.layout.width))}>
-        {imageWidth > 0 ? <LessonFigure uri={getFigureUri(t.figure) ?? glossaryFigureUrl(t.figure)} caption={t.figureCaption || t.term} width={imageWidth} captionSize={14} onZoom={setZoom} /> : null}
+        {imageWidth > 0 ? <LessonFigure uri={getFigureUri(t.figure) ?? publishedFigureUrl(t.figure)} caption={t.figureCaption || t.term} width={imageWidth} captionSize={14} onZoom={setZoom} /> : null}
       </View> : null}
       {section('具体例', t.example, 'green')}
       {section('間違えやすい点', t.caution, 'red')}

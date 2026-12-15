@@ -50,6 +50,13 @@ const compactColumns = new Map<string, CompactColumns>([
   ['区分|設置基準|主な用途', { firstWidth: 30, middleWidth: 78 }],
   ['区分・用途|設置義務|算定基準面積', { middleWidth: 78, lastWidth: 90 }],
   ['材料|加熱時間|仕上げの例', { firstWidth: 68, middleWidth: 54 }],
+  ['量|単位名|記号', { lastWidth: 58 }],
+  ['記号|接頭語|倍率', { firstWidth: 44, middleWidth: 88 }],
+  ['点|名称|見分け方', { firstWidth: 28, middleWidth: 86 }],
+  ['分類|成分の目安|主な特徴', { firstWidth: 61 }],
+  ['熱処理|加熱・冷却|目的', { firstWidth: 72 }],
+  ['用語|見分ける言葉|具体例', { firstWidth: 56, lastWidth: 90 }],
+  ['材料|主な組成|特徴・用途', { firstWidth: 75, lastWidth: 90 }],
 ]);
 
 const tableTitle = (title: string) => title.replace(/^\d+\.\s+/, '').trim();
@@ -144,7 +151,7 @@ function StudyTableCards({ table, hideTitle, onShowFull }: TablePreviewProps & {
   const hasMore = visible.length < filtered.length;
   return <View style={compact ? classificationStyles.panel : { marginVertical: 12, borderRadius: 14, borderWidth: 1, borderColor: c.line, backgroundColor: c.card, padding: 14, gap: 12 }}>
     {hideTitle ? null : <Text accessibilityRole="header" style={{ color: c.fg, fontSize: 16, lineHeight: 26, fontWeight: '800' }}><Inline text={tableTitle(table.title)} /></Text>}
-    {table.rows.length > 10 ? <TextInput accessibilityLabel={table.title + 'の項目を検索'} value={query} onChangeText={setQuery}
+    {!compactGrid && table.rows.length > 10 ? <TextInput accessibilityLabel={table.title + 'の項目を検索'} value={query} onChangeText={setQuery}
       placeholder="項目・キーワードで検索" placeholderTextColor={c.muted} returnKeyType="search"
       style={{ color: c.fg, backgroundColor: c.card2, borderColor: c.line, borderWidth: 1, borderRadius: 10, padding: 12, minHeight: 48, fontSize: 16 }} /> : null}
     {large ? <Text accessibilityLiveRegion="polite" style={{ color: c.muted, fontSize: 13, lineHeight: 21 }}>{needle ? `${filtered.length}件の検索結果` : `${visible.length} / ${table.rows.length}項目を表示`}</Text> : null}

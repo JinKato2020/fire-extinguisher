@@ -28,11 +28,11 @@ vm.runInNewContext(transformSync(fs.readFileSync('src/data/contentOta.ts', 'utf8
   },
   fetch: async () => ({ ok: true, text: async () => JSON.stringify({ files: { [key]: { sha256: hash(body), size: body.length } } }) }),
 });
-const { glossaryFigureUrl, loadCache, syncContent } = output.exports;
+const { publishedFigureUrl, loadCache, syncContent } = output.exports;
 const cached = async () => (await loadCache()).figures.practical_photo01;
 
 (async () => {
-  assert.equal(glossaryFigureUrl('ch1_f05'), 'https://content.safa-lang.com/fire6/figures/ch1_f05.jpg');
+  assert.equal(publishedFigureUrl('ch3_f35'), 'https://content.safa-lang.com/fire6/figures/ch3_f35.jpg');
   assert.equal(await cached(), undefined);
   assert.equal((await syncContent()).updated, 1);
   const original = await cached();

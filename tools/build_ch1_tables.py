@@ -25,8 +25,8 @@ FULL_TABLE_WIDTHS = {
     'ch1_t23': [140, 660, 336],
     'ch2_t01': [150, 260, 726],
     'ch2_t09': [480] + [200] * 13,
-    'ch3_t02': [300, 440, 300],
-    'ch3_t04': [180, 360, 850],
+    'ch3_t02': [125, 210, 380],
+    'ch3_t04': [72, 170, 440],
     'ch4_t19': [230, 360, 300, 300, 700],
     'ch5_t10': [350, 500, 700],
     'ch5_t17': [350, 900],
@@ -99,7 +99,7 @@ def build_chapter(chapter, args):
         if not entries:
             raise ValueError(f'{args.table}: 表が見つかりません')
     for asset, title, table in entries:
-        rows = [[c.strip() for c in line.split('|')[1:-1]]
+        rows = [[c.strip().replace('<br>', '\n') for c in line.split('|')[1:-1]]
                 for line in table.splitlines() if line.startswith('|')]
         rows = [r for r in rows if not all(re.fullmatch(r':?-+:?', c) for c in r)]
         headers, data = rows[0], rows[1:]
@@ -194,6 +194,15 @@ def layout_pages(headers, data, font, bold, full_table=False, widths=None, no_sp
     # 用途区分は用途欄を広くして、特定欄も明示する。
     if not full_table and headers == ['項', '用途(代表例)', '特定']:
         widths = [190, 790, 156]
+    if headers == ['量', '単位名', '記号']:
+        widths = [260, 270, 125]
+    if headers == ['条件', '共通式', '式変形', '変化の読み方']:
+        widths = [220, 282, 380, 404]
+    if tuple(headers) in {
+        ('分類', '成分の目安', '主な特徴'), ('熱処理', '加熱・冷却', '目的'),
+        ('用語', '見分ける言葉', '具体例'), ('材料', '主な組成', '特徴・用途'),
+    }:
+        widths = [206, 350, 392]
     if headers == ['手続き', '事由', '申請先', '義務か']:
         widths = [190, 320, 400, 226]
     def layout(row, face):

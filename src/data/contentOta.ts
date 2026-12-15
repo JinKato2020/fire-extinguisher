@@ -11,8 +11,8 @@ import bundledManifest from '../../content/_manifest.json';
 const APP_ID = 'fire6';
 const BASE = `https://content.safa-lang.com/${APP_ID}/`;
 
-/** Glossary entries reference published JPEGs. Read them on demand before the full sync finishes. */
-export function glossaryFigureUrl(asset: string): string {
+/** Load a published JPEG on demand before an offline copy is available. */
+export function publishedFigureUrl(asset: string): string {
   return BASE + `figures/${encodeURIComponent(asset)}.jpg`;
 }
 

@@ -52,20 +52,45 @@ assert.equal(review[pulleyQuestion - 1].text.split('\u0001')[0], 'ch3_f36');
 const source = fs.readFileSync('../教材解説/第3章_図表データ.md', 'utf8').replace(/\r\n/g, '\n');
 const tables = JSON.parse(fs.readFileSync('content/lesson-tables.json', 'utf8'));
 const entries = [...source.matchAll(/^## (ch3_t\d+)\|([^\n]+)\n\n(.*?)(?=^## |$(?![\s\S]))/gms)];
-assert.equal(entries.length, 11);
-assert.equal(Object.keys(tables).filter(key => key.startsWith('ch3_')).length, 11);
-assert.equal(Object.keys(tables).filter(key => key.startsWith('ch1_')).length, 26);
-assert.equal(Object.keys(tables).filter(key => key.startsWith('ch2_')).length, 15);
+assert.equal(entries.length, 10);
+assert.equal(Object.keys(tables).filter(key => key.startsWith('ch3_')).length, 10);
+for (const chapter of [1, 2]) {
+  const chapterSource = fs.readFileSync(`../教材解説/第${chapter}章_図表データ.md`, 'utf8');
+  const canonicalIds = [...chapterSource.matchAll(/^## (ch\d+_t\d+)\|/gm)].map(m => m[1]);
+  assert.deepEqual(Object.keys(tables).filter(id => id.startsWith(`ch${chapter}_`)).sort(), canonicalIds.sort());
+}
 for (const [, id, title, text] of entries) {
-  const rows = text.split('\n').filter(line => line.startsWith('|')).map(line => line.split('|').slice(1, -1).map(s => s.trim()))
+  const rows = text.split('\n').filter(line => line.startsWith('|')).map(line => line.split('|').slice(1, -1).map(s => s.trim().replaceAll('<br>', '\n')))
     .filter(row => !row.every(cell => /^:?-+:?$/.test(cell)));
   assert.equal(tables[id].title, title);
   assert.deepEqual(tables[id].headers, rows[0]);
   assert.deepEqual(tables[id].rows, rows.slice(1));
   assert.equal([...body.matchAll(new RegExp('^\\[\\[fig:' + id + '_(?:full|\\d+)\\|', 'gm'))].length, 1);
 }
+const gasRows: string[][] = tables.ch3_t09.rows;
+assert.deepEqual(gasRows.map(row => row[1]), Array(4).fill('p₁V₁/T₁＝p₂V₂/T₂'));
+assert.deepEqual(gasRows.map(row => row[2].split('\n').at(-1)), [
+  '**p₁V₁＝p₂V₂**', '**V₁/T₁＝V₂/T₂**', '**p₁/T₁＝p₂/T₂**', '**V₂＝V₁×(p₁/p₂)×(T₂/T₁)**',
+]);
 const figures = (text: string) => [...text.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]);
 assert.deepEqual(figures(data.body), figures(body));
-assert.equal(figures(body).filter(id => id.startsWith('ch3_f')).length, 22);
+assert.equal(figures(body).filter(id => id.startsWith('ch3_f')).length, 36);
+for (const version of [data.body, data.bodyV2, data.bodyV3]) {
+  const versionLessons = parseLessons(version);
+  const intro = versionLessons[0].body;
+  assert.match(intro, /重力の大きさ（重さ）は \*\*m × g\*\*/);
+  assert.deepEqual(figures(intro), ['ch3_f37', 'ch3_t01_01', 'ch3_t02_full', 'ch3_t08_01']);
+  const materialLesson = versionLessons.find(lesson => lesson.key === 'l3')!;
+  assert.deepEqual(figures(materialLesson.body), [
+    'ch3_f38', 'ch3_f39', 'ch3_f23', 'ch3_f40', 'ch3_f41', 'ch3_f24', 'ch3_f25', 'ch3_t04_full', 'ch3_f42',
+  ]);
+  const pressureLesson = versionLessons.find(lesson => lesson.key === 'l4')!;
+  assert.deepEqual(figures(pressureLesson.body).slice(-2), ['ch3_f43', 'ch3_f44']);
+  const metalsLesson = versionLessons.find(lesson => lesson.key === 'l5')!;
+  assert.deepEqual(figures(metalsLesson.body), [
+    'ch3_f45', 'ch3_f46', 'ch3_t05_01', 'ch3_f33', 'ch3_f47', 'ch3_t10_01', 'ch3_f48',
+    'ch3_t06_01', 'ch3_f49', 'ch3_f50', 'ch3_t07_01',
+  ]);
+}
 for (const id of figures(body)) assert.ok(fs.existsSync(`assets/figures/${id}.jpg`), id);
-console.log('PASS: chapter 3 has 8 entries, 23 chapter-end checks with verified calculations, 11 canonical tables, 22 diagrams, readable legacy fallback');
+console.log('PASS: chapter 3 has 8 entries, 23 chapter-end checks with verified calculations, 10 canonical tables, 36 diagrams, readable legacy fallback');

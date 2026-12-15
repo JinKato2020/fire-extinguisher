@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Text, View, useWindowDimensions } from 'react-native';
 import { useTheme, useStyles } from '../theme/ThemeContext';
 import { getContent, getFigureUri } from '../data/contentStore';
+import { publishedFigureUrl } from '../data/contentOta';
 import { ImageZoom } from './ImageZoom';
 import { LessonFigure } from './LessonFigure';
 import { parseMarkdown } from './markdown';
@@ -26,7 +27,7 @@ export function Markdown({ body, onLessonLink, hideTitle = false, onSectionLayou
           const [asset, cap] = b.text.split('\u0001');
           const table = tables[asset.replace(/_(?:full|\d+)$/, '')];
           if (table) return <StudyTable key={asset} table={table} sectionTitle={sectionTitle} />;
-          return <ResponsiveFigure key={i} uri={getFigureUri(asset)} caption={cap} onZoom={setZoomUri} />;
+          return <ResponsiveFigure key={i} uri={getFigureUri(asset) ?? publishedFigureUrl(asset)} caption={cap} onZoom={setZoomUri} />;
         }
         if (b.type === 'check') return <StudyCheck key={i + b.text} title={b.title!} question={b.text} answer={b.answer!} choice={b.choice} checkId={'check'+i} onLessonLink={onLessonLink} />;
         if (b.type === 'steps') return <StudySteps key={i} title={b.title!} items={b.items!} />;
