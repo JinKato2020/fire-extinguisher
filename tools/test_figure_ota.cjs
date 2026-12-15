@@ -28,14 +28,27 @@ vm.runInNewContext(transformSync(fs.readFileSync('src/data/contentOta.ts', 'utf8
   },
   fetch: async () => ({ ok: true, text: async () => JSON.stringify({ files: { [key]: { sha256: hash(body), size: body.length } } }) }),
 });
-const { loadCache, syncContent } = output.exports;
+const { glossaryFigureUrl, loadCache, syncContent } = output.exports;
 const cached = async () => (await loadCache()).figures.practical_photo01;
 
 (async () => {
+  assert.equal(glossaryFigureUrl('ch1_f05'), 'https://content.safa-lang.com/fire6/figures/ch1_f05.jpg');
   assert.equal(await cached(), undefined);
   assert.equal((await syncContent()).updated, 1);
   const original = await cached();
   assert.equal(files.get(original), body);
+  const oldChapter = 'content/chapters/ch1.json';
+  files.set(dir + encodeURIComponent(oldChapter), '{"body":"old chapter"}');
+  const saved = JSON.parse(files.get(dir + '_shas.json'));
+  files.set(dir + '_shas.json', JSON.stringify({ ...saved, [oldChapter]: hash('old chapter') }));
+  assert.equal((await loadCache()).content[oldChapter].body, 'old chapter');
+  // New app versions discard old text overrides while keeping downloaded figures available offline.
+  files.set(dir + '_bundle.tag', 'previous-bundle');
+  assert.equal((await loadCache()).content[oldChapter], undefined);
+  assert.equal(await cached(), original);
+  assert.equal((await syncContent()).updated, 0);
+  assert.equal(await cached(), original);
+  assert.equal((await loadCache()).content[oldChapter], undefined);
   // Existing installations may still have the old, unversioned path and a saved hash.
   const legacy = dir + encodeURIComponent(key);
   files.set(legacy, body);

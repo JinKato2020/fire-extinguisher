@@ -76,4 +76,10 @@ const shortClassification = { ...tables.ch1_t05, rows: tables.ch1_t05.rows.slice
 const classificationHtml = renderToStaticMarkup(React.createElement(study.StudyTable, { table: shortClassification }));
 assert.doesNotMatch(classificationHtml, expand);
 assert.equal(count(classificationHtml, '特定</span>'), 8);
+const hazardHtml = renderToStaticMarkup(React.createElement(study.StudyTable, { table: tables.ch1_t12 }));
+assert.equal(count(hazardHtml, '性質</span>'), 1);
+assert.equal(count(hazardHtml, '代表例</span>'), 1);
+assert.equal((hazardHtml.match(/第[1-6]類<\/span>/g) ?? []).length, 6);
+assert.doesNotMatch(hazardHtml, expand);
+assert.equal(count(hazardHtml, compare), 0);
 console.log(`PASS: ${audited} tables across all six chapters, one control where needed, no legacy instructions or duplicate definition heading`);

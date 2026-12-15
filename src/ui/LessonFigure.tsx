@@ -8,26 +8,29 @@ export function LessonFigure({ uri, caption, width, onZoom, captionSize = 12 }: 
 }) {
   const { c } = useTheme();
   const [ratio, setRatio] = useState(1.5);
-  const [failed, setFailed] = useState(false);
+  const [status, setStatus] = useState<'loading' | 'ready' | 'failed'>('loading');
   useEffect(() => {
-    let active = true;
     setRatio(1.5);
-    setFailed(false);
-    if (uri) Image.getSize(uri, (w, h) => {
-      if (active && w > 0 && h > 0) setRatio(w / h);
-    }, () => { if (active) setFailed(true); });
-    return () => { active = false; };
+    setStatus('loading');
   }, [uri]);
   const imageStyle = { width, height: width / ratio, backgroundColor: '#fff', borderRadius: 10 };
+  const ready = status === 'ready';
   return <View style={{ marginVertical: 12, alignSelf: 'center', maxWidth: '100%' }}>
-    {uri && !failed ? <Pressable onPress={() => onZoom(uri)} accessibilityRole="button"
-      accessibilityLabel={`${caption || '図表'}を全画面で拡大`} accessibilityHint="拡大後はピンチ操作で文字や矢印を確認できます">
+    {uri && status !== 'failed' ? <Pressable disabled={!ready} onPress={() => onZoom(uri)} accessibilityRole="button"
+      accessibilityLabel={`${caption || '図表'}${ready ? 'を全画面で拡大' : 'を読み込み中'}`}
+      accessibilityHint={ready ? '拡大後はピンチ操作で文字や矢印を確認できます' : undefined}>
       <Image source={{ uri }} style={imageStyle} resizeMode="contain"
-        onLoad={e => { const { width: w, height: h } = e.nativeEvent.source; if (w > 0 && h > 0) setRatio(w / h); }}
-        onError={() => setFailed(true)} />
-      <Text style={{ color: c.accent2, fontSize: captionSize, lineHeight: captionSize + 8, fontWeight: '700', marginTop: 5 }}>タップして拡大・ピンチで細部を確認</Text>
+        onLoad={e => {
+          const { width: w, height: h } = e.nativeEvent.source;
+          if (w > 0 && h > 0) setRatio(w / h);
+          setStatus('ready');
+        }}
+        onError={() => setStatus('failed')} />
+      <Text style={{ color: ready ? c.accent2 : c.muted, fontSize: captionSize, lineHeight: captionSize + 8, fontWeight: '700', marginTop: 5 }}>
+        {ready ? 'タップして拡大・ピンチで細部を確認' : '図を読み込み中…'}
+      </Text>
     </Pressable> : <View style={[imageStyle, { backgroundColor: c.card, borderWidth: 1, borderColor: c.line, alignItems: 'center', justifyContent: 'center' }]}>
-      <Text style={{ color: c.muted, fontSize: 13 }}>{failed ? '図を読み込めませんでした' : '図は準備中'}</Text>
+      <Text style={{ color: c.muted, fontSize: 13 }}>{status === 'failed' ? '図を読み込めませんでした' : '図は未取得です'}</Text>
     </View>}
     {caption ? <Text style={{ color: c.muted, fontSize: captionSize, lineHeight: captionSize + 8, marginTop: 4 }}>{'図：' + caption}</Text> : null}
   </View>;

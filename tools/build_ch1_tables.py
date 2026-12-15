@@ -20,9 +20,8 @@ FULL_TABLE_WIDTHS = {
     'ch1_t01': [180, 780, 180],
     'ch1_t05': [190, 1100, 190],
     'ch1_t06': [430, 500, 740],
-    'ch1_t11': [760, 376],
-    'ch1_t12': [160, 400, 850],
-    'ch1_t15': [370, 390, 1100],
+    'ch1_t12': [160, 410, 490],
+    'ch1_t15': [380, 1100],
     'ch1_t23': [230, 900, 420],
     'ch2_t01': [160, 400, 1200],
     'ch2_t09': [480] + [200] * 13,
@@ -94,6 +93,7 @@ def build_chapter(chapter, args):
     count = 0
     readable = {}
     entries = re.findall(rf'^## ({prefix}\d+)\|([^\n]+)\n\n(.*?)(?=^## |\Z)', SOURCE.read_text(encoding='utf-8'), re.M | re.S)
+    canonical_keys = {entry[0] for entry in entries}
     if args.table:
         entries = [entry for entry in entries if entry[0] == args.table]
         if not entries:
@@ -128,7 +128,10 @@ def build_chapter(chapter, args):
         markers = []
         for p, (head, hh, page, widths) in enumerate(pages, 1):
             name = f'{asset}_full' if full_table else f'{asset}_{p:02d}'
-            caption = ('消火器具の適応性・全体表' if asset == 'ch2_t09' else f'{title}（全体表）') if full_table else (f'{title}（{p}/{len(pages)}）' if len(pages) > 1 else title)
+            if full_table:
+                caption = '消火器具の適応性・全体表' if asset == 'ch2_t09' else title if title.endswith('（要約）') else f'{title}（全体表）'
+            else:
+                caption = f'{title}（{p}/{len(pages)}）' if len(pages) > 1 else title
             canvas_width = sum(widths) + 64
             titles = wrap(caption, titlefont, canvas_width - 64)
             top = 25 + len(titles) * 48 + 15
@@ -172,8 +175,9 @@ def build_chapter(chapter, args):
     if chapter in (1, 2, 3, 4, 5, 6):
         target = APP / 'content' / 'lesson-tables.json'
         existing = json.loads(target.read_text(encoding='utf-8')) if target.exists() else {}
-        # Rebuilding one chapter must preserve the other chapters' readable tables.
-        merged = existing if args.table else {key: value for key, value in existing.items() if not key.startswith(prefix)}
+        # Keep the other chapters, and retain canonical siblings during a single-table rebuild.
+        merged = {key: value for key, value in existing.items()
+                  if not key.startswith(prefix) or (args.table and key in canonical_keys)}
         merged.update(readable)
         target.write_text(
             json.dumps(dict(sorted(merged.items())), ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')

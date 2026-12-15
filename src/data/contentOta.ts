@@ -11,6 +11,11 @@ import bundledManifest from '../../content/_manifest.json';
 const APP_ID = 'fire6';
 const BASE = `https://content.safa-lang.com/${APP_ID}/`;
 
+/** Glossary entries reference published JPEGs. Read them on demand before the full sync finishes. */
+export function glossaryFigureUrl(asset: string): string {
+  return BASE + `figures/${encodeURIComponent(asset)}.jpg`;
+}
+
 // 保存先は documentDirectory(恒久領域)。cacheDirectory はOSが空き容量不足で勝手に削除するため使わない。
 const DIR = FileSystem.documentDirectory + `${APP_ID}-content/`;
 const SHA_PATH = DIR + '_shas.json';
@@ -78,16 +83,16 @@ export async function loadCache(): Promise<CacheLoad> {
   try {
     const info = await FileSystem.getInfoAsync(DIR);
     if (!info.exists) return empty;
-    // ビルド(土台)が更新されていたら古いキャッシュは使わない（土台優先）。直後に syncContent が取り直す。
+    // A new embedded text baseline supersedes old JSON overrides. Cached figures have their own revisions.
     const storedTag = await FileSystem.readAsStringAsync(BUNDLE_TAG_PATH).catch(() => '');
-    if (storedTag !== bundleTag()) return empty;
     const names = new Set(await FileSystem.readDirectoryAsync(DIR));
     const shas = await readJson<Record<string, string>>(SHA_PATH, {});
     const out: CacheLoad = { content: {}, figures: {} };
-    for (const name of names) {
-      if (name === '_shas.json' || name === '_bundle.tag') continue;
-      const key = decodeURIComponent(name);
-      if (key.startsWith('content/') && shas[key]) {
+    if (storedTag === bundleTag()) {
+      for (const key of Object.keys(shas)) {
+        if (!key.startsWith('content/')) continue;
+        const name = enc(key);
+        if (!names.has(name)) continue;
         const text = await FileSystem.readAsStringAsync(DIR + name).catch(() => '');
         if (!text) continue;
         try { out.content[key] = JSON.parse(text); } catch { /* 壊れは飛ばす */ }
@@ -120,7 +125,9 @@ async function downloadUpdates(): Promise<{ updated: number }> {
     if (!remote?.files || !Object.keys(remote.files).some(isOtaTarget) ||
         Object.values(remote.files).some(v => !/^[a-f0-9]{64}$/.test(v?.sha256))) return { updated: 0 };
     const tag = await FileSystem.readAsStringAsync(BUNDLE_TAG_PATH).catch(() => '');
-    const cachedShas = tag === bundleTag() ? await readJson<Record<string, string>>(SHA_PATH, {}) : {};
+    const storedShas = await readJson<Record<string, string>>(SHA_PATH, {});
+    const cachedShas = tag === bundleTag() ? storedShas :
+      Object.fromEntries(Object.entries(storedShas).filter(([key]) => key.startsWith('figures/')));
     const names = new Set(await FileSystem.readDirectoryAsync(DIR));
     const keepFigures = new Set<string>();
     let removed = 0;

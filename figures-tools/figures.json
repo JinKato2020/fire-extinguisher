@@ -243,62 +243,56 @@
     {
       "asset": "ch1_f16",
       "chapter": 1,
-      "anchor": "- **開口部のない耐火構造の床・壁等で区画** されているときは、区画された部分を **それぞれ別の防火対象物** とみなす。",
+      "anchor": "図の **840㎡・520㎡・320㎡** は設置単位を説明するための例です。",
       "position": 1,
-      "source": "C:/Users/jwpsa/Documents/desktop/claude/消防設備士6類/図/第1章/ch1_f16_消防用設備等の設置単位.png",
-      "caption": "消防用設備等の設置単位",
-      "legend": [],
+      "source": "docs/image-review/masters/ch1_f16.png",
+      "caption": "区画なしでは840㎡を一体で判定。開口部のない耐火構造の壁があれば、520㎡と320㎡を別々に判定する例",
+      "legend": [
+        "区画なし 840㎡",
+        "開口部のない耐火構造の壁 520㎡・320㎡"
+      ],
       "labels": [],
       "draw": true,
-      "prompt": "Create ONE finished original Japanese textbook figure. Use supplied reference ONLY for approved typography, restrained visual language, whitespace and color; DO NOT copy its subject/content. Landscape 1536×1024, opaque white background. Calm smart editorial design: compact left-aligned title 42px; regular-to-medium Japanese sans-serif, NOT heavy bold; main labels 34–40px, notes 27–30px, generous line spacing, at least 60px outer margins. Muted steel blue/navy for text and thin 2–3px consistent lines, small muted red accents only on key distinctions. Restrained pale blue-gray fills, no gradients/shiny text/shadows on text, no giant red sentences, no decorative banners. Use space efficiently while preserving mobile readability. Correct Japanese glyphs, no misspellings, no watermarks. Part callouts use thin elbow-shaped leaders aligned neatly. Preserve all specified factual/logical relationships. The requested figure's content follows: Title:「消防用設備等の設置単位」. Two side-by-side simple floorplan rectangles. Left one rectangle area 500m², no internal fire separation. Below 1つの防火対象物. Right rectangle split by a solid double line into two closed portions 300m² and 200m²; no doorway in wall. Elbow leader labels 開口部のない耐火構造の壁. Below それぞれ別の防火対象物. Small subtitle 区画の有無による違い. All area text has properly drawn superscript². Red limited to dividing fire wall.",
-      "official_page": 53,
+      "prompt": "消防設備士乙6アプリに載せる独自の日本語教材イラスト。横長3:2、1536×1024相当。白地に濃紺の線、薄い水色と生成り、赤は試験で見る条件のみに使用。建物の内部が見える、すっきりした手描き風の断面・等角投影。スマホでも読める太いゴシック体。指定した日本語と数値は正確に、重複・余分な文字・ロゴ・透かしは入れない。 見出し『耐火構造の壁で区画すると』、小見出し『設置単位の考え方』。左右に小さなレンガと青ガラスの平屋施設を、真上の長方形平面図ではなく、家具と床、後ろの外壁が見える屋根なしの斜め上からの等角投影で描く。左『区画なし』、部屋全体に『840㎡』、下に『1つの防火対象物』。右『開口部のない耐火構造の壁』、建物内部を途切れのない厚い耐火壁で左の広い区画と右の小さい区画に分ける。この壁には扉も窓もなく、両区画が別の外壁から出入りできる。広い区画『520㎡』、小さい区画『320㎡』。壁を淡い赤で強調。下に『区画ごとに別の防火対象物』。最下部に『面積は説明用の例』。右の各面積は床に重ねて読みやすくし、左には間仕切りを描かない。",
       "style": "style_b_2d",
-      "design": "pilot-v2-approved"
+      "revision": "v2"
     },
     {
       "asset": "ch1_f17",
       "chapter": 1,
-      "anchor": "- **複合用途防火対象物** は、**用途部分ごと** に1つの防火対象物とみなす。ただし **スプリンクラー・自動火災報知・ガス漏れ火災警報・漏電火災警報器・非常警報設備・避難器具・誘導灯** は、1棟単位で適用する場合がある。",
+      "anchor": "たとえば図の3階と4階は、どちらも事務所の用途です。",
       "position": 1,
-      "source": "C:/Users/jwpsa/Documents/desktop/claude/消防設備士6類/図/第1章/ch1_f17_複合用途防火対象物の設置単位.png",
-      "caption": "複合用途防火対象物の設置単位",
-      "legend": [],
+      "source": "docs/image-review/masters/ch1_f17.png",
+      "caption": "1階が物販店、2階が診療所、3・4階が事務所の複合用途建物。原則は用途部分ごとに判定",
+      "legend": [
+        "1階 物販店",
+        "2階 診療所",
+        "3・4階 事務所"
+      ],
       "labels": [],
       "draw": true,
-      "prompt": "Create ONE finished original Japanese textbook figure. Use supplied reference ONLY for approved typography, restrained visual language, whitespace and color; DO NOT copy its subject/content. Landscape 1536×1024, opaque white background. Calm smart editorial design: compact left-aligned title 42px; regular-to-medium Japanese sans-serif, NOT heavy bold; main labels 34–40px, notes 27–30px, generous line spacing, at least 60px outer margins. Muted steel blue/navy for text and thin 2–3px consistent lines, small muted red accents only on key distinctions. Restrained pale blue-gray fills, no gradients/shiny text/shadows on text, no giant red sentences, no decorative banners. Use space efficiently while preserving mobile readability. Correct Japanese glyphs, no misspellings, no watermarks. Part callouts use thin elbow-shaped leaders aligned neatly. Preserve all specified factual/logical relationships. The requested figure's content follows: Title:「複合用途防火対象物の設置単位」. Single elegant 5-story elevation. Top downward 5F 映画館,4F 映画館,3F 飲食店,2F 飲食店,1F マーケット. Brace to right groups floors5+4 as ①,3+2 as ②,1 as ③. Side annotation 原則：用途部分ごとに基準を適用. Small bottom note 設備によっては1棟単位で適用する場合がある. Keep same-use consecutive floors clearly grouped. No extinguishers or specific coverage distances.",
-      "official_page": 53,
+      "prompt": "消防設備士乙6アプリに載せる独自の日本語教材イラスト。横長3:2、1536×1024相当。白地に濃紺の線、薄い水色と生成り、赤は試験で見る条件のみに使用。建物の内部が見える、すっきりした手描き風の断面・等角投影。スマホでも読める太いゴシック体。指定した日本語と数値は正確に、重複・余分な文字・ロゴ・透かしは入れない。 見出し『複合用途の設置単位』。同じ建物にある用途を、色の違う4段のフロアの斜めから見た建築断面で示す。地上4階建て。下から1階は『1階　物販店』で棚とレジ、2階は『2階　診療所』で待合い椅子と診察室、3階は『3階　事務所』、4階は『4階　事務所』で机と書類棚。色は1階が薄い黄、2階が薄い緑、3・4階は同じ薄青でまとめる。建物を左の広めの領域、右に十分大きい二枚の説明カード『原則は用途部分ごと』『設備によっては1棟単位』。階と用途を絵で一対一に対応させ、実際に見えるフロアは必ず4段。補足として小さい分類番号は加えない。",
       "style": "style_b_2d",
-      "design": "pilot-v2-approved"
+      "revision": "v2"
     },
     {
       "asset": "ch1_f18",
       "chapter": 1,
-      "anchor": "- 建物が渡り廊下・地下連絡路・洞道で接続されている場合は、原則 **1棟** とみなす(一定基準に適合すれば別棟扱い可)。",
+      "anchor": "所定の防火措置** を満たす場合は、別の防火対象物として扱います。",
       "position": 1,
-      "source": "C:/Users/jwpsa/Documents/desktop/claude/消防設備士6類/図/第1章/ch1_f18_渡り廊下で接続された建築物.png",
-      "caption": "渡り廊下で接続された建築物",
-      "legend": [],
+      "source": "docs/image-review/masters/ch1_f18.png",
+      "caption": "渡り廊下でつながった管理棟と研修棟。原則は一体で扱い、所定の防火措置を満たせば別棟扱い",
+      "legend": [
+        "管理棟",
+        "渡り廊下",
+        "研修棟",
+        "所定の防火措置があれば別棟扱い"
+      ],
       "labels": [],
       "draw": true,
-      "prompt": "Create ONE finished original Japanese textbook figure. Use supplied reference ONLY for approved typography, restrained visual language, whitespace and color; DO NOT copy its subject/content. Landscape 1536×1024, opaque white background. Calm smart editorial design: compact left-aligned title 42px; regular-to-medium Japanese sans-serif, NOT heavy bold; main labels 34–40px, notes 27–30px, generous line spacing, at least 60px outer margins. Muted steel blue/navy for text and thin 2–3px consistent lines, small muted red accents only on key distinctions. Restrained pale blue-gray fills, no gradients/shiny text/shadows on text, no giant red sentences, no decorative banners. Use space efficiently while preserving mobile readability. Correct Japanese glyphs, no misspellings, no watermarks. Part callouts use thin elbow-shaped leaders aligned neatly. Preserve all specified factual/logical relationships. The requested figure's content follows: Title:「渡り廊下で接続された建築物」. Two simple original building elevations connected by one elevated passage 渡り廊下. Draw thin muted red dashed arrows showing possible fire spread along bridge from left building to right. Small flame at bridge entrance but no faces, people, cartoons or mnemonic. Navy structures, pale fills, white background. Elbow leader 渡り廊下. Footer 原則として1棟とみなし、設置基準を適用. Tiny note 延焼のおそれがあるため. Diagram is 2D architecture schematic, not photoreal.",
-      "official_page": 54,
+      "prompt": "消防設備士乙6アプリに載せる独自の日本語教材イラスト。横長3:2、1536×1024相当。白地に濃紺の線、薄い水色と生成り、赤は試験で見る条件のみに使用。建物の内部が見える、すっきりした手描き風の断面・等角投影。スマホでも読める太いゴシック体。指定した日本語と数値は正確に、重複・余分な文字・ロゴ・透かしは入れない。 見出し『渡り廊下でつながる建物』。斜め上から見たオープンな中庭のある敷地、左の低い生成りの管理棟と右の高い青灰色の研修棟を描く。左右は異なるデザインと高さ。両棟の外壁に連続して入る、屋根付きでガラスのある通路を2階に1本だけ橋のようにつなぐ。建物ラベル『管理棟』『研修棟』、通路側に『渡り廊下』を正確に置く。下に大きな青の帯『原則として一体で扱う』、さらに淡い橙の帯『所定の防火措置があれば別棟扱い』。どの必要措置があるかは絵に含めない。火や炎、延焼を示す矢印、距離や基準の数値は入れない。",
       "style": "style_b_2d",
-      "design": "pilot-v2-approved"
-    },
-    {
-      "asset": "ch1_f19",
-      "chapter": 1,
-      "anchor": "市町村は、気候・風土の特殊性により政令の基準だけでは防火の目的を達し難いときは、条例で **政令と異なる規定** を設けられます。ただし、**政令より厳しくする場合に限られ、緩和はできません**。",
-      "position": 1,
-      "source": "C:/Users/jwpsa/Documents/desktop/claude/消防設備士6類/図/第1章/ch1_f19_消防用設備等の設置・維持命令.png",
-      "caption": "消防用設備等の設置・維持命令",
-      "legend": [],
-      "labels": [],
-      "draw": true,
-      "prompt": "Create ONE finished original Japanese textbook figure. Use supplied reference ONLY for approved typography, restrained visual language, whitespace and color; DO NOT copy its subject/content. Landscape 1536×1024, opaque white background. Calm smart editorial design: compact left-aligned title 42px; regular-to-medium Japanese sans-serif, NOT heavy bold; main labels 34–40px, notes 27–30px, generous line spacing, at least 60px outer margins. Muted steel blue/navy for text and thin 2–3px consistent lines, small muted red accents only on key distinctions. Restrained pale blue-gray fills, no gradients/shiny text/shadows on text, no giant red sentences, no decorative banners. Use space efficiently while preserving mobile readability. Correct Japanese glyphs, no misspellings, no watermarks. Part callouts use thin elbow-shaped leaders aligned neatly. Preserve all specified factual/logical relationships. The requested figure's content follows: Title:「消防用設備等の設置・維持命令」. Left actor box 消防長・消防署長 splits into two parallel horizontal lanes. Lane1 arrow 設置を命じる -> box 設置基準に適合していない防火対象物. Lane2 arrow 維持のために必要な措置を命じる -> box 維持基準に適合していない防火対象物. Below shared receiver strip 受命者：防火対象物の関係者で権原を有する者. Note 権原を有する者を対象. Do not include penalties. Sufficient spacing for Japanese text.",
-      "official_page": 55,
-      "style": "style_b_2d",
-      "design": "pilot-v2-approved"
+      "revision": "v2"
     },
     {
       "asset": "ch1_f20",
@@ -654,6 +648,189 @@
       "labels": [],
       "draw": true,
       "prompt": "Create one finished original Japanese textbook figure, landscape 1536×1024, white background, neat flat 2D architectural educational illustrations like the app's existing blue-line architectural style, consistent dark navy and steel-blue linework, pale blue and warm tan accents, muted red for key links only, highly legible Japanese on phone, three wide orderly panels. Title exactly 「直通階段が1つでも除外される例」, subtitle exactly 「特定1階段等の階段数判定」. Three distinct panels, each with the printed headings and no other text beyond described. LEFT header 「屋外の直通階段」, side elevation of a building with visibly external open-air metal staircase descending along its outer wall to the ground. Bottom label 「建物の外を通って地上へ」. MIDDLE header 「所定の屋内避難階段」, cutaway of a protected internal concrete stair enclosure with a large OPEN unglazed rectangular high vent near an outside wall, a tiny blue arrow that points OUT through the high vent, and a solid fire door marking the boundary with the indoor corridor, no balcony. Bottom label 「階段室から外気に排煙」. RIGHT header 「特別避難階段」, top-down schematic corridor zone, a distinct pale-blue buffer room between two door lines, then a stair room with stair treads, with a simple short arrow passing through the buffer room toward stair, never skipping the buffer room. Bottom label 「付室などを通って階段室へ」. Show key structural characteristics only and nothing implying that any vent or generic room is sufficient. No numbering, no confusing upward arrows, no extra doors in middle, no other print.",
+      "style": "style_b_2d",
+      "revision": "v1"
+    },
+    {
+      "asset": "ch1_f40",
+      "chapter": 1,
+      "anchor": "（6）項ロの用途部分が **あれば{{10人以上::num}}、なければ{{30人以上::num}}** で対象です。",
+      "position": 1,
+      "source": "docs/image-review/masters/ch1_f40.png",
+      "caption": "防火対象物点検の収容人員。300人未満では、特定1階段等に該当するかと（6）項ロの有無を確認",
+      "legend": ["300人以上", "300人未満", "（6）項ロあり　10人以上", "（6）項ロなし　30人以上"],
+      "labels": [],
+      "draw": true,
+      "prompt": "白背景の横長3:2、濃紺の線と淡い青、数値は赤。見出し『点検対象と収容人員』『特定防火対象物（準地下街を除く）』。左右で比較し、左は来館者の多い建物と『300人以上』『階段数を問わず対象』。右は小規模な地上3階建ての店舗ビルと『300人未満』『特定1階段等の場合』『（6）項ロあり　10人以上』『（6）項ロなし　30人以上』。スマホで読み取れる太い和文ゴシック。",
+      "style": "style_b_2d",
+      "revision": "v2"
+    },
+    {
+      "asset": "ch1_f41",
+      "chapter": 1,
+      "anchor": "避難階とは、直接地上へ出られる出入口のある階です。",
+      "position": 1,
+      "source": "docs/image-review/masters/ch1_f41.png",
+      "caption": "特定1階段等防火対象物の例。3階の飲食店から1階の避難階へ通じる通常の屋内直通階段が1つ",
+      "legend": ["特定用途が地階または3階以上", "避難階を除く", "原則、直通階段が2つ未満", "図は屋内階段が1つの例"],
+      "labels": [],
+      "draw": true,
+      "prompt": "白背景の横長3:2、濃紺と淡い青の建築断面図。見出し『特定1階段等防火対象物』。地上3階建て雑居ビルの3階は飲食店。建物右端の屋内階段室を1つだけオレンジで強調し、同じ階段室で3階から1階へ降りることを下向き矢印1本で示す。1階出入口の矢印は『地上へ』。右の枠に『特定用途が』『地階または3階以上』『避難階を除く』『原則、直通階段が2つ未満』『図は屋内階段が1つの例』。",
+      "style": "style_b_2d",
+      "revision": "v2"
+    },
+    {
+      "asset": "ch1_f42",
+      "chapter": 1,
+      "anchor": "表は代表例をまとめたものです。",
+      "position": 1,
+      "source": "docs/image-review/masters/ch1_f42.png",
+      "caption": "危険物の第1類から第6類。性質と代表物品を絵で見比べる",
+      "legend": [
+        "第1類 酸化性固体",
+        "第2類 可燃性固体",
+        "第3類 自然発火性物質及び禁水性物質",
+        "第4類 引火性液体",
+        "第5類 自己反応性物質",
+        "第6類 酸化性液体"
+      ],
+      "labels": [],
+      "draw": true,
+      "prompt": "スマホの消防設備士学習アプリに組み込む日本語の教科書イラスト。横長3:2、1536×1024相当。白背景、太くすっきりした濃紺の輪郭、淡い青の枠、生成り・青灰色を使うフラットな手描き建築教材の画風。指定した日本語を太めの和文ゴシックで大きく正確に。番号・看板も指定したもの以外を追加しない。配色を抑え、余白を取り、ロゴ・透かしは入れない。 見出し『危険物の6分類』、その下に『消防法 別表第一』。3列2段の6つの同サイズのパネル。左上から順に次の3行のラベルをつける。1『第1類』『酸化性固体』『塩素酸カリウム』、密閉した白い試薬瓶の小さな絵。2『第2類』『可燃性固体』『硫黄』、密閉容器内の黄色い固体結晶。3『第3類』『自然発火性物質』『及び禁水性物質』、下に短く『ナトリウム』、絵は密閉容器1つ。4『第4類』『引火性液体』『ガソリン』、小型の赤い携行缶。5『第5類』『自己反応性物質』『ニトログリセリン』、遮光性のある密閉試薬容器の絵。6『第6類』『酸化性液体』『過酸化水素』、密閉した白い試薬瓶。類別を最も目立たせる。第4類だけ淡い橙でさりげなく強調。物品は小さな概念イラスト、ラベルの正確さを優先。炎、飛散、水との実演、薬品量、容器上の小文字は描かない。",
+      "style": "style_b_2d",
+      "revision": "v1"
+    },
+    {
+      "asset": "ch1_f43",
+      "chapter": 1,
+      "anchor": "この3つをまとめて **製造所等** と呼びます。",
+      "position": 1,
+      "source": "docs/image-review/masters/ch1_f43.png",
+      "caption": "危険物施設の3区分。工場、貯蔵タンクやタンクローリー、ガソリンスタンドを見比べる",
+      "legend": [
+        "製造所",
+        "貯蔵所",
+        "取扱所"
+      ],
+      "labels": [],
+      "draw": true,
+      "prompt": "スマホの消防設備士学習アプリに組み込む日本語の教科書イラスト。横長3:2、1536×1024相当。白背景、太くすっきりした濃紺の輪郭、淡い青の枠、生成り・青灰色を使うフラットな手描き建築教材の画風。指定した日本語を太めの和文ゴシックで大きく正確に。番号・看板も指定したもの以外を追加しない。配色を抑え、余白を取り、ロゴ・透かしは入れない。 見出し『危険物施設の3区分』。3列の横並びカードに、左『製造所』『つくる』、中『貯蔵所』『保管する』、右『取扱所』『取り扱う』と大きく正確に表示。左は青灰色の工場建屋と密閉した設備を窓から少し見せる。作業手順は描かない。中は屋外の円筒型貯蔵タンクとタンクローリーのサイドビュー、文字『タンク・タンクローリー』は中カード内にだけ小さ過ぎないサイズで。右は屋根付きガソリンスタンド、普通車と給油機、『ガソリンスタンド』のラベル。カード同士は独立させ、必ず通る工程のような矢印を入れない。",
+      "style": "style_b_2d",
+      "revision": "v1"
+    },
+    {
+      "asset": "ch1_f44",
+      "chapter": 1,
+      "anchor": "{{指定数量未満::key}}の場合にも適用",
+      "position": 1,
+      "source": "docs/image-review/masters/ch1_f44.png",
+      "caption": "無資格者の危険物取扱いには、甲種または該当する乙種の立会いが必要",
+      "legend": [
+        "甲種または該当する乙種",
+        "指定数量未満でも必要",
+        "丙種は立会い不可"
+      ],
+      "labels": [],
+      "draw": true,
+      "prompt": "スマホの消防設備士学習アプリに組み込む日本語の教科書イラスト。横長3:2、1536×1024相当。白背景、太くすっきりした濃紺の輪郭、淡い青の枠、生成り・青灰色を使うフラットな手描き建築教材の画風。指定した日本語を太めの和文ゴシックで大きく正確に。番号・看板も指定したもの以外を追加しない。配色を抑え、余白を取り、ロゴ・透かしは入れない。 見出し『危険物取扱いの立会い』、副見出し『製造所等で無資格者が扱う場合』。中央は作業服とヘルメットの2人。左の人のラベル『無資格の作業者』、密閉済み容器のそばに立つ。右の人のラベルは2行で『甲種または』『該当する乙種』、右の人が隣で確認と指示をする自然な姿勢。容器は開けず取扱方法や手順を描かない。下端に独立する見やすい2つの注意カード『指定数量未満でも必要』『丙種は立会い不可』。右下の不可だけ赤のアクセント。これ以外の文字なし。",
+      "style": "style_b_2d",
+      "revision": "v1"
+    },
+    {
+      "asset": "ch1_f45",
+      "chapter": 1,
+      "anchor": "複合用途の建物では、政令に該当する用途部分が対象になります。",
+      "position": 1,
+      "source": "docs/image-review/masters/ch1_f45.png",
+      "caption": "防炎規制の対象となる場所。高さ31m超の建物、地下街、劇場、ホテル、スタジオ、工事中の建築物の例",
+      "legend": [
+        "高層建築物 高さ31m超",
+        "地下街",
+        "劇場",
+        "ホテル",
+        "映画・テレビスタジオ",
+        "工事中の建築物"
+      ],
+      "labels": [],
+      "draw": true,
+      "prompt": "スマホの消防設備士学習アプリに組み込む日本語の教科書イラスト。横長3:2、1536×1024相当。白背景、太くすっきりした濃紺の輪郭、淡い青の枠、生成り・青灰色を使うフラットな手描き建築教材の画風。指定した日本語を太めの和文ゴシックで大きく正確に。番号・看板も指定したもの以外を追加しない。配色を抑え、余白を取り、ロゴ・透かしは入れない。 見出し『防炎規制の対象となる場所』、副見出し『代表例』。3列2段。各区画に正確なラベルと建物イラスト。上段左『高層建築物』と副ラベル『高さ31m超』、高いビル。上段中『地下街』と、道路の下に店舗が並ぶ地下通路断面。上段右『劇場』、舞台と客席のある建物断面。下段左『ホテル』、ロビーとフロント。下段中『映画・テレビスタジオ』、カメラと撮影セット。下段右『工事中の建築物』、足場とシートのかかった施工中建物。地階は地面の断面下に明確に描く。文字はカードの上、明瞭なイメージを下。余分な文字、数字、記号なし。",
+      "style": "style_b_2d",
+      "revision": "v1"
+    },
+    {
+      "asset": "ch1_f46",
+      "chapter": 1,
+      "anchor": "工事用シート** も防炎対象物品です。",
+      "position": 1,
+      "source": "docs/image-review/masters/ch1_f46.png",
+      "caption": "防炎対象物品の例。窓まわりの布製品、床敷物、舞台の幕、展示・舞台用の合板、工事用シート",
+      "legend": [
+        "カーテン・布製ブラインド・暗幕",
+        "じゅうたん等",
+        "舞台の幕",
+        "展示用の合板",
+        "舞台の大道具用合板",
+        "工事用シート"
+      ],
+      "labels": [],
+      "draw": true,
+      "prompt": "スマホの消防設備士学習アプリに組み込む日本語の教科書イラスト。横長3:2、1536×1024相当。白背景、太くすっきりした濃紺の輪郭、淡い青の枠、生成り・青灰色を使うフラットな手描き建築教材の画風。指定した日本語を太めの和文ゴシックで大きく正確に。番号・看板も指定したもの以外を追加しない。配色を抑え、余白を取り、ロゴ・透かしは入れない。 見出し『防炎対象物品』。3列2段のカード、各カードに正確なラベルと区別しやすい物品イラスト。左上『カーテン・布製ブラインド・暗幕』は二行の見出しに収め、窓の布カーテン、布製ロールブラインド、暗幕の一例。中上『じゅうたん等』は部屋の床に敷いたじゅうたん。右上『舞台の幕』は劇場の舞台に下がるえんじ色のどん帳。左下『展示用の合板』は展示ブースの木の積層が見える合板パネル。中下『舞台の大道具用合板』は舞台セットの家の形の大きな書割を裏から見せて、板と支えを示す。右下『工事用シート』は建設足場を覆う青いシート。全カードにラベルは1個ずつ。火炎や試験手順は不要。",
+      "style": "style_b_2d",
+      "revision": "v1"
+    },
+    {
+      "asset": "ch1_f47",
+      "chapter": 1,
+      "anchor": "消防隊が活動に使う連結送水管や非常コンセント設備などが含まれます。",
+      "position": 1,
+      "source": "docs/image-review/masters/ch1_f47.png",
+      "caption": "消防用設備等の3分類。消防の用に供する設備、消防用水、消火活動上必要な施設",
+      "legend": [
+        "消防の用に供する設備",
+        "消防用水",
+        "消火活動上必要な施設"
+      ],
+      "labels": [],
+      "draw": true,
+      "prompt": "消防設備士乙6のスマホ教材向け、日本語の完成した図解。横長3:2、1536×1024相当。白地、濃紺のくっきりした輪郭と太い和文ゴシック、淡い青と生成りを基本とするすっきりした平面教材イラスト。狭い画面でもラベルと図が読み取れるように構成。本文指定以外の小文字、署名、ロゴ、透かしは入れない。指定した日本語を正確に描画する。 見出し『消防用設備等の3分類』。その下の大きな囲み『消防用設備等』から、3本の短い分岐線が横一列の3枚のカードに1本ずつつながる。左は『消防の用に供する設備』。赤い消火器、壁付け警報ベル、緑の避難口誘導灯を並べ、短いラベル『消火・警報・避難』。中央は『消防用水』。地面の断面に地下の防火水槽を描く。青い貯水と地面の丸い蓋が分かるようにして下に『防火水槽』。右は『消火活動上必要な施設』。壁に固定した赤い連結送水管の送水口と壁の消防隊用非常コンセントを別々に横並びで描き、ラベル『連結送水管』『非常コンセント設備』。水槽は設備カードに入れない。3つのカードは同じ階層で左から右に読む工程の矢印を入れない。",
+      "style": "style_b_2d",
+      "revision": "v1"
+    },
+    {
+      "asset": "ch1_f48",
+      "chapter": 1,
+      "anchor": "避難を助ける **避難設備** です。",
+      "position": 1,
+      "source": "docs/image-review/masters/ch1_f48.png",
+      "caption": "消防の用に供する設備の内訳。消火設備、警報設備、避難設備の代表例",
+      "legend": [
+        "消火設備",
+        "警報設備",
+        "避難設備"
+      ],
+      "labels": [],
+      "draw": true,
+      "prompt": "消防設備士乙6のスマホ教材向け、日本語の完成した図解。横長3:2、1536×1024相当。白地、濃紺のくっきりした輪郭と太い和文ゴシック、淡い青と生成りを基本とするすっきりした平面教材イラスト。狭い画面でもラベルと図が読み取れるように構成。本文指定以外の小文字、署名、ロゴ、透かしは入れない。指定した日本語を正確に描画する。 見出し『消防の用に供する設備』。濃紺の分岐線で、その直下に『消火設備』『警報設備』『避難設備』の3カードが並ぶ。カードの各上部に分類、次に役割を表示。消火設備は『火を抑える』、赤い携帯用消火器と天井のスプリンクラーヘッドを並べ、下部のラベル『消火器・スプリンクラー』。警報設備は『火災を知らせる』、天井の丸い感知器と壁付け赤い警報ベルを並べ、下部『自動火災報知設備など』。避難設備は『避難を助ける』、入口ドアの上に緑の避難口誘導灯と、別に垂直の避難はしごの簡潔な絵、下部『避難器具・誘導灯』。実際の操作手順、炎、水噴射、避難の矢印は描かない。カードの配置に余裕を持たせる。",
+      "style": "style_b_2d",
+      "revision": "v1"
+    },
+    {
+      "asset": "ch1_f49",
+      "chapter": 1,
+      "anchor": "認定された設備は、**設備等設置維持計画** に従って設置・維持します。",
+      "position": 1,
+      "source": "docs/image-review/masters/ch1_f49.png",
+      "caption": "通常の設備等に代える2つの制度。消防長または消防署長が認める代替と、総務大臣が防火対象物ごとに認定する特殊消防用設備等",
+      "legend": [
+        "同等以上の性能",
+        "消防長または消防署長が認める",
+        "総務大臣が認定",
+        "防火対象物ごと",
+        "設備等設置維持計画"
+      ],
+      "labels": [],
+      "draw": true,
+      "prompt": "消防設備士乙6のスマホ教材向け、日本語の完成した図解。横長3:2、1536×1024相当。白地、濃紺のくっきりした輪郭と太い和文ゴシック、淡い青と生成りを基本とするすっきりした平面教材イラスト。狭い画面でもラベルと図が読み取れるように構成。本文指定以外の小文字、署名、ロゴ、透かしは入れない。指定した日本語を正確に描画する。 見出し『通常の設備等に代える2つの制度』。共通の帯を下に置き『同等以上の性能』。その下に左右2枚の比較カードを置く。左の水色カードの見出し『代替できる設備』、その下に太字で『消防長または消防署長』そして『が認める』。消防の制服の職員と据置型の赤い消火設備収納キャビネットを小さく描く。機器は一人で持つ消火器ではなく壁際に置く背の高い四角い箱。下に一行『例：パッケージ型消火設備』。右の淡い橙カードの見出し『特殊消防用設備等』、太字で『総務大臣が認定』。一般化したビル1棟と、紙の申請書のイメージ。右カードの下に『防火対象物ごと』と『設備等設置維持計画』を別の行に配置。政府のロゴ、印章、実在の役職者、余計な法令番号は不要。左の設備例と右の認定対象を入れ替えない。吹き出しや小さな注記にせず、条件と担当者を同じ高さで比較できるようにする。",
       "style": "style_b_2d",
       "revision": "v1"
     },
