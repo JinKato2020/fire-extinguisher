@@ -652,7 +652,7 @@ function MockScoreScreen({ onBump, pro, onPaywall }: { onBump: () => void; pro: 
 
         {isLaunchFreeActive() ? <View style={[s.card, { marginTop: 16 }]}>
           <Text style={s.cardTitle}>全機能を無料で利用できます</Text>
-          <Text style={s.cardSub}>無料開放期間中の利用者は、このインストールで期限なく使えます。</Text>
+          <Text style={s.cardSub}>このインストールでは、すべてのPro機能を期限なく使えます。</Text>
         </View> : null}
 
         {/* 成績サマリ */}
@@ -925,7 +925,7 @@ function SettingsScreen({ onModal, onSync, syncing, pro }: { onModal: (m: ModalK
           {pro ? (
             <View style={s.setRow}>
               <Text style={s.setLabel}>ステータス</Text>
-              <Text style={[s.setValue, { color: resolved === 'light' ? '#246547' : '#81D9A4' }]}>{isLaunchFreeActive() ? '無料開放（期限なし）' : '購入済み'}</Text>
+              <Text style={[s.setValue, { color: resolved === 'light' ? '#246547' : '#81D9A4' }]}>{isLaunchFreeActive() ? 'Pro（無料・期限なし）' : '購入済み'}</Text>
             </View>
           ) : (
             <Pressable style={({ pressed }) => [s.setRow, pressed && s.pressed]} onPress={() => onModal('paywall')}>
@@ -933,9 +933,9 @@ function SettingsScreen({ onModal, onSync, syncing, pro }: { onModal: (m: ModalK
               <Text style={[s.setValue, { color: c.accent }]}>全機能を解放 ›</Text>
             </Pressable>
           )}
-          {isLaunchFreeActive() ? <Text style={[s.guideBody, { padding: 12 }]}>無料開放期間中に利用を開始したため、このインストールでは全機能を期限なく使えます。削除・再インストール・機種変更後の引き継ぎはできません。評価やメール送信は利用条件ではありません。</Text> : null}
+          {isLaunchFreeActive() ? <Text style={[s.guideBody, { padding: 12 }]}>このインストールでは、すべてのPro機能を期限なく無料で使えます。アプリを削除・再インストールした場合や機種変更後は、無料利用権の引き継ぎは保証されません。</Text> : null}
           {launchAccessStatus() !== 'ready' ? <Pressable style={s.setRow} onPress={() => { void initLaunchAccess(); }}>
-            <Text style={s.setLabel}>{launchAccessStatus() === 'checking' ? '無料開放の対象を確認中…' : '無料開放の対象を再確認'}</Text>
+            <Text style={s.setLabel}>{launchAccessStatus() === 'checking' ? '無料Proの対象を確認中…' : '無料Proの対象を再確認'}</Text>
           </Pressable> : null}
           <Pressable disabled={restoring || freePreview} style={({ pressed }) => [s.setRow, pressed && s.pressed, (restoring || freePreview) && s.btnDisabled]} onPress={doRestore}>
             <Text style={s.setLabel}>購入を復元</Text>
@@ -1216,8 +1216,8 @@ function PaywallScreen({ onClose, onBump }: { onClose: () => void; onBump: () =>
     return <View style={{ flex: 1 }}>
       <View style={s.modalBar}><Pressable onPress={onClose} style={s.backBtn}><Text style={s.backTxt}>‹ 閉じる</Text></Pressable></View>
       <View style={[s.pad, { marginTop: 24 }]}>
-        <Text style={s.viewH2}>{free ? '全機能を無料で利用できます' : '無料開放の対象を確認'}</Text>
-        <Text style={[s.guideBody, { marginTop: 12 }]}>{free ? 'このインストールでは期限なく利用できます。購入は必要ありません。削除・再インストール・機種変更後の引き継ぎはできません。' : '初回の対象確認には通信が必要です。通信環境を確認して再試行してください。確認が終わるまで購入は行いません。'}</Text>
+        <Text style={s.viewH2}>{free ? '全機能を無料で利用できます' : '無料Proの対象を確認'}</Text>
+        <Text style={[s.guideBody, { marginTop: 12 }]}>{free ? 'このインストールでは期限なく利用できます。アプリの再インストールや機種変更後は、無料利用権の引き継ぎは保証されません。' : '端末の情報と無料開放の状況を確認します。確認できない場合は、通信環境を確認してから再試行してください。'}</Text>
         {!free ? <Pressable onPress={() => { void initLaunchAccess(); }} style={s.submitBtn}><Text style={s.submitTxt}>再確認する</Text></Pressable> : null}
         <Pressable onPress={restore} style={s.payRestore}><Text style={s.payRestoreTxt}>購入を復元</Text></Pressable>
       </View>

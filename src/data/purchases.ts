@@ -74,7 +74,7 @@ export async function getProPackage(): Promise<PurchasesPackage | null> {
 /** 購入。成功でtrue、ユーザーキャンセルでfalse、失敗はthrow。 */
 export async function purchasePro(pkg: PurchasesPackage): Promise<boolean> {
   if (isLaunchFreeActive()) return true;
-  if (launchAccessStatus() !== 'ready') throw new Error('無料開放の対象を確認してから購入してください。');
+  if (launchAccessStatus() !== 'ready') throw new Error('無料Proの対象を確認してから購入してください。');
   try {
     const { customerInfo } = await Purchases.purchasePackage(pkg);
     applyInfo(customerInfo);

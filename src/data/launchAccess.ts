@@ -1,5 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { enrollLaunchAccess, parseLaunchGrant, parseLaunchPolicy, type LaunchGrant } from './launchAccessRules';
+import { getInstallationTimeAsync } from 'expo-application';
+import { Platform } from 'react-native';
+import { enrollLaunchAccess, grantExistingInstallAccess, parseLaunchGrant, parseLaunchPolicy, type LaunchGrant } from './launchAccessRules';
 
 const KEY = 'fire6:launch-access:v1';
 const POLICY_URL = 'https://content.safa-lang.com/fire6/content/access-policy.json';
@@ -20,6 +22,15 @@ export function initLaunchAccess(): Promise<void> {
       const raw = await AsyncStorage.getItem(KEY);
       try { grant = parseLaunchGrant(JSON.parse(raw ?? 'null')); } catch { grant = null; }
       if (grant) { status = 'ready'; notify(); return; }
+      if (Platform.OS === 'ios') {
+        const installedAt = await getInstallationTimeAsync();
+        const existingInstallGrant = grantExistingInstallAccess(installedAt.getTime(), Date.now());
+        if (existingInstallGrant) {
+          await AsyncStorage.setItem(KEY, JSON.stringify(existingInstallGrant));
+          grant = existingInstallGrant;
+          status = 'ready'; notify(); return;
+        }
+      }
       // Enrollment uses a fresh server response, never a stale bundled/OTA cache.
       // This prevents a later offline installation from enrolling after closure.
       const controller = new AbortController();

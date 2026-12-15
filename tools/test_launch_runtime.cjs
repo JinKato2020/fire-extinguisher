@@ -11,13 +11,17 @@ function load(file, mocks, extras = {}) {
 }
 const rules = load('src/data/launchAccessRules.ts', {});
 const feedbackRules = load('src/data/feedbackRules.ts', {});
-function access(storage = new Map(), { open = true, offline = false, failWrite = false } = {}) {
+const cutoff = Date.parse('2026-12-15T19:51:00+09:00');
+function access(storage = new Map(), { open = true, offline = false, failWrite = false, installedAt = cutoff } = {}) {
   let requests = 0;
   const api = load('src/data/launchAccess.ts', {
     '@react-native-async-storage/async-storage': {
       async getItem(k) { return storage.get(k) ?? null; },
       async setItem(k, v) { if (failWrite) throw new Error('disk full'); storage.set(k, v); },
-    }, './launchAccessRules': rules,
+    },
+    'expo-application': { async getInstallationTimeAsync() { return new Date(installedAt); } },
+    'react-native': { Platform: { OS: 'ios' } },
+    './launchAccessRules': rules,
   }, { fetch: async () => {
     requests++;
     if (offline) throw new Error('offline');
@@ -38,6 +42,22 @@ function access(storage = new Map(), { open = true, offline = false, failWrite =
   await newcomer.api.initLaunchAccess();
   assert.equal(newcomer.api.isLaunchFreeActive(), false);
   assert.equal(newcomer.api.launchAccessStatus(), 'ready');
+  const installedEarlier = access(new Map(), { open: false, offline: true, installedAt: cutoff - 1 });
+  await installedEarlier.api.initLaunchAccess();
+  assert.equal(installedEarlier.api.isLaunchFreeActive(), true);
+  assert.equal(installedEarlier.requests(), 0);
+  assert.equal(JSON.parse(installedEarlier.storage.get('fire6:launch-access:v1')).campaignId, 'existing-install-2026-12');
+  const laterLaunch = access(installedEarlier.storage, { open: false, offline: true, installedAt: NaN });
+  await laterLaunch.api.initLaunchAccess();
+  assert.equal(laterLaunch.api.isLaunchFreeActive(), true);
+  const unknownInstall = access(new Map(), { open: false, installedAt: NaN });
+  await unknownInstall.api.initLaunchAccess();
+  assert.equal(unknownInstall.api.isLaunchFreeActive(), false);
+  assert.equal(unknownInstall.api.launchAccessStatus(), 'error');
+  const unsavedExistingInstall = access(new Map(), { installedAt: cutoff - 1, failWrite: true });
+  await unsavedExistingInstall.api.initLaunchAccess();
+  assert.equal(unsavedExistingInstall.api.isLaunchFreeActive(), false);
+  assert.equal(unsavedExistingInstall.api.launchAccessStatus(), 'error');
   const offline = access(new Map(), { offline: true });
   await offline.api.initLaunchAccess();
   assert.equal(offline.api.isLaunchFreeActive(), false);
@@ -63,7 +83,11 @@ function access(storage = new Map(), { open = true, offline = false, failWrite =
   assert.equal(await freePurchases.purchasePro({}), true);
   assert.equal(charged, 0); // Never charge a granted installation.
   const blocked = purchasesFor(offline.api);
-  await assert.rejects(() => blocked.purchasePro({}), /無料開放/);
+  await assert.rejects(() => blocked.purchasePro({}), /無料Pro/);
+  const existingInstallPurchases = purchasesFor(installedEarlier.api);
+  await existingInstallPurchases.initPurchases();
+  assert.equal(existingInstallPurchases.isProActive(), true);
+  assert.equal(await existingInstallPurchases.purchasePro({}), true);
   assert.equal(charged, 0);
   const paidPurchases = purchasesFor(newcomer.api);
   await paidPurchases.initPurchases();
