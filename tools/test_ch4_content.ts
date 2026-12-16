@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { parseMarkdown } from '../src/ui/markdown';
 import { parseLessons } from '../src/ui/lessons';
+import { canReadLesson } from '../src/data/studyAccess';
 
 const data = JSON.parse(fs.readFileSync('content/chapters/ch4.json', 'utf8'));
 const body: string = data.bodyV2;
@@ -80,39 +81,41 @@ assert.equal(correct(24), (6.2 - 0.1).toFixed(2) + '〜' + (6.2 + 0.3).toFixed(2
 assert.equal(correct(25), '最大' + (10500 / 1000 / 1.5).toFixed(1) + ' kg、7,200 gは範囲外');
 assert.equal(migrated.get(23)!.figure?.asset, 'ch4_f27');
 assert.ok(fs.existsSync('assets/figures/ch4_f27.jpg'));
-for (const [i, t] of [0, -20, -30].entries()) {
-  const p = (0.98 + 0.101325) * (t + 273.15) / 313.15 - 0.101325;
+for (const [i, t] of [10, -10, -20].entries()) {
+  const p = (0.900 + 0.101325) * (t + 273.15) / 303.15 - 0.101325;
   assert.ok(tables.ch4_t14.rows[i + 1][1].includes(p.toFixed(3)));
 }
 const figures = (s: string) => [...s.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]);
 assert.deepEqual(figures(data.body), figures(body));
 assert.equal(figures(body).filter(id => id.startsWith('ch4_f')).length, 49);
-for (const version of [data.body, data.bodyV2, data.bodyV3]) {
-  const [intro, classification, liquids, foams, gases, powder] = parseLessons(version);
-  assert.deepEqual(figures(intro.body), ['ch4_f01', 'ch4_f02', 'ch4_f28']);
-  assert.match(intro.body, /A・B・Cすべての表示があれば、3種類に適応/);
-  assert.deepEqual(figures(classification.body), ['ch4_f29', 'ch4_f30', 'ch4_f31', 'ch4_t03_01']);
-  assert.deepEqual(figures(liquids.body), ['ch4_t04_01', 'ch4_f32', 'ch4_t05_01', 'ch4_f03', 'ch4_f33']);
-  assert.match(liquids.body, /### 水消火器\n[\s\S]*### 強化液消火器\n/);
-  assert.deepEqual(figures(foams.body), ['ch4_f04', 'ch4_t06_01', 'ch4_f05', 'ch4_t07_01', 'ch4_f06']);
-  assert.match(foams.body, /### 化学泡消火器 ― 容器の中で泡を作る[\s\S]*### 機械泡消火器 ― 発泡ノズルで泡を作る/);
-  assert.deepEqual(figures(gases.body), ['ch4_t08_01', 'ch4_f08', 'ch4_f09', 'ch4_f34', 'ch4_t10_01']);
-  assert.deepEqual(figures(powder.body), ['ch4_f35', 'ch4_t11_01', 'ch4_t12_01', 'ch4_f11', 'ch4_f36', 'ch4_f12']);
-}
-for (const version of [data.body, data.bodyV2, data.bodyV3]) {
-  const maintenance = parseLessons(version)[10];
-  assert.deepEqual(figures(maintenance.body), ['ch4_f50', 'ch4_f19', 'ch4_f20', 'ch4_t24_01', 'ch4_f51', 'ch4_f21', 'ch4_t22_01']);
-  assert.match(maintenance.body, /### 6\. 蓄圧ガスを充てんする[\s\S]*### 7\. 気密試験と復旧/);
-}
-for (const version of [data.body, data.bodyV2, data.bodyV3]) {
-  const cartridgeMaintenance = parseLessons(version)[11];
-  assert.deepEqual(figures(cartridgeMaintenance.body), ['ch4_f52', 'ch4_f22', 'ch4_f23', 'ch4_f53', 'ch4_t25_01', 'ch4_f54', 'ch4_f24']);
-}
-for (const version of [data.body, data.bodyV2, data.bodyV3]) {
-  const [, , , , , , , , , , , , foamMaintenance, comparison] = parseLessons(version);
-  assert.deepEqual(figures(foamMaintenance.body), ['ch4_f55', 'ch4_f25', 'ch4_f56', 'ch4_t26_01', 'ch4_f26']);
-  assert.match(foamMaintenance.body, /液面の確認後に再組立て/);
-  assert.deepEqual(figures(comparison.body), ['ch4_t19_full']);
+const authored = parseLessons(data.bodyV4);
+assert.deepEqual(authored.map(l => l.key), ['intro', 'l0', 'l1', 'l2', 'l4', 'l3', 'l6', 'l5', 'l7', 'l8', 'l11', 'l9', 'l10', 'review']);
+assert.deepEqual(authored.filter(l => canReadLesson(l, false)).map(l => l.key), ['intro', 'l0', 'l1', 'l2']);
+assert.deepEqual([...figures(data.bodyV4)].sort(), [...figures(body)].sort());
+const glossaryData = JSON.parse(fs.readFileSync('content/glossary.json', 'utf8'));
+const chapterTerms = glossaryData.terms.filter((term: { chapter: string }) => term.chapter === '4');
+assert.equal(chapterTerms.length, 33);
+const seal = chapterTerms.find((term: { id: string }) => term.id === 'sado-fuban');
+assert.equal(seal.lesson, 5);
+for (const version of [data.body, body, data.bodyV3, data.bodyV4]) {
+  const entries = new Map(parseLessons(version).map(l => [l.key, l.body]));
+  assert.match(entries.get('intro')!, /A・B・Cすべての表示があれば、3種類に適応/);
+  assert.deepEqual(figures(entries.get('intro')!), ['ch4_f28', 'ch4_f01', 'ch4_f02']);
+  assert.deepEqual(figures(entries.get('l0')!), ['ch4_f31', 'ch4_t03_01', 'ch4_f30', 'ch4_f29']);
+  assert.deepEqual(figures(entries.get('l1')!), ['ch4_f32', 'ch4_t04_01', 'ch4_f03', 'ch4_f33', 'ch4_t05_01']);
+  assert.match(entries.get('l1')!, /### 水消火器\n[\s\S]*### 強化液消火器\n/);
+  assert.deepEqual(figures(entries.get('l2')!), ['ch4_f05', 'ch4_f06', 'ch4_t07_01', 'ch4_f04', 'ch4_t06_01']);
+  assert.match(entries.get('l2')!, /### 機械泡消火器[\s\S]*### 化学泡消火器/);
+  assert.deepEqual(figures(entries.get('l3')!), ['ch4_f08', 'ch4_t08_01', 'ch4_f09', 'ch4_f34', 'ch4_t10_01']);
+  assert.deepEqual(figures(entries.get('l4')!), ['ch4_f12', 'ch4_f36', 'ch4_f11', 'ch4_t12_01', 'ch4_f35', 'ch4_t11_01']);
+  assert.deepEqual(figures(entries.get('l9')!), ['ch4_f50', 'ch4_f19', 'ch4_f20', 'ch4_t24_01', 'ch4_f51', 'ch4_f21', 'ch4_t22_01']);
+  assert.match(entries.get('l9')!, /### 蓄圧ガスを充てんする[\s\S]*### 気密試験と復旧/);
+  assert.deepEqual(figures(entries.get('l10')!), ['ch4_f52', 'ch4_f22', 'ch4_f53', 'ch4_f23', 'ch4_t25_01', 'ch4_f54', 'ch4_f24']);
+  assert.deepEqual(figures(entries.get('l11')!), ['ch4_f55', 'ch4_f25', 'ch4_f56', 'ch4_t26_01', 'ch4_f26']);
+  assert.match(entries.get('l11')!, /液面を確認した後に再組立て/);
+  assert.deepEqual(figures(entries.get('review')!), ['ch4_t19_full']);
+  for (const term of chapterTerms) assert.ok(entries.has('l' + (term.lesson - 1)), term.id);
+  assert.match(entries.get('l' + (seal.lesson - 1))!, /作動封板[\s\S]+ガスは/);
 }
 for (const id of figures(body)) assert.ok(fs.existsSync(`assets/figures/${id}.jpg`), id);
 const glossary = fs.readFileSync('content/glossary.json', 'utf8');
