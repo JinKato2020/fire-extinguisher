@@ -7,29 +7,19 @@ const data = JSON.parse(fs.readFileSync('content/chapters/ch4.json', 'utf8'));
 const body: string = data.bodyV2;
 const lessons = parseLessons(body);
 assert.deepEqual(lessons.map(l => l.key), ['intro', ...Array.from({length: 12}, (_, i) => `l${i}`), 'review']);
-const checks = lessons.flatMap((lesson, i) => {
-  const blocks = parseMarkdown(lesson.body).filter(b => b.type === 'check');
-  assert.equal(blocks.length, lesson.key === 'review' ? 25 : 0);
+for (const [i, lesson] of lessons.entries()) {
+  assert.ok(parseMarkdown(lesson.body).every(block => block.type !== 'check'), lesson.key);
   if (i > 0 && i < 13) assert.ok(lesson.body.includes('### 具体例で考える'));
-  for (const b of blocks) {
-    assert.ok(b.answer?.trim());
-    assert.ok(!b.text.includes('**答え：'));
-    for (const n of b.answer!.match(/→ Lesson ([\d・]+)/)![1].split('・').map(Number)) {
-      assert.ok(lessons.some(l => new RegExp('^Lesson\\s+0*' + n + '\\s').test(l.label)));
-    }
-  }
-  return blocks;
-});
-assert.equal(checks.length, 25);
-assert.equal((data.body.match(/^> \[!NOTE\] 解答・解説/gm) || []).length, 25);
+}
+assert.doesNotMatch(data.body, /^> \[!NOTE\] 解答・解説/gm);
 assert.ok(!data.body.includes(':::'));
 for (const unwanted of ['要原本確認', '```', '[[fig:ch4_f17|']) assert.ok(!body.includes(unwanted));
 
 const source = fs.readFileSync('../教材解説/第4章_図表データ.md', 'utf8').replace(/\r\n/g, '\n');
 const tables = JSON.parse(fs.readFileSync('content/lesson-tables.json', 'utf8'));
 const entries = [...source.matchAll(/^## (ch4_t\d+)\|([^\n]+)\n\n(.*?)(?=^## |$(?![\s\S]))/gms)];
-assert.equal(entries.length, 18);
-assert.equal(Object.keys(tables).filter(k => k.startsWith('ch4_')).length, 18);
+assert.equal(entries.length, 21);
+assert.equal(Object.keys(tables).filter(k => k.startsWith('ch4_')).length, 21);
 for (const [, id, title, text] of entries) {
   const rows = text.split('\n').filter(l => l.startsWith('|')).map(l => l.split('|').slice(1, -1).map(c => c.trim()))
     .filter(row => !row.every(cell => /^:?-+:?$/.test(cell)));
@@ -61,21 +51,42 @@ assert.deepEqual(tables.ch4_t11.rows.map(([agent, , fires]: string[]) => [agent,
 ]);
 assert.deepEqual(tables.ch4_t12.rows.map((row: string[]) => row[0]), ['圧力源', '指示圧力計']);
 assert.deepEqual(tables.ch4_t22.rows[2], ['2以上5未満', '**−100g**', '**＋300g**']);
-assert.ok(checks.find(c => c.title?.endsWith('　使用済表示装置の対象'))!.answer!.startsWith('**答え：乙・丙。**'));
-assert.ok(checks.find(c => c.title?.endsWith('　指示圧力計が緑帯の外にあるとき'))!.answer!.startsWith('**答え：圧力計の作動は甲・乙の両方、薬剤量は甲。**'));
-assert.ok(checks.find(c => c.title?.endsWith('　総質量の許容範囲'))!.answer!.startsWith(`**答え：${(6.2 - 0.1).toFixed(2)}〜${(6.2 + 0.3).toFixed(2)}kg。範囲外は甲。**`));
-assert.ok(checks.find(c => c.title?.endsWith('　内容積から薬剤量の上限を逆算する'))!.answer!.startsWith(`**答え：最大${(10500 / 1000 / 1.5).toFixed(1)} kg。7,200 gは条件を満たさない。**`));
-assert.ok(checks.find(c => c.title?.endsWith('　充てん比の計算'))!.answer!.startsWith(`**答え：${6 / 4}で`));
-assert.ok(checks.find(c => c.title?.endsWith('　過充てんの判定'))!.answer!.includes(`6÷5＝${6 / 5}`));
-assert.ok(checks.find(c => c.title?.endsWith('　放射試料の母数'))!.answer!.startsWith(`**答え：${Math.ceil(2 * .5)}本`));
-assert.ok(checks.find(c => c.title?.endsWith('　全数確認する加圧式の放射数'))!.answer!.startsWith(`**答え：${Math.ceil(20 * .1)}本`));
+const practice = JSON.parse(fs.readFileSync('content/practice/ch4.json', 'utf8'));
+type ReviewQuestion = {id: string; choices: string[]; answer: number; figure?: {asset: string; caption: string}};
+const expectedSections = [1, 4, 2, 3, 3, 4, 4, 5, 6, 6, 7, 7, 8, 8, 9, 9, 9, 9, 11, 10, 11, 12, 6, 10, 4];
+const migrated = new Map<number, ReviewQuestion>();
+for (const section of practice.sections) {
+  for (const question of section.questions as ReviewQuestion[]) {
+    const match = question.id.match(/^drill-lesson-review-c4-(\d+)$/);
+    if (!match) continue;
+    const number = Number(match[1]);
+    assert.equal(section.id, 'c4-s' + String(expectedSections[number - 1]).padStart(2, '0'));
+    assert.ok(!migrated.has(number));
+    migrated.set(number, question);
+  }
+}
+assert.equal(migrated.size, expectedSections.length);
+const correct = (number: number) => {
+  const question = migrated.get(number)!;
+  return question.choices[question.answer];
+};
+assert.equal(correct(6), (6 / 4).toFixed(2) + ' L/kgで下限以上');
+assert.equal(correct(7), (6 / 5).toFixed(2) + ' L/kgで、下限を下回る');
+assert.equal(correct(11), '乙・丙');
+assert.equal(correct(16), Math.ceil(2 * .5) + '本');
+assert.equal(correct(17), '内部20本・放射' + Math.ceil(20 * .1) + '本');
+assert.equal(correct(23), '圧力計は甲・乙、薬剤量は甲');
+assert.equal(correct(24), (6.2 - 0.1).toFixed(2) + '〜' + (6.2 + 0.3).toFixed(2) + ' kg、甲のみ');
+assert.equal(correct(25), '最大' + (10500 / 1000 / 1.5).toFixed(1) + ' kg、7,200 gは範囲外');
+assert.equal(migrated.get(23)!.figure?.asset, 'ch4_f27');
+assert.ok(fs.existsSync('assets/figures/ch4_f27.jpg'));
 for (const [i, t] of [0, -20, -30].entries()) {
   const p = (0.98 + 0.101325) * (t + 273.15) / 313.15 - 0.101325;
   assert.ok(tables.ch4_t14.rows[i + 1][1].includes(p.toFixed(3)));
 }
 const figures = (s: string) => [...s.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]);
 assert.deepEqual(figures(data.body), figures(body));
-assert.equal(figures(body).filter(id => id.startsWith('ch4_f')).length, 31);
+assert.equal(figures(body).filter(id => id.startsWith('ch4_f')).length, 49);
 for (const version of [data.body, data.bodyV2, data.bodyV3]) {
   const [intro, classification, liquids, foams, gases, powder] = parseLessons(version);
   assert.deepEqual(figures(intro.body), ['ch4_f01', 'ch4_f02', 'ch4_f28']);
@@ -88,12 +99,22 @@ for (const version of [data.body, data.bodyV2, data.bodyV3]) {
   assert.deepEqual(figures(gases.body), ['ch4_t08_01', 'ch4_f08', 'ch4_f09', 'ch4_f34', 'ch4_t10_01']);
   assert.deepEqual(figures(powder.body), ['ch4_f35', 'ch4_t11_01', 'ch4_t12_01', 'ch4_f11', 'ch4_f36', 'ch4_f12']);
 }
-const review = parseMarkdown(lessons.at(-1)!.body);
-const pressureIndex = review.findIndex(b => b.type === 'check' && b.title?.endsWith('　指示圧力計が緑帯の外にあるとき'));
-assert.ok(pressureIndex > 0);
-assert.equal(review[pressureIndex - 1].type, 'fig');
-assert.equal(review[pressureIndex - 1].text.split('\u0001')[0], 'ch4_f27');
+for (const version of [data.body, data.bodyV2, data.bodyV3]) {
+  const maintenance = parseLessons(version)[10];
+  assert.deepEqual(figures(maintenance.body), ['ch4_f50', 'ch4_f19', 'ch4_f20', 'ch4_t24_01', 'ch4_f51', 'ch4_f21', 'ch4_t22_01']);
+  assert.match(maintenance.body, /### 6\. 蓄圧ガスを充てんする[\s\S]*### 7\. 気密試験と復旧/);
+}
+for (const version of [data.body, data.bodyV2, data.bodyV3]) {
+  const cartridgeMaintenance = parseLessons(version)[11];
+  assert.deepEqual(figures(cartridgeMaintenance.body), ['ch4_f52', 'ch4_f22', 'ch4_f23', 'ch4_f53', 'ch4_t25_01', 'ch4_f54', 'ch4_f24']);
+}
+for (const version of [data.body, data.bodyV2, data.bodyV3]) {
+  const [, , , , , , , , , , , , foamMaintenance, comparison] = parseLessons(version);
+  assert.deepEqual(figures(foamMaintenance.body), ['ch4_f55', 'ch4_f25', 'ch4_f56', 'ch4_t26_01', 'ch4_f26']);
+  assert.match(foamMaintenance.body, /液面の確認後に再組立て/);
+  assert.deepEqual(figures(comparison.body), ['ch4_t19_full']);
+}
 for (const id of figures(body)) assert.ok(fs.existsSync(`assets/figures/${id}.jpg`), id);
 const glossary = fs.readFileSync('content/glossary.json', 'utf8');
 assert.ok(!glossary.includes('ch4_f17'));
-console.log('PASS: chapter 4: 14 entries, 25 chapter-end checks, 18 canonical tables, 31 diagrams; agent classifications, filling ratio, pressure and inspection thresholds verified');
+console.log('PASS: chapter 4: 14 entries, 25 migrated practice questions, 21 canonical tables, 49 lesson diagrams; agent classifications, filling ratio, pressure and inspection thresholds verified');
