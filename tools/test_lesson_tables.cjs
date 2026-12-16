@@ -47,7 +47,7 @@ const legacy = /全体表を(?:表示|拡大)|比較用の画像|表の全体画
 const comparisonIds = new Set(['ch2_t09', 'ch4_t19']);
 const compactTables = [
   'ch1_t23', 'ch1_t24', 'ch1_t28', 'ch2_t01', 'ch2_t02', 'ch2_t05', 'ch3_t01', 'ch3_t02', 'ch3_t04',
-  'ch3_t05', 'ch3_t06', 'ch3_t07', 'ch3_t10',
+  'ch3_t05', 'ch3_t06', 'ch3_t07', 'ch3_t10', 'ch4_t06', 'ch4_t07', 'ch4_t08', 'ch4_t10', 'ch4_t11', 'ch4_t12',
 ];
 let audited = 0;
 for (let chapter = 1; chapter <= 6; chapter++) {

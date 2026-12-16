@@ -57,6 +57,11 @@ const compactColumns = new Map<string, CompactColumns>([
   ['熱処理|加熱・冷却|目的', { firstWidth: 72 }],
   ['用語|見分ける言葉|具体例', { firstWidth: 56, lastWidth: 90 }],
   ['材料|主な組成|特徴・用途', { firstWidth: 75, lastWidth: 90 }],
+  ['容器|主成分', { firstWidth: 78 }],
+  ['場所|薬剤の状態', { firstWidth: 88 }],
+  ['確認項目|要点', { firstWidth: 86 }],
+  ['消火器|下限（L/kg）', { firstWidth: 112 }],
+  ['薬剤|主成分|適応火災', { firstWidth: 36, lastWidth: 64 }],
 ]);
 
 const tableTitle = (title: string) => title.replace(/^\d+\.\s+/, '').trim();
@@ -156,7 +161,7 @@ function StudyTableCards({ table, hideTitle, onShowFull }: TablePreviewProps & {
       style={{ color: c.fg, backgroundColor: c.card2, borderColor: c.line, borderWidth: 1, borderRadius: 10, padding: 12, minHeight: 48, fontSize: 16 }} /> : null}
     {large ? <Text accessibilityLiveRegion="polite" style={{ color: c.muted, fontSize: 13, lineHeight: 21 }}>{needle ? `${filtered.length}件の検索結果` : `${visible.length} / ${table.rows.length}項目を表示`}</Text> : null}
     {useClassification && visible.length > 0 ? <UseClassificationTable itemHeader={table.headers[0]} rows={visible} /> : null}
-    {compactGrid && visible.length > 0 ? <CompactThreeColumnTable headers={table.headers} rows={visible} {...compactGrid} /> : null}
+    {compactGrid && visible.length > 0 ? <CompactTable headers={table.headers} rows={visible} {...compactGrid} /> : null}
     {!compact && visible.map((row, ri) => <View key={ri} style={{ backgroundColor: c.card2, borderRadius: 10, padding: 12, gap: 8 }}>
       <Text style={{ color: c.fg, fontSize: 16, lineHeight: 27, fontWeight: '700' }}><Inline text={row[0]} /></Text>
       {row.slice(1).map((cell, ci) => <View key={ci} style={{ gap: 2 }}>
@@ -262,12 +267,12 @@ function UseClassificationTable({ itemHeader, rows }: { itemHeader: string; rows
   </View>;
 }
 
-function CompactThreeColumnTable({ headers, rows, firstWidth, middleWidth, lastWidth, emphasizedItem }:
+function CompactTable({ headers, rows, firstWidth, middleWidth, lastWidth, emphasizedItem }:
   CompactColumns & { headers: string[]; rows: string[][] }) {
   const { c } = useTheme();
   const { fontScale } = useWindowDimensions();
   const s = classificationStyles;
-  const itemColumn = firstWidth ? { width: firstWidth * fontScale, maxWidth: '25%' } as const : s.use;
+  const itemColumn = firstWidth ? { width: firstWidth * fontScale, maxWidth: headers.length === 2 ? '40%' : '25%' } as const : s.use;
   const middleColumn = middleWidth ? { width: middleWidth * fontScale, maxWidth: '32%' } as const : s.use;
   const lastColumn = lastWidth ? { width: lastWidth * fontScale, maxWidth: '36%' } as const : s.use;
   const columns = [itemColumn, middleColumn, lastColumn];
@@ -276,14 +281,15 @@ function CompactThreeColumnTable({ headers, rows, firstWidth, middleWidth, lastW
       {headers.map((heading, i) => <Text key={heading} accessibilityRole="header"
         style={[columns[i], { color: c.muted, fontSize: 13, fontWeight: '700' }]}>{heading}</Text>)}
     </View>
-    {rows.map(([item, middle, last], index) => {
+    {rows.map(([item, ...values], index) => {
       const important = item === emphasizedItem;
       return <View key={item} style={[s.row, s.columns, s.rule, {
         borderTopColor: c.line, backgroundColor: important ? c.accentSoft : index % 2 === 0 ? c.card : c.card2,
       }]}>
         <Text style={[itemColumn, s.item, { color: important ? c.accent2 : c.fg }]}>{item}</Text>
-        <Text style={[middleColumn, s.description, { color: important ? c.accent2 : c.fg, fontWeight: emphasizedItem ? '700' : '400' }]}><Inline text={middle} /></Text>
-        <Text style={[lastColumn, s.description, { color: c.fg }]}><Inline text={last} /></Text>
+        {values.map((value, i) => <Text key={i} style={[columns[i + 1], s.description, {
+          color: i === 0 && important ? c.accent2 : c.fg, fontWeight: i === 0 && emphasizedItem ? '700' : '400',
+        }]}><Inline text={value} /></Text>)}
       </View>;
     })}
   </View>;
