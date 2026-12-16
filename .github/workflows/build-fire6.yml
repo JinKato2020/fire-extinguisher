@@ -1,14 +1,13 @@
 name: 消防6類 (iOS ビルド)
-run-name: "${{ inputs.build_number && format('消防6類 v{0} ({1}) — iOS ビルド', inputs.app_version, inputs.build_number) || format('消防6類 v{0} (番号未指定※tools/build_fire6.ps1推奨) — iOS ビルド', inputs.app_version) }}"
+run-name: "消防6類 iOS ビルド #${{ github.run_number }}"
 
 # =============================================================================
 # 消防設備士6類アプリ — CAE(build-cae.yml)を土台に iOS専用へ簡素化。
 #   build-ios : 手動時 → iOS ビルド & TestFlight 提出 (com.safa.FE)
 #   Android は iOS先行のため未設定。将来は CAE の build-android ジョブを移植する。
 #
-# 版番号(CLAUDE.md E2): run-name の先頭に必ず番号を出す。
-#   Build番号 = iOS CFBundleVersion = 999 + commit数(初回ビルド=1001)。
-#   dispatch で渡した番号と実際の番号がズレたら黙って進めず落とす(版の追跡保護)。
+# main の app.json でパッチ版を1つ上げ、そのコミットからビルドする。
+# ビルド番号は版上げ後のコミット数 + 999。実行の概要に両方の番号を記録する。
 #
 # iOS 1日ビルド上限ガード(CLAUDE.md E3): 同一日に TestFlight へ上げ過ぎると Apple 非公開の
 #   1日上限(error 90382)に当たりその日は提出不可になる。既定でその日の提出回数を数え、
@@ -25,16 +24,6 @@ run-name: "${{ inputs.build_number && format('消防6類 v{0} ({1}) — iOS ビ�
 on:
   workflow_dispatch:
     inputs:
-      build_number:
-        description: 'Build番号(=999+commit数)。空ならジョブ内で計算(空だとタイトルに番号は出ない)'
-        required: false
-        default: ''
-        type: string
-      app_version:
-        description: 'タイトル表示用のアプリ版(app.jsonのversionに合わせる)。例 1.0.0'
-        required: false
-        default: '1.0.0'
-        type: string
       submit:
         description: 'ビルド後 TestFlight へ提出(既定true)'
         required: false
@@ -51,9 +40,9 @@ on:
         default: 'macos-26'
         options: ['macos-26', 'macos-26-intel']
 
-permissions:
-  contents: read
-  actions: read
+concurrency:
+  group: fire6-ios-build
+  queue: max
 
 env:
   BUNDLE_ID: com.safa.FE
@@ -61,6 +50,10 @@ env:
 
 jobs:
   build-ios:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+      actions: read
     runs-on: ${{ inputs.runner }}
     timeout-minutes: 90
     steps:
@@ -68,6 +61,7 @@ jobs:
         uses: actions/checkout@v5
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: iOS 1日ビルド上限ガード (Apple error 90382 予防・CLAUDE.md E3)
         if: ${{ inputs.submit != 'false' && !inputs.force_ios }}
@@ -95,21 +89,42 @@ jobs:
           node-version: '20'
           cache: 'npm'
 
+      - name: Increment app version and reserve build number
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git_with_auth() {
+            git -c credential.helper= -c 'credential.helper=!gh auth git-credential' "$@"
+          }
+          git_with_auth fetch origin refs/heads/main
+          git checkout --detach FETCH_HEAD
+
+          APP_VERSION=$(node <<'NODE'
+          const fs = require('node:fs');
+          const config = JSON.parse(fs.readFileSync('app.json', 'utf8'));
+          const version = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.exec(config.expo.version);
+          if (!version) throw new Error('app.json の expo.version は X.Y.Z 形式で指定します');
+          const [, major, minor, patch] = version;
+          config.expo.version = `${major}.${minor}.${BigInt(patch) + 1n}`;
+          fs.writeFileSync('app.json', JSON.stringify(config, null, 2) + '\n');
+          console.log(config.expo.version);
+          NODE
+          )
+
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit --only -m "Bump Fire6 iOS version to $APP_VERSION" -- app.json
+          git_with_auth push origin HEAD:refs/heads/main
+
+          BUILD_NUMBER=$((999 + $(git rev-list --count HEAD)))
+          echo "APP_VERSION=$APP_VERSION" >> "$GITHUB_ENV"
+          echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$GITHUB_ENV"
+          echo "export const BUILD_NUMBER = '$BUILD_NUMBER';" > src/buildInfo.ts
+          echo "## 消防6類 v$APP_VERSION ($BUILD_NUMBER) — iOS ビルド" >> "$GITHUB_STEP_SUMMARY"
+          echo "コミット: $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice::消防6類 v$APP_VERSION ($BUILD_NUMBER)"
+
       - name: Install npm dependencies
         run: npm ci || npm install
-
-      - name: Calculate build number
-        run: |
-          BUILD_NUMBER=$((999 + $(git rev-list --count HEAD)))
-          WANT="${{ inputs.build_number }}"
-          if [ -n "$WANT" ] && [ "$WANT" != "$BUILD_NUMBER" ]; then
-            echo "::error::run-nameの番号($WANT)と実際のビルド番号($BUILD_NUMBER)が不一致。dispatch後にコミットが載った可能性。再実行してください"
-            exit 1
-          fi
-          echo "BUILD_NUMBER=$BUILD_NUMBER" >> $GITHUB_ENV
-          echo "export const BUILD_NUMBER = '$BUILD_NUMBER';" > src/buildInfo.ts
-          APP_VERSION=$(node -p "require('./app.json').expo.version" 2>/dev/null || echo "?")
-          echo "## 📦 ${BUILD_NUMBER} — iOS build ・ 消防6類 v$APP_VERSION (TestFlight)" >> $GITHUB_STEP_SUMMARY
 
       - name: Expo prebuild (iOS)
         env:
@@ -126,9 +141,15 @@ jobs:
           echo "PROJECT_NAME=$PROJECT_NAME" >> $GITHUB_ENV
           echo "::notice::Project name: $PROJECT_NAME"
 
-      - name: Set build number in Info.plist
+      - name: Check version and set build number in Info.plist
         run: |
-          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $BUILD_NUMBER" "ios/$PROJECT_NAME/Info.plist"
+          PLIST="ios/$PROJECT_NAME/Info.plist"
+          ACTUAL_VERSION=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$PLIST")
+          if [ "$ACTUAL_VERSION" != "$APP_VERSION" ]; then
+            echo "::error::Info.plistのバージョンが $ACTUAL_VERSION です。app.jsonの $APP_VERSION と一致しません。"
+            exit 1
+          fi
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $BUILD_NUMBER" "$PLIST"
           echo "::notice::Set CFBundleVersion to $BUILD_NUMBER"
 
       - name: Install CocoaPods dependencies

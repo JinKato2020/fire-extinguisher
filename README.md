@@ -26,7 +26,8 @@ pwsh tools/build_fire6.ps1            # iOSビルド → TestFlight 提出
 pwsh tools/build_fire6.ps1 -NoSubmit  # ビルドのみ
 pwsh tools/build_fire6.ps1 -ForceIos  # 1日上限ガードを無視
 ```
-- Build番号 = `999 + commit数`。変更を先に main へ push してから起動する。
+- 変更を `main` にPushして起動する。GitHub Actionsがビルド前に `app.json` のパッチ版を1つ上げ、版上げのコミットを `main` にPushする。
+- ビルド番号は版上げ後のコミット数に999を加えた値。アプリのバージョンとビルド番号は実行ページの概要で確認できる。
 - **1日ビルド上限ガード**（Apple error 90382対策）を CI に実装済み（既定: 1日5回で提出ブロック）。
 
 ## 「鍵（署名）」について — CAE/JLPTと同じものを使う
