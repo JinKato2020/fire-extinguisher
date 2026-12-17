@@ -47,7 +47,7 @@ const legacy = /全体表を(?:表示|拡大)|比較用の画像|表の全体画
 const comparisonIds = new Set(['ch2_t09', 'ch4_t19']);
 const compactTables = [
   'ch1_t23', 'ch1_t24', 'ch1_t28', 'ch2_t01', 'ch2_t02', 'ch2_t05', 'ch3_t01', 'ch3_t02', 'ch3_t04',
-  'ch3_t05', 'ch3_t06', 'ch3_t07', 'ch3_t10', 'ch4_t06', 'ch4_t07', 'ch4_t08', 'ch4_t10', 'ch4_t11', 'ch4_t12', 'ch4_t24', 'ch4_t25', 'ch4_t26',
+  'ch3_t05', 'ch3_t06', 'ch3_t07', 'ch3_t10', 'ch4_t06', 'ch4_t07', 'ch4_t08', 'ch4_t10', 'ch4_t11', 'ch4_t12', 'ch4_t24', 'ch4_t25', 'ch4_t26', 'ch5_t10', 'ch5_t14',
 ];
 let audited = 0;
 for (let chapter = 1; chapter <= 6; chapter++) {
@@ -97,6 +97,12 @@ for (const id of compactTables) {
   assert.doesNotMatch(html, expand, id);
   assert.doesNotMatch(html, /項目・キーワードで検索/, id);
 }
+const residential = renderToStaticMarkup(React.createElement(study.StudyTable, { table: tables.ch5_t14 }));
+assert.ok(residential.indexOf('>住宅用</span>') < residential.indexOf('>業務用</span>'));
+assert.ok(residential.indexOf('>85％以上</span>') < residential.indexOf('>90％以上</span>'));
+assert.equal(count(residential, '住宅用</span>'), 1);
+assert.equal(count(residential, '業務用</span>'), 1);
+
 const chapter3 = require('../content/chapters/ch3.json');
 const chapter3Intro = parseLessons(chapter3.bodyV3)[0];
 const chapter3Html = renderToStaticMarkup(React.createElement(Markdown, { body: chapter3Intro.body }));

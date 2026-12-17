@@ -39,7 +39,7 @@ export type StudyTableData = { title: string; headers: string[]; rows: string[][
 type TablePreviewProps = { table: StudyTableData; hideTitle: boolean };
 
 type CompactColumns = {
-  firstWidth?: number; middleWidth?: number; lastWidth?: number; emphasizedItem?: string;
+  firstWidth?: number; middleWidth?: number; lastWidth?: number; emphasizedItem?: string; matrix?: boolean;
 };
 
 const compactColumns = new Map<string, CompactColumns>([
@@ -62,6 +62,8 @@ const compactColumns = new Map<string, CompactColumns>([
   ['確認項目|要点', { firstWidth: 86 }],
   ['消火器|下限（L/kg）', { firstWidth: 112 }],
   ['薬剤|主成分|適応火災', { firstWidth: 36, lastWidth: 64 }],
+  ['項目|住宅用|業務用', { firstWidth: 64 }],
+  ['機種・条件|レバー|打つ|転倒|開→倒|上下', { matrix: true }],
 ]);
 
 const tableTitle = (title: string) => title.replace(/^\d+\.\s+/, '').trim();
@@ -267,19 +269,22 @@ function UseClassificationTable({ itemHeader, rows }: { itemHeader: string; rows
   </View>;
 }
 
-function CompactTable({ headers, rows, firstWidth, middleWidth, lastWidth, emphasizedItem }:
+function CompactTable({ headers, rows, firstWidth, middleWidth, lastWidth, emphasizedItem, matrix }:
   CompactColumns & { headers: string[]; rows: string[][] }) {
   const { c } = useTheme();
   const { fontScale } = useWindowDimensions();
   const s = classificationStyles;
-  const itemColumn = firstWidth ? { width: firstWidth * fontScale, maxWidth: headers.length === 2 ? '40%' : '25%' } as const : s.use;
+  const itemColumn = matrix ? { flex: 4, minWidth: 0 } : firstWidth ? { width: firstWidth * fontScale, maxWidth: headers.length === 2 ? '40%' : '25%' } as const : s.use;
   const middleColumn = middleWidth ? { width: middleWidth * fontScale, maxWidth: '32%' } as const : s.use;
   const lastColumn = lastWidth ? { width: lastWidth * fontScale, maxWidth: '36%' } as const : s.use;
   const columns = [itemColumn, middleColumn, lastColumn];
+  const column = (index: number) => matrix && index > 0 ? {
+    ...s.use, textAlign: 'center' as const, borderLeftWidth: StyleSheet.hairlineWidth, borderColor: c.line,
+  } : columns[index];
   return <View style={[s.grid, { borderColor: c.line }]}>
     <View style={[s.row, s.columns, { backgroundColor: c.card2 }]}>
       {headers.map((heading, i) => <Text key={heading} accessibilityRole="header"
-        style={[columns[i], { color: c.muted, fontSize: 13, fontWeight: '700' }]}>{heading}</Text>)}
+        style={[column(i), { color: c.muted, fontSize: 13, fontWeight: '700' }]}>{heading}</Text>)}
     </View>
     {rows.map(([item, ...values], index) => {
       const important = item === emphasizedItem;
@@ -287,8 +292,9 @@ function CompactTable({ headers, rows, firstWidth, middleWidth, lastWidth, empha
         borderTopColor: c.line, backgroundColor: important ? c.accentSoft : index % 2 === 0 ? c.card : c.card2,
       }]}>
         <Text style={[itemColumn, s.item, { color: important ? c.accent2 : c.fg }]}>{item}</Text>
-        {values.map((value, i) => <Text key={i} style={[columns[i + 1], s.description, {
-          color: i === 0 && important ? c.accent2 : c.fg, fontWeight: i === 0 && emphasizedItem ? '700' : '400',
+        {values.map((value, i) => <Text key={i} style={[column(i + 1), s.description, {
+          color: matrix && value === '○' ? c.accent2 : i === 0 && important ? c.accent2 : c.fg,
+          fontWeight: (matrix && value === '○') || (i === 0 && emphasizedItem) ? '700' : '400',
         }]}><Inline text={value} /></Text>)}
       </View>;
     })}

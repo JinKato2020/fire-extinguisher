@@ -75,16 +75,25 @@ assert.deepEqual(tables.ch5_t23.rows.map((r: string[]) => r.slice(1).map(c => c.
 ]);
 const figures = (s: string) => [...s.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]);
 assert.deepEqual(figures(data.body), figures(body));
-assert.equal(figures(body).filter(id => id.startsWith('ch5_f')).length, 16);
+assert.equal(figures(body).filter(id => id.startsWith('ch5_f')).length, 15);
 assert.ok(figures(lessons[0].body).includes('ch1_f60'));
 assert.deepEqual(figures(lessons[1].body).filter(id => !id.includes('_t')), [
-  'ch5_f09', 'ch5_f10', 'ch5_f11', 'ch5_f12', 'ch4_f37', 'ch5_f13',
+  'ch5_f09', 'ch5_f19', 'ch5_f11', 'ch5_f12', 'ch4_f37', 'ch5_f13',
 ]);
 assert.match(lessons[2].body, /^### 2\. 手提げ式消火器の操作に関する規格$/m);
 assert.deepEqual(figures(lessons[2].body), [
-  'ch5_f15', 'ch5_t08_01', 'ch5_t09_01', 'ch5_f16', 'ch5_t10_full', 'ch5_f14', 'ch4_f31', 'ch5_t06_01', 'ch5_t07_01',
+  'ch5_f15', 'ch5_t08_01', 'ch5_t09_01', 'ch5_t10_full', 'ch5_f14', 'ch4_f31', 'ch5_t06_01', 'ch5_t07_01',
 ]);
-assert.equal(tables.ch5_t10.rows.length, 6);
+const operations: string[][] = tables.ch5_t10.rows.map((row: string[]) => row.slice(1));
+assert.deepEqual(operations, [
+  ['－', '－', '－', '－', '○'], ['○', '－', '－', '－', '－'], ['○', '○', '－', '－', '－'],
+  ['○', '－', '－', '－', '－'], ['○', '○', '－', '－', '－'], ['○', '－', '○', '○', '－'],
+  ['○', '－', '－', '－', '－'], ['○', '○', '－', '－', '－'],
+  ['○', '－', '－', '－', '－'], ['○', '○', '－', '－', '－'],
+]);
+assert.ok(lessons[1].body.indexOf('ch5_t02_01') < lessons[1].body.indexOf('### 2.'));
+assert.match(lessons[2].body, /水・酸アルカリ・化学泡/);
+assert.match(lessons[2].body, /棒状放射の強化液/);
 assert.match(lessons[3].body, /学習用の整理/);
 assert.match(lessons[3].body, /第1号から第19号/);
 assert.deepEqual(figures(lessons[3].body), [
@@ -93,4 +102,4 @@ assert.deepEqual(figures(lessons[3].body), [
 assert.deepEqual(tables.ch5_t13.rows.map((row: string[]) => row[1]), ['**赤25％**', '**緑50％**', '原則**ねずみ色50％**']);
 assert.ok(answer('28kgと35kgの境界').endsWith('→ Lesson 02'));
 for (const id of figures(body)) assert.ok(fs.existsSync(`assets/figures/${id}.jpg`), id);
-console.log('PASS: chapter 5: 8 entries, 26 chapter-end checks, 23 canonical tables, 16 chapter illustrations and shared figures; pressure, nozzle and label checks verified');
+console.log('PASS: chapter 5: 8 entries, 26 chapter-end checks, 23 canonical tables, 15 chapter illustrations and shared figures; pressure, nozzle and label checks verified');
