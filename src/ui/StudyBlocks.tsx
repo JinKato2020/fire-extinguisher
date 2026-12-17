@@ -77,15 +77,13 @@ export function StudyTable({ table, sectionTitle }: { table: StudyTableData; sec
   const [showFull, setShowFull] = useState(false);
   const matrix = isApplicabilityMatrix(table);
   const hideTitle = sectionTitle !== undefined && tableTitle(sectionTitle) === tableTitle(table.title);
-  // Reserve a separate grid for tables with enough rows and columns to compare side by side.
-  const compare = matrix || (table.headers.length > 3 && table.rows.length > 6);
   const onShowFull = () => {
     Keyboard.dismiss();
     setShowFull(true);
   };
   return <>
     {matrix ? <StudyMatrix table={table} hideTitle={hideTitle} onShowFull={onShowFull} /> :
-      <StudyTableCards table={table} hideTitle={hideTitle} onShowFull={compare ? onShowFull : undefined} />}
+      <StudyTableGrid table={table} hideTitle={hideTitle} />}
     {showFull ? <FullStudyTable table={table} matrix={matrix} onClose={() => setShowFull(false)} /> : null}
   </>;
 }
@@ -138,7 +136,7 @@ function StudyMatrix({ table, hideTitle, onShowFull }: TablePreviewProps & { onS
   </View>;
 }
 
-function StudyTableCards({ table, hideTitle, onShowFull }: TablePreviewProps & { onShowFull?: () => void }) {
+function StudyTableGrid({ table, hideTitle }: TablePreviewProps) {
   const { c } = useTheme();
   const [expanded, setExpanded] = useState(false);
   const [query, setQuery] = useState('');
@@ -146,34 +144,25 @@ function StudyTableCards({ table, hideTitle, onShowFull }: TablePreviewProps & {
   const useClassification = (table.headers[0] === '項' || detailedUse) && table.headers.length === 3 &&
     table.rows.every(row => row[2] === '特定' || row[2] === '非特定');
   const compactGrid = compactColumns.get(table.headers.join('|'));
-  const compact = useClassification || compactGrid;
   const needle = query.trim().normalize('NFKC').toLocaleLowerCase();
   const filtered = useMemo(() => table.rows.filter(row => {
     if (useClassification && (needle === '特定' || needle === '非特定')) return row[2] === needle;
     return !needle || row.join(' ').normalize('NFKC').toLocaleLowerCase().includes(needle);
   }), [table, needle, useClassification]);
   const previewCount = useClassification && !detailedUse ? 11 : 3;
-  const large = !compactGrid && table.rows.length > Math.max(6, previewCount);
+  const large = useClassification && table.rows.length > Math.max(6, previewCount);
   const visible = large && !expanded && !needle ? filtered.slice(0, previewCount) : filtered;
   const hasMore = visible.length < filtered.length;
-  return <View style={compact ? classificationStyles.panel : { marginVertical: 12, borderRadius: 14, borderWidth: 1, borderColor: c.line, backgroundColor: c.card, padding: 14, gap: 12 }}>
+  return <View style={classificationStyles.panel}>
     {hideTitle ? null : <Text accessibilityRole="header" style={{ color: c.fg, fontSize: 16, lineHeight: 26, fontWeight: '800' }}><Inline text={tableTitle(table.title)} /></Text>}
     {!compactGrid && table.rows.length > 10 ? <TextInput accessibilityLabel={table.title + 'の項目を検索'} value={query} onChangeText={setQuery}
       placeholder="項目・キーワードで検索" placeholderTextColor={c.muted} returnKeyType="search"
       style={{ color: c.fg, backgroundColor: c.card2, borderColor: c.line, borderWidth: 1, borderRadius: 10, padding: 12, minHeight: 48, fontSize: 16 }} /> : null}
     {large ? <Text accessibilityLiveRegion="polite" style={{ color: c.muted, fontSize: 13, lineHeight: 21 }}>{needle ? `${filtered.length}件の検索結果` : `${visible.length} / ${table.rows.length}項目を表示`}</Text> : null}
     {useClassification && visible.length > 0 ? <UseClassificationTable itemHeader={table.headers[0]} rows={visible} /> : null}
-    {compactGrid && visible.length > 0 ? <CompactTable headers={table.headers} rows={visible} {...compactGrid} /> : null}
-    {!compact && visible.map((row, ri) => <View key={ri} style={{ backgroundColor: c.card2, borderRadius: 10, padding: 12, gap: 8 }}>
-      <Text style={{ color: c.fg, fontSize: 16, lineHeight: 27, fontWeight: '700' }}><Inline text={row[0]} /></Text>
-      {row.slice(1).map((cell, ci) => <View key={ci} style={{ gap: 2 }}>
-        <Text style={{ color: c.muted, fontSize: 13, lineHeight: 21 }}>{table.headers[ci + 1]}</Text>
-        <Text style={{ color: c.fg, fontSize: 16, lineHeight: 27 }}><Inline text={cell || '―'} /></Text>
-      </View>)}
-    </View>)}
+    {!useClassification && visible.length > 0 ? <CompactTable headers={table.headers} rows={visible} {...compactGrid} /> : null}
     {!filtered.length ? <Text style={{ color: c.muted, fontSize: 15, lineHeight: 25 }}>一致する項目がありません。別のキーワードで検索してください。</Text> : null}
-    {hasMore && onShowFull ? <TableComparisonButton title={table.title} onPress={onShowFull} /> : null}
-    {hasMore && !onShowFull ? <Pressable onPress={() => setExpanded(true)} accessibilityRole="button" accessibilityState={{ expanded: false }}
+    {hasMore ? <Pressable onPress={() => setExpanded(true)} accessibilityRole="button" accessibilityState={{ expanded: false }}
       style={({ pressed }) => ({ padding: 12, minHeight: 48, borderRadius: 10, backgroundColor: c.accentSoft, opacity: pressed ? 0.7 : 1 })}>
       <Text style={{ color: c.accent2, fontSize: 15, lineHeight: 24, fontWeight: '700', textAlign: 'center' }}>{`全${table.rows.length}項目を読む ＋`}</Text>
     </Pressable> : null}
@@ -272,32 +261,58 @@ function UseClassificationTable({ itemHeader, rows }: { itemHeader: string; rows
 function CompactTable({ headers, rows, firstWidth, middleWidth, lastWidth, emphasizedItem, matrix }:
   CompactColumns & { headers: string[]; rows: string[][] }) {
   const { c } = useTheme();
-  const { fontScale } = useWindowDimensions();
+  const { width, fontScale } = useWindowDimensions();
+  const [measured, setMeasured] = useState(0);
+  const available = Math.max(1, (measured || width - 64) - 2);
+  const scale = Math.max(1, fontScale);
+  const widths = useMemo(() => {
+    const preferences = [firstWidth, middleWidth, lastWidth];
+    const targets = headers.map((heading, i) => {
+      if (matrix) return i === 0 ? 110 : 38;
+      if (headers.length <= 3 && preferences[i]) return preferences[i]!;
+      // Estimate Japanese and Latin text widths separately, so symbols and units
+      // leave more of the line available to definitions and worked examples.
+      const lengths = [heading, ...rows.map(row => row[i] ?? '')].map(text =>
+        Array.from(text.replace(/\*\*|`/g, '')).reduce((n, ch) => n + (ch.charCodeAt(0) <= 127 ? 8 : 15), 0));
+      lengths.sort((a, b) => a - b);
+      return Math.max(44, Math.min(260, lengths[Math.floor(lengths.length * 0.8)] + 12));
+    });
+    const minimums = targets.map(target => Math.min(target, matrix ? 75 : headers.length >= 4 ? 112 : 82) * scale);
+    const minimum = minimums.reduce((a, b) => a + b, 0);
+    const extra = Math.max(0, available - minimum);
+    const desires = targets.map((target, i) => Math.max(0, target * scale - minimums[i]));
+    const desired = desires.reduce((a, b) => a + b, 0);
+    return minimums.map((min, i) => min + (desired ? Math.min(extra, desired) * desires[i] / desired : 0)
+      + Math.max(0, extra - desired) / headers.length);
+  }, [headers, rows, available, scale, matrix, firstWidth, middleWidth, lastWidth]);
+  const total = widths.reduce((a, b) => a + b, 0);
+  const scrolls = total > available + 0.5;
   const s = classificationStyles;
-  const itemColumn = matrix ? { flex: 4, minWidth: 0 } : firstWidth ? { width: firstWidth * fontScale, maxWidth: headers.length === 2 ? '40%' : '25%' } as const : s.use;
-  const middleColumn = middleWidth ? { width: middleWidth * fontScale, maxWidth: '32%' } as const : s.use;
-  const lastColumn = lastWidth ? { width: lastWidth * fontScale, maxWidth: '36%' } as const : s.use;
-  const columns = [itemColumn, middleColumn, lastColumn];
-  const column = (index: number) => matrix && index > 0 ? {
-    ...s.use, textAlign: 'center' as const, borderLeftWidth: StyleSheet.hairlineWidth, borderColor: c.line,
-  } : columns[index];
-  return <View style={[s.grid, { borderColor: c.line }]}>
-    <View style={[s.row, s.columns, { backgroundColor: c.card2 }]}>
-      {headers.map((heading, i) => <Text key={heading} accessibilityRole="header"
-        style={[column(i), { color: c.muted, fontSize: 13, fontWeight: '700' }]}>{heading}</Text>)}
-    </View>
-    {rows.map(([item, ...values], index) => {
-      const important = item === emphasizedItem;
-      return <View key={item} style={[s.row, s.columns, s.rule, {
-        borderTopColor: c.line, backgroundColor: important ? c.accentSoft : index % 2 === 0 ? c.card : c.card2,
-      }]}>
-        <Text style={[itemColumn, s.item, { color: important ? c.accent2 : c.fg }]}>{item}</Text>
-        {values.map((value, i) => <Text key={i} style={[column(i + 1), s.description, {
-          color: matrix && value === '○' ? c.accent2 : i === 0 && important ? c.accent2 : c.fg,
-          fontWeight: (matrix && value === '○') || (i === 0 && emphasizedItem) ? '700' : '400',
-        }]}><Inline text={value} /></Text>)}
+  const grid = <View style={{ width: total }}>
+    {[headers, ...rows].map((row, ri) => {
+      const heading = ri === 0;
+      const important = !heading && row[0] === emphasizedItem;
+      return <View key={ri} style={{ flexDirection: 'row', backgroundColor: ri % 2 ? c.card : c.card2,
+        borderTopWidth: heading ? 0 : StyleSheet.hairlineWidth, borderColor: c.line }}>
+        {headers.map((_, i) => {
+          const value = row[i] || '―';
+          const highlight = (important && i === 0) || (matrix && value === '○');
+          return <View key={i} style={{ width: widths[i], paddingVertical: 5, paddingHorizontal: matrix && i > 0 ? 2 : 5,
+            borderLeftWidth: i ? StyleSheet.hairlineWidth : 0, borderColor: c.line }}>
+            <Text accessibilityRole={heading ? 'header' : undefined} style={{
+              color: highlight ? c.accent2 : c.fg, fontSize: heading ? 13 : 15, lineHeight: heading ? 20 : 22,
+              fontWeight: heading || i === 0 || highlight ? '700' : '400', textAlign: matrix && i > 0 ? 'center' : 'left',
+            }}><Inline text={value} /></Text>
+          </View>;
+        })}
       </View>;
     })}
+  </View>;
+  return <View onLayout={e => setMeasured(e.nativeEvent.layout.width)}>
+    {scrolls ? <Text style={{ color: c.muted, fontSize: 13, lineHeight: 21 }}>横にスクロールして続きの列を表示</Text> : null}
+    <View style={[s.grid, { borderColor: c.line }]}>
+      {scrolls ? <ScrollView horizontal nestedScrollEnabled>{grid}</ScrollView> : grid}
+    </View>
   </View>;
 }
 

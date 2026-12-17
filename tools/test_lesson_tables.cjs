@@ -44,7 +44,7 @@ const count = (html, text) => html.split(text).length - 1;
 const compare = '一覧で比較する';
 const expand = /全\d+項目を読む/g;
 const legacy = /全体表を(?:表示|拡大)|比較用の画像|表の全体画像/;
-const comparisonIds = new Set(['ch2_t09', 'ch4_t19']);
+const comparisonIds = new Set(['ch2_t09']);
 const compactTables = [
   'ch1_t23', 'ch1_t24', 'ch1_t28', 'ch2_t01', 'ch2_t02', 'ch2_t05', 'ch3_t01', 'ch3_t02', 'ch3_t04',
   'ch3_t05', 'ch3_t06', 'ch3_t07', 'ch3_t10', 'ch4_t06', 'ch4_t07', 'ch4_t08', 'ch4_t10', 'ch4_t11', 'ch4_t12', 'ch4_t24', 'ch4_t25', 'ch4_t26', 'ch5_t10', 'ch5_t14',
@@ -60,11 +60,26 @@ for (let chapter = 1; chapter <= 6; chapter++) {
   for (const id of referencedTables) {
     const table = tables[id];
     const html = renderToStaticMarkup(React.createElement(study.StudyTable, { table }));
+    const classification = ['項', '細区分'].includes(table.headers[0]) &&
+      table.rows.every(row => ['特定', '非特定'].includes(row[2]));
     const previewLimit = table.headers[0] === '項' ? 11 : 6;
     assert.doesNotMatch(html, legacy, id);
     assert.equal(count(html, compare), comparisonIds.has(id) ? 1 : 0, id);
     assert.equal((html.match(expand) ?? []).length,
-      !comparisonIds.has(id) && !compactTables.includes(id) && table.rows.length > previewLimit ? 1 : 0, id);
+      classification && table.rows.length > previewLimit ? 1 : 0, id);
+    if (!classification && !comparisonIds.has(id)) {
+      // Every cell is available from the lesson, including the last column and last row.
+      let cursor = 0;
+      for (const row of [table.headers, ...table.rows]) {
+        for (const cell of row) {
+          const value = renderToStaticMarkup(React.createElement(study.Inline, { text: cell || '―' }));
+          const token = '<span>' + value + '</span>';
+          const next = html.indexOf(token, cursor);
+          assert.notEqual(next, -1, id + ' missing or out of order: ' + cell);
+          cursor = next + token.length;
+        }
+      }
+    }
     audited++;
   }
   for (const version of [content.body, content.bodyV2, content.bodyV3, content.bodyV4].filter(Boolean)) assert.doesNotMatch(version, legacy);
