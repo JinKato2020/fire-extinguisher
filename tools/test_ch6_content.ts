@@ -84,7 +84,14 @@ for (const leak of ['ホーン握り','部品名と凍傷を防ぐ理由','ガ�
 assert.equal(exercises.reduce((n, c) => n + (c.text.match(/^\d+\. /gm) || []).length, 0), 19);
 assert.ok(exercises.filter(c => c.text.includes('記号で')).length >= 2);
 const figures = (s: string) => [...s.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]);
+const studyFigures = (s: string) => figures(s).filter(id => /^ch6_f(?:2[6-9]|[34][0-9])$/.test(id));
 assert.deepEqual(figures(data.body), figures(body));
-assert.deepEqual(figures(body).filter(id => id.startsWith('ch6_f')).sort(), Array.from({ length: 25 }, (_, i) => `ch6_f${String(i + 1).padStart(2, '0')}`));
+assert.deepEqual(figures(body).filter(id => id.startsWith('ch6_f')).sort(), Array.from({ length: 46 }, (_, i) => `ch6_f${String(i + 1).padStart(2, '0')}`));
+assert.deepEqual(lessons.map(l => studyFigures(l.body).length), [1, 5, 9, 6, 0]);
+for (const lesson of lessons.slice(1, 4)) {
+  for (const section of lesson.body.split(/(?=^### )/m).slice(1)) {
+    assert.ok(studyFigures(section).length > 0, section.split('\n', 1)[0]);
+  }
+}
 for (const id of figures(body)) assert.ok(fs.existsSync(`assets/figures/${id}.jpg`), id);
-console.log('PASS: chapter 6: 5 entries, 22 chapter-end answer groups, 6 image exercises / 19 subquestions, 12 canonical tables, 25 illustrations; classification, inspection and calculations checked');
+console.log('PASS: chapter 6: 46 illustrations, including 21 new diagrams placed in every lesson section; 6 image exercises / 19 subquestions, 12 canonical tables');

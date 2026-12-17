@@ -2377,6 +2377,174 @@
       "style": "style_a_3d",
       "official_page": 296,
       "design": "pilot-v2-approved"
+    },
+    {
+      "asset": "ch6_f26",
+      "chapter": 6,
+      "source": "../図/第6章/ch6_f26_鑑別の問題構成.png",
+      "caption": "一つの資料から、名称・記号・理由などを小問ごとに答える",
+      "draw": true,
+      "style": "style_b_2d"
+    },
+    {
+      "asset": "ch6_f27",
+      "chapter": 6,
+      "source": "../図/第6章/ch6_f27_化学泡と機械泡の発泡位置.png",
+      "caption": "化学泡は外筒と内筒の二液が反応し、機械泡はノズル側面から空気を取り込む",
+      "draw": true,
+      "style": "style_a_3d"
+    },
+    {
+      "asset": "ch6_f28",
+      "chapter": 6,
+      "source": "../図/第6章/ch6_f28_粉末消火器の圧力源.png",
+      "caption": "粉末消火器の模式図。蓄圧式は本体内、ガス加圧式は別のガス容器に作動前の圧力がある",
+      "draw": true,
+      "style": "style_a_3d"
+    },
+    {
+      "asset": "ch6_f29",
+      "chapter": 6,
+      "source": "../図/第6章/ch6_f29_車載式と大型の判定.png",
+      "caption": "車輪は運搬方式。大型の判定は粉末の質量とA・Bそれぞれの能力単位を確認",
+      "draw": true,
+      "style": "style_b_2d"
+    },
+    {
+      "asset": "ch6_f30",
+      "chapter": 6,
+      "source": "../図/第6章/ch6_f30_銘板の三つの欄.png",
+      "caption": "薬剤の種類、加圧方式、適応火災は、それぞれ対応する表示を読む",
+      "draw": true,
+      "style": "style_b_2d"
+    },
+    {
+      "asset": "ch6_f31",
+      "chapter": 6,
+      "source": "../図/第6章/ch6_f31_圧力計がない場合の根拠.png",
+      "caption": "二酸化炭素の表示を読める場合と、外観だけで結論を出せない場合を比較",
+      "draw": true,
+      "style": "style_b_2d"
+    },
+    {
+      "asset": "ch6_f32",
+      "chapter": 6,
+      "source": "../図/第6章/ch6_f32_二つの封板の位置.png",
+      "caption": "赤い矢印は、加圧用ガス容器の作動封板とサイホン管の粉上り防止用封板を指す",
+      "draw": true,
+      "style": "style_b_2d"
+    },
+    {
+      "asset": "ch6_f33",
+      "chapter": 6,
+      "source": "../図/第6章/ch6_f33_ろ過網の取付位置.png",
+      "caption": "薬剤の経路だけを示す模式図。本体側の管の開口部にあるろ過網を拡大",
+      "draw": true,
+      "style": "style_a_3d"
+    },
+    {
+      "asset": "ch6_f34",
+      "chapter": 6,
+      "source": "../図/第6章/ch6_f34_ろ過網の直径と面積.png",
+      "caption": "網目の最大径は最小径の3/4以下。開口の合計面積は最小断面積の30倍以上",
+      "draw": true,
+      "style": "style_b_2d"
+    },
+    {
+      "asset": "ch6_f35",
+      "chapter": 6,
+      "source": "../図/第6章/ch6_f35_指示圧力計の盤面の読み方.png",
+      "caption": "緑帯は使用圧力の範囲、倍率は読み値に掛ける値、SUSは圧力検出部の材質",
+      "draw": true,
+      "style": "style_b_2d"
+    },
+    {
+      "asset": "ch6_f36",
+      "chapter": 6,
+      "source": "../図/第6章/ch6_f36_整備工具の固定と開閉.png",
+      "caption": "クランプ台で本体を固定し、キャップスパナはキャップを回すために使う",
+      "draw": true,
+      "style": "style_b_2d"
+    },
+    {
+      "asset": "ch6_f37",
+      "chapter": 6,
+      "source": "../図/第6章/ch6_f37_水圧試験機と圧力調整器.png",
+      "caption": "耐圧試験機は水圧で容器を調べ、圧力調整器は供給ガスの圧力を調整する",
+      "draw": true,
+      "style": "style_b_2d"
+    },
+    {
+      "asset": "ch6_f38",
+      "chapter": 6,
+      "source": "../図/第6章/ch6_f38_総質量から薬剤量を求める.png",
+      "caption": "総質量から容器・弁などをまとめて引くと薬剤だけの質量が残る",
+      "draw": true,
+      "style": "style_b_2d"
+    },
+    {
+      "asset": "ch6_f39",
+      "chapter": 6,
+      "source": "../図/第6章/ch6_f39_二つの圧力の基準点.png",
+      "caption": "同じ測定点を、真空から測ると絶対圧、大気圧から測るとゲージ圧",
+      "draw": true,
+      "style": "style_b_2d"
+    },
+    {
+      "asset": "ch6_f40",
+      "chapter": 6,
+      "source": "../図/第6章/ch6_f40_圧力と薬剤量の資料選択.png",
+      "caption": "絶対圧はゲージ圧と大気圧から、薬剤の質量は質量測定から求める",
+      "draw": true,
+      "style": "style_b_2d"
+    },
+    {
+      "asset": "ch6_f41",
+      "chapter": 6,
+      "source": "../図/第6章/ch6_f41_鑑別の記述答案.png",
+      "caption": "記号・名称・用途。指示に合う形で解答する",
+      "draw": true,
+      "style": "style_b_2d"
+    },
+    {
+      "asset": "ch6_f42",
+      "chapter": 6,
+      "source": "../図/第6章/ch6_f42_ろ過網の計算手順.png",
+      "caption": "網目合計面積の計算例。ノズル最小断面積12mm²に30を掛けると360mm²以上",
+      "draw": true,
+      "style": "style_b_2d"
+    },
+    {
+      "asset": "ch6_f43",
+      "chapter": 6,
+      "source": "../図/第6章/ch6_f43_圧力の単位換算.png",
+      "caption": "0.65MPaを650kPaに換算。数値は変わっても表している圧力は同じ",
+      "draw": true,
+      "style": "style_b_2d"
+    },
+    {
+      "asset": "ch6_f44",
+      "chapter": 6,
+      "source": "../図/第6章/ch6_f44_点検票と銘板のC.png",
+      "caption": "銘板の適応火災Cは電気火災、消火器具点検票の種別Cは強化液",
+      "draw": true,
+      "style": "style_b_2d"
+    },
+    {
+      "asset": "ch6_f45",
+      "chapter": 6,
+      "source": "../図/第6章/ch6_f45_点検票で不良を記録する.png",
+      "caption": "ホース不良は1本。判定欄の本数、不良内容、実施済みの措置を読み分ける",
+      "draw": true,
+      "style": "style_b_2d"
+    },
+    {
+      "asset": "ch6_f46",
+      "chapter": 6,
+      "source": "../図/第6章/ch6_f46_仕事とモーメントの距離.png",
+      "caption": "仕事では移動距離、モーメントでは回転軸から力の作用線への垂直距離を使う",
+      "draw": true,
+      "style": "style_b_2d"
     }
   ],
   "typography_policy": "承認済みパイロットv2：控えめな左揃え見出し、標準〜中程度の日本語文字、細い線、余白、必要箇所のみ赤。語呂合わせは不採用。"

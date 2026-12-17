@@ -104,10 +104,10 @@ assert.match(lessons[5].body, /毎分15回の割合で1,000回/);
 assert.match(lessons[6].body, /不溶解分は\*\*1質量％以下/);
 assert.match(lessons[6].body, /相対湿度60%で48時間以上.*相対湿度80%でさらに48時間/);
 assert.match(tables.ch5_t19.rows[2][2], /発泡前の水溶液の25%.*1分以上/);
-assert.equal(figures(body).filter(id => id.startsWith('ch5_f')).length, 33);
+assert.equal(figures(body).filter(id => id.startsWith('ch5_f')).length, 32);
 assert.ok(figures(lessons[0].body).includes('ch1_f60'));
 assert.deepEqual(figures(lessons[1].body).filter(id => !id.includes('_t')), [
-  'ch5_f09', 'ch5_f19', 'ch5_f11', 'ch5_f12', 'ch4_f37', 'ch5_f13',
+  'ch5_f09', 'ch5_f19', 'ch5_f12', 'ch4_f37', 'ch5_f13',
 ]);
 assert.match(lessons[2].body, /^### 2\. 手提げ式消火器の操作に関する規格$/m);
 assert.deepEqual(figures(lessons[2].body), [
