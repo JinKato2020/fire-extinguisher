@@ -53,7 +53,7 @@ assert.ok(answer('14').includes('破壊されてはいけない'));
 assert.deepEqual(tables.ch5_t04.rows.map((row: string[]) => row[0]), [
   '放射時間（何秒）', '放射量（どれだけ）', '放射距離（どこまで）',
 ]);
-assert.match(tables.ch5_t04.rows[1][1], /90%以上.*化学泡と住宅用（交換式を除く）.*85%以上/);
+assert.match(tables.ch5_t04.rows[1][1], /90%以上.*化学泡・住宅用.*85%以上.*交換式は収納容器に結合/);
 assert.ok(!body.includes('[[fig:ch5_f12|'));
 assert.deepEqual(tables.ch5_t23.rows.map((r: string[]) => r.slice(1).map(c => c.replace(/\*\*/g, ''))), [
   ['P×2.0', 'P×1.6', 'P×2.7'], ['P×1.6', 'P×1.3', 'P×2.1'],
