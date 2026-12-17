@@ -1,5 +1,6 @@
 """Validate the OTA chapter bank and announcements before they reach learners."""
 import json
+from practical_visual_check import check_visuals
 import re
 from pathlib import Path
 from datetime import date
@@ -16,6 +17,7 @@ def check():
     index = read('content/practice/index.json')
     assert index['schema'] == 1 and index['chapters']
     seen, stems, section_ids, chapter_ids = set(), set(), set(), set()
+    visual_groups = []
     former_ids = set()
     counts, practical_count = [], 0
     for entry in index['chapters']:
@@ -47,8 +49,7 @@ def check():
                     practical_count += 1
                     assert ElementTree.fromstring(practical['image']).tag.endswith('svg')
                     assert len(practical['parts']) >= 2
-                    if practical.get('imageAsset'):
-                        assert (ROOT/'assets/figures'/('practical_'+practical['imageAsset']+'.jpg')).is_file()
+                    visual_groups.append((q['id'], practical))
                     part_ids = set()
                     for part in practical['parts']:
                         assert part['id'] not in part_ids and part['prompt'] and part['explain']
@@ -66,6 +67,9 @@ def check():
                 if figure := q.get('figure'):
                     assert figure['caption'].strip() and re.fullmatch(r'ch[1-6]_f\d+', figure['asset']), q['id']
                     assert (ROOT / 'assets/figures' / f"{figure['asset']}.jpg").is_file(), q['id']
+                    if str(entry['number']) == '6':
+                        visual_groups.append((q['id'], {'image': f'<svg xmlns="http://www.w3.org/2000/svg"><image href="{figure["asset"]}.jpg"/></svg>'}))
+
                 count += 1
         counts.append(count)
     for exam in range(9, 13):
@@ -76,6 +80,10 @@ def check():
     assert [s['id'] for s in active] == [f'mock{i}' for i in range(1, 9)]
     active_ids = {q['id'] for s in active for q in read(s['file'])}
     assert not (active_ids & (seen | former_ids))
+    for entry in active:
+        visual_groups.extend((q['id'], q['practical']) for q in read(entry['file']) if q.get('practical'))
+    check_visuals(ROOT, visual_groups)
+    print(f'{len(visual_groups)} 鑑別大問: 図版の重複なし')
     news = read('content/announcements.json')
     assert news['schema'] == 1
     ids = set()

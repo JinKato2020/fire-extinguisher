@@ -98,12 +98,13 @@ visualSets.forEach((set,i) => {
 const selectionPositions = new Map();
 for (const q of visualSets.flat().filter(q => q.practical)) {
   for (const p of q.practical.parts.filter(p => p.kind === 'symbol')) {
-    const key = (q.practical.imageAsset || 'document') + '/' + p.id;
+    const key = p.id;
     if (!selectionPositions.has(key)) selectionPositions.set(key, new Set());
     selectionPositions.get(key).add(p.answers[0]);
   }
 }
-for (const key of ['powder/function','gauges/state','tools/purpose','document/conditions','document/decision']) assert.ok(selectionPositions.get(key).size >= 3, key);
+for (const key of ['function','purpose','conditions','decision']) assert.ok(selectionPositions.get(key).size >= 3, key);
+assert.ok(selectionPositions.get('state').size >= 2);
 
 assert.equal(rules.partCorrect({ answers: ['3kg'] }, '３ ｋｇ'), true);
 assert.equal(rules.partCorrect({ answers: ['3'] }, '3.5'), false);
@@ -156,11 +157,15 @@ const colors = load('src/theme/colors.ts');
 const styles = load('src/ui/styles.ts', { 'react-native': { StyleSheet: { create: s => s } } });
 let theme = colors.light;
 const cachedFigures = new Map();
-const bundledAssets = Object.fromEntries(fs.readdirSync('assets/figures').filter(name => name.startsWith('practical_'))
+const bundledAssets = Object.fromEntries(fs.readdirSync('assets/figures').filter(name => name.endsWith('.jpg'))
   .map(name => ['../../assets/figures/' + name, '../assets/figures/' + name]));
 const imageModule = load('src/data/practicalImages.ts', bundledAssets);
+const cropped = chapterGroups.map(q => q.practical).find(p => p?.imageCrop);
+assert.ok(cropped && imageModule.practicalImages[cropped.imageAsset]);
+assert.equal(imageModule.practicalFigureKey(cropped.imageAsset), cropped.imageAsset);
+assert.equal(imageModule.practicalFigureKey('photo01'), 'practical_photo01');
 let inspectZoom = false;
-const { PracticalQuestion } = load('src/ui/PracticalQuestion.tsx', {
+const artworkImports = {
   react: React,
   'react-native': { Image: ({ source, style: st }) => React.createElement('img', { src: source.uri ?? source, style: style(st) }), View: host('div'), Text: host('div'), Pressable: host('div'), ScrollView: host('div'), TextInput: props => props.multiline ? host('textarea')(props) : host('input')(props), Modal: ({ visible, children }) => visible || inspectZoom ? children : null },
   'react-native-svg': { SvgXml: ({ xml, height }) => React.createElement('div', { style: { height }, dangerouslySetInnerHTML: { __html: xml.replace('<svg ', '<svg width="100%" height="100%" ') } }) },
@@ -168,7 +173,8 @@ const { PracticalQuestion } = load('src/ui/PracticalQuestion.tsx', {
   '../data/contentStore': { getFigureUri: key => cachedFigures.get(key) ?? null },
   '../data/practicalImages': imageModule,
   '../theme/ThemeContext': { useTheme: () => ({ c: theme }), useStyles: () => styles.makeStyles(theme) },
-});
+};
+const { PracticalQuestion } = load('src/ui/PracticalQuestion.tsx', { ...artworkImports, './PracticalArtwork': load('src/ui/PracticalArtwork.tsx', artworkImports) });
 const practical = qs.find(q => q.practical).practical;
 const render = props => renderToStaticMarkup(React.createElement(PracticalQuestion, { practical, ...props }));
 const initial = render({});

@@ -11,6 +11,7 @@ import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+from practical_comparisons import REVISED, review_case
 from practical_art import plan
 from practical_rubrics import explanation, short, symbol
 from practical_materials import photo, inspection, floor_plan
@@ -99,7 +100,7 @@ def question_variants():
         groups.extend([photo(index), inspection(index), floor_plan(index)])
         offset = index % len(groups)
         for i, group in enumerate(groups[offset:] + groups[:offset]):
-            yield index + 1, i, group
+            yield index + 1, i, review_case(index + 1, i + 1, group)
 
 
 def main():
@@ -112,7 +113,9 @@ def main():
         practical = [q for q in questions if str(q['chapter']) == '6']
         assert len(questions) == 35 and len(practical) == 5
         for i, q in enumerate(practical):
-            q['id'] = q['id'].split('-practical-v')[0] + '-practical-v3'
+            base_id = q['id'].split('-practical-v')[0].removesuffix('-case2')
+            revised = (mock, i + 1) in REVISED
+            q['id'] = base_id + ('-case2' if revised else '') + '-practical-v3'
             q['practical'] = variants[mock, i]
             q['topic'] = '鑑別等（図解・複数設問）'
         generated = json.dumps(questions, ensure_ascii=False, separators=(',', ':')) + '\n'
@@ -137,13 +140,15 @@ def main():
                     choices = ''.join('<li>' + html.escape(o['symbol']+'　'+o['text']) + '</li>' for o in part.get('options', []))
                     answer = '<details><summary>解答・解説</summary>' + html.escape(' / '.join(part['answers']) + '：' + part['explain']) + '</details>'
                     questions.append('<li>' + html.escape(part['prompt']) + ('<ul>'+choices+'</ul>' if choices else '') + answer + '</li>')
-                art = '<img src="../assets/figures/practical_' + q['imageAsset'] + '.jpg" alt="問題図">' if q.get('imageAsset') else q['image']
+                asset = q.get('imageAsset')
+                filename = (asset if asset and asset.startswith('ch') else 'practical_' + (asset or ''))
+                art = f'<img src="../assets/figures/{filename}.jpg" alt="問題図">' if asset and not q.get('imageCrop') else q['image'].replace('https://content.safa-lang.com/fire6/figures/', '../assets/figures/')
                 credit = html.escape(q['caption'])
                 if q.get('sourceUrl'):
                     credit += ' <a href="' + html.escape(q['sourceUrl']) + '">原資料</a>'
                 location = f'第{mock}回' if mock <= 8 else f'章別（旧第{mock}回）'
                 cards.append(f'<article><h2>{location}・鑑別{i+1}</h2><p>' + html.escape(q['stem']) + '</p>' + art + '<small>' + credit + '</small><ol>' + ''.join(questions) + '</ol></article>')
-        page = '<!doctype html><meta charset="utf-8"><title>鑑別60大問・全図レビュー</title><style>body{font:16px Meiryo;margin:20px;background:#edf1f6}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}article{background:white;border-radius:12px;padding:16px;break-inside:avoid}h2{margin:0;font-size:18px}svg,img{width:100%;height:auto}p,li{line-height:1.8}details{color:#36536b}summary{cursor:pointer}</style><h1>鑑別60大問・全図レビュー</h1><p>オリジナル練習問題。公式問題の写真・図の転載ではありません。</p><main>' + ''.join(cards) + '</main>'
+        page = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>鑑別60大問・全図レビュー</title><style>body{font:16px Meiryo;margin:20px;background:#edf1f6}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}article{background:white;border-radius:12px;padding:16px;break-inside:avoid}h2{margin:0;font-size:18px}svg,img{width:100%;height:auto}p,li{line-height:1.8}details{color:#36536b}summary{cursor:pointer}</style><h1>鑑別60大問・全図レビュー</h1><p>オリジナル練習問題。公式問題の写真・図の転載ではありません。</p><main>' + ''.join(cards) + '</main>'
         (ROOT / 'docs' / 'practical-figures-review.html').write_bytes(page.encode('utf-8'))
 
 

@@ -197,7 +197,7 @@ function HomeScreen({ onGo, onModal, onTerms, ver, notices, practiceChapters }: 
           <MenuTile icon="book" title="教材で学ぶ" sub={'基礎から\nしっかり学ぶ'} onPress={() => onGo('learn')} />
           <MenuTile icon="terms" title="用語集" sub={'重要用語を\n確認する'} onPress={() => onTerms(false)} />
           <MenuTile icon="pencil" title="練習問題" sub={'苦手分野の\n集中トレーニング'} badge="新機能" onPress={() => onGo('practice')} />
-          <MenuTile icon="extinguisher" title="消火器図鑑" sub={'外観と断面から\n構造を読み解く'} onPress={() => onModal('atlas')} />
+          <MenuTile icon="extinguisher" title="消火器図鑑" sub={'外観と断面から\n構造を読み解く'} badge="新機能" onPress={() => onModal('atlas')} />
           <MenuTile icon="star" title="お気に入りの用語" sub={'★をつけた\n用語を見返す'} onPress={() => onTerms(true)} />
           <MenuTile icon="bookmark" title="ブックマーク" sub={'気になる問題を\n見返す'} badge={bmCount > 0 ? String(bmCount) : undefined} onPress={() => onModal('bookmarks')} />
         </View>
@@ -263,15 +263,14 @@ function HomeScreen({ onGo, onModal, onTerms, ver, notices, practiceChapters }: 
 function MenuTile({ icon, title, sub, onPress, badge, soon }: { icon: string; title: string; sub: string; onPress: () => void; badge?: string; soon?: boolean }) {
   const { c } = useTheme();
   const s = useStyles();
-  const atlas = icon === 'extinguisher';
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={badge ? title+'、'+badge : title} style={({ pressed }) => [s.tile, atlas && { backgroundColor: '#14272e', borderColor: '#31545a' }, pressed && s.pressed]} onPress={onPress}>
-      <View style={[s.tileIco, atlas && { backgroundColor: '#244349' }]}><Icon name={icon} size={20} color={atlas ? '#a9e5d5' : c.accent} /></View>
-      <Text style={[s.tileTitle, atlas && { color: '#f1f5ee' }]}>{title}</Text>
-      <Text style={[s.tileSub, atlas && { color: '#c0d3d4' }]}>{sub}</Text>
+    <Pressable accessibilityRole="button" accessibilityLabel={badge ? title+'、'+badge : title} style={({ pressed }) => [s.tile, pressed && s.pressed]} onPress={onPress}>
+      <View style={s.tileIco}><Icon name={icon} size={20} color={c.accent} /></View>
+      <Text style={s.tileTitle}>{title}</Text>
+      <Text style={s.tileSub}>{sub}</Text>
       {badge ? <View style={s.tileBadge}><Text style={s.tileBadgeTxt}>{badge}</Text></View> : null}
       {soon ? <View style={s.tileSoon}><Text style={s.tileSoonTxt}>準備中</Text></View> : null}
-      <Text style={[s.tileGo, atlas && { color: '#95cfbd' }]}>›</Text>
+      <Text style={s.tileGo}>›</Text>
     </Pressable>
   );
 }
@@ -1328,12 +1327,11 @@ function Main() {
   // screens retain their safe area so headings and close buttons stay reachable.
   const edgeToEdgeHome = tab === 'home' && !showModal;
   const topPad = edgeToEdgeHome ? 0 : insets.top;
-  const atlasOpen = modal === 'atlas';
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }} onTouchStart={noteFeedbackInteraction}>
       <View style={[s.appCol, { width: Math.min(width, 440) }]}>
-        <View style={{ flex: 1, paddingTop: topPad, backgroundColor: atlasOpen ? '#0e1b21' : c.bg }}>
+        <View style={{ flex: 1, paddingTop: topPad, backgroundColor: c.bg }}>
           {showModal ? (
             <>
               {modal === 'bookmarks' && <BookmarksScreen chapters={practiceChapters} pro={pro} onPaywall={() => setModal('paywall')} onClose={() => setModal(null)} onBump={bump} />}
@@ -1369,7 +1367,7 @@ function Main() {
         </View>
         {!showModal ? <TabBar tab={tab === 'terms' ? 'home' : tab} onTab={goTab} insetBottom={insets.bottom} /> : null}
       </View>
-      {!edgeToEdgeHome && <StatusBar style={atlasOpen || resolved === 'dark' ? 'light' : 'dark'} />}
+      {!edgeToEdgeHome && <StatusBar style={resolved === 'dark' ? 'light' : 'dark'} />}
     </View>
   );
 }

@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { Image, Modal, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
-import { SvgXml } from 'react-native-svg';
+import { Modal, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { PracticalArtwork } from './PracticalArtwork';
 import type { Practical } from '../data/questions';
 import { assessPart } from '../data/practical';
-import { practicalImages } from '../data/practicalImages';
+import { practicalImages, practicalFigureKey } from '../data/practicalImages';
 import { getFigureUri } from '../data/contentStore';
 import { useTheme, useStyles } from '../theme/ThemeContext';
 
@@ -17,7 +17,7 @@ export function PracticalQuestion({ practical, draft = {}, onChange, revealed = 
   const [failedUri, setFailedUri] = useState<string | null>(null);
   const changeZoom = (open: boolean) => { setZoom(open); onZoomChange?.(open); };
   const asset = practical.imageAsset;
-  const cachedUri = asset ? getFigureUri('practical_' + asset) : null;
+  const cachedUri = asset ? getFigureUri(practicalFigureKey(asset)) : null;
   const useCached = cachedUri !== null && cachedUri !== failedUri;
   const raster = useCached ? { uri: cachedUri } : asset ? practicalImages[asset] : undefined;
   const fallbackOnError = useCached ? () => setFailedUri(cachedUri) : undefined;
@@ -25,7 +25,7 @@ export function PracticalQuestion({ practical, draft = {}, onChange, revealed = 
   return <View style={{ gap: 14, marginTop: 12 }}>
     <Pressable accessibilityRole="button" accessibilityLabel="問題図を拡大" onPress={() => changeZoom(true)}>
       <View style={{ backgroundColor: '#fff', borderRadius: 12, padding: 8, aspectRatio: 1.5 }}>
-        {raster ? <Image source={raster} onError={fallbackOnError} accessibilityLabel="鑑別問題の図" resizeMode="contain" style={{ width: '100%', height: '100%' }} /> : <SvgXml xml={practical.image} width="100%" height="100%" />}
+        <PracticalArtwork practical={practical} source={raster} onError={fallbackOnError} />
       </View>
       <Text style={[s.guideBody, { color: c.accent, marginTop: 4 }]}>図をタップして拡大</Text>
     </Pressable>
@@ -79,7 +79,7 @@ export function PracticalQuestion({ practical, draft = {}, onChange, revealed = 
         <Pressable accessibilityRole="button" onPress={() => changeZoom(false)} style={{ padding: 18 }}><Text style={s.backTxt}>‹ 図を閉じる</Text></Pressable>
         <Text style={[s.guideBody, { paddingHorizontal: 18 }]}>左右にスクロールして細部を確認できます。</Text>
         <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }}>
-          <ScrollView horizontal><View style={{ backgroundColor: '#fff' }}>{raster ? <Image source={raster} onError={fallbackOnError} resizeMode="contain" style={{ width: 1536, height: 1024 }} /> : <SvgXml xml={practical.image} width={960} height={640} />}</View></ScrollView>
+          <ScrollView horizontal><View style={{ backgroundColor: '#fff' }}><PracticalArtwork practical={practical} source={raster} onError={fallbackOnError} zoom /></View></ScrollView>
         </ScrollView>
       </View>
     </Modal>

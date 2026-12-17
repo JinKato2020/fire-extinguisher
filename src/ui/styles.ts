@@ -63,7 +63,7 @@ export function makeStyles(c: Colors) {
     tileSub: { color: c.muted, fontSize: 11.5, lineHeight: 17, marginTop: 4 },
     tileGo: { position: 'absolute', right: 12, bottom: 10, color: c.faint, fontSize: 15 },
     tileBadge: { position: 'absolute', right: 10, top: 10, backgroundColor: c.accentSoft, borderRadius: 99, paddingHorizontal: 7, paddingVertical: 1 },
-    tileBadgeTxt: { color: c.accent, fontSize: 10, fontWeight: '900' },
+    tileBadgeTxt: { color: c.accent2, fontSize: 10, fontWeight: '900' },
     tileSoon: { position: 'absolute', right: 10, top: 10, backgroundColor: c.card2, borderRadius: 99, paddingHorizontal: 7, paddingVertical: 1, borderWidth: 1, borderColor: c.line },
     tileSoonTxt: { color: c.faint, fontSize: 10, fontWeight: '800' },
 

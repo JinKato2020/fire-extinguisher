@@ -1,9 +1,11 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 import { availableExtinguishers, type AtlasView } from '../data/extinguisherAtlas';
 import { getFigureUri } from '../data/contentStore';
 import { publishedFigureUrl } from '../data/contentOta';
+import { useTheme } from '../theme/ThemeContext';
+import type { Colors } from '../theme/colors';
 import { ImageZoom } from './ImageZoom';
 
 const bundledDetails: Record<string, number> = {
@@ -26,7 +28,7 @@ function AtlasPlate({ view }: { view: AtlasView }) {
     : <SvgXml xml={view.svg} width="100%" height="100%" />;
 }
 
-function DetailPlate({ asset }: { asset: string }) {
+function DetailPlate({ asset, styles: a }: { asset: string; styles: ReturnType<typeof makeStyles> }) {
   const [open, setOpen] = useState(false);
   const fallback = bundledDetails[asset] ? Image.resolveAssetSource(bundledDetails[asset])?.uri : undefined;
   const uri = getFigureUri(asset) ?? fallback ?? publishedFigureUrl(asset);
@@ -37,6 +39,8 @@ function DetailPlate({ asset }: { asset: string }) {
 }
 
 export function ExtinguisherAtlasScreen({ pro, onClose, onPaywall }: { pro: boolean; onClose: () => void; onPaywall: () => void }) {
+  const { c } = useTheme();
+  const a = useMemo(() => makeStyles(c), [c]);
   const models = availableExtinguishers(pro);
   const [id, select] = useState(models[0].id);
   const [section, setSection] = useState(true);
@@ -67,21 +71,23 @@ export function ExtinguisherAtlasScreen({ pro, onClose, onPaywall }: { pro: bool
       <Text style={a.caption}>代表的な構造を示す模式図。内部の色は識別用です。</Text>
       <Text style={a.focus}>{section ? '内部のしくみ' : '外観の見どころ'}</Text>
       <Text style={a.explain}>{view.text}</Text>
-      {entry.detailFigure && <DetailPlate key={entry.id} asset={entry.detailFigure} />}
+      {entry.detailFigure && <DetailPlate key={entry.id} asset={entry.detailFigure} styles={a} />}
       {!pro && <Pressable accessibilityRole="button" onPress={onPaywall} style={a.more}><Text style={a.action}>Proで図鑑の全機種を見る ›</Text></Pressable>}
     </ScrollView>
   </View>;
 }
 
-const a = StyleSheet.create({
-  screen:{flex:1,backgroundColor:'#0e1b21'},bar:{paddingHorizontal:16,minHeight:50,flexDirection:'row',alignItems:'center',gap:20,borderBottomWidth:1,borderColor:'#314149'},
-  back:{minHeight:44,justifyContent:'center'},barTitle:{fontSize:16,fontWeight:'700',color:'#edf4f2'},action:{fontSize:15,fontWeight:'700',color:'#91ddd0'},
-  page:{padding:16,paddingBottom:36},label:{fontSize:14,fontWeight:'700',color:'#b4c8cd',marginBottom:8},
-  models:{flexDirection:'row',flexWrap:'wrap',gap:6},model:{borderRadius:8,borderWidth:1,borderColor:'#32464d',paddingVertical:7,paddingHorizontal:9,backgroundColor:'#17272d',minHeight:44},
-  selected:{borderColor:'#7acabb',backgroundColor:'#203d3e'},modelTitle:{fontSize:13,fontWeight:'700',color:'#e4eceb'},selectedText:{color:'#a9eee0'},sub:{fontSize:11,color:'#b4c8cd'},
-  head:{marginTop:22,gap:3},title:{fontSize:25,fontWeight:'800',color:'#f2f5ed'},kind:{fontSize:14,color:'#9ad5c9'},
-  switch:{flexDirection:'row',alignSelf:'flex-start',marginTop:12,padding:3,borderRadius:9,backgroundColor:'#23343a'},mode:{paddingHorizontal:19,minHeight:40,justifyContent:'center',borderRadius:7},modeActive:{backgroundColor:'#b8e5d9'},modeText:{color:'#d2dcdf',fontWeight:'600'},modeTextActive:{color:'#122d30',fontWeight:'800'},
-  plate:{width:'100%',aspectRatio:342/285,marginTop:10},caption:{fontSize:12,color:'#a8bec3',marginTop:4},
-  focus:{fontSize:18,color:'#edf3ee',fontWeight:'700',marginTop:18},explain:{fontSize:16,lineHeight:26,color:'#d5e2e2',marginTop:6},
-  more:{marginTop:24,borderTopWidth:1,borderColor:'#32464d',paddingVertical:14},
-});
+function makeStyles(c: Colors) {
+  return StyleSheet.create({
+    screen:{flex:1,backgroundColor:c.bg},bar:{paddingHorizontal:16,minHeight:50,flexDirection:'row',alignItems:'center',gap:20,borderBottomWidth:1,borderColor:c.line},
+    back:{minHeight:44,justifyContent:'center'},barTitle:{fontSize:16,fontWeight:'700',color:c.fg},action:{fontSize:15,fontWeight:'700',color:c.accent2},
+    page:{padding:16,paddingBottom:36},label:{fontSize:14,fontWeight:'700',color:c.muted,marginBottom:8},
+    models:{flexDirection:'row',flexWrap:'wrap',gap:6},model:{borderRadius:8,borderWidth:1,borderColor:c.line,paddingVertical:7,paddingHorizontal:9,backgroundColor:c.card,minHeight:44},
+    selected:{borderColor:c.accent2,backgroundColor:c.accentSoft},modelTitle:{fontSize:13,fontWeight:'700',color:c.fg},selectedText:{color:c.accent2},sub:{fontSize:11,color:c.muted},
+    head:{marginTop:22,gap:3},title:{fontSize:25,fontWeight:'800',color:c.fg},kind:{fontSize:14,color:c.accent2},
+    switch:{flexDirection:'row',alignSelf:'flex-start',marginTop:12,padding:3,borderRadius:9,backgroundColor:c.card2},mode:{paddingHorizontal:19,minHeight:40,justifyContent:'center',borderRadius:7},modeActive:{backgroundColor:c.accentSoft},modeText:{color:c.muted,fontWeight:'600'},modeTextActive:{color:c.accent2,fontWeight:'800'},
+    plate:{width:'100%',aspectRatio:342/285,marginTop:10},caption:{fontSize:12,color:c.muted,marginTop:4},
+    focus:{fontSize:18,color:c.fg,fontWeight:'700',marginTop:18},explain:{fontSize:16,lineHeight:26,color:c.fg,marginTop:6},
+    more:{marginTop:24,borderTopWidth:1,borderColor:c.line,paddingVertical:14},
+  });
+}
