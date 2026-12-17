@@ -71,8 +71,8 @@ for (let chapter = 1; chapter <= 6; chapter++) {
 }
 
 const chapter1 = require('../content/chapters/ch1.json');
-const lesson2 = parseLessons(chapter1.bodyV4).find(lesson => lesson.key === 'l1');
-const lessonHtml = renderToStaticMarkup(React.createElement(Markdown, { body: lesson2.body }));
+const definitions = parseLessons(chapter1.bodyV4 ?? chapter1.bodyV3).find(lesson => lesson.key === 'l0');
+const lessonHtml = renderToStaticMarkup(React.createElement(Markdown, { body: definitions.body }));
 assert.equal(count(lessonHtml, '防火対象物と消防対象物の範囲'), 1);
 assert.match(lessonHtml, /若しくはこれらに属する物/);
 assert.match(lessonHtml, /又は物件/);
@@ -101,7 +101,7 @@ const chapter3 = require('../content/chapters/ch3.json');
 const chapter3Intro = parseLessons(chapter3.bodyV3)[0];
 const chapter3Html = renderToStaticMarkup(React.createElement(Markdown, { body: chapter3Intro.body }));
 assert.equal(count(chapter3Html, 'SIの7つの基本単位'), 1);
-const workLesson = parseLessons(chapter3.bodyV3).find(lesson => lesson.key === 'l2');
+const workLesson = parseLessons(chapter3.bodyV3).find(lesson => lesson.key === 'l1');
 const workHtml = renderToStaticMarkup(React.createElement(Markdown, { body: workLesson.body }));
 assert.match(workHtml, /data-uri="https:\/\/content\.safa-lang\.com\/fire6\/figures\/ch3_f35\.jpg"/);
 assert.match(workHtml, /data-uri="figures\/ch3_f17\.jpg"/);

@@ -18,7 +18,10 @@ export function parseLessons(body: string): Lesson[] {
     const number = Number(label.match(/^Lesson\s+(\d+)\s/i)?.[1]);
     const key = review ? 'review' : 'l' + (number >= 1 ? number - 1 : lesson);
     if (!review) lesson++;
-    out.push({ key, label, body: lines.slice(start, starts[i + 1] ?? lines.length).join('\n') });
+    const section = lines.slice(start, starts[i + 1] ?? lines.length);
+    const title = label === '復習 ― 消火器の比較早見表' ? '消火器の比較早見表' : label;
+    if (title !== label) section[0] = '## ' + title;
+    out.push({ key, label: title, body: section.join('\n') });
   });
   return out;
 }

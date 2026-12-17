@@ -9,7 +9,7 @@ const lessons = parseLessons(body);
 assert.deepEqual(lessons.map(l => l.key), ['intro', 'l0', 'l1', 'l2', 'l3', 'l4']);
 for (const lesson of lessons.slice(1)) assert.ok(lesson.body.includes('### 具体例で考える'));
 assert.ok(!data.body.includes(':::'));
-for (const version of [data.body, body, data.bodyV3, data.bodyV4]) {
+for (const version of [data.body, body, data.bodyV3]) {
   assert.ok(!parseMarkdown(version).some(b => b.type === 'check'));
   assert.doesNotMatch(version, /^## 復習|章末の「復習」|^#### 問\d+/m);
   assert.match(version, /### 設置基準の早見表/);
@@ -23,7 +23,7 @@ for (const version of [data.body, data.bodyV2, data.bodyV3]) {
   ]);
   assert.match(lesson, /地階・無窓階・3階以上の階/);
   assert.match(lesson, /その階の.*床面積が50m²以上/);
-  const lesson2 = parseLessons(version)[2].body;
+  const lesson2 = parseLessons(version)[3].body;
   assert.deepEqual([...lesson2.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), [
     'ch2_t02_01', 'ch2_f15', 'ch2_t03_01', 'ch2_f04', 'ch2_t05_01', 'ch2_f17', 'ch2_t04_01', 'ch2_f16',
   ]);
@@ -72,8 +72,8 @@ assert.ok(!body.includes('書き起こし'));
 const bank = JSON.parse(fs.readFileSync('content/practice/ch2.json', 'utf8'));
 const migratedNumbers = (section: { questions: { id: string }[] }) => section.questions
   .filter(q => q.id.startsWith('drill-lesson-review-c2-')).map(q => Number(q.id.slice(-2)));
-assert.deepEqual(bank.sections.map(migratedNumbers), [[1, 2, 3], [4, 5, 6], [7, 8, 9, 10, 16], [11, 12, 13], [14, 15]]);
-const reduction = bank.sections[2].questions.at(-1);
+assert.deepEqual(bank.sections.map(migratedNumbers), [[1, 2, 3], [7, 8, 9, 10, 16], [4, 5, 6], [11, 12, 13], [14, 15]]);
+const reduction = bank.sections[1].questions.at(-1);
 assert.equal(reduction.figure.asset, 'ch2_f09');
 assert.equal(reduction.choices[reduction.answer], `${9 + 6 - 6 / 3}単位・${9 + 6}単位`);
 console.log('PASS: chapter 2, 16 review questions moved into practice, 15 canonical tables and 195 legal matrix cells');

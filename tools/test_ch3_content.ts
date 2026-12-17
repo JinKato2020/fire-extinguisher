@@ -6,10 +6,10 @@ import { parseLessons } from '../src/ui/lessons';
 const data = JSON.parse(fs.readFileSync('content/chapters/ch3.json', 'utf8'));
 const body: string = data.bodyV2;
 const lessons = parseLessons(body);
-assert.deepEqual(lessons.map(l => l.key), ['intro', 'l0', 'l1', 'l2', 'l3', 'l4', 'l5']);
+assert.deepEqual(lessons.map(l => l.key), ['intro', 'l0', 'l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'l7']);
 for (const lesson of lessons.slice(1)) assert.ok(lesson.body.includes('### 具体例で考える'));
 assert.ok(!data.body.includes(':::'));
-for (const version of [data.body, body, data.bodyV3, data.bodyV4]) {
+for (const version of [data.body, body, data.bodyV3]) {
   assert.ok(!parseMarkdown(version).some(b => b.type === 'check'));
   assert.doesNotMatch(version, /^## 復習|章末の「復習」|^#### 問\d+/m);
   assert.match(version, /### 迷ったときの公式早見表/);
@@ -22,7 +22,7 @@ const bank = JSON.parse(fs.readFileSync('content/practice/ch3.json', 'utf8'));
 type MovedQuestion = { id: string; choices: string[]; answer: number; figure?: { asset: string } };
 const migrated = (section: { questions: MovedQuestion[] }) => section.questions.filter(q => q.id.startsWith('drill-lesson-review-c3-'));
 const migratedNumbers = (section: { questions: MovedQuestion[] }) => migrated(section).map(q => Number(q.id.slice(-2)));
-assert.deepEqual(bank.sections.map(migratedNumbers), [[1, 2, 3], [4, 5, 6], [7, 8, 9, 10, 20], [11, 12, 13, 14, 21], [16, 17, 18, 19], [15, 22, 23]]);
+assert.deepEqual(bank.sections.map(migratedNumbers), [[1, 2, 3], [7, 8, 9, 10, 20], [4, 5, 6], [18, 19], [16, 17], [11, 12, 13, 14, 21], [15, 22], [23]]);
 const moved: MovedQuestion[] = bank.sections.flatMap(migrated);
 const question = (number: number) => moved.find(q => q.id.endsWith('-' + String(number).padStart(2, '0')))!;
 const answer = (number: number) => question(number).choices[question(number).answer];
@@ -73,16 +73,19 @@ for (const version of [data.body, data.bodyV2, data.bodyV3]) {
   const intro = versionLessons[0].body;
   assert.match(intro, /重力の大きさ（重さ）は \*\*m × g\*\*/);
   assert.deepEqual(figures(intro), ['ch3_f37', 'ch3_t01_01', 'ch3_t02_full', 'ch3_t08_01']);
-  const materialLesson = versionLessons.find(lesson => lesson.key === 'l3')!;
+  const materialLesson = versionLessons.find(lesson => lesson.key === 'l5')!;
   assert.deepEqual(figures(materialLesson.body), [
     'ch3_f38', 'ch3_f39', 'ch3_f23', 'ch3_f42', 'ch3_f40', 'ch3_f41', 'ch3_f24', 'ch3_f25', 'ch3_t04_full',
   ]);
-  const pressureLesson = versionLessons.find(lesson => lesson.key === 'l4')!;
-  assert.deepEqual(figures(pressureLesson.body), ['ch3_t09_01', 'ch3_f31', 'ch3_f43', 'ch3_f27', 'ch3_f28', 'ch3_f44']);
-  const metalsLesson = versionLessons.find(lesson => lesson.key === 'l5')!;
+  const pressureLesson = versionLessons.find(lesson => lesson.key === 'l3')!;
+  assert.deepEqual(figures(pressureLesson.body), ['ch3_t09_01', 'ch3_f31', 'ch3_f44']);
+  assert.deepEqual(figures(versionLessons[5].body), ['ch3_f43', 'ch3_f27', 'ch3_f28']);
+  const metalsLesson = versionLessons[7];
   assert.deepEqual(figures(metalsLesson.body), [
-    'ch3_f45', 'ch3_f46', 'ch3_t05_01', 'ch3_f33', 'ch3_f47', 'ch3_t10_01', 'ch3_f48',
-    'ch3_t06_01', 'ch3_f49', 'ch3_f50', 'ch3_t07_01', 'ch3_t11_01',
+    'ch3_f45', 'ch3_f46', 'ch3_t05_01', 'ch3_f33', 'ch3_f47', 'ch3_t10_01', 'ch3_t07_01',
+  ]);
+  assert.deepEqual(figures(versionLessons[8].body), ['ch3_f48',
+    'ch3_t06_01', 'ch3_f49', 'ch3_f50', 'ch3_t11_01',
   ]);
 }
 for (const id of figures(body)) assert.ok(fs.existsSync(`assets/figures/${id}.jpg`), id);

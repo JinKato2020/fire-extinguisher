@@ -29,11 +29,7 @@ assert.equal(multi.choice, undefined, 'Numbered subquestions must remain written
 
 let lessons = 0, blanks = 0, choices = 0, checks = 0;
 const perChapter: object[] = [];
-const recommendedOrder = [
-  [2, 3, 1, 6, 7, 9, 8, 5, 10, 11, 12, 13, 14, 4, 15, 16, 17],
-  [1, 3, 2, 5, 4],
-  [1, 3, 2, 5, 4, 6],
-];
+const lessonCounts = [16, 5, 8, 11, 6, 3];
 for (let n = 1; n <= 6; n++) {
   const data = JSON.parse(fs.readFileSync(`content/chapters/ch${n}.json`, 'utf8'));
   const authored = data.bodyV4 ?? data.bodyV3;
@@ -44,14 +40,10 @@ for (let n = 1; n <= 6; n++) {
   const byKey = new Map(compatible.map(l => [l.key, l.body.trim()]));
   assert.equal(entries.length, compatible.length);
   for (const lesson of entries) assert.equal(lesson.body.trim(), byKey.get(lesson.key));
-  const order = recommendedOrder[n - 1];
-  if (order) {
-    assert.ok(data.bodyV4);
-    assert.deepEqual(entries.filter(l => /^l\d+$/.test(l.key)).map(l => l.key), order.map(num => 'l' + (num - 1)));
-    assert.deepEqual(entries.filter(l => /^l\d+$/.test(l.key) && canReadLesson(l, false)).map(l => l.key).sort(), ['l0', 'l1', 'l2']);
-  } else {
-    assert.equal(data.bodyV4, undefined);
-  }
+  const numbered = entries.filter(l => /^l\d+$/.test(l.key));
+  const total = lessonCounts[n - 1];
+  assert.deepEqual(numbered.map(l => l.key), Array.from({length: total}, (_, i) => 'l' + i));
+  assert.equal(numbered.filter(l => canReadLesson(l, total, false)).length, Math.ceil(total * 0.3));
   for (const content of [data.bodyV3, data.bodyV2, data.body]) {
     const versions = parseLessons(content);
     assert.deepEqual(versions.map(l => l.key), compatible.map(l => l.key));
@@ -59,7 +51,7 @@ for (let n = 1; n <= 6; n++) {
     if (n > 3) assert.equal(versions.at(-1)?.key, 'review');
     for (const entry of versions) {
       const questions = content === data.body ? /^#### (問|練習)\d/m : /^:::check /m;
-      assert.equal(questions.test(entry.body), entry.key === 'review');
+      assert.equal(questions.test(entry.body), entry.key === 'review' && n >= 5);
     }
   }
   for (const body of [data.bodyV2, data.body]) assert.ok(!/\{\{|\}\}|@choice/.test(body), 'Old readers must never display authoring syntax');
@@ -103,6 +95,6 @@ for (let n = 1; n <= 6; n++) {
   checks += qs.length; choices += qs.filter(b => b.choice).length; blanks += count;
   perChapter.push({chapter:n, lessons:entries.filter(l => /^l\d+$/.test(l.key)).length, blanks:count, checks:qs.length, choices:qs.filter(b => b.choice).length});
 }
-assert.equal(lessons, 49); assert.equal(blanks, 367); assert.equal(checks, 73); assert.equal(choices, 2);
+assert.equal(lessons, 49); assert.equal(blanks, 367); assert.equal(checks, 48); assert.equal(choices, 2);
 console.table(perChapter);
 console.log(`PASS: ${lessons} lessons, ${blanks} authored recall cues, ${checks} chapter-end checks, correct choice metadata, stable navigation and both legacy formats`);

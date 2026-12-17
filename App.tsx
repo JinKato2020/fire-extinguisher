@@ -10,7 +10,7 @@ import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-cont
 import { BUILD_NUMBER } from './src/buildInfo';
 import * as Application from 'expo-application';
 import { initLaunchAccess, isLaunchFreeActive, launchAccessStatus } from './src/data/launchAccess';
-import { canAccessLessonNumber, canReadLesson, FREE_LESSON_LIMIT, FREE_MOCK_COUNT } from './src/data/studyAccess';
+import { canAccessLessonNumber, canReadLesson, countNumberedLessons, freeLessonLimit, FREE_MOCK_COUNT } from './src/data/studyAccess';
 import { initFeedback, openAppReview, feedbackDevToolsAvailable, triggerReviewForDevelopment } from './src/data/feedback';
 import { FeedbackCard } from './src/ui/FeedbackCard';
 import { useStudyFeedback } from './src/ui/useStudyFeedback';
@@ -320,9 +320,10 @@ function LearnScreen({ chapters, onOpen }: { chapters: Chapter[]; onOpen: (c: Ch
 function LessonListScreen({ chapter, chapters, onOpenLesson, onBack, onNavChapter, pro, onPaywall }: { chapter: Chapter; chapters: Chapter[]; onOpenLesson: (key: string) => void; onBack: () => void; onNavChapter: (no: string) => void; pro: boolean; onPaywall: () => void }) {
   const s = useStyles();
   const lessons = useMemo(() => parseLessons(chapter.body ?? ''), [chapter.body]);
+  const totalLessons = countNumberedLessons(lessons);
   const review = lessons.find(l => l.key === 'review');
   const reviewChecks = (review?.body.match(/^:::check /gm) || []).length;
-  const reviewLocked = !!review && !canReadLesson(review, pro);
+  const reviewLocked = !!review && !canReadLesson(review, totalLessons, pro);
   const idx = chapters.findIndex((x) => x.no === chapter.no);
   const prev = idx > 0 ? chapters[idx - 1] : null;
   const next = idx >= 0 && idx < chapters.length - 1 ? chapters[idx + 1] : null;
@@ -352,23 +353,23 @@ function LessonListScreen({ chapter, chapters, onOpenLesson, onBack, onNavChapte
           <View style={s.viewHead}>
             <Text style={s.eyebrow}>{'CHAPTER ' + chapter.no}</Text>
             <Text style={s.viewH2}>{chapter.title}</Text>
-            <Text style={s.viewSub}>{pro ? 'レッスンを選んで読み進めましょう。左右スワイプで隣の章へ移動できます。' : `レッスン${FREE_LESSON_LIMIT}まで無料で読めます。`}</Text>
+            <Text style={s.viewSub}>{pro ? 'レッスンを選んで読み進めましょう。左右スワイプで隣の章へ移動できます。' : `第${freeLessonLimit(totalLessons)}節まで無料で読めます。`}</Text>
           </View>
-          {review ? <Pressable accessibilityRole="button"
+          {review && reviewChecks > 0 ? <Pressable accessibilityRole="button"
             onPress={() => reviewLocked ? onPaywall() : onOpenLesson(review.key)}
             style={({ pressed }) => [s.readerNavBtn, { marginTop: 16, flex: 0 }, pressed && s.pressed]}>
             <Text style={s.readerNavTxt}>{reviewLocked ? '章末の復習 · Pro' : '章末の復習へ ›'}</Text>
-            {reviewChecks > 0 ? <Text style={[s.readerNavSub, { fontSize: 13, lineHeight: 22 }]}>{`応用問題 ${reviewChecks}問`}</Text> : null}
+            <Text style={[s.readerNavSub, { fontSize: 13, lineHeight: 22 }]}>{`応用問題 ${reviewChecks}問`}</Text>
           </Pressable> : null}
           {lessons.length === 0 ? (
             <View style={s.soon}><Text style={s.soonBig}>準備中</Text><Text style={s.soonTxt}>{'第' + chapter.no + '章の解説はこれから追加します。'}</Text></View>
           ) : (
             <View style={{ gap: 10, marginTop: 16 }}>
               {lessons.map((l, i) => {
-                const locked = !canReadLesson(l, pro);
+                const locked = !canReadLesson(l, totalLessons, pro);
                 return (
                   <Pressable key={l.key} style={({ pressed }) => [s.ch, locked && s.chLocked, pressed && s.pressed]} onPress={() => (locked ? onPaywall() : onOpenLesson(l.key))}>
-                    <View style={s.chNo}><Text style={s.chNoTxt}>{l.key === 'intro' ? '序' : l.key === 'review' ? '復' : l.label.match(/^Lesson\s+(\d+)/i)?.[1] ?? i + 1}</Text></View>
+                    <View style={s.chNo}><Text style={s.chNoTxt}>{l.key === 'intro' ? '序' : l.key === 'review' ? (reviewChecks ? '復' : '表') : l.label.match(/^Lesson\s+(\d+)/i)?.[1] ?? i + 1}</Text></View>
                     <View style={{ flex: 1, minWidth: 0 }}>
                       <Text style={s.chTitle}>{l.label.replace(/^Lesson\s+\d+\s+/i, '')}</Text>
                     </View>
@@ -397,9 +398,10 @@ function LessonReader({ chapters, chapterNo, lessonKey, onBack, onNav, pro, onPa
   const s = useStyles();
   const chapter = chapters.find((x) => x.no === chapterNo) ?? null;
   const lessons = useMemo(() => parseLessons(chapter?.body ?? ''), [chapter?.body]);
+  const totalLessons = countNumberedLessons(lessons);
   const lessonIndex = lessons.findIndex(entry => entry.key === lessonKey);
   const lesson = lessons[lessonIndex] ?? null;
-  const locked = !!lesson && !canReadLesson(lesson, pro);
+  const locked = !!lesson && !canReadLesson(lesson, totalLessons, pro);
   useStudyFeedback('lesson:' + chapterNo + ':' + lessonKey, !locked && !!lesson);
   const studyId = chapterNo + ':' + (lesson?.key ?? '');
   useReadingActivity('lessons', studyId, !locked && !!lesson);
@@ -456,14 +458,14 @@ function LessonReader({ chapters, chapterNo, lessonKey, onBack, onNav, pro, onPa
         if (target) onNav(chapterNo, target.key);
       }}>
         {locked
-          ? <ProCut onPaywall={onPaywall} title="この教材はProで読めます" sub={`無料で読めるのは各章のレッスン${FREE_LESSON_LIMIT}までです。`} />
+          ? <ProCut onPaywall={onPaywall} title="この教材はProで読めます" sub={`この章は第${freeLessonLimit(totalLessons)}節まで無料で読めます。`} />
           : lesson ? null : <View style={s.soon}><Text style={s.soonBig}>準備中</Text></View>}
         <View style={s.readerNav}>
           <Pressable disabled={!prevTarget} onPress={() => prevTarget && onNav(prevTarget.no, prevTarget.key)} style={({ pressed }) => [s.readerNavBtn, !prevTarget && s.btnDisabled, pressed && s.pressed]}>
             {prevTarget ? <Text style={s.readerNavTxt}>‹ 前のレッスン</Text> : null}
           </Pressable>
           <Pressable disabled={!nextTarget} onPress={() => nextTarget && onNav(nextTarget.no, nextTarget.key)} style={({ pressed }) => [s.readerNavBtn, { alignItems: 'flex-end' }, !nextTarget && s.btnDisabled, pressed && s.pressed]}>
-            {nextTarget ? <Text style={s.readerNavTxt}>{nextTarget.no === chapterNo && nextTarget.key === 'review' ? '章末の復習へ ›' : '次のレッスン ›'}</Text> : null}
+            {nextTarget ? <Text style={s.readerNavTxt}>{nextTarget.no === chapterNo && nextTarget.key === 'review' ? (lessons[lessonIndex + 1]?.label === '消火器の比較早見表' ? '消火器の比較早見表へ ›' : '章末の復習へ ›') : '次のレッスン ›'}</Text> : null}
           </Pressable>
         </View>
       </LessonStudy>
@@ -1033,11 +1035,11 @@ function BookmarksScreen({ chapters, pro, onPaywall, onClose, onBump }: {
   const ids = bookmarkedIds(chapters);
   const list = all.filter((q) => ids.has(q.id));
   const freeMockIds = new Set(getQuizSets().slice(0, FREE_MOCK_COUNT).flatMap(set => getQuestions(set.file).map(q => q.id)));
-  const [drill, setDrill] = useState<{ question: DrillQuestion; number: number; sectionNumber: number } | null>(null);
+  const [drill, setDrill] = useState<{ question: DrillQuestion; number: number; sectionNumber: number; sectionCount: number } | null>(null);
   const practice = chapters.flatMap(ch => ch.sections.flatMap(sec => sec.questions.flatMap((q, i) =>
-    ids.has(q.id) ? [{ question: q, number: i+1, chapter: ch.number, section: sec.title, sectionNumber: sec.number }] : [])));
+    ids.has(q.id) ? [{ question: q, number: i+1, chapter: ch.number, section: sec.title, sectionNumber: sec.number, sectionCount: ch.sections.length }] : [])));
 
-  if (drill && canAccessLessonNumber(drill.sectionNumber, pro)) return <PracticeExercise q={drill.question} number={drill.number} onBack={() => setDrill(null)}
+  if (drill && canAccessLessonNumber(drill.sectionNumber, drill.sectionCount, pro)) return <PracticeExercise q={drill.question} number={drill.number} onBack={() => setDrill(null)}
     backLabel="ブックマーク一覧" onBump={onBump} />;
   if (detail && (pro || freeMockIds.has(detail.id))) return <QuestionDetail question={detail} onBack={() => setDetail(null)} onBump={onBump} />;
 
@@ -1054,7 +1056,7 @@ function BookmarksScreen({ chapters, pro, onPaywall, onClose, onBump }: {
         <ScrollView style={{ flex: 1 }} contentContainerStyle={[s.pad, { paddingTop: 12, paddingBottom: 28, gap: 10 }]} showsVerticalScrollIndicator={false}>
           {practice.length > 0 && <Text style={s.cardTitle}>章ごとの問題</Text>}
           {practice.map(item => {
-            const locked = !canAccessLessonNumber(item.sectionNumber, pro);
+            const locked = !canAccessLessonNumber(item.sectionNumber, item.sectionCount, pro);
             return <Pressable key={item.question.id} accessibilityRole="button"
               style={({ pressed }) => [s.ch, locked && s.chLocked, pressed && s.pressed]} onPress={() => locked ? onPaywall() : setDrill(item)}>
               <View style={{ flex: 1 }}><Text style={s.chSub}>第{item.chapter}章 · {item.section} · 問題{item.number}</Text>
@@ -1243,7 +1245,7 @@ function PaywallScreen({ onClose, onBump }: { onClose: () => void; onBump: () =>
         <View style={s.payHero}>
           <View style={s.payHeroIcon}><Icon name="flame" size={30} color={c.accent} /></View>
           <Text style={s.payTitle}>Proにアップグレード</Text>
-          <Text style={s.paySub}>各章の教材と練習問題はレッスン{FREE_LESSON_LIMIT}まで、模試は第{FREE_MOCK_COUNT}回まで無料で使えます。</Text>
+          <Text style={s.paySub}>各章の教材と練習問題は先頭から30％（端数切り上げ）まで、模試は第{FREE_MOCK_COUNT}回まで無料で使えます。</Text>
         </View>
 
         <View style={s.payCard}>

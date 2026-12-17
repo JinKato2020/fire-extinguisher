@@ -19,11 +19,11 @@ assert.doesNotMatch(data.body, /^#### 問|^> \[!NOTE\] 解答・解説/m);
 // Both delivery orders are safe: old JS sees regular Markdown; new JS prefers bodyV2.
 assert.deepEqual([...data.body.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), [...body.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]));
 const lessons = parseLessons(body);
-assert.equal(lessons.length, 18); // Intro and 17 lessons.
+assert.equal(lessons.length, 17); // Intro and 16 lessons.
 assert.equal(lessons[0].key, 'intro');
 assert.match(lessons[0].body, /ホームの「章ごとの問題」から第1章/);
-assert.match(lessons[0].body, /### 参照資料/);
-for (let n = 1; n <= 17; n++) {
+assert.match(lessons[16].body, /### 参照資料/);
+for (let n = 1; n <= 16; n++) {
   assert.equal(lessons[n].key, 'l' + (n - 1));
   assert.equal(parseMarkdown(lessons[n].body).filter(b => b.type === 'check').length, 0);
   assert.ok(lessons[n].body.includes('### 具体例で考える'));
@@ -31,7 +31,7 @@ for (let n = 1; n <= 17; n++) {
 for (const version of [data.body, data.bodyV2, data.bodyV3]) {
   assert.deepEqual(parseLessons(version).map(l => l.key), lessons.map(l => l.key));
   assert.doesNotMatch(version, /^:::check |章末の復習|章末の「復習」/m);
-  const lesson4 = parseMarkdown(parseLessons(version)[4].body);
+  const lesson4 = parseMarkdown(parseLessons(version)[13].body);
   const positions: [string, RegExp, RegExp][] = [
     ['ch1_f24', /権原を有する者とは/, /所有や契約/],
     ['ch1_f08', /危険な行為・物件への命令/, /屋外の火災予防措置/],
@@ -60,54 +60,54 @@ for (const [, id, title, text] of matches) {
   assert.equal([...body.matchAll(new RegExp('^\\[\\[fig:' + id + '_(?:full|\\d+)\\|', 'gm'))].length, 1, 'Each complete table renders once');
 }
 for (const version of [data.body, data.bodyV2, data.bodyV3]) {
-  const lesson8 = parseLessons(version)[8].body;
+  const lesson8 = parseLessons(version)[7].body;
   assert.deepEqual([...lesson8.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), ['ch1_f40', 'ch1_f41', 'ch1_f13', 'ch1_f39']);
   assert.match(lesson8, /300人以上.*10人以上.*30人以上/);
-  const lesson9 = parseLessons(version)[9].body;
+  const lesson9 = parseLessons(version)[6].body;
   assert.deepEqual([...lesson9.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), [
     'ch1_t12_full', 'ch1_f42', 'ch1_f43', 'ch1_t13_01', 'ch1_f44', 'ch1_f45', 'ch1_f46',
   ]);
   assert.match(lesson9, /高さ31m超/);
   assert.match(lesson9, /指定数量未満/);
-  const lesson10 = parseLessons(version)[10].body;
+  const lesson10 = parseLessons(version)[9].body;
   assert.deepEqual([...lesson10.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), [
     'ch1_f47', 'ch1_f48', 'ch1_t15_full', 'ch1_f49',
   ]);
   assert.match(lesson10, /性能基準に基づく代替.*消防長または消防署長/);
   assert.match(lesson10, /特殊消防用設備等.*総務大臣.*防火対象物ごと.*設備等設置維持計画/);
-  const lesson11 = parseLessons(version)[11].body;
-  assert.deepEqual([...lesson11.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), ['ch1_f16', 'ch1_f17', 'ch1_f18']);
+  const lesson11 = parseLessons(version)[10].body;
+  assert.deepEqual([...lesson11.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), ['ch1_f16', 'ch1_f17', 'ch1_f18', 'ch1_f50', 'ch1_f51']);
   assert.match(lesson11, /840㎡・520㎡・320㎡/);
   assert.match(lesson11, /準耐火構造.*防火構造/);
   assert.match(lesson11, /防火戸の付いた出入口も開口部/);
   assert.match(lesson11, /第8条第2号/);
-  assert.match(lesson11, /設置命令違反.*1年以下の拘禁刑または100万円以下の罰金/);
-  assert.match(lesson11, /維持命令違反.*30万円以下の罰金または拘留/);
-  const lesson12 = parseLessons(version)[12].body;
-  assert.deepEqual([...lesson12.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), ['ch1_f50', 'ch1_f51']);
+  assert.match(parseLessons(version)[13].body, /設置命令違反.*1年以下の拘禁刑または100万円以下の罰金/);
+  assert.match(parseLessons(version)[13].body, /維持命令違反.*30万円以下の罰金または拘留/);
+  const lesson12 = parseLessons(version)[10].body;
+  assert.deepEqual([...lesson12.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), ['ch1_f16', 'ch1_f17', 'ch1_f18', 'ch1_f50', 'ch1_f51']);
   assert.match(lesson12, /事務所をホテルに変えると.*ホテルの基準を適用/);
   assert.match(lesson12, /1,000m²以上.*1\/2以上/);
-  const lesson13 = parseLessons(version)[13].body;
+  const lesson13 = parseLessons(version)[11].body;
   assert.deepEqual([...lesson13.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), ['ch1_f53', 'ch1_f52']);
   assert.match(lesson13, /水バケツ.*乾燥砂/);
   assert.match(lesson13, /携帯用拡声器.*手動式サイレン/);
   assert.match(lesson13, /甲種消防設備士.*10日前.*消防長または消防署長/);
-  const lesson14 = parseLessons(version)[14].body;
+  const lesson14 = parseLessons(version)[12].body;
   assert.deepEqual([...lesson14.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), ['ch1_f55', 'ch1_f54', 'ch1_f56']);
   assert.match(lesson14, /1,000㎡以上で.*消防長または消防署長の指定/);
   assert.match(lesson14, /消火器具は機器点検のみ/);
   assert.match(lesson14, /乙種第6類消防設備士.*第1種消防設備点検資格者/);
-  const lesson15 = parseLessons(version)[15].body;
+  const lesson15 = parseLessons(version)[14].body;
   assert.deepEqual([...lesson15.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), ['ch1_f57', 'ch1_f58', 'ch1_f59', 'ch1_f60']);
   assert.match(lesson15, /二酸化炭素消火器の製品本体.*検定対象/);
   assert.match(lesson15, /型式試験を担当した.*型式適合検定/);
   assert.match(lesson15, /承認通知から2年以内.*引き続き2年以上/);
   assert.match(lesson15, /すでに受けた型式適合検定の合格の効力も失われます/);
-  const lesson16 = parseLessons(version)[16].body;
+  const lesson16 = parseLessons(version)[15].body;
   assert.deepEqual([...lesson16.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), [
     'ch1_t23_full', 'ch1_f61', 'ch1_t24_01', 'ch1_f62', 'ch1_t28_01',
   ]);
-  const lesson17 = parseLessons(version)[17].body;
+  const lesson17 = parseLessons(version)[16].body;
   assert.deepEqual([...lesson17.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), ['ch1_f63', 'ch1_f64', 'ch1_f65']);
   assert.match(lesson17, /発見から.*10日以内.*再交付をした知事/);
   assert.match(lesson17, /2027年4月1日.*2029年3月31日/);
@@ -159,4 +159,4 @@ for (let n = 2; n <= 6; n++) {
   const other = JSON.parse(fs.readFileSync(`content/chapters/ch${n}.json`, 'utf8')).body;
   assert.equal(parseLessons(other).filter(l => /^l\d+$/.test(l.key)).length, (other.match(/^## Lesson /gm) || []).length);
 }
-console.log('PASS: 18 entries without a chapter-end review, 16 canonical tables, and verified illustration order and classifications');
+console.log('PASS: 17 entries without a chapter-end review, 16 canonical tables, and verified illustration order and classifications');

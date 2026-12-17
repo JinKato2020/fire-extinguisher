@@ -5,7 +5,7 @@ import { counts, loadProgress, markNoticeRead, progress, recentAnswers, recordAn
 import { isBookmarked, toggleBookmark } from '../data/bookmarks';
 import { bumpDaily, recordSnapshotIfNeeded } from '../data/stats';
 import { assessPart } from '../data/practical';
-import { canAccessLessonNumber, FREE_LESSON_LIMIT } from '../data/studyAccess';
+import { canAccessLessonNumber, freeLessonLimit } from '../data/studyAccess';
 import { PracticalQuestion } from './PracticalQuestion';
 import { getFigureUri } from '../data/contentStore';
 import { publishedFigureUrl } from '../data/contentOta';
@@ -132,7 +132,7 @@ export function ChapterPracticeScreen({ chapters, pro, onPaywall, onClose, onBum
   const [filter,setFilter] = useState<Filter>('all');
   const [selection,setSelection] = useState<{items: DrillQuestion[]; at:number} | null>(null);
   const ch=chapters.find(x=>x.id===chapterID), sec=ch?.sections.find(x=>x.id===sectionID);
-  const accessibleSections = ch?.sections.filter(t => canAccessLessonNumber(t.number, pro)) ?? [];
+  const accessibleSections = ch?.sections.filter(t => canAccessLessonNumber(t.number, ch.sections.length, pro)) ?? [];
   const sectionLocked = !!sec && !accessibleSections.includes(sec);
   const batch = !!ch && !sec && filter!=='all';
   const scroll = useRef<ScrollView>(null);
@@ -178,9 +178,9 @@ export function ChapterPracticeScreen({ chapters, pro, onPaywall, onClose, onBum
     <Action title={'‹ '+(sec||batch?'節一覧':ch?'章一覧':'ホーム')} onPress={back}/>
     <Text style={s.eyebrow}>{ch?'第'+ch.number+'章'+(sec?' · 第'+sec.number+'節':''):'苦手分野の集中トレーニング'}</Text>
     <Text style={s.viewH2}>{sec?.title ?? (batch?(filter==='wrong'?'要復習の問題':'未回答の問題'):ch?.title) ?? '章ごとの問題'}</Text>
-    {!ch && <><Text style={s.guideBody}>全{chapters.length}章 · {chapters.reduce((n,v)=>n+v.sections.reduce((a,t)=>a+t.questions.length,0),0)}問。{pro ? '練習したい章を選んでください。' : `各章の第${FREE_LESSON_LIMIT}節まで無料で練習できます。`}</Text>
-      {chapters.map(v=><Row key={v.id} title={'第'+v.number+'章　'+v.title} detail={v.sections.length+'節 · '+v.sections.reduce((n,t)=>n+t.questions.length,0)+'問'}
-        onPress={()=>{setChapter(v.id);setFilter('all');}}><Summary items={v.sections.filter(t=>canAccessLessonNumber(t.number,pro)).flatMap(t=>t.questions)} /></Row>)}</>}
+    {!ch && <><Text style={s.guideBody}>全{chapters.length}章 · {chapters.reduce((n,v)=>n+v.sections.reduce((a,t)=>a+t.questions.length,0),0)}問。{pro ? '練習したい章を選んでください。' : `各章の最初の30％（端数切り上げ）を無料で練習できます。`}</Text>
+      {chapters.map(v=><Row key={v.id} title={'第'+v.number+'章　'+v.title} detail={v.sections.length+'節'+(pro?'':'（第'+freeLessonLimit(v.sections.length)+'節まで無料）')+' · '+v.sections.reduce((n,t)=>n+t.questions.length,0)+'問'}
+        onPress={()=>{setChapter(v.id);setFilter('all');}}><Summary items={v.sections.filter(t=>canAccessLessonNumber(t.number,v.sections.length,pro)).flatMap(t=>t.questions)} /></Row>)}</>}
     {ch && !sec && !batch && <><Summary items={all}/><Action title={'要復習の'+score.wrong+'問'} onPress={()=>setFilter('wrong')} disabled={!score.wrong}/>
       <Action title={'未回答の'+score.pending+'問'} onPress={()=>setFilter('pending')} disabled={!score.pending}/>
       {ch.sections.map(t=>{

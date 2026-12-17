@@ -7,10 +7,10 @@ import { canReadLesson } from '../src/data/studyAccess';
 const data = JSON.parse(fs.readFileSync('content/chapters/ch4.json', 'utf8'));
 const body: string = data.bodyV2;
 const lessons = parseLessons(body);
-assert.deepEqual(lessons.map(l => l.key), ['intro', ...Array.from({length: 12}, (_, i) => `l${i}`), 'review']);
+assert.deepEqual(lessons.map(l => l.key), ['intro', ...Array.from({length: 11}, (_, i) => `l${i}`), 'review']);
 for (const [i, lesson] of lessons.entries()) {
   assert.ok(parseMarkdown(lesson.body).every(block => block.type !== 'check'), lesson.key);
-  if (i > 0 && i < 13) assert.ok(lesson.body.includes('### 具体例で考える'));
+  if (i > 0 && i < 12) assert.ok(lesson.body.includes('### 具体例で考える'));
 }
 assert.doesNotMatch(data.body, /^> \[!NOTE\] 解答・解説/gm);
 assert.ok(!data.body.includes(':::'));
@@ -54,7 +54,7 @@ assert.deepEqual(tables.ch4_t12.rows.map((row: string[]) => row[0]), ['圧力源
 assert.deepEqual(tables.ch4_t22.rows[2], ['2以上5未満', '**−100g**', '**＋300g**']);
 const practice = JSON.parse(fs.readFileSync('content/practice/ch4.json', 'utf8'));
 type ReviewQuestion = {id: string; choices: string[]; answer: number; figure?: {asset: string; caption: string}};
-const expectedSections = [1, 4, 2, 3, 3, 4, 4, 5, 6, 6, 7, 7, 8, 8, 9, 9, 9, 9, 11, 10, 11, 12, 6, 10, 4];
+const expectedSections = [1, 5, 2, 3, 3, 5, 5, 4, 6, 6, 7, 7, 7, 7, 8, 8, 8, 8, 11, 10, 11, 9, 6, 10, 5];
 const migrated = new Map<number, ReviewQuestion>();
 for (const section of practice.sections) {
   for (const question of section.questions as ReviewQuestion[]) {
@@ -88,16 +88,16 @@ for (const [i, t] of [10, -10, -20].entries()) {
 const figures = (s: string) => [...s.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]);
 assert.deepEqual(figures(data.body), figures(body));
 assert.equal(figures(body).filter(id => id.startsWith('ch4_f')).length, 49);
-const authored = parseLessons(data.bodyV4);
-assert.deepEqual(authored.map(l => l.key), ['intro', 'l0', 'l1', 'l2', 'l4', 'l3', 'l6', 'l5', 'l7', 'l8', 'l11', 'l9', 'l10', 'review']);
-assert.deepEqual(authored.filter(l => canReadLesson(l, false)).map(l => l.key), ['intro', 'l0', 'l1', 'l2']);
-assert.deepEqual([...figures(data.bodyV4)].sort(), [...figures(body)].sort());
+const authored = parseLessons(data.bodyV3);
+assert.deepEqual(authored.map(l => l.key), lessons.map(l => l.key));
+assert.deepEqual(authored.filter(l => canReadLesson(l, 11, false)).map(l => l.key), ['intro', 'l0', 'l1', 'l2', 'l3']);
+assert.deepEqual([...figures(data.bodyV3)].sort(), [...figures(body)].sort());
 const glossaryData = JSON.parse(fs.readFileSync('content/glossary.json', 'utf8'));
 const chapterTerms = glossaryData.terms.filter((term: { chapter: string }) => term.chapter === '4');
 assert.equal(chapterTerms.length, 33);
 const seal = chapterTerms.find((term: { id: string }) => term.id === 'sado-fuban');
-assert.equal(seal.lesson, 5);
-for (const version of [data.body, body, data.bodyV3, data.bodyV4]) {
+assert.equal(seal.lesson, 4);
+for (const version of [data.body, body, data.bodyV3]) {
   const entries = new Map(parseLessons(version).map(l => [l.key, l.body]));
   assert.match(entries.get('intro')!, /A・B・Cすべての表示があれば、3種類に適応/);
   assert.deepEqual(figures(entries.get('intro')!), ['ch4_f28', 'ch4_f01', 'ch4_f02']);
@@ -106,13 +106,14 @@ for (const version of [data.body, body, data.bodyV3, data.bodyV4]) {
   assert.match(entries.get('l1')!, /### 水消火器\n[\s\S]*### 強化液消火器\n/);
   assert.deepEqual(figures(entries.get('l2')!), ['ch4_f05', 'ch4_f06', 'ch4_t07_01', 'ch4_f04', 'ch4_t06_01']);
   assert.match(entries.get('l2')!, /### 機械泡消火器[\s\S]*### 化学泡消火器/);
-  assert.deepEqual(figures(entries.get('l3')!), ['ch4_f08', 'ch4_t08_01', 'ch4_f09', 'ch4_f34', 'ch4_t10_01']);
-  assert.deepEqual(figures(entries.get('l4')!), ['ch4_f12', 'ch4_f36', 'ch4_f11', 'ch4_t12_01', 'ch4_f35', 'ch4_t11_01']);
+  assert.deepEqual(figures(entries.get('l4')!), ['ch4_f08', 'ch4_t08_01', 'ch4_f09', 'ch4_f34', 'ch4_t10_01']);
+  assert.deepEqual(figures(entries.get('l3')!), ['ch4_f12', 'ch4_f36', 'ch4_f11', 'ch4_t12_01', 'ch4_f35', 'ch4_t11_01']);
   assert.deepEqual(figures(entries.get('l9')!), ['ch4_f50', 'ch4_f19', 'ch4_f20', 'ch4_t24_01', 'ch4_f51', 'ch4_f21', 'ch4_t22_01']);
   assert.match(entries.get('l9')!, /### 蓄圧ガスを充てんする[\s\S]*### 気密試験と復旧/);
   assert.deepEqual(figures(entries.get('l10')!), ['ch4_f52', 'ch4_f22', 'ch4_f53', 'ch4_f23', 'ch4_t25_01', 'ch4_f54', 'ch4_f24']);
-  assert.deepEqual(figures(entries.get('l11')!), ['ch4_f55', 'ch4_f25', 'ch4_f56', 'ch4_t26_01', 'ch4_f26']);
-  assert.match(entries.get('l11')!, /液面を確認した後に再組立て/);
+  assert.deepEqual(figures(entries.get('l8')!), ['ch4_f55', 'ch4_f25', 'ch4_f56', 'ch4_t26_01', 'ch4_f26']);
+  assert.match(entries.get('l8')!, /液面を確認した後に再組立て/);
+  assert.deepEqual(figures(entries.get('l6')!), ['ch4_f42', 'ch4_t16_01', 'ch4_f40', 'ch4_f41', 'ch4_f43', 'ch4_f44', 'ch4_t17_01']);
   assert.deepEqual(figures(entries.get('review')!), ['ch4_t19_full']);
   for (const term of chapterTerms) assert.ok(entries.has('l' + (term.lesson - 1)), term.id);
   assert.match(entries.get('l' + (seal.lesson - 1))!, /作動封板[\s\S]+ガスは/);
@@ -120,4 +121,4 @@ for (const version of [data.body, body, data.bodyV3, data.bodyV4]) {
 for (const id of figures(body)) assert.ok(fs.existsSync(`assets/figures/${id}.jpg`), id);
 const glossary = fs.readFileSync('content/glossary.json', 'utf8');
 assert.ok(!glossary.includes('ch4_f17'));
-console.log('PASS: chapter 4: 14 entries, 25 migrated practice questions, 21 canonical tables, 49 lesson diagrams; agent classifications, filling ratio, pressure and inspection thresholds verified');
+console.log('PASS: chapter 4: 13 entries, 25 migrated practice questions, 21 canonical tables, 49 lesson diagrams; agent classifications, filling ratio, pressure and inspection thresholds verified');
