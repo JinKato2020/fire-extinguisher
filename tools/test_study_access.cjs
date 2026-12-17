@@ -13,7 +13,7 @@ function load(source, dependencies = {}, globals = {}) {
 }
 
 const access = load(read('src/data/studyAccess.ts'));
-const { canReadLesson, canAccessLessonNumber, FREE_MOCK_COUNT } = access;
+const { canReadLesson, canAccessPracticeQuestion, FREE_MOCK_COUNT, FREE_PRACTICE_QUESTIONS_PER_SECTION } = access;
 const { parseLessons } = load(read('src/ui/lessons.ts'));
 let freeQuestions = 0;
 assert.equal(access.freeLessonLimit(9), 3);
@@ -31,12 +31,15 @@ const chapters = json('content/practice/index.json').chapters.map(chapter => {
   }
   const { sections } = json(chapter.file);
   assert.equal(sections.length, total);
-  const free = sections.filter(section => canAccessLessonNumber(section.number, total, false));
-  assert.deepEqual(free.map(s => s.number), Array.from({ length: limit }, (_, i) => i + 1));
-  freeQuestions += free.reduce((sum, section) => sum + section.questions.length, 0);
+  for (const section of sections) {
+    section.questions.forEach((_, index) => assert.equal(canAccessPracticeQuestion(index + 1, false), index < 3));
+    freeQuestions += Math.min(section.questions.length, FREE_PRACTICE_QUESTIONS_PER_SECTION);
+  }
   return { ...chapter, sections };
 });
 assert.equal(FREE_MOCK_COUNT, 1);
+assert.equal(freeQuestions, 147);
+assert.equal(canAccessPracticeQuestion(4, true), true);
 assert.equal(json('content/access-policy.json').enrollmentOpen, false);
 
 const native = Object.fromEntries(['View', 'ScrollView', 'Text', 'Pressable'].map(tag => [tag, tag]));
@@ -82,7 +85,7 @@ let paywall = 0;
 const onPaywall = () => { paywall++; };
 const onBump = () => {};
 const sample = chapters[0];
-const [first, premium] = sample.sections.slice(4, 6).map(section => section.questions[0]);
+const [first, , third, premium] = sample.sections[5].questions;
 const answers = { [first.id]: [{correct: false, date: '2026-12-15'}], [premium.id]: [{correct: false, date: '2026-12-15'}] };
 const recentAnswers = question => answers[question.id] ?? [];
 function counts(items) {
@@ -94,9 +97,18 @@ const practice = mount(React => load(read('src/ui/ChapterPracticeScreen.tsx'), {
   '../data/chapterPractice': { progress: () => ({ answers }), counts, recentAnswers },
   '../data/bookmarks': { isBookmarked: () => false }, '../data/stats': {}, '../data/practical': {}, './PracticalQuestion': {},
 }).ChapterPracticeScreen, { chapters: [sample], pro: false, onPaywall, onBump });
+assert.doesNotMatch(text(practice.render()), /‹ ホーム/);
 tap(practice.render(), /第1章/);
-tap(practice.render(), /第6節.*Pro/);
+tap(practice.render(), /第6節.*無料3問/);
+tap(practice.render(), /^問題3/);
+const lastFree = practice.render();
+assert.equal(lastFree.props.q.id, third.id);
+assert.equal(lastFree.props.onNext, undefined);
+lastFree.props.onBack();
+assert.doesNotMatch(text(practice.render()), /問題4/);
+tap(practice.render(), /^残り\d+問をProで解放する$/);
 assert.equal(paywall, 1);
+tap(practice.render(), /^‹ 節一覧$/);
 tap(practice.render(), /^要復習の1問$/);
 assert.equal(descendants(practice.render()).filter(node => node.type === 'Pressable' && /^問題/.test(text(node))).length, 1);
 tap(practice.render(), /^問題1/);
@@ -111,7 +123,7 @@ assert.equal(practice.render().props.q.id, premium.id);
 assert.notEqual(practice.render({ pro: false }).type.name, 'PracticeExercise');
 tap(practice.render(), /^‹ 節一覧$/);
 tap(practice.render(), /^‹ 節一覧$/);
-const unanswered = sample.sections.slice(0, 5).reduce((n, section) => n + section.questions.length, 0) - 1;
+const unanswered = sample.sections.reduce((n, section) => n + Math.min(3, section.questions.length), 0) - 1;
 tap(practice.render(), new RegExp(`^未回答の${unanswered}問$`));
 assert.equal(descendants(practice.render()).filter(node => node.type === 'Pressable' && /^問題/.test(text(node))).length, unanswered);
 
@@ -136,6 +148,16 @@ const sets = json('content/quizzes.json').sets;
 const mockQuestions = sets.slice(0, 2).map(set => json(set.file)[0]);
 const byFile = new Map(sets.slice(0,2).map((set, i) => [set.file, [mockQuestions[i]]]));
 const mockData = { getQuizSets: () => sets, getQuestions: file => byFile.get(file) ?? [], getAllQuestions: () => mockQuestions };
+const tabBarSource = app.slice(app.indexOf('function TabBar('), app.indexOf('function Main()'));
+let openedTab;
+const tabs = mount(React => load(tabBarSource + '\nmodule.exports = TabBar;', {}, {
+  React, ...React, ...native, ...theme, Icon: 'Icon',
+}), { tab: 'home', insetBottom: 0, onTab: key => { openedTab = key; } });
+const buttons = descendants(tabs.render()).filter(node => node.props.accessibilityRole === 'tab');
+assert.deepEqual(buttons.map(text), ['ホーム', '教材', '練習問題', '模試・成績', '設定']);
+tap(tabs.render(), /^練習問題$/);
+assert.equal(openedTab, 'practice');
+
 const bookmarksSource = app.slice(app.indexOf('function BookmarksScreen('), app.indexOf('type WrongQuestionReview'));
 const bookmarks = mount(React => load(bookmarksSource + '\nmodule.exports = BookmarksScreen;', {}, {
   React, ...React, ...native, ...theme, ...access, ...mockData,
@@ -144,12 +166,12 @@ const bookmarks = mount(React => load(bookmarksSource + '\nmodule.exports = Book
 }), { chapters: [sample], pro: false, onPaywall, onBump });
 tap(bookmarks.render(), /燃え方で危険物.*Pro/);
 assert.equal(paywall, 2);
-tap(bookmarks.render(), /大規模建物の防災管理/);
+tap(bookmarks.render(), /燃え方で危険物.*問題1/);
 assert.equal(bookmarks.render().props.q.id, first.id);
 bookmarks.render().props.onBack();
 tap(bookmarks.render(), /^\d+.*Pro$/);
 assert.equal(paywall, 3);
-tap(bookmarks.render({ pro: true }), /燃え方で危険物/);
+tap(bookmarks.render({ pro: true }), /燃え方で危険物.*問題4/);
 assert.equal(bookmarks.render().props.q.id, premium.id);
 
 const scoreSource = app.slice(app.indexOf('function MockScoreScreen('), app.indexOf('function QuizPlayer('));
@@ -172,4 +194,4 @@ assert.equal(mocks.render().type, 'MockResult');
 assert.equal(mocks.render().props.set.id, sets[1].id);
 assert.notEqual(mocks.render({ pro: false }).type, 'MockResult');
 
-console.log(`PASS: first 30% of lessons/sections rounded up, ${freeQuestions} free drill questions, one free mock, and locked shortcuts/reviews`);
+console.log(`PASS: first 30% of lessons rounded up, three free questions per section, ${freeQuestions} free drill questions, one free mock, and locked shortcuts/reviews`);

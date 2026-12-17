@@ -17,9 +17,7 @@
       "no": "3",
       "title": "機械に関する基礎的知識",
       "sub": "力・モーメント・応力・圧力・材料。計算の要。",
-      "file": "content/chapters/ch3.json",
-      "tag": "最難関",
-      "tagKind": "hard"
+      "file": "content/chapters/ch3.json"
     },
     {
       "no": "4",

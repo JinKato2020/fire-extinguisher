@@ -16,11 +16,11 @@ import { ImportantText, EmphasisLegend } from './ImportantText';
 
 type Props = {
   onBump: () => void; ver: number; favInit?: boolean; pro: boolean; onPaywall: () => void;
-  chapters: Chapter[];
+  chapters: Chapter[]; onClose: () => void;
   renderLesson: (target: LessonTarget, onBack: () => void, onNav: (no: string, key: string) => void) => React.ReactNode;
 };
 
-export function GlossaryScreen({ onBump, ver, favInit, pro, onPaywall, chapters, renderLesson }: Props) {
+export function GlossaryScreen({ onBump, ver, favInit, pro, onPaywall, chapters, renderLesson, onClose }: Props) {
   const { c } = useTheme();
   const [query, setQuery] = useState('');
   const [chapter, setChapter] = useState<string | null>(favInit ? 'fav' : null);
@@ -56,7 +56,7 @@ export function GlossaryScreen({ onBump, ver, favInit, pro, onPaywall, chapters,
   return <View style={{ flex: 1 }}>
     {/* Keep the list mounted: returning from a term preserves search and scroll. */}
     <View style={{ flex: 1, display: current || lesson ? 'none' : 'flex' }}>
-      {chapter ? button('‹ 用語集に戻る', () => { setChapter(null); setQuery(''); }) : null}
+      {chapter ? button('‹ 用語集に戻る', () => { setChapter(null); setQuery(''); }) : button('‹ ホームに戻る', onClose)}
       <ScrollView key={chapter ?? 'all'} style={{ flex: 1 }} keyboardShouldPersistTaps="handled"
         contentContainerStyle={{ padding: 16, paddingBottom: 32, gap: 12 }}>
         <Text accessibilityRole="header" style={{ color: c.fg, fontSize: 25, lineHeight: 35, fontWeight: '800' }}>{title}</Text>

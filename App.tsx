@@ -10,7 +10,7 @@ import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-cont
 import { BUILD_NUMBER } from './src/buildInfo';
 import * as Application from 'expo-application';
 import { initLaunchAccess, isLaunchFreeActive, launchAccessStatus } from './src/data/launchAccess';
-import { canAccessLessonNumber, canReadLesson, countNumberedLessons, freeLessonLimit, FREE_MOCK_COUNT } from './src/data/studyAccess';
+import { canAccessPracticeQuestion, canReadLesson, countNumberedLessons, freeLessonLimit, FREE_MOCK_COUNT, FREE_PRACTICE_QUESTIONS_PER_SECTION } from './src/data/studyAccess';
 import { initFeedback, openAppReview, feedbackDevToolsAvailable, triggerReviewForDevelopment } from './src/data/feedback';
 import { FeedbackCard } from './src/ui/FeedbackCard';
 import { useStudyFeedback } from './src/ui/useStudyFeedback';
@@ -23,7 +23,7 @@ import { PracticalAssessment } from './src/ui/PracticalAssessment';
 import { PracticalQuestion } from './src/ui/PracticalQuestion';
 import { PracticalPhotoCredits } from './src/ui/PracticalPhotoCredits';
 import { ChapterPracticeScreen, HomeNotice, NoticeScreen, PracticeExercise } from './src/ui/ChapterPracticeScreen';
-import { getNotices, getPracticeChapters, loadProgress, type DrillChapter, type DrillQuestion, type Notice } from './src/data/chapterPractice';
+import { getNotices, getPracticeChapters, loadProgress, type DrillChapter, type Notice } from './src/data/chapterPractice';
 import { assessmentSummary, gradePractical, type Points, questionStem, sectionScores, practicePassed } from './src/data/practical';
 import { ExamAttempt, type ExamAnswer } from './src/data/examAttempt';
 import { EXAM_DURATION_SECONDS, remainingSeconds, formatExamTime } from './src/data/examTiming';
@@ -46,24 +46,16 @@ import {
 } from './src/data/stats';
 import { ThemeProvider, useTheme, useStyles } from './src/theme/ThemeContext';
 import type { Mode } from './src/theme/ThemeContext';
-import { CHAPTER_SHORT, subjectColor, type Colors } from './src/theme/colors';
+import { CHAPTER_SHORT, subjectColor } from './src/theme/colors';
 import { Svg, Defs, LinearGradient, Stop, Rect } from 'react-native-svg';
-import { Icon, Ring, Tag, RadarChart, StreakBars, Segmented, type RadarAxis, type RadarSeries } from './src/ui/components';
+import { Icon, Ring, RadarChart, StreakBars, Segmented, type RadarAxis, type RadarSeries } from './src/ui/components';
 import { RelationMapScreen } from './src/ui/RelationMapScreen';
 
-type TabKey = 'home' | 'learn' | 'terms' | 'mock' | 'set';
-type ModalKey = 'bookmarks' | 'relation' | 'guide' | 'paywall' | 'examdate' | 'practice' | 'news' | null;
+type TabKey = 'home' | 'learn' | 'practice' | 'mock' | 'set';
+type ScreenKey = TabKey | 'terms';
+type ModalKey = 'bookmarks' | 'relation' | 'guide' | 'paywall' | 'examdate' | 'news' | null;
 
 const QLABEL = ['1', '2', '3', '4', '5'];
-
-function tagColors(kind: NonNullable<Chapter['tagKind']>, c: Colors): { bg: string; fg: string } {
-  switch (kind) {
-    case 'hard': return { bg: c.warnSoft, fg: c.warn };
-    case 'mid': return { bg: 'rgba(224,163,46,0.16)', fg: '#E0A32E' };
-    case 'easy': return { bg: c.goodSoft, fg: c.good };
-    case 'done': return { bg: c.goodSoft, fg: c.good };
-  }
-}
 
 // ---- 分野別レーダー(現在+2週前+1ヶ月前) ----
 function SubjectRadar({ compact, stats }: { compact?: boolean; stats: ReturnType<typeof chapterStats> }) {
@@ -113,7 +105,7 @@ function ProCut({ onPaywall, title, sub }: { onPaywall: () => void; title: strin
 }
 
 // ---- ホーム ----
-function HomeScreen({ onGo, onModal, onFavTerms, ver, notices, practiceChapters }: { onGo: (t: TabKey) => void; onModal: (m: ModalKey) => void; onFavTerms: () => void; ver: number; notices: Notice[]; practiceChapters: DrillChapter[] }) {
+function HomeScreen({ onGo, onModal, onTerms, ver, notices, practiceChapters }: { onGo: (t: TabKey) => void; onModal: (m: ModalKey) => void; onTerms: (favorites: boolean) => void; ver: number; notices: Notice[]; practiceChapters: DrillChapter[] }) {
   const { c, resolved } = useTheme();
   const s = useStyles();
   const { width } = useWindowDimensions();
@@ -201,10 +193,10 @@ function HomeScreen({ onGo, onModal, onFavTerms, ver, notices, practiceChapters 
         {/* メニュー6カード(2列×3段) */}
         <View style={s.grid}>
           <MenuTile icon="book" title="教材で学ぶ" sub={'基礎から\nしっかり学ぶ'} onPress={() => onGo('learn')} />
-          <MenuTile icon="terms" title="用語" sub={'重要用語を\n確認する'} onPress={() => onGo('terms')} />
-          <MenuTile icon="doc" title="章ごとの問題" sub={'苦手分野の\n集中トレーニング'} badge="新機能" onPress={() => onModal('practice')} />
+          <MenuTile icon="terms" title="用語集" sub={'重要用語を\n確認する'} onPress={() => onTerms(false)} />
+          <MenuTile icon="doc" title="章ごとの問題" sub={'苦手分野の\n集中トレーニング'} badge="新機能" onPress={() => onGo('practice')} />
           <MenuTile icon="map" title="相関図" sub={'用語のつながり\nを見る'} onPress={() => onModal('relation')} />
-          <MenuTile icon="star" title="お気に入りの用語" sub={'★をつけた\n用語を見返す'} onPress={onFavTerms} />
+          <MenuTile icon="star" title="お気に入りの用語" sub={'★をつけた\n用語を見返す'} onPress={() => onTerms(true)} />
           <MenuTile icon="bookmark" title="ブックマーク" sub={'気になる問題を\n見返す'} badge={bmCount > 0 ? String(bmCount) : undefined} onPress={() => onModal('bookmarks')} />
         </View>
 
@@ -283,7 +275,6 @@ function MenuTile({ icon, title, sub, onPress, badge, soon }: { icon: string; ti
 
 
 function LearnScreen({ chapters, onOpen }: { chapters: Chapter[]; onOpen: (c: Chapter) => void }) {
-  const { c } = useTheme();
   const s = useStyles();
   return (
     <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 28 }} showsVerticalScrollIndicator={false}>
@@ -291,25 +282,19 @@ function LearnScreen({ chapters, onOpen }: { chapters: Chapter[]; onOpen: (c: Ch
         <View style={s.viewHead}>
           <Text style={s.eyebrow}>STUDY</Text>
           <Text style={s.viewH2}>教材</Text>
-          <Text style={s.viewSub}>本文と図解で学び、各章の「復習」で応用問題に取り組めます。</Text>
+          <Text style={s.viewSub}>本文と図解で学び、練習問題タブで理解を確かめましょう。</Text>
         </View>
         <View style={{ gap: 10, marginTop: 16 }}>
-          {chapters.map((ch) => {
-            const tk = ch.tag && ch.tagKind ? tagColors(ch.tagKind, c) : null;
-            return (
-              <Pressable key={ch.no} style={({ pressed }) => [s.ch, pressed && s.pressed]} onPress={() => onOpen(ch)}>
-                <View style={s.chNo}><Text style={s.chNoTxt}>{ch.no}</Text></View>
-                <View style={{ flex: 1, minWidth: 0 }}>
-                  <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' }}>
-                    <Text style={s.chTitle}>{ch.title}</Text>
-                    {ch.tag && tk ? <Tag label={ch.tag} color={tk.fg} bg={tk.bg} /> : null}
-                  </View>
-                  <Text style={s.chSub}>{ch.sub}</Text>
-                </View>
-                <Text style={s.chGo}>›</Text>
-              </Pressable>
-            );
-          })}
+          {chapters.map(ch => (
+            <Pressable key={ch.no} style={({ pressed }) => [s.ch, pressed && s.pressed]} onPress={() => onOpen(ch)}>
+              <View style={s.chNo}><Text style={s.chNoTxt}>{ch.no}</Text></View>
+              <View style={{ flex: 1, minWidth: 0 }}>
+                <Text style={s.chTitle}>{ch.title}</Text>
+                <Text style={s.chSub}>{ch.sub}</Text>
+              </View>
+              <Text style={s.chGo}>›</Text>
+            </Pressable>
+          ))}
         </View>
       </View>
     </ScrollView>
@@ -1035,11 +1020,12 @@ function BookmarksScreen({ chapters, pro, onPaywall, onClose, onBump }: {
   const ids = bookmarkedIds(chapters);
   const list = all.filter((q) => ids.has(q.id));
   const freeMockIds = new Set(getQuizSets().slice(0, FREE_MOCK_COUNT).flatMap(set => getQuestions(set.file).map(q => q.id)));
-  const [drill, setDrill] = useState<{ question: DrillQuestion; number: number; sectionNumber: number; sectionCount: number } | null>(null);
+  const [drillID, setDrillID] = useState<string | null>(null);
   const practice = chapters.flatMap(ch => ch.sections.flatMap(sec => sec.questions.flatMap((q, i) =>
-    ids.has(q.id) ? [{ question: q, number: i+1, chapter: ch.number, section: sec.title, sectionNumber: sec.number, sectionCount: ch.sections.length }] : [])));
+    ids.has(q.id) ? [{ question: q, number: i+1, chapter: ch.number, section: sec.title }] : [])));
 
-  if (drill && canAccessLessonNumber(drill.sectionNumber, drill.sectionCount, pro)) return <PracticeExercise q={drill.question} number={drill.number} onBack={() => setDrill(null)}
+  const drill = practice.find(item => item.question.id === drillID);
+  if (drill && canAccessPracticeQuestion(drill.number, pro)) return <PracticeExercise q={drill.question} number={drill.number} onBack={() => setDrillID(null)}
     backLabel="ブックマーク一覧" onBump={onBump} />;
   if (detail && (pro || freeMockIds.has(detail.id))) return <QuestionDetail question={detail} onBack={() => setDetail(null)} onBump={onBump} />;
 
@@ -1056,9 +1042,9 @@ function BookmarksScreen({ chapters, pro, onPaywall, onClose, onBump }: {
         <ScrollView style={{ flex: 1 }} contentContainerStyle={[s.pad, { paddingTop: 12, paddingBottom: 28, gap: 10 }]} showsVerticalScrollIndicator={false}>
           {practice.length > 0 && <Text style={s.cardTitle}>章ごとの問題</Text>}
           {practice.map(item => {
-            const locked = !canAccessLessonNumber(item.sectionNumber, item.sectionCount, pro);
+            const locked = !canAccessPracticeQuestion(item.number, pro);
             return <Pressable key={item.question.id} accessibilityRole="button"
-              style={({ pressed }) => [s.ch, locked && s.chLocked, pressed && s.pressed]} onPress={() => locked ? onPaywall() : setDrill(item)}>
+              style={({ pressed }) => [s.ch, locked && s.chLocked, pressed && s.pressed]} onPress={() => locked ? onPaywall() : setDrillID(item.question.id)}>
               <View style={{ flex: 1 }}><Text style={s.chSub}>第{item.chapter}章 · {item.section} · 問題{item.number}</Text>
                 {!locked && <Text style={s.chTitle} numberOfLines={2}>{item.question.stem}</Text>}</View>
               {locked ? <View style={s.proPill}><Text style={s.proPillTxt}>Pro</Text></View> : <Text style={s.chGo}>›</Text>}
@@ -1245,7 +1231,7 @@ function PaywallScreen({ onClose, onBump }: { onClose: () => void; onBump: () =>
         <View style={s.payHero}>
           <View style={s.payHeroIcon}><Icon name="flame" size={30} color={c.accent} /></View>
           <Text style={s.payTitle}>Proにアップグレード</Text>
-          <Text style={s.paySub}>各章の教材と練習問題は先頭から30％（端数切り上げ）まで、模試は第{FREE_MOCK_COUNT}回まで無料で使えます。</Text>
+          <Text style={s.paySub}>教材は各章の先頭30％（端数切り上げ）、練習問題は各節の先頭{FREE_PRACTICE_QUESTIONS_PER_SECTION}問、模試は第{FREE_MOCK_COUNT}回まで無料で使えます。</Text>
         </View>
 
         <View style={s.payCard}>
@@ -1286,7 +1272,7 @@ function TabBar({ tab, onTab, insetBottom }: { tab: TabKey; onTab: (t: TabKey) =
   const items: { key: TabKey; icon: string; label: string }[] = [
     { key: 'home', icon: 'home', label: 'ホーム' },
     { key: 'learn', icon: 'book', label: '教材' },
-    { key: 'terms', icon: 'terms', label: '用語' },
+    { key: 'practice', icon: 'target', label: '練習問題' },
     { key: 'mock', icon: 'doc', label: '模試・成績' },
     { key: 'set', icon: 'gear', label: '設定' },
   ];
@@ -1295,7 +1281,7 @@ function TabBar({ tab, onTab, insetBottom }: { tab: TabKey; onTab: (t: TabKey) =
       {items.map((it) => {
         const active = it.key === tab;
         return (
-          <Pressable key={it.key} style={s.tab} onPress={() => onTab(it.key)}>
+          <Pressable key={it.key} accessibilityRole="tab" accessibilityState={{ selected: active }} style={s.tab} onPress={() => onTab(it.key)}>
             {active ? <View style={s.tabDot} /> : null}
             <Icon name={it.icon} size={22} color={active ? c.accent : c.faint} />
             <Text style={[s.tabLabel, { color: active ? c.accent : c.faint }]}>{it.label}</Text>
@@ -1312,7 +1298,7 @@ function Main() {
   const insets = useSafeAreaInsets();
   const [contentVersion, setContentVersion] = useState(0);
   const [dataVersion, setDataVersion] = useState(0);
-  const [tab, setTab] = useState<TabKey>('home');
+  const [tab, setTab] = useState<ScreenKey>('home');
   const [termsFav, setTermsFav] = useState(false);
   const [openNo, setOpenNo] = useState<string | null>(null);
   const [lessonKey, setLessonKey] = useState<string | null>(null);
@@ -1346,8 +1332,8 @@ function Main() {
   const notices = useMemo(() => getNotices(practiceChapters), [practiceChapters]);
   const openChapter = openNo ? (chapters.find((x) => x.no === openNo) ?? null) : null;
 
-  const goTab = (t: TabKey) => { setTab(t); if (t !== 'learn') { setOpenNo(null); setLessonKey(null); } if (t === 'terms') setTermsFav(false); };
-  const goFavTerms = () => { setOpenNo(null); setLessonKey(null); setTermsFav(true); setTab('terms'); };
+  const goTab = (t: TabKey) => { setTab(t); if (t !== 'learn') { setOpenNo(null); setLessonKey(null); } };
+  const goTerms = (favorites: boolean) => { setTermsFav(favorites); setTab('terms'); };
 
   const doSync = () => {
     if (syncing) return;
@@ -1370,8 +1356,7 @@ function Main() {
           {showModal ? (
             <>
               {modal === 'bookmarks' && <BookmarksScreen chapters={practiceChapters} pro={pro} onPaywall={() => setModal('paywall')} onClose={() => setModal(null)} onBump={bump} />}
-              {modal === 'practice' && <ChapterPracticeScreen chapters={practiceChapters} pro={pro} onPaywall={() => setModal('paywall')} onClose={() => setModal(null)} onBump={bump} />}
-              {modal === 'news' && <NoticeScreen notices={notices} onClose={() => setModal(null)} onPractice={() => setModal('practice')} />}
+              {modal === 'news' && <NoticeScreen notices={notices} onClose={() => setModal(null)} onPractice={() => { setModal(null); goTab('practice'); }} />}
               {modal === 'relation' && <RelationMapScreen onClose={() => setModal(null)} pro={pro} onPaywall={() => { setModal('paywall'); }} chapters={chapters}
                 renderLesson={(target, onBack, onNav) => <LessonReader backLabel="相関図に戻る" chapters={chapters} chapterNo={target.chapterNo} lessonKey={target.lessonKey}
                   onBack={onBack} onNav={onNav} pro={pro} onPaywall={() => setModal('paywall')} />} />}
@@ -1381,21 +1366,26 @@ function Main() {
             </>
           ) : (
             <>
-              {tab === 'home' && <HomeScreen onGo={goTab} onModal={setModal} onFavTerms={goFavTerms} ver={dataVersion} notices={notices} practiceChapters={practiceChapters} />}
+              {tab === 'home' && <HomeScreen onGo={goTab} onModal={setModal} onTerms={goTerms} ver={dataVersion} notices={notices} practiceChapters={practiceChapters} />}
               {tab === 'learn' && (openChapter
                 ? (lessonKey === null
                     ? <LessonListScreen chapter={openChapter} chapters={chapters} onOpenLesson={setLessonKey} onBack={() => setOpenNo(null)} onNavChapter={(no) => { setOpenNo(no); setLessonKey(null); }} pro={pro} onPaywall={() => setModal('paywall')} />
                     : <LessonReader chapters={chapters} chapterNo={openChapter.no} lessonKey={lessonKey} onBack={() => setLessonKey(null)} onNav={(no, key) => { setOpenNo(no); setLessonKey(key); }} pro={pro} onPaywall={() => setModal('paywall')} />)
                 : <LearnScreen chapters={chapters} onOpen={(x) => { setOpenNo(x.no); setLessonKey(null); }} />)}
-              {tab === 'terms' && <GlossaryScreen onBump={bump} ver={contentVersion} favInit={termsFav} pro={pro} onPaywall={() => setModal('paywall')} chapters={chapters}
-                renderLesson={(target, onBack, onNav) => <LessonReader backLabel="用語に戻る" chapters={chapters} chapterNo={target.chapterNo} lessonKey={target.lessonKey}
-                  onBack={onBack} onNav={onNav} pro={pro} onPaywall={() => setModal('paywall')} />} />}
               {tab === 'mock' && <MockScoreScreen onBump={bump} pro={pro} onPaywall={() => setModal('paywall')} />}
               {tab === 'set' && <SettingsScreen onModal={setModal} onSync={doSync} syncing={syncing} pro={pro} />}
             </>
           )}
+          {tab === 'practice' && <View style={{ flex: 1, display: showModal ? 'none' : 'flex' }}>
+            <ChapterPracticeScreen chapters={practiceChapters} pro={pro} onPaywall={() => setModal('paywall')} onBump={bump} />
+          </View>}
+          {tab === 'terms' && <View style={{ flex: 1, display: showModal ? 'none' : 'flex' }}>
+            <GlossaryScreen onClose={() => goTab('home')} onBump={bump} ver={contentVersion} favInit={termsFav} pro={pro} onPaywall={() => setModal('paywall')} chapters={chapters}
+                renderLesson={(target, onBack, onNav) => <LessonReader backLabel="用語に戻る" chapters={chapters} chapterNo={target.chapterNo} lessonKey={target.lessonKey}
+                  onBack={onBack} onNav={onNav} pro={pro} onPaywall={() => setModal('paywall')} />} />
+          </View>}
         </View>
-        {!showModal ? <TabBar tab={tab} onTab={goTab} insetBottom={insets.bottom} /> : null}
+        {!showModal ? <TabBar tab={tab === 'terms' ? 'home' : tab} onTab={goTab} insetBottom={insets.bottom} /> : null}
       </View>
       {!edgeToEdgeHome && <StatusBar style={resolved === 'dark' ? 'light' : 'dark'} />}
     </View>

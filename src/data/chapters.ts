@@ -4,12 +4,12 @@ import { getContent } from './contentStore';
 
 export type Chapter = {
   no: string; title: string; sub: string;
-  tag?: string; tagKind?: 'hard' | 'mid' | 'easy' | 'done'; body?: string;
+  body?: string;
 };
 
 type IndexEntry = {
   no: string; title: string; sub: string;
-  tag?: string; tagKind?: Chapter['tagKind']; file: string;
+  file: string;
 };
 type IndexFile = { chapters: IndexEntry[] };
 
@@ -19,6 +19,6 @@ export function getChapters(): Chapter[] {
   const list = idx?.chapters ?? [];
   return list.map((m) => {
     const data = getContent<{ body?: string; bodyV2?: string; bodyV3?: string; bodyV4?: string }>(m.file);
-    return { no: m.no, title: m.title, sub: m.sub, tag: m.tag, tagKind: m.tagKind, body: data?.bodyV4 ?? data?.bodyV3 ?? data?.bodyV2 ?? data?.body };
+    return { no: m.no, title: m.title, sub: m.sub, body: data?.bodyV4 ?? data?.bodyV3 ?? data?.bodyV2 ?? data?.body };
   });
 }
