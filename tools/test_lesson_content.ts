@@ -21,16 +21,25 @@ assert.deepEqual([...data.body.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), [
 const lessons = parseLessons(body);
 assert.equal(lessons.length, 17); // Intro and 16 lessons.
 assert.equal(lessons[0].key, 'intro');
-assert.match(lessons[0].body, /ホームの「章ごとの問題」から第1章/);
+assert.match(lessons[0].body, /「練習問題」タブで第1章/);
 assert.match(lessons[16].body, /### 参照資料/);
 for (let n = 1; n <= 16; n++) {
   assert.equal(lessons[n].key, 'l' + (n - 1));
   assert.equal(parseMarkdown(lessons[n].body).filter(b => b.type === 'check').length, 0);
-  assert.ok(lessons[n].body.includes('### 具体例で考える'));
+  assert.ok(parseMarkdown(lessons[n].body).some(b => b.type === 'fig'), 'Missing illustration or table in lesson ' + n);
 }
 for (const version of [data.body, data.bodyV2, data.bodyV3]) {
   assert.deepEqual(parseLessons(version).map(l => l.key), lessons.map(l => l.key));
   assert.doesNotMatch(version, /^:::check |章末の復習|章末の「復習」/m);
+  const [, definitions, uses] = parseLessons(version);
+  const roles = definitions.body.split('### 関係者は誰か')[1].split('### 条文')[0];
+  assert.match(roles, /図の三者[^\n]*\n\n\[\[fig:ch1_f24\|/);
+  for (const role of ['所有者', '管理者', '占有者']) assert.ok(roles.includes(role));
+  const topics = uses.body.split(/^### /m);
+  assert.equal(topics.length, 4);
+  assert.match(topics[1], /別表第一で用途を調べる[\s\S]*特定防火対象物[\s\S]*ch1_t05_full/);
+  assert.match(topics[2], /地下街と準地下街[\s\S]*ch1_f29[\s\S]*その地下道[\s\S]*用途を含む/);
+  assert.match(topics[3], /複数の用途[\s\S]*ch1_f07/);
   const lesson4 = parseMarkdown(parseLessons(version)[13].body);
   const positions: [string, RegExp, RegExp][] = [
     ['ch1_f24', /権原を有する者とは/, /所有や契約/],

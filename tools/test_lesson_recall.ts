@@ -95,6 +95,6 @@ for (let n = 1; n <= 6; n++) {
   checks += qs.length; choices += qs.filter(b => b.choice).length; blanks += count;
   perChapter.push({chapter:n, lessons:entries.filter(l => /^l\d+$/.test(l.key)).length, blanks:count, checks:qs.length, choices:qs.filter(b => b.choice).length});
 }
-assert.equal(lessons, 49); assert.equal(blanks, 367); assert.equal(checks, 48); assert.equal(choices, 2);
+assert.equal(lessons, 49); assert.equal(blanks, 369); assert.equal(checks, 48); assert.equal(choices, 2);
 console.table(perChapter);
 console.log(`PASS: ${lessons} lessons, ${blanks} authored recall cues, ${checks} chapter-end checks, correct choice metadata, stable navigation and both legacy formats`);
