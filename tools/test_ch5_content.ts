@@ -7,10 +7,9 @@ const data = JSON.parse(fs.readFileSync('content/chapters/ch5.json', 'utf8'));
 const body: string = data.bodyV2;
 const lessons = parseLessons(body);
 assert.deepEqual(lessons.map(l => l.key), ['intro', ...Array.from({ length: 6 }, (_, i) => `l${i}`), 'review']);
-const checks = lessons.flatMap((lesson, i) => {
+const checks = lessons.flatMap(lesson => {
   const blocks = parseMarkdown(lesson.body).filter(b => b.type === 'check');
   assert.equal(blocks.length, lesson.key === 'review' ? 26 : 0);
-  if (i > 0 && i < 7) assert.ok(lesson.body.includes('### 具体例で考える'));
   for (const b of blocks) {
     assert.ok(b.answer?.trim());
     assert.ok(!b.text.includes('**答え：'));
@@ -75,14 +74,37 @@ assert.deepEqual(tables.ch5_t23.rows.map((r: string[]) => r.slice(1).map(c => c.
 ]);
 const figures = (s: string) => [...s.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]);
 assert.deepEqual(figures(data.body), figures(body));
-// Each numbered topic in lessons 4–6 has a single illustration alongside any data tables.
-const topicalFigures = [[20, 21, 22, 23, 24], [25, 26, 27, 28, 29, 30, 31], [32, 33, 34, 35, 36, 37]];
+const topicalFigures = [
+  [[20], [21], [22], [23], [38, 24], []],
+  [[25], [26], [27], [28, 5], [29], [30], [31]],
+  [[32], [33], [34], [35], [36], [37]],
+];
 for (const [index, expected] of topicalFigures.entries()) {
   const topics = lessons[index + 4].body.split(/^### /m).filter(section => /^\d+\. /.test(section));
   assert.deepEqual(topics.map(section => figures(section).filter(id => !id.includes('_t'))),
-    expected.map(id => ['ch5_f' + id]));
+    expected.map(ids => ids.map(id => 'ch5_f' + String(id).padStart(2, '0'))));
 }
-assert.equal(figures(body).filter(id => id.startsWith('ch5_f')).length, 32);
+const gasContainer = lessons[5].body.split(/^### /m).find(section => section.startsWith('4. 加圧用ガス容器'))!;
+assert.match(gasContainer, /具体例　100cm³と101cm³の違い/);
+assert.match(gasContainer, /ch5_f05/);
+assert.doesNotMatch(body, /^### 具体例で考える$/m);
+assert.match(lessons[1].body, /住宅用・交換式を除く消火器.*能力単位が\*\*1以上/);
+assert.match(lessons[1].body, /3\.6÷4×100＝\*\*90%/);
+assert.match(lessons[2].body, /操作部の表示[\s\S]*操作部には.*消えないように/);
+assert.match(lessons[3].body, /自動車用の追加表示.*型式番号.*合格証貼付欄/);
+assert.match(lessons[3].body, /直径が2cmなら半径は1cm/);
+assert.match(lessons[6].body, /6×5＝\*\*30L以上.*6×7＝\*\*42L以上/);
+assert.match(lessons[4].body, /#### 口金・パッキンの規格（第13条）/);
+assert.match(lessons[4].body, /### 6\. 液面表示の規格/);
+assert.match(lessons[4].body, /栓をした開放式ノズル.*使用温度範囲で漏れず/);
+assert.match(lessons[5].body, /指示圧力計付きの蓄圧式・バルブがないもの・手動ポンプ式の水消火器/);
+assert.match(gasContainer, /内装形.*表示や塗料がはがれない/);
+assert.match(gasContainer, /外装形.*外部の衝撃から保護/);
+assert.match(lessons[5].body, /毎分15回の割合で1,000回/);
+assert.match(lessons[6].body, /不溶解分は\*\*1質量％以下/);
+assert.match(lessons[6].body, /相対湿度60%で48時間以上.*相対湿度80%でさらに48時間/);
+assert.match(tables.ch5_t19.rows[2][2], /発泡前の水溶液の25%.*1分以上/);
+assert.equal(figures(body).filter(id => id.startsWith('ch5_f')).length, 33);
 assert.ok(figures(lessons[0].body).includes('ch1_f60'));
 assert.deepEqual(figures(lessons[1].body).filter(id => !id.includes('_t')), [
   'ch5_f09', 'ch5_f19', 'ch5_f11', 'ch5_f12', 'ch4_f37', 'ch5_f13',
@@ -111,4 +133,4 @@ assert.deepEqual(figures(lessons[3].body), [
 assert.deepEqual(tables.ch5_t13.rows.map((row: string[]) => row[1]), ['**赤25％**', '**緑50％**', '原則**ねずみ色50％**']);
 assert.ok(answer('28kgと35kgの境界').endsWith('→ Lesson 02'));
 for (const id of figures(body)) assert.ok(fs.existsSync(`assets/figures/${id}.jpg`), id);
-console.log('PASS: chapter 5: 8 entries, 26 chapter-end checks, 23 canonical tables, 18 illustrated topics in lessons 4–6; pressure, nozzle and label checks verified');
+console.log('PASS: chapter 5: 8 entries, 26 chapter-end checks, 23 canonical tables; lesson 4 fittings, filter location, and liquid level verified');
