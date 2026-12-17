@@ -44,7 +44,7 @@ for (let n = 1; n <= 6; n++) {
   const numbered = entries.filter(l => /^l\d+$/.test(l.key));
   const total = lessonCounts[n - 1];
   assert.deepEqual(numbered.map(l => l.key), Array.from({length: total}, (_, i) => 'l' + i));
-  assert.equal(numbered.filter(l => canReadLesson(l, total, false)).length, Math.ceil(total * 0.3));
+  assert.equal(numbered.filter(l => canReadLesson(l, String(n), false)).length, [3, 2, 2, 2, 2, 1][n - 1]);
   for (const content of [data.bodyV3, legacy, data.body]) {
     const versions = parseLessons(content);
     assert.deepEqual(versions.map(l => l.key), compatible.map(l => l.key));

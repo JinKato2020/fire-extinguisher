@@ -10,7 +10,7 @@ import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-cont
 import { BUILD_NUMBER } from './src/buildInfo';
 import * as Application from 'expo-application';
 import { initLaunchAccess, isLaunchFreeActive, launchAccessStatus } from './src/data/launchAccess';
-import { canAccessPracticeQuestion, canReadLesson, countNumberedLessons, freeLessonLimit, FREE_MOCK_COUNT, FREE_PRACTICE_QUESTIONS_PER_SECTION } from './src/data/studyAccess';
+import { canAccessPracticeQuestion, canReadLesson, freeLessonLimit, FREE_GLOSSARY_TERMS_PER_CHAPTER, FREE_MOCK_COUNT, FREE_PRACTICE_QUESTIONS_PER_SECTION } from './src/data/studyAccess';
 import { initFeedback, openAppReview, feedbackDevToolsAvailable, triggerReviewForDevelopment } from './src/data/feedback';
 import { FeedbackCard } from './src/ui/FeedbackCard';
 import { useStudyFeedback } from './src/ui/useStudyFeedback';
@@ -49,11 +49,13 @@ import type { Mode } from './src/theme/ThemeContext';
 import { CHAPTER_SHORT, subjectColor } from './src/theme/colors';
 import { Svg, Defs, LinearGradient, Stop, Rect } from 'react-native-svg';
 import { Icon, Ring, RadarChart, StreakBars, Segmented, type RadarAxis, type RadarSeries } from './src/ui/components';
+import { ExtinguisherAtlasScreen } from './src/ui/ExtinguisherAtlasScreen';
+import { StudyChapterBar, StudyListHeading, StudyListRow } from './src/ui/StudyList';
 import { RelationMapScreen } from './src/ui/RelationMapScreen';
 
 type TabKey = 'home' | 'learn' | 'practice' | 'mock' | 'set';
 type ScreenKey = TabKey | 'terms';
-type ModalKey = 'bookmarks' | 'relation' | 'guide' | 'paywall' | 'examdate' | 'news' | null;
+type ModalKey = 'bookmarks' | 'atlas' | 'relation' | 'guide' | 'paywall' | 'examdate' | 'news' | null;
 
 const QLABEL = ['1', '2', '3', '4', '5'];
 
@@ -187,15 +189,15 @@ function HomeScreen({ onGo, onModal, onTerms, ver, notices, practiceChapters }: 
             ) : null}
           </View>
           <SubjectRadar compact stats={cs} />
-          <Text style={s.radarHelp}>模試と章ごとの問題で、採点が確定した解答の正答率を表示します。</Text>
+          <Text style={s.radarHelp}>模試と練習問題で、採点が確定した解答の正答率を表示します。</Text>
         </View>
 
         {/* メニュー6カード(2列×3段) */}
         <View style={s.grid}>
           <MenuTile icon="book" title="教材で学ぶ" sub={'基礎から\nしっかり学ぶ'} onPress={() => onGo('learn')} />
           <MenuTile icon="terms" title="用語集" sub={'重要用語を\n確認する'} onPress={() => onTerms(false)} />
-          <MenuTile icon="doc" title="章ごとの問題" sub={'苦手分野の\n集中トレーニング'} badge="新機能" onPress={() => onGo('practice')} />
-          <MenuTile icon="map" title="相関図" sub={'用語のつながり\nを見る'} onPress={() => onModal('relation')} />
+          <MenuTile icon="pencil" title="練習問題" sub={'苦手分野の\n集中トレーニング'} badge="新機能" onPress={() => onGo('practice')} />
+          <MenuTile icon="extinguisher" title="消火器図鑑" sub={'外観と断面から\n構造を読み解く'} onPress={() => onModal('atlas')} />
           <MenuTile icon="star" title="お気に入りの用語" sub={'★をつけた\n用語を見返す'} onPress={() => onTerms(true)} />
           <MenuTile icon="bookmark" title="ブックマーク" sub={'気になる問題を\n見返す'} badge={bmCount > 0 ? String(bmCount) : undefined} onPress={() => onModal('bookmarks')} />
         </View>
@@ -261,41 +263,31 @@ function HomeScreen({ onGo, onModal, onTerms, ver, notices, practiceChapters }: 
 function MenuTile({ icon, title, sub, onPress, badge, soon }: { icon: string; title: string; sub: string; onPress: () => void; badge?: string; soon?: boolean }) {
   const { c } = useTheme();
   const s = useStyles();
+  const atlas = icon === 'extinguisher';
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={badge ? title+'、'+badge : title} style={({ pressed }) => [s.tile, pressed && s.pressed]} onPress={onPress}>
-      <View style={s.tileIco}><Icon name={icon} size={20} color={c.accent} /></View>
-      <Text style={s.tileTitle}>{title}</Text>
-      <Text style={s.tileSub}>{sub}</Text>
+    <Pressable accessibilityRole="button" accessibilityLabel={badge ? title+'、'+badge : title} style={({ pressed }) => [s.tile, atlas && { backgroundColor: '#14272e', borderColor: '#31545a' }, pressed && s.pressed]} onPress={onPress}>
+      <View style={[s.tileIco, atlas && { backgroundColor: '#244349' }]}><Icon name={icon} size={20} color={atlas ? '#a9e5d5' : c.accent} /></View>
+      <Text style={[s.tileTitle, atlas && { color: '#f1f5ee' }]}>{title}</Text>
+      <Text style={[s.tileSub, atlas && { color: '#c0d3d4' }]}>{sub}</Text>
       {badge ? <View style={s.tileBadge}><Text style={s.tileBadgeTxt}>{badge}</Text></View> : null}
       {soon ? <View style={s.tileSoon}><Text style={s.tileSoonTxt}>準備中</Text></View> : null}
-      <Text style={s.tileGo}>›</Text>
+      <Text style={[s.tileGo, atlas && { color: '#95cfbd' }]}>›</Text>
     </Pressable>
   );
 }
 
 
-function LearnScreen({ chapters, onOpen }: { chapters: Chapter[]; onOpen: (c: Chapter) => void }) {
+function LearnScreen({ chapters, onOpen, onRelation }: { onRelation: () => void; chapters: Chapter[]; onOpen: (c: Chapter) => void }) {
   const s = useStyles();
   return (
     <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 28 }} showsVerticalScrollIndicator={false}>
       <View style={s.pad}>
-        <View style={s.viewHead}>
-          <Text style={s.eyebrow}>STUDY</Text>
-          <Text style={s.viewH2}>教材</Text>
-          <Text style={s.viewSub}>本文と図解で学び、練習問題タブで理解を確かめましょう。</Text>
-        </View>
+        <StudyListHeading title="教材" detail="章を選んで、本文と図解で学びましょう。" />
         <View style={{ gap: 10, marginTop: 16 }}>
-          {chapters.map(ch => (
-            <Pressable key={ch.no} style={({ pressed }) => [s.ch, pressed && s.pressed]} onPress={() => onOpen(ch)}>
-              <View style={s.chNo}><Text style={s.chNoTxt}>{ch.no}</Text></View>
-              <View style={{ flex: 1, minWidth: 0 }}>
-                <Text style={s.chTitle}>{ch.title}</Text>
-                <Text style={s.chSub}>{ch.sub}</Text>
-              </View>
-              <Text style={s.chGo}>›</Text>
-            </Pressable>
-          ))}
+          {chapters.map(ch => <StudyListRow key={ch.no} chapter={ch.no} number={ch.no} title={ch.title}
+            detail={ch.sub} onPress={() => onOpen(ch)} />)}
         </View>
+        <Pressable accessibilityRole="button" onPress={onRelation} style={[s.ghostBtn, { marginTop: 16 }]}><Text style={s.ghostBtnTxt}>用語の相関図を見る ›</Text></Pressable>
       </View>
     </ScrollView>
   );
@@ -305,10 +297,9 @@ function LearnScreen({ chapters, onOpen }: { chapters: Chapter[]; onOpen: (c: Ch
 function LessonListScreen({ chapter, chapters, onOpenLesson, onBack, onNavChapter, pro, onPaywall }: { chapter: Chapter; chapters: Chapter[]; onOpenLesson: (key: string) => void; onBack: () => void; onNavChapter: (no: string) => void; pro: boolean; onPaywall: () => void }) {
   const s = useStyles();
   const lessons = useMemo(() => parseLessons(chapter.body ?? ''), [chapter.body]);
-  const totalLessons = countNumberedLessons(lessons);
   const review = lessons.find(l => l.key === 'review');
   const reviewChecks = (review?.body.match(/^:::check /gm) || []).length;
-  const reviewLocked = !!review && !canReadLesson(review, totalLessons, pro);
+  const reviewLocked = !!review && !canReadLesson(review, chapter.no, pro);
   const idx = chapters.findIndex((x) => x.no === chapter.no);
   const prev = idx > 0 ? chapters[idx - 1] : null;
   const next = idx >= 0 && idx < chapters.length - 1 ? chapters[idx + 1] : null;
@@ -327,19 +318,11 @@ function LessonListScreen({ chapter, chapters, onOpenLesson, onBack, onNavChapte
 
   return (
     <View style={{ flex: 1 }} {...pan.panHandlers}>
-      <View style={s.readerBar}>
-        <Pressable onPress={onBack} hitSlop={10} style={({ pressed }) => [s.backBtn, pressed && s.pressed]}>
-          <Text style={s.backTxt}>‹ 章の選択</Text>
-        </Pressable>
-        <Text style={s.qProgress} numberOfLines={1}>{'第' + chapter.no + '章 ' + chapter.title}</Text>
-      </View>
+      <StudyChapterBar chapter={chapter.no} title={chapter.title} onBack={onBack} />
       <ScrollView key={chapter.no} style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 28 }} showsVerticalScrollIndicator={false}>
         <View style={s.pad}>
-          <View style={s.viewHead}>
-            <Text style={s.eyebrow}>{'CHAPTER ' + chapter.no}</Text>
-            <Text style={s.viewH2}>{chapter.title}</Text>
-            <Text style={s.viewSub}>{pro ? 'レッスンを選んで読み進めましょう。左右スワイプで隣の章へ移動できます。' : `第${freeLessonLimit(totalLessons)}節まで無料で読めます。`}</Text>
-          </View>
+          <StudyListHeading title={chapter.title} chapter={chapter.no}
+            detail={pro ? 'レッスンを選んでください。左右スワイプで隣の章に移動できます。' : `第${freeLessonLimit(chapter.no)}節まで無料で読めます。`} />
           {review && reviewChecks > 0 ? <Pressable accessibilityRole="button"
             onPress={() => reviewLocked ? onPaywall() : onOpenLesson(review.key)}
             style={({ pressed }) => [s.readerNavBtn, { marginTop: 16, flex: 0 }, pressed && s.pressed]}>
@@ -351,15 +334,12 @@ function LessonListScreen({ chapter, chapters, onOpenLesson, onBack, onNavChapte
           ) : (
             <View style={{ gap: 10, marginTop: 16 }}>
               {lessons.map((l, i) => {
-                const locked = !canReadLesson(l, totalLessons, pro);
+                const locked = !canReadLesson(l, chapter.no, pro);
                 return (
-                  <Pressable key={l.key} style={({ pressed }) => [s.ch, locked && s.chLocked, pressed && s.pressed]} onPress={() => (locked ? onPaywall() : onOpenLesson(l.key))}>
-                    <View style={s.chNo}><Text style={s.chNoTxt}>{l.key === 'intro' ? '序' : l.key === 'review' ? (reviewChecks ? '復' : '表') : l.label.match(/^Lesson\s+(\d+)/i)?.[1] ?? i + 1}</Text></View>
-                    <View style={{ flex: 1, minWidth: 0 }}>
-                      <Text style={s.chTitle}>{l.label.replace(/^Lesson\s+\d+\s+/i, '')}</Text>
-                    </View>
-                    {locked ? <View style={s.proPill}><Text style={s.proPillTxt}>Pro</Text></View> : <Text style={s.chGo}>›</Text>}
-                  </Pressable>
+                  <StudyListRow key={l.key} chapter={chapter.no}
+                    number={l.key === 'intro' ? '序' : l.key === 'review' ? (reviewChecks ? '復' : '表') : l.label.match(/^Lesson\s+(\d+)/i)?.[1] ?? i + 1}
+                    title={l.label.replace(/^Lesson\s+\d+\s+/i, '')} locked={locked}
+                    onPress={() => (locked ? onPaywall() : onOpenLesson(l.key))} />
                 );
               })}
             </View>
@@ -383,10 +363,9 @@ function LessonReader({ chapters, chapterNo, lessonKey, onBack, onNav, pro, onPa
   const s = useStyles();
   const chapter = chapters.find((x) => x.no === chapterNo) ?? null;
   const lessons = useMemo(() => parseLessons(chapter?.body ?? ''), [chapter?.body]);
-  const totalLessons = countNumberedLessons(lessons);
   const lessonIndex = lessons.findIndex(entry => entry.key === lessonKey);
   const lesson = lessons[lessonIndex] ?? null;
-  const locked = !!lesson && !canReadLesson(lesson, totalLessons, pro);
+  const locked = !!lesson && !canReadLesson(lesson, chapterNo, pro);
   useStudyFeedback('lesson:' + chapterNo + ':' + lessonKey, !locked && !!lesson);
   const studyId = chapterNo + ':' + (lesson?.key ?? '');
   useReadingActivity('lessons', studyId, !locked && !!lesson);
@@ -443,7 +422,7 @@ function LessonReader({ chapters, chapterNo, lessonKey, onBack, onNav, pro, onPa
         if (target) onNav(chapterNo, target.key);
       }}>
         {locked
-          ? <ProCut onPaywall={onPaywall} title="この教材はProで読めます" sub={`この章は第${freeLessonLimit(totalLessons)}節まで無料で読めます。`} />
+          ? <ProCut onPaywall={onPaywall} title="この教材はProで読めます" sub={`この章は第${freeLessonLimit(chapterNo)}節まで無料で読めます。`} />
           : lesson ? null : <View style={s.soon}><Text style={s.soonBig}>準備中</Text></View>}
         <View style={s.readerNav}>
           <Pressable disabled={!prevTarget} onPress={() => prevTarget && onNav(prevTarget.no, prevTarget.key)} style={({ pressed }) => [s.readerNavBtn, !prevTarget && s.btnDisabled, pressed && s.pressed]}>
@@ -1040,7 +1019,7 @@ function BookmarksScreen({ chapters, pro, onPaywall, onClose, onBump }: {
         <View style={s.soon}><Text style={s.soonBig}>まだありません</Text><Text style={s.soonTxt}>問題を解くときに「ブックマーク」を押すと、ここに集まります。</Text></View>
       ) : (
         <ScrollView style={{ flex: 1 }} contentContainerStyle={[s.pad, { paddingTop: 12, paddingBottom: 28, gap: 10 }]} showsVerticalScrollIndicator={false}>
-          {practice.length > 0 && <Text style={s.cardTitle}>章ごとの問題</Text>}
+          {practice.length > 0 && <Text style={s.cardTitle}>練習問題</Text>}
           {practice.map(item => {
             const locked = !canAccessPracticeQuestion(item.number, pro);
             return <Pressable key={item.question.id} accessibilityRole="button"
@@ -1216,6 +1195,7 @@ function PaywallScreen({ onClose, onBump }: { onClose: () => void; onBump: () =>
     '模試②以降をすべて解放(本番形式 全8回)',
     '全レッスン・章ごとの全問題を解放',
     '用語集の全用語・全章の相関図を解放',
+    '消火器図鑑の全機種を解放',
     '弱点復習で、誤答や自信なしを集中特訓',
     '買い切り・1回のお支払いでずっと使える',
   ];
@@ -1231,7 +1211,7 @@ function PaywallScreen({ onClose, onBump }: { onClose: () => void; onBump: () =>
         <View style={s.payHero}>
           <View style={s.payHeroIcon}><Icon name="flame" size={30} color={c.accent} /></View>
           <Text style={s.payTitle}>Proにアップグレード</Text>
-          <Text style={s.paySub}>教材は各章の先頭30％（端数切り上げ）、練習問題は各節の先頭{FREE_PRACTICE_QUESTIONS_PER_SECTION}問、模試は第{FREE_MOCK_COUNT}回まで無料で使えます。</Text>
+          <Text style={s.paySub}>無料で使えるのは、教材が第1章のレッスン{freeLessonLimit('1')}まで、第2〜5章の各レッスン{freeLessonLimit('2')}まで、第6章のレッスン{freeLessonLimit('6')}まで。用語は各章{FREE_GLOSSARY_TERMS_PER_CHAPTER}語、練習問題は各節の先頭{FREE_PRACTICE_QUESTIONS_PER_SECTION}問、模試は第{FREE_MOCK_COUNT}回までです。</Text>
         </View>
 
         <View style={s.payCard}>
@@ -1272,7 +1252,7 @@ function TabBar({ tab, onTab, insetBottom }: { tab: TabKey; onTab: (t: TabKey) =
   const items: { key: TabKey; icon: string; label: string }[] = [
     { key: 'home', icon: 'home', label: 'ホーム' },
     { key: 'learn', icon: 'book', label: '教材' },
-    { key: 'practice', icon: 'target', label: '練習問題' },
+    { key: 'practice', icon: 'pencil', label: '練習問題' },
     { key: 'mock', icon: 'doc', label: '模試・成績' },
     { key: 'set', icon: 'gear', label: '設定' },
   ];
@@ -1348,15 +1328,17 @@ function Main() {
   // screens retain their safe area so headings and close buttons stay reachable.
   const edgeToEdgeHome = tab === 'home' && !showModal;
   const topPad = edgeToEdgeHome ? 0 : insets.top;
+  const atlasOpen = modal === 'atlas';
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }} onTouchStart={noteFeedbackInteraction}>
       <View style={[s.appCol, { width: Math.min(width, 440) }]}>
-        <View style={{ flex: 1, paddingTop: topPad }}>
+        <View style={{ flex: 1, paddingTop: topPad, backgroundColor: atlasOpen ? '#0e1b21' : c.bg }}>
           {showModal ? (
             <>
               {modal === 'bookmarks' && <BookmarksScreen chapters={practiceChapters} pro={pro} onPaywall={() => setModal('paywall')} onClose={() => setModal(null)} onBump={bump} />}
               {modal === 'news' && <NoticeScreen notices={notices} onClose={() => setModal(null)} onPractice={() => { setModal(null); goTab('practice'); }} />}
+              {modal === 'atlas' && <ExtinguisherAtlasScreen pro={pro} onClose={() => setModal(null)} onPaywall={() => setModal('paywall')} />}
               {modal === 'relation' && <RelationMapScreen onClose={() => setModal(null)} pro={pro} onPaywall={() => { setModal('paywall'); }} chapters={chapters}
                 renderLesson={(target, onBack, onNav) => <LessonReader backLabel="相関図に戻る" chapters={chapters} chapterNo={target.chapterNo} lessonKey={target.lessonKey}
                   onBack={onBack} onNav={onNav} pro={pro} onPaywall={() => setModal('paywall')} />} />}
@@ -1371,7 +1353,7 @@ function Main() {
                 ? (lessonKey === null
                     ? <LessonListScreen chapter={openChapter} chapters={chapters} onOpenLesson={setLessonKey} onBack={() => setOpenNo(null)} onNavChapter={(no) => { setOpenNo(no); setLessonKey(null); }} pro={pro} onPaywall={() => setModal('paywall')} />
                     : <LessonReader chapters={chapters} chapterNo={openChapter.no} lessonKey={lessonKey} onBack={() => setLessonKey(null)} onNav={(no, key) => { setOpenNo(no); setLessonKey(key); }} pro={pro} onPaywall={() => setModal('paywall')} />)
-                : <LearnScreen chapters={chapters} onOpen={(x) => { setOpenNo(x.no); setLessonKey(null); }} />)}
+                : <LearnScreen onRelation={() => setModal('relation')} chapters={chapters} onOpen={(x) => { setOpenNo(x.no); setLessonKey(null); }} />)}
               {tab === 'mock' && <MockScoreScreen onBump={bump} pro={pro} onPaywall={() => setModal('paywall')} />}
               {tab === 'set' && <SettingsScreen onModal={setModal} onSync={doSync} syncing={syncing} pro={pro} />}
             </>
@@ -1387,7 +1369,7 @@ function Main() {
         </View>
         {!showModal ? <TabBar tab={tab === 'terms' ? 'home' : tab} onTab={goTab} insetBottom={insets.bottom} /> : null}
       </View>
-      {!edgeToEdgeHome && <StatusBar style={resolved === 'dark' ? 'light' : 'dark'} />}
+      {!edgeToEdgeHome && <StatusBar style={atlasOpen || resolved === 'dark' ? 'light' : 'dark'} />}
     </View>
   );
 }

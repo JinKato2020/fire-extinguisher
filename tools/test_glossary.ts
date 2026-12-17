@@ -21,11 +21,11 @@ for (const t of terms) {
     assert.ok(fs.existsSync('assets/figures/'+t.figure+'.jpg'));
   }
 }
-assert.equal(freeTermIds(terms).size, 36);
+assert.equal(freeTermIds(terms).size, 18);
 for (const ch of ['1','2','3','4','5','6']) {
   const chapter = terms.filter(t => t.chapter === ch);
-  assert.ok(chapter.slice(0,6).every(t => freeTermIds(terms).has(t.id)));
-  assert.ok(chapter.slice(6).every(t => !freeTermIds(terms).has(t.id)));
+  assert.ok(chapter.slice(0,3).every(t => freeTermIds(terms).has(t.id)));
+  assert.ok(chapter.slice(3).every(t => !freeTermIds(terms).has(t.id)));
 }
 assert.equal(normalizeTermSearch('ＣＯ₂ カタカナ ｶﾀｶﾅ'), 'co2 かたかな かたかな');
 assert.equal(searchTerms(terms,'  サイホンカン  ')[0].id, 'siphon-kan');

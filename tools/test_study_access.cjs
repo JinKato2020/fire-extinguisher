@@ -16,18 +16,17 @@ const access = load(read('src/data/studyAccess.ts'));
 const { canReadLesson, canAccessPracticeQuestion, FREE_MOCK_COUNT, FREE_PRACTICE_QUESTIONS_PER_SECTION } = access;
 const { parseLessons } = load(read('src/ui/lessons.ts'));
 let freeQuestions = 0;
-assert.equal(access.freeLessonLimit(9), 3);
-assert.equal(access.freeLessonLimit(10), 3);
+assert.equal(access.freeLessonLimit('7'), 0);
 const chapters = json('content/practice/index.json').chapters.map(chapter => {
   const chapterData = json(`content/chapters/ch${chapter.number}.json`);
   const lessons = parseLessons(chapterData.bodyV4 ?? chapterData.bodyV3 ?? chapterData.bodyV2 ?? chapterData.body);
-  const total = access.countNumberedLessons(lessons);
-  const limit = [5, 2, 3, 4, 2, 1][chapter.number - 1];
-  assert.equal(lessons.filter(l => l.key !== 'intro' && canReadLesson(l, total, false)).length, limit);
+  const total = lessons.filter(l => /^l\d+$/.test(l.key)).length;
+  const limit = [3, 2, 2, 2, 2, 1][chapter.number - 1];
+  assert.equal(lessons.filter(l => l.key !== 'intro' && canReadLesson(l, String(chapter.number), false)).length, limit);
   for (const lesson of lessons) {
     const number = Number(lesson.label.match(/^Lesson (\d+)/)?.[1]);
-    assert.equal(canReadLesson(lesson, total, false), lesson.key === 'intro' || (number >= 1 && number <= limit));
-    assert.equal(canReadLesson(lesson, total, true), true);
+    assert.equal(canReadLesson(lesson, String(chapter.number), false), lesson.key === 'intro' || (number >= 1 && number <= limit));
+    assert.equal(canReadLesson(lesson, String(chapter.number), true), true);
   }
   const { sections } = json(chapter.file);
   assert.equal(sections.length, total);
@@ -41,6 +40,24 @@ assert.equal(FREE_MOCK_COUNT, 1);
 assert.equal(freeQuestions, 147);
 assert.equal(canAccessPracticeQuestion(4, true), true);
 assert.equal(json('content/access-policy.json').enrollmentOpen, false);
+
+const baseline = json('content/extinguisher-atlas.json');
+let catalogue = baseline;
+const { availableExtinguishers } = load(read('src/data/extinguisherAtlas.ts'), {
+  '../../content/extinguisher-atlas.json': baseline, './contentStore': { getContent: () => catalogue },
+});
+assert.deepEqual(Array.from(availableExtinguishers(false), e => e.id), ['abc-stored', 'water']);
+assert.equal(availableExtinguishers(true).length, baseline.entries.length);
+for (const entry of baseline.entries) {
+  assert.notEqual(entry.exterior.svg, entry.section.svg);
+  assert.ok(fs.existsSync('assets/figures/'+entry.detailFigure+'.jpg'));
+}
+const extra = { ...baseline.entries[0], id: 'ota-only', title: '更新機種', section: { ...baseline.entries[0].section, figure: 'new_cutaway' } };
+catalogue = { schema:1, entries:[extra, ...baseline.entries] };
+assert.equal(availableExtinguishers(true)[0].section.figure, 'new_cutaway');
+assert.deepEqual(Array.from(availableExtinguishers(false), e => e.id), ['ota-only', 'abc-stored']);
+catalogue = { schema:1, entries:[{}] };
+assert.equal(availableExtinguishers(true)[0].id, 'abc-stored');
 
 const native = Object.fromEntries(['View', 'ScrollView', 'Text', 'Pressable'].map(tag => [tag, tag]));
 const theme = { useStyles: () => ({}), useTheme: () => ({ c: {} }) };
@@ -94,12 +111,13 @@ function counts(items) {
 }
 const practice = mount(React => load(read('src/ui/ChapterPracticeScreen.tsx'), {
   react: React, 'react-native': native, '../theme/ThemeContext': theme, '../data/studyAccess': access,
+  './StudyList': load(read('src/ui/StudyList.tsx'), { react: React, 'react-native': native, '../theme/ThemeContext': theme, '../theme/colors': load(read('src/theme/colors.ts')) }),
   '../data/chapterPractice': { progress: () => ({ answers }), counts, recentAnswers },
   '../data/bookmarks': { isBookmarked: () => false }, '../data/stats': {}, '../data/practical': {}, './PracticalQuestion': {},
 }).ChapterPracticeScreen, { chapters: [sample], pro: false, onPaywall, onBump });
 assert.doesNotMatch(text(practice.render()), /‹ ホーム/);
-tap(practice.render(), /第1章/);
-tap(practice.render(), /第6節.*無料3問/);
+tap(practice.render(), new RegExp(sample.title));
+tap(practice.render(), new RegExp(sample.sections[5].title + '.*無料3問'));
 tap(practice.render(), /^問題3/);
 const lastFree = practice.render();
 assert.equal(lastFree.props.q.id, third.id);
@@ -164,14 +182,14 @@ const bookmarks = mount(React => load(bookmarksSource + '\nmodule.exports = Book
   bookmarkedIds: () => new Set([first.id, premium.id, ...mockQuestions.map(q => q.id)]),
   questionStem: q => q.stem, PracticeExercise: 'PracticeExercise', QuestionDetail: 'QuestionDetail',
 }), { chapters: [sample], pro: false, onPaywall, onBump });
-tap(bookmarks.render(), /燃え方で危険物.*Pro/);
+tap(bookmarks.render(), /第1章.*問題4.*Pro/);
 assert.equal(paywall, 2);
-tap(bookmarks.render(), /燃え方で危険物.*問題1/);
+tap(bookmarks.render(), /第1章.*問題1/);
 assert.equal(bookmarks.render().props.q.id, first.id);
 bookmarks.render().props.onBack();
 tap(bookmarks.render(), /^\d+.*Pro$/);
 assert.equal(paywall, 3);
-tap(bookmarks.render({ pro: true }), /燃え方で危険物.*問題4/);
+tap(bookmarks.render({ pro: true }), /第1章.*問題4/);
 assert.equal(bookmarks.render().props.q.id, premium.id);
 
 const scoreSource = app.slice(app.indexOf('function MockScoreScreen('), app.indexOf('function QuizPlayer('));
@@ -194,4 +212,4 @@ assert.equal(mocks.render().type, 'MockResult');
 assert.equal(mocks.render().props.set.id, sets[1].id);
 assert.notEqual(mocks.render({ pro: false }).type, 'MockResult');
 
-console.log(`PASS: first 30% of lessons rounded up, three free questions per section, ${freeQuestions} free drill questions, one free mock, and locked shortcuts/reviews`);
+console.log(`PASS: chapter-specific free lesson limits, three free questions per section, ${freeQuestions} free drill questions, one free mock, and locked shortcuts/reviews`);

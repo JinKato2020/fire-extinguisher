@@ -10,6 +10,7 @@ import { PracticalQuestion } from './PracticalQuestion';
 import { getFigureUri } from '../data/contentStore';
 import { publishedFigureUrl } from '../data/contentOta';
 import { LessonFigure } from './LessonFigure';
+import { StudyChapterBar, StudyListHeading, StudyListRow } from './StudyList';
 import { ImageZoom } from './ImageZoom';
 
 function useProgress() {
@@ -50,7 +51,7 @@ export function NoticeScreen({ notices, onClose, onPractice }: { notices: Notice
     <Action title={item ? '‹ お知らせ一覧' : '‹ ホーム'} onPress={item ? () => setId(null) : onClose} />
     <Text style={s.viewH2}>{item?.title ?? 'お知らせ'}</Text>
     {item ? <><Text style={s.eyebrow}>{item.date.replace(/-/g,'/')}</Text><Text style={s.guideBody}>{item.body}</Text>
-      {item.destination === 'practice' && <Action title="章ごとの問題を開く" onPress={onPractice} />}</> :
+      {item.destination === 'practice' && <Action title="練習問題を開く" onPress={onPractice} />}</> :
       notices.length ? notices.map(n => <Row key={n.id} title={n.title} detail={n.date.replace(/-/g,'/') + (state.read.includes(n.id) ? '　既読' : '　未読')} onPress={() => open(n)} />)
       : <Text style={s.guideBody}>現在のお知らせはありません。</Text>}
   </ScrollView>;
@@ -175,22 +176,33 @@ export function ChapterPracticeScreen({ chapters, pro, onPaywall, onBump }: {
     }
   }
   const score=counts(questions,state.answers);
-  return <ScrollView key={location} ref={scroll} onScroll={e=>{offsets.current[location]=e.nativeEvent.contentOffset.y;}} scrollEventThrottle={80}
+  const sectionList = !!ch && !sec && !batch;
+  return <View style={{flex:1}}>
+    {sectionList && <StudyChapterBar chapter={String(ch.number)} title={ch.title} onBack={back} />}
+    <ScrollView key={location} ref={scroll} onScroll={e=>{offsets.current[location]=e.nativeEvent.contentOffset.y;}} scrollEventThrottle={80}
     onContentSizeChange={()=>{const y=offsets.current[location];if(y)scroll.current?.scrollTo({y,animated:false});}}
     contentContainerStyle={{padding:16,gap:10,paddingBottom:34}}>
-    {ch && <Action title={sec || batch ? '‹ 節一覧' : '‹ 章一覧'} onPress={back} />}
-    <Text style={s.eyebrow}>{ch?'第'+ch.number+'章'+(sec?' · 第'+sec.number+'節':''):'苦手分野の集中トレーニング'}</Text>
-    <Text style={s.viewH2}>{sec?.title ?? (batch?(filter==='wrong'?'要復習の問題':'未回答の問題'):ch?.title) ?? '章ごとの問題'}</Text>
-    {!ch && <><Text style={s.guideBody}>全{chapters.length}章 · {chapters.reduce((n,v)=>n+v.sections.reduce((a,t)=>a+t.questions.length,0),0)}問。{pro ? '練習したい章を選んでください。' : `各節の先頭${FREE_PRACTICE_QUESTIONS_PER_SECTION}問を無料で解けます。`}</Text>
-      {chapters.map(v=><Row key={v.id} title={'第'+v.number+'章　'+v.title} detail={v.sections.length+'節 · '+v.sections.reduce((n,t)=>n+t.questions.length,0)+'問'}
-        onPress={()=>{setChapter(v.id);setFilter('all');}}><Summary items={v.sections.flatMap(section => accessibleQuestions(section, pro))} /></Row>)}</>}
+    {ch && !sectionList && <Action title={sec || batch ? '‹ 節一覧' : '‹ 章一覧'} onPress={back} />}
+    {(sec || batch) ? <>
+      <Text style={s.eyebrow}>第{ch?.number}章{sec ? ' · 第'+sec.number+'節' : ''}</Text>
+      <Text style={s.viewH2}>{sec?.title ?? (filter==='wrong'?'要復習の問題':'未回答の問題')}</Text>
+    </> : <StudyListHeading chapter={ch ? String(ch.number) : undefined} title={ch?.title ?? '練習問題'}
+      detail={ch ? '練習する節を選んでください。' : `全${chapters.length}章 · ${chapters.reduce((n,v)=>n+v.sections.reduce((a,t)=>a+t.questions.length,0),0)}問。${pro ? '練習したい章を選んでください。' : `各節の先頭${FREE_PRACTICE_QUESTIONS_PER_SECTION}問を無料で解けます。`}`} />}
+    {!ch && chapters.map(v => {
+      const items = v.sections.flatMap(section => accessibleQuestions(section, pro));
+      const { correct, wrong } = counts(items, state.answers);
+      const total = v.sections.reduce((n,t)=>n+t.questions.length,0);
+      return <StudyListRow key={v.id} chapter={String(v.number)} number={v.number} title={v.title}
+        detail={`${v.sections.length}節 · 全${total}問 · 回答済み ${correct+wrong}問`}
+        onPress={()=>{setChapter(v.id);setFilter('all');}} />;
+    })}
     {ch && !sec && !batch && <><Summary items={all}/><Action title={'要復習の'+score.wrong+'問'} onPress={()=>setFilter('wrong')} disabled={!score.wrong}/>
       <Action title={'未回答の'+score.pending+'問'} onPress={()=>setFilter('pending')} disabled={!score.pending}/>
       {ch.sections.map(section => {
         const available = accessibleQuestions(section, pro);
         const answered = available.length - counts(available, state.answers).pending;
         const freeCount = pro ? '' : ' · 無料' + available.length + '問';
-        return <Row key={section.id} title={'第'+section.number+'節　'+section.title}
+        return <StudyListRow key={section.id} chapter={String(ch.number)} number={section.number} title={section.title}
           detail={'全'+section.questions.length+'問'+freeCount+' · 回答済み '+answered+'問'}
           onPress={() => setSection(section.id)} />;
       })}</>}
@@ -200,5 +212,5 @@ export function ChapterPracticeScreen({ chapters, pro, onPaywall, onBump }: {
     {batch && ch.sections.filter(t => accessibleQuestions(t, pro).some(matches)).map(t=><View key={t.id} style={{gap:8}}>
       <Text style={s.cardTitle}>第{t.number}節　{t.title}</Text>{questionList(t)}</View>)}
     {(sec||batch)&&!visible.length&&<Text style={s.guideBody}>該当する問題はありません。</Text>}
-  </ScrollView>;
+  </ScrollView></View>;
 }

@@ -1,4 +1,5 @@
 // 用語集データのアクセサ。content/glossary.json(同梱＋OTA override)から引く。
+import { FREE_GLOSSARY_TERMS_PER_CHAPTER } from './studyAccess';
 import { getContent } from './contentStore';
 import type { EmphasisHints } from '../ui/emphasis';
 
@@ -53,8 +54,7 @@ export function searchTerms(terms: Term[], query: string): Term[] {
   }).sort((a, b) => score(a) - score(b));
 }
 
-/** Keep the existing first-six-per-chapter access policy, including related links. */
 export function freeTermIds(terms: Term[]): Set<string> {
   const counts: Record<string, number> = {};
-  return new Set(terms.filter(t => (counts[t.chapter] = (counts[t.chapter] ?? 0) + 1) <= 6).map(t => t.id));
+  return new Set(terms.filter(t => (counts[t.chapter] = (counts[t.chapter] ?? 0) + 1) <= FREE_GLOSSARY_TERMS_PER_CHAPTER).map(t => t.id));
 }

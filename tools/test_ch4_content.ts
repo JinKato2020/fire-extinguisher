@@ -90,7 +90,7 @@ assert.deepEqual(figures(data.body), figures(body));
 assert.equal(figures(body).filter(id => id.startsWith('ch4_f')).length, 49);
 const authored = parseLessons(data.bodyV3);
 assert.deepEqual(authored.map(l => l.key), lessons.map(l => l.key));
-assert.deepEqual(authored.filter(l => canReadLesson(l, 11, false)).map(l => l.key), ['intro', 'l0', 'l1', 'l2', 'l3']);
+assert.deepEqual(authored.filter(l => canReadLesson(l, '4', false)).map(l => l.key), ['intro', 'l0', 'l1']);
 assert.deepEqual([...figures(data.bodyV3)].sort(), [...figures(body)].sort());
 const glossaryData = JSON.parse(fs.readFileSync('content/glossary.json', 'utf8'));
 const chapterTerms = glossaryData.terms.filter((term: { chapter: string }) => term.chapter === '4');

@@ -36,6 +36,10 @@ export function Icon({ name, size = 23, color }: { name: string; size?: number; 
       return <Svg width={size} height={size} viewBox={vb}><Circle {...p} cx={7} cy={7} r={2.4} /><Circle {...p} cx={17} cy={17} r={2.4} /><Circle {...p} cx={17} cy={7} r={2.4} /><Path {...p} d="M9 8.5 15 15M9 7h5.5M17 9.4v5.2" /></Svg>;
     case 'calendar':
       return <Svg width={size} height={size} viewBox={vb}><Path {...p} d="M4 6h16v15H4z" /><Path {...p} d="M4 10h16M8 3v4M16 3v4" /></Svg>;
+    case 'pencil':
+      return <Svg width={size} height={size} viewBox={vb}><Path {...p} d="m4 20 4.8-1.1L20 7.7a1.8 1.8 0 0 0 0-2.5l-1.2-1.1a1.8 1.8 0 0 0-2.5 0L5.1 15.2 4 20z M14.5 5.9l3.6 3.6 M5.1 15.2l3.7 3.7" /></Svg>;
+    case 'extinguisher':
+      return <Svg width={size} height={size} viewBox={vb}><Path {...p} d="M9 20V10q0-3 3-3h1q3 0 3 3v10z M11 6V4h3v3 M13 4l5-1 M13 4l5 2 M10 6Q5 5 5 12v2 M4 14h2l1 4H3z M10 16h5" /></Svg>;
     case 'target':
       return <Svg width={size} height={size} viewBox={vb}><Circle {...p} cx={12} cy={12} r={8} /><Circle {...p} cx={12} cy={12} r={3.5} /></Svg>;
     case 'flame':
