@@ -32,6 +32,9 @@ for (const version of [data.body, data.bodyV2, data.bodyV3]) {
   assert.deepEqual(parseLessons(version).map(l => l.key), lessons.map(l => l.key));
   assert.doesNotMatch(version, /^:::check |章末の復習|章末の「復習」/m);
   const [, definitions, uses] = parseLessons(version);
+  const figureIds = [...definitions.body.matchAll(/^\[\[fig:([^|]+)/gm)].map(match => match[1]);
+  assert.deepEqual(figureIds.slice(0, 3), ['ch1_f05', 'ch1_f06', 'ch1_t03_01']);
+  assert.match(uses.body, /ゲームセンター[\s\S]*ダンスホール[\s\S]*スチームサウナ[\s\S]*ドライサウナ[\s\S]*ch1_f28/);
   const roles = definitions.body.split('### 関係者は誰か')[1].split('### 条文')[0];
   assert.match(roles, /図の三者[^\n]*\n\n\[\[fig:ch1_f24\|/);
   for (const role of ['所有者', '管理者', '占有者']) assert.ok(roles.includes(role));

@@ -7,19 +7,22 @@ const data = JSON.parse(fs.readFileSync('content/chapters/ch2.json', 'utf8'));
 const body = data.bodyV2;
 const lessons = parseLessons(body);
 assert.deepEqual(lessons.map(l => l.key), ['intro', 'l0', 'l1', 'l2', 'l3', 'l4']);
-for (const lesson of lessons.slice(1)) assert.ok(lesson.body.includes('### 具体例で考える'));
+for (const lesson of lessons.slice(1)) assert.ok(/^#{3,4} 具体例　.+/m.test(lesson.body));
 assert.ok(!data.body.includes(':::'));
 for (const version of [data.body, body, data.bodyV3]) {
   assert.ok(!parseMarkdown(version).some(b => b.type === 'check'));
   assert.doesNotMatch(version, /^## 復習|章末の「復習」|^#### 問\d+/m);
-  assert.match(version, /### 設置基準の早見表/);
+  const entries = parseLessons(version);
+  assert.match(entries[0].body, /消火器具には何が含まれるか[\s\S]*ch2_f10[\s\S]*ch2_f01/);
+  assert.match(entries[5].body, /### 設置基準の早見表/);
+  assert.match(entries[3].body, /350÷100＝3.5単位以上[\s\S]*1.75本 → 2本以上/);
   assert.match(version, /### 根拠法令・確認資料/);
 }
 assert.deepEqual([...data.body.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), [...body.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]));
 for (const version of [data.body, data.bodyV2, data.bodyV3]) {
   const lesson = parseLessons(version)[1].body;
   assert.deepEqual([...lesson.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]), [
-    'ch2_t01_full', 'ch2_f11', 'ch2_f12', 'ch2_f13', 'ch2_f10', 'ch2_f14',
+    'ch2_t01_full', 'ch2_f11', 'ch2_f12', 'ch2_f13', 'ch2_f14',
   ]);
   assert.match(lesson, /地階・無窓階・3階以上の階/);
   assert.match(lesson, /その階の.*床面積が50m²以上/);

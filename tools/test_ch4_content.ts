@@ -10,7 +10,7 @@ const lessons = parseLessons(body);
 assert.deepEqual(lessons.map(l => l.key), ['intro', ...Array.from({length: 11}, (_, i) => `l${i}`), 'review']);
 for (const [i, lesson] of lessons.entries()) {
   assert.ok(parseMarkdown(lesson.body).every(block => block.type !== 'check'), lesson.key);
-  if (i > 0 && i < 12) assert.ok(lesson.body.includes('### 具体例で考える'));
+  if (i > 0 && i < 12) assert.ok(/^### 具体例　.+/m.test(lesson.body));
 }
 assert.doesNotMatch(data.body, /^> \[!NOTE\] 解答・解説/gm);
 assert.ok(!data.body.includes(':::'));
@@ -101,14 +101,14 @@ for (const version of [data.body, body, data.bodyV3]) {
   const entries = new Map(parseLessons(version).map(l => [l.key, l.body]));
   assert.match(entries.get('intro')!, /A・B・Cすべての表示があれば、3種類に適応/);
   assert.deepEqual(figures(entries.get('intro')!), ['ch4_f28', 'ch4_f01', 'ch4_f02']);
-  assert.deepEqual(figures(entries.get('l0')!), ['ch4_f31', 'ch4_t03_01', 'ch4_f30', 'ch4_f29']);
+  assert.deepEqual(figures(entries.get('l0')!), ['ch4_f29', 'ch4_f30', 'ch4_f31', 'ch4_t03_01']);
   assert.deepEqual(figures(entries.get('l1')!), ['ch4_f32', 'ch4_t04_01', 'ch4_f03', 'ch4_f33', 'ch4_t05_01']);
   assert.match(entries.get('l1')!, /### 水消火器\n[\s\S]*### 強化液消火器\n/);
   assert.deepEqual(figures(entries.get('l2')!), ['ch4_f05', 'ch4_f06', 'ch4_t07_01', 'ch4_f04', 'ch4_t06_01']);
   assert.match(entries.get('l2')!, /### 機械泡消火器[\s\S]*### 化学泡消火器/);
   assert.deepEqual(figures(entries.get('l4')!), ['ch4_f08', 'ch4_t08_01', 'ch4_f09', 'ch4_f34', 'ch4_t10_01']);
-  assert.deepEqual(figures(entries.get('l3')!), ['ch4_f12', 'ch4_f36', 'ch4_f11', 'ch4_t12_01', 'ch4_f35', 'ch4_t11_01']);
-  assert.deepEqual(figures(entries.get('l9')!), ['ch4_f50', 'ch4_f19', 'ch4_f20', 'ch4_t24_01', 'ch4_f51', 'ch4_f21', 'ch4_t22_01']);
+  assert.deepEqual(figures(entries.get('l3')!), ['ch4_f35', 'ch4_t11_01', 'ch4_f12', 'ch4_f36', 'ch4_f11', 'ch4_t12_01']);
+  assert.deepEqual(figures(entries.get('l9')!), ['ch4_t22_01', 'ch4_f50', 'ch4_f19', 'ch4_f20', 'ch4_t24_01', 'ch4_f51', 'ch4_f21']);
   assert.match(entries.get('l9')!, /### 蓄圧ガスを充てんする[\s\S]*### 気密試験と復旧/);
   assert.deepEqual(figures(entries.get('l10')!), ['ch4_f52', 'ch4_f22', 'ch4_f53', 'ch4_f23', 'ch4_t25_01', 'ch4_f54', 'ch4_f24']);
   assert.deepEqual(figures(entries.get('l8')!), ['ch4_f55', 'ch4_f25', 'ch4_f56', 'ch4_t26_01', 'ch4_f26']);

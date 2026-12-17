@@ -7,7 +7,7 @@ const data = JSON.parse(fs.readFileSync('content/chapters/ch3.json', 'utf8'));
 const body: string = data.bodyV2;
 const lessons = parseLessons(body);
 assert.deepEqual(lessons.map(l => l.key), ['intro', 'l0', 'l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'l7']);
-for (const lesson of lessons.slice(1)) assert.ok(lesson.body.includes('### 具体例で考える'));
+for (const lesson of lessons.slice(1)) assert.ok(/^### 具体例　.+/m.test(lesson.body));
 assert.ok(!data.body.includes(':::'));
 for (const version of [data.body, body, data.bodyV3]) {
   assert.ok(!parseMarkdown(version).some(b => b.type === 'check'));
@@ -82,7 +82,7 @@ for (const version of [data.body, data.bodyV2, data.bodyV3]) {
   assert.deepEqual(figures(versionLessons[5].body), ['ch3_f43', 'ch3_f27', 'ch3_f28']);
   const metalsLesson = versionLessons[7];
   assert.deepEqual(figures(metalsLesson.body), [
-    'ch3_f45', 'ch3_f46', 'ch3_t05_01', 'ch3_f33', 'ch3_f47', 'ch3_t10_01', 'ch3_t07_01',
+    'ch3_f46', 'ch3_t05_01', 'ch3_f33', 'ch3_f47', 'ch3_f45', 'ch3_t10_01', 'ch3_t07_01',
   ]);
   assert.deepEqual(figures(versionLessons[8].body), ['ch3_f48',
     'ch3_t06_01', 'ch3_f49', 'ch3_f50', 'ch3_t11_01',
