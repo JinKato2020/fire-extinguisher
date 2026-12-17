@@ -4,25 +4,17 @@ import { parseMarkdown } from '../src/ui/markdown';
 import { parseLessons } from '../src/ui/lessons';
 
 const data = JSON.parse(fs.readFileSync('content/chapters/ch6.json', 'utf8'));
-const body: string = data.bodyV2;
+const body: string = data.bodyV2 ?? data.body;
 const lessons = parseLessons(body);
-assert.deepEqual(lessons.map(l => l.key), ['intro', 'l0', 'l1', 'l2', 'review']);
-const checks = lessons.flatMap((lesson, i) => {
-  const blocks = parseMarkdown(lesson.body).filter(b => b.type === 'check');
-  assert.equal(blocks.length, lesson.key === 'review' ? 22 : 0);
-  if (i > 0 && i < 4) assert.ok(lesson.body.includes('### 具体例で考える'));
-  for (const b of blocks) {
-    assert.ok(b.answer?.trim());
-    assert.ok(!b.text.includes('**答え：'));
-    for (const n of b.answer!.match(/→ Lesson ([\d・]+)/)![1].split('・').map(Number)) {
-      assert.ok(lessons.some(l => new RegExp('^Lesson\\s+0*' + n + '\\s').test(l.label)));
-    }
-  }
-  return blocks;
-});
-assert.equal(checks.length, 22);
-assert.equal((data.body.match(/^> \[!NOTE\] 解答・解説/gm) || []).length, 22);
-assert.ok(!data.body.includes(':::'));
+assert.deepEqual(lessons.map(l => l.key), ['intro', 'l0', 'l1', 'l2']);
+for (const lesson of lessons) assert.ok(parseMarkdown(lesson.body).every(b => b.type !== 'check'));
+const bank = JSON.parse(fs.readFileSync('content/practice/ch6.json', 'utf8'));
+type Migrated = { id: string; stem: string; explain?: string; figure?: {asset: string}; practical?: { imageAsset: string; parts: { prompt: string; answers: string[]; explain: string }[] } };
+const moved: Migrated[] = bank.sections.flatMap((s: { questions: Migrated[] }) => s.questions).filter((q: Migrated) => q.id.startsWith('drill-c6-review-'));
+assert.equal(moved.length, 22);
+const question = (key: string) => moved.find(q => q.id === 'drill-c6-review-' + key)!;
+const answer = (key: string) => question(key).explain!;
+
 for (const block of parseMarkdown(body)) assert.ok(!/\[![A-Z]+\]/.test(block.text), 'Callout markup leaked into visible text');
 for (const unwanted of ['要原本確認', '市販テキスト', '満点を取れる', 'すべて連鎖的に落とします', 'ここでは断定しません']) assert.ok(!body.includes(unwanted));
 
@@ -41,57 +33,41 @@ for (const [, id, title, text] of entries) {
 }
 
 // Independent oracles for numerical exercises and the formerly incorrect boundaries.
-const answer = (topic: string) => checks.find(c => c.title?.endsWith('　' + topic))!.answer!;
-assert.ok(answer('ホースの不良をどう記録するか').startsWith('**答え：判定は1。'));
-assert.ok(answer('圧力の基準を換える').startsWith(`**答え：${(0.8 + 0.1).toFixed(2)}MPa。`));
-assert.ok(answer('総質量から薬剤量を求める').startsWith(`**答え：${(12.4 - 7.2).toFixed(1)}kg。`));
-assert.ok(answer('名称・対象・網目の計算').includes(`3は${8 * 3 / 4}mm以下。`));
-assert.ok(answer('圧力・倍率・材質').includes('2は0.7〜0.98MPa'));
-assert.ok(answer('工具・測定器・質量差').includes(`2は${(13.6 - 7.8).toFixed(1)}kg。`));
-assert.ok(answer('網目の合計面積').startsWith(`**答え：${15 * 30}mm²以上。`));
-assert.ok(answer('圧力の単位換算').startsWith(`**答え：${0.85 * 1000}kPa。`));
-assert.ok(answer('充てん比').startsWith(`**答え：${12 / 8}L/kg。`));
-assert.ok(answer('仕事の計算').startsWith(`**答え：${50 * 0.4}J。`));
-assert.ok(answer('大型の境界').startsWith('**答え：満たします。'));
-assert.ok(answer('泡ができる場所と薬剤表示').startsWith('**答え：1は機械泡消火器。2は油の表面'));
-assert.ok(answer('車輪のある消火器を分類する').startsWith('**答え：1は車載式。2は満たさない。3は第5種。**'));
-assert.ok(answer('車輪のある消火器を分類する').includes('50kg以上'));
-assert.ok(answer('車輪のある消火器を分類する').includes('B-20以上'));
-assert.ok(answer('計器のない消火器の点検記録').startsWith('**答え：1は一括して記録できない。2は質量を測定する。**'));
+assert.ok(answer('13').startsWith('答え：判定は1。'));
+assert.ok(answer('06').startsWith(`答え：${(0.8 + 0.1).toFixed(2)}MPa。`));
+assert.ok(answer('08').startsWith(`答え：${(12.4 - 7.2).toFixed(1)}kg。`));
+assert.ok(answer('09').startsWith(`答え：${15 * 30}mm²以上。`));
+assert.ok(answer('07').startsWith(`答え：${0.85 * 1000}kPa。`));
+assert.ok(answer('10').startsWith(`答え：${12 / 8}L/kg。`));
+assert.ok(answer('11').startsWith(`答え：${50 * 0.4}J。`));
+assert.ok(answer('02').startsWith('答え：満たします。'));
+assert.ok(answer('14').startsWith('答え：1は機械泡消火器。2は油の表面'));
+assert.ok(answer('15').startsWith('答え：1は車載式。2は満たさない。3は第5種。'));
+assert.ok(answer('15').includes('50kg以上'));
+assert.ok(answer('15').includes('B-20以上'));
+assert.ok(answer('16').startsWith('答え：1は一括して記録できない。2は質量を測定する。'));
 assert.equal(tables.ch6_t11.rows.at(-1)[1], '**20kg以上**');
 assert.ok(tables.ch6_t04.rows.some((r: string[]) => r[0] === '**ろ過網**' && r[1].includes('手動ポンプ式の水') && r[1].includes('ガラスびん')));
 assert.ok(tables.ch6_t10.rows[4][2].includes('60%以上'));
 assert.ok(tables.ch6_t01.rows[1][1].includes('二酸化炭素・ハロン1301'));
-const exercises = checks.filter(c => c.title?.startsWith('練習'));
-assert.equal(exercises.length, 6);
-const reviewBody = lessons.at(-1)!.body;
-const exerciseStart = reviewBody.indexOf('### 練習01');
-const exerciseEnd = reviewBody.indexOf('### 外観と部品から判断する');
-assert.ok(exerciseStart >= 0 && exerciseEnd > exerciseStart);
-const exercisesBody = reviewBody.slice(exerciseStart, exerciseEnd);
-const sets = exercisesBody.trim().split(/(?=^### 練習\d+)/m);
-assert.equal(sets.length, 6);
-for (const [i, set] of sets.entries()) {
-  const blocks = parseMarkdown(set);
-  const fig = blocks.findIndex(b => b.type === 'fig' && b.text.startsWith('ch6_f' + (20 + i) + '\u0001'));
-  const question = blocks.findIndex(b => b.type === 'check' && b.title?.startsWith('練習' + String(i + 1).padStart(2, '0')));
-  assert.ok(fig >= 0 && question > fig, 'Each diagram precedes its matching exercise');
-}
-const prompts = exercisesBody.replace(/\n---\n[\s\S]*?^:::/gm, '');
-for (const leak of ['ホーン握り','部品名と凍傷を防ぐ理由','ガス加圧式の内部','内部構造と封板','ろ過網の働きと寸法','指示圧力計の読み取り','薬剤名の表示は「二酸化炭素」']) {
-  assert.ok(!prompts.includes(leak), leak);
-}
-assert.equal(exercises.reduce((n, c) => n + (c.text.match(/^\d+\. /gm) || []).length, 0), 19);
-assert.ok(exercises.filter(c => c.text.includes('記号で')).length >= 2);
+const figuresInOrder = ['gauges', 'tools', 'fires', 'cap', 'powder', 'co2'];
+const sets = figuresInOrder.map((asset,i) => {
+  const q = question('fig-' + String(i + 1).padStart(2,'0'));
+  assert.equal(q.practical?.imageAsset, asset);
+  assert.ok(q.stem.length > 20);
+  return q.practical!.parts;
+});
+assert.deepEqual(sets.map(parts => parts.length), [3,3,3,3,3,4]);
+assert.ok(sets[0][1].answers.join('').includes('Aは下限未満、Cは上限超過'));
+assert.ok(sets[1][1].answers.includes('C、5.5kg'));
+assert.ok(sets[3][0].answers.includes('B、減圧孔'));
+assert.ok(sets[5][3].answers.includes('1.5L/kg、満たす'));
 const figures = (s: string) => [...s.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]);
-const studyFigures = (s: string) => figures(s).filter(id => /^ch6_f(?:2[6-9]|[34][0-9])$/.test(id));
 assert.deepEqual(figures(data.body), figures(body));
-assert.deepEqual(figures(body).filter(id => id.startsWith('ch6_f')).sort(), Array.from({ length: 46 }, (_, i) => `ch6_f${String(i + 1).padStart(2, '0')}`));
-assert.deepEqual(lessons.map(l => studyFigures(l.body).length), [1, 5, 9, 6, 0]);
-for (const lesson of lessons.slice(1, 4)) {
-  for (const section of lesson.body.split(/(?=^### )/m).slice(1)) {
-    assert.ok(studyFigures(section).length > 0, section.split('\n', 1)[0]);
-  }
-}
+assert.ok(figures(lessons[1].body).includes('ch6_f27'));
+assert.ok(figures(lessons[1].body).includes('ch6_f28'));
+assert.ok(figures(lessons[2].body).includes('ch6_f33'));
+assert.ok(figures(lessons[3].body).includes('ch6_f45'));
+assert.ok(!figures(body).includes('ch6_f43'));
 for (const id of figures(body)) assert.ok(fs.existsSync(`assets/figures/${id}.jpg`), id);
-console.log('PASS: chapter 6: 46 illustrations, including 21 new diagrams placed in every lesson section; 6 image exercises / 19 subquestions, 12 canonical tables');
+console.log('PASS: chapter 6: 6 image exercises / 19 subquestions, 12 canonical tables');

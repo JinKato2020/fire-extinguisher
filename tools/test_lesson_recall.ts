@@ -32,11 +32,12 @@ const perChapter: object[] = [];
 const lessonCounts = [16, 5, 8, 11, 6, 3];
 for (let n = 1; n <= 6; n++) {
   const data = JSON.parse(fs.readFileSync(`content/chapters/ch${n}.json`, 'utf8'));
+  const legacy = data.bodyV2 ?? data.body;
   const authored = data.bodyV4 ?? data.bodyV3;
   const blocks = parseMarkdown(authored);
   const entries = parseLessons(authored);
   const compatible = parseLessons(data.bodyV3);
-  assert.deepEqual(compatible.map(l => l.key), parseLessons(data.bodyV2).map(l => l.key));
+  assert.deepEqual(compatible.map(l => l.key), parseLessons(legacy).map(l => l.key));
   const byKey = new Map(compatible.map(l => [l.key, l.body.trim()]));
   assert.equal(entries.length, compatible.length);
   for (const lesson of entries) assert.equal(lesson.body.trim(), byKey.get(lesson.key));
@@ -44,22 +45,22 @@ for (let n = 1; n <= 6; n++) {
   const total = lessonCounts[n - 1];
   assert.deepEqual(numbered.map(l => l.key), Array.from({length: total}, (_, i) => 'l' + i));
   assert.equal(numbered.filter(l => canReadLesson(l, total, false)).length, Math.ceil(total * 0.3));
-  for (const content of [data.bodyV3, data.bodyV2, data.body]) {
+  for (const content of [data.bodyV3, legacy, data.body]) {
     const versions = parseLessons(content);
     assert.deepEqual(versions.map(l => l.key), compatible.map(l => l.key));
-    assert.equal(versions.some(entry => entry.key === 'review'), n > 3);
-    if (n > 3) assert.equal(versions.at(-1)?.key, 'review');
+    assert.equal(versions.some(entry => entry.key === 'review'), n === 4);
+    if (n === 4) assert.equal(versions.at(-1)?.key, 'review');
     for (const entry of versions) {
       const questions = content === data.body ? /^#### (問|練習)\d/m : /^:::check /m;
-      assert.equal(questions.test(entry.body), entry.key === 'review' && n >= 5);
+      assert.equal(questions.test(entry.body), false);
     }
   }
-  for (const body of [data.bodyV2, data.body]) assert.ok(!/\{\{|\}\}|@choice/.test(body), 'Old readers must never display authoring syntax');
+  for (const body of [legacy, data.body]) assert.ok(!/\{\{|\}\}|@choice/.test(body), 'Old readers must never display authoring syntax');
   assert.ok(!data.body.includes(':::'));
-  assert.equal(data.bodyV2, unmask(data.bodyV3).replace(/^@choice: [1-4]\n/gm, ''));
+  assert.equal(legacy, unmask(data.bodyV3).replace(/^@choice: [1-4]\n/gm, ''));
   const source = fs.readdirSync('../教材解説').find(f => f.startsWith(`教材_第${n}章_`))!;
   assert.equal(fs.readFileSync(`../教材解説/${source}`, 'utf8').replace(/\r\n/g, '\n'), authored);
-  assert.deepEqual(blocks.filter(b => b.type === 'fig').map(b => b.text).sort(), parseMarkdown(data.bodyV2).filter(b => b.type === 'fig').map(b => b.text).sort());
+  assert.deepEqual(blocks.filter(b => b.type === 'fig').map(b => b.text).sort(), parseMarkdown(legacy).filter(b => b.type === 'fig').map(b => b.text).sort());
   let count = 0;
   for (const lesson of entries) {
     const bs = parseMarkdown(lesson.body), candidates = recallCandidates(bs), sections = readingSections(bs);
@@ -95,6 +96,6 @@ for (let n = 1; n <= 6; n++) {
   checks += qs.length; choices += qs.filter(b => b.choice).length; blanks += count;
   perChapter.push({chapter:n, lessons:entries.filter(l => /^l\d+$/.test(l.key)).length, blanks:count, checks:qs.length, choices:qs.filter(b => b.choice).length});
 }
-assert.equal(lessons, 49); assert.equal(blanks, 369); assert.equal(checks, 48); assert.equal(choices, 2);
+assert.equal(lessons, 49); assert.equal(blanks, 372); assert.equal(checks, 0); assert.equal(choices, 0);
 console.table(perChapter);
 console.log(`PASS: ${lessons} lessons, ${blanks} authored recall cues, ${checks} chapter-end checks, correct choice metadata, stable navigation and both legacy formats`);

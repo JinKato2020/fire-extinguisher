@@ -2545,6 +2545,22 @@
       "caption": "仕事では移動距離、モーメントでは回転軸から力の作用線への垂直距離を使う",
       "draw": true,
       "style": "style_b_2d"
+    },
+    {
+      "asset": "ch6_f47",
+      "chapter": 6,
+      "source": "../図/第6章/ch6_f47_点検鏡で縁の裏側を見る.png",
+      "caption": "点検鏡と鏡面に映る縁の裏側。観察位置を示す模式例",
+      "draw": true,
+      "style": "realistic technical illustration"
+    },
+    {
+      "asset": "ch5_f39",
+      "chapter": 5,
+      "source": "../図/第5章/ch5_f39_吸湿前後の粉末質量を比較する.png",
+      "caption": "吸湿前後で同じ試料を量り、質量増加率を求める",
+      "draw": true,
+      "style": "realistic technical illustration"
     }
   ],
   "typography_policy": "承認済みパイロットv2：控えめな左揃え見出し、標準〜中程度の日本語文字、細い線、余白、必要箇所のみ赤。語呂合わせは不採用。"
