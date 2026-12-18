@@ -4,7 +4,6 @@ from html import escape
 
 from practical_rubrics import short, symbol
 
-FDMA = 'https://www.fdma.go.jp/mission/prevention/item/prevention001_04_shoukaki_pamphlet.pdf'
 SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><rect width="600" height="400" fill="white"/>'
 INK = '#18374a'
 
@@ -14,12 +13,12 @@ def label(x, y, value, size=24, anchor='middle'):
             f'text-anchor="{anchor}" fill="{INK}">{escape(str(value))}</text>')
 
 
-# Source pages 2–3. Each uncaptioned photograph appears in exactly one mock.
+# Original photo-style training illustrations. Each is used once across both question banks.
 # Catalogue order, target, accepted names, observation choices, consequence/evidence.
 PHOTOS = [
     ('底の縁に注目しなさい。', ['本体容器', '容器', '本体'], ['底部の継ぎ目に腐食がある', '底の縁に局所的なへこみがある', '底板に線状の割れがある', '底の継ぎ目に開きがある'],
      '底の継ぎ目に沿ってさびが分布しています。写真だけから貫通まで断定することはできません。'),
-    ('上側の黄色い環とその根元に注目しなさい。', ['安全栓', '安全ピン'], ['栓が所定位置から浮いている', '軸は定位置で環だけが曲がっている', '栓が奥まで差し込まれている', '軸は定位置で環に切れ目がある'],
+    ('上レバー付近の黄色い環と、露出している軸を観察しなさい。', ['安全栓', '安全ピン'], ['栓が所定位置から浮いている', '軸は定位置で環だけが曲がっている', '栓が奥まで差し込まれている', '軸は定位置で環に切れ目がある'],
      '環の下に軸が見え、抜けかけています。環が残っていても装着位置を確認します。'),
     ('容器の首を囲む銀色の部品に注目しなさい。', ['キャップ', '消火器キャップ'], ['側面に欠損がある', '側面に線状のさびがある', '周縁に押されたへこみがある', '表面に擦り傷だけがある'],
      '側面の金属が欠けて内部が見えます。写真から分かる外観の損傷を記録します。'),
@@ -29,14 +28,14 @@ PHOTOS = [
      '上側が曲がって下側に近づいています。必要な操作量を確保できるかに関わる変形です。'),
     ('丸い文字盤のある部品を観察しなさい。', ['指示圧力計', '圧力計', '圧力ゲージ'], ['表示部の破損で値が読めない', '指針は緑色帯の下側を指す', '指針は緑色帯の中央を指す', '指針は緑色帯の上側を指す'],
      '表示部の損傷が読み取りの妨げになっています。この写真から内部圧力の正常・異常を決めることはできません。'),
-    ('本体と黒い管の接続部分を観察しなさい。', ['ホース', '放射ホース'], ['管端と接続口が離れている', '金具のすぐ先で管が裂けている', '金具の近くで管が折れている', '管端の金具に亀裂が走っている'],
-     '管端の金具と本体側の接続口の間に隙間があります。先端ではなく接続部を見ます。'),
+    ('本体と黒い管の接続部分を観察しなさい。', ['ホース', '放射ホース'], ['接続部でねじの一部が露出している', '金具のすぐ先で管が裂けている', '金具の近くで管が折れている', '管端の金具に亀裂が走っている'],
+     '接続口のねじが露出しています。吐出口でなく本体側のホース接続部を確認します。'),
     ('黄色い環の根元とレバーにまたがる細い帯を観察しなさい。', ['安全栓の封', '安全栓の封紙', '封紙', '安全栓封印'], ['帯は両側を連続して結んでいる', '帯は環側の端から剝がれている', '帯はレバー側の端から剝がれている', '帯は中央の折れ目で分かれている'],
      'この写真では封紙が連続しています。封が正常でも、消火器全体や薬剤量の判定には別の点検が必要です。'),
     ('文字盤の色帯と赤い指針を観察しなさい。', ['指示圧力計', '圧力計', '圧力ゲージ'], ['指示は使用圧力範囲内', '指示は下限未満', '指示は上限を超過', '指針が欠損している'],
      '指針の先は緑色帯の中にあります。ここから読み取れるのは圧力の状態です。'),
-    ('操作部の上に、本来差し込まれている部品を確認しなさい。', ['安全栓', '安全ピン'], ['環と軸が脱落している', '環はあるが軸が浮いている', '軸の先まで正しく装着されている', '環が変形したまま残っている'],
-     '本来見える環がなく、操作部に栓が差し込まれていません。抜けかけと脱落を区別します。'),
+    ('操作部にある丸い差し込み穴を観察し、そこに取り付ける部品を考えなさい。', ['安全栓', '安全ピン'], ['環と軸が脱落している', '環はあるが軸が浮いている', '軸の先まで正しく装着されている', '環が変形したまま残っている'],
+     '差し込み穴が空で、環も軸も見えていません。栓が残る抜けかけとは異なります。'),
     ('放射口を覆う緑色の部品を観察しなさい。', ['ノズル栓', 'ノズルせん', 'ノズルキャップ'], ['栓が放射口を覆っている', '栓の縁が口から浮いている', '栓が外れ放射口が見えている', '栓の中央部が抜け落ちている'],
      '緑色の栓が放射口を覆っています。この範囲の外観から内部の詰まりまでは判断できません。'),
     ('銀色の部品のすぐ下にある赤い容器表面を観察しなさい。', ['本体容器', '本体', '容器'], ['容器肩部に腐食が広がっている', '容器肩部に細い線状の割れがある', '肩部の曲面が内向きにへこんでいる', '首との境目で肩部が膨らんでいる'],
@@ -65,8 +64,8 @@ PHOTO_REASONS = [
      '表示部が損傷しており、指針の位置を正しく読み取れないため圧力値は未確認である。',
      [('表示部に損傷', '(表示部|文字盤|計器).{0,12}(損傷|破損)'), ('指示値を確定できない', '(指針|圧力値|指示値).{0,20}(読み取れない|未確認|判定できない)')]),
     ('この箇所の状態が薬剤の流れに及ぼす影響を説明しなさい。',
-     '接続が外れて薬剤の通り道が途切れ、薬剤を先端まで導けなくなる。',
-     [('通路が途切れる', '(接続|通り道|通路).{0,20}(外れ|途切れ)'), ('先端への送出に支障', '(先端|ノズル).{0,10}(導けなく|届きにく|送れなく)')]),
+     '接続部の密閉が不十分だと薬剤が漏れ、先端に十分な薬剤が届かなくなるおそれがある。',
+     [('接続部から漏れるおそれ', '(接続|密閉).{0,26}(漏|流出)'), ('先端への送出に支障', '(先端|ノズル).{0,20}(届か|届きにく|送れ|支障)')]),
     ('この箇所を見るだけで消火器全体の良否を決められない理由を説明しなさい。',
      '封紙から確認できるのは封の状態で、容器の腐食などは別に点検する必要がある。',
      [('封の状態を確認', '(封紙|封印|封).{0,15}(確認|状態)'), ('別項目を点検', '(腐食|薬剤量|圧力|容器).{0,18}(別に|別途|点検)')]),
@@ -92,8 +91,8 @@ def photo(index):
     prompt, model, criteria = PHOTO_REASONS[index]
     reason = dict(id='reason', kind='text', category='reason', prompt=prompt, answers=[model],
                   explain=model, rubric=dict(criteria=[dict(label=k, patterns=[v]) for k,v in criteria], contradictions=[]))
-    return dict(stem=f'写真は点検時の外観である。{focus}', image=image, imageAsset=key,
-                caption='写真出典　消防庁「自ら行う消火器の点検報告」。safaが教材用に抜粋・トリミング。', sourceUrl=FDMA,
+    return dict(stem=f'画像は点検時の外観を再現したものである。{focus}', image=image, imageAsset=key,
+                caption='点検場面を再現した学習用の写真調イラスト。',
                 parts=[short('name', '着目した部品の名称を記入しなさい。', names, f'対象は{names[0]}です。{explanation}'),
                        symbol('finding', '写真に基づく点検記録として最も適切なものを選びなさい。',
                               observations, observations[0], explanation, (index * 3 + index//4) % 4), reason])
@@ -116,63 +115,6 @@ def numeric(identifier, prompt, number, unit, explanation):
     value = f'{number:g}'
     return short(identifier, prompt, [value, value+unit], explanation)
 
-
-def inspection(index):
-    series = index // 4
-    mode = index % 4
-    target = (index + series + 1) % 3
-    ids = [str(11 + series*30 + mode*3 + i) for i in range(3)]
-    options = []
-    if mode == 0:
-        limits = [(0.70, 0.98), (0.7, 0.9), (0.8, 1.0)]
-        values = [0.85, 0.90, 0.94]
-        values[target] = [0.62, 1.03, 0.79][series]
-        rows = [(key, f'{lo:.2f}～{hi:.2f}', f'{v:.2f}') for key,(lo,hi),v in zip(ids,limits,values)]
-        image = sheet('機器点検票　圧力の照合', ('番号', '使用範囲／MPa', '測定値／MPa'), rows, '範囲の両端を含む。常温時の測定記録。')
-        request = '銘板の使用範囲から外れる機器の番号を記入しなさい。'
-        lo, hi = limits[target]; actual = values[target]
-        options = ['下限より低い', '上限より高い', '下限と一致', '上限と一致']
-        choice = options[0 if actual < lo else 1]
-        why = f'{ids[target]}番は{actual:.2f} MPa。使用範囲{lo:.2f}～{hi:.2f} MPaの{choice}状態です。'
-        more = numeric('difference', '近い方の限界値との差を正の数で答えなさい（MPa）。',
-                       round(min(abs(actual-lo), abs(actual-hi)),2), 'MPa', why)
-        decision = '該当する指針の状態を選びなさい。'
-    elif mode == 1:
-        nominal = 3 + series
-        tares = [6.7+series, 7.2, 8.1]
-        charges = [nominal]*3; charges[target] -= (series+1)*0.2
-        rows = [(key, f'{tare+charge:.1f}', f'{tare:.1f}') for key,tare,charge in zip(ids,tares,charges)]
-        image = sheet('点検記録　質量測定', ('番号', '総質量／kg', '薬剤以外／kg'), rows, f'3台とも表示薬剤量 {nominal} kg。同じ条件で測定。')
-        request = '実測から求める薬剤量が表示薬剤量より少ない機器の番号を記入しなさい。'
-        actual = charges[target]
-        why = f'{ids[target]}番は{tares[target]+actual:.1f}－{tares[target]:.1f}＝{actual:.1f} kg。表示量と実測値を照合します。'
-        more = numeric('charge','その機器の現在の薬剤量を求めなさい（kg）。',actual,'kg',why)
-        options = ['実測総質量 − 表示薬剤量', '実測総質量 − その機器の風袋', '銘板上の総質量 − 実測総質量', '銘板上の総質量 − 表示薬剤量']
-        choice = options[1]; decision = '現在の薬剤量を求める式を選びなさい。'
-    elif mode == 2:
-        sites = ['受付前','西廊下','階段前']
-        notes = ['前面に台車あり','消火器の標識なし','保管棚の奥'][series]
-        rows = [(key,site,notes if i==target else '視認・取出し可') for i,(key,site) in enumerate(zip(ids,sites))]
-        image = sheet('巡回点検票　配置と標識', ('番号','場所','観察記録'),rows,'抜粋　3か所とも同一階。')
-        request = '他の2か所と異なり、配置または標識の確認が必要な番号を記入しなさい。'
-        more = short('site','記録に転記する設置場所名を答えなさい。',[sites[target]],f'{ids[target]}番の場所欄を読みます。')
-        options = ['取り出しを妨げる物を除く','標識が見えるように設ける','設置する高さを測り直す','配置間の歩行距離を測り直す']
-        choice = options[1 if series==1 else 0]
-        why = f'{sites[target]}の所見は「{notes}」。{choice}ことが所見に対応します。'
-        decision = 'この所見を受けて優先する対応を選びなさい。'
-    else:
-        rows = [(key,str(n),str(n-(series+1) if i==target else n)) for i,(key,n) in enumerate(zip(ids,[5,8,7]))]
-        image = sheet('機器点検票　台数の照合', ('区画','設置台数','確認済み台数'),rows,'同一日の記録。重複して数えた機器はない。')
-        request = '設置した機器すべての確認が済んでいない区画番号を記入しなさい。'
-        why = f'{ids[target]}番の差は{series+1}台。他の区画では設置・確認済みの台数が一致します。'
-        more = numeric('count','その区画の未確認台数を求めなさい。',series+1,'台',why)
-        options = [f'{value}台' for value in (sum([5,8,7]) - series - 1, sum([5,8,7]), series + 1, [5,8,7][target] - series - 1)]
-        choice = options[0]; decision = '3区画を合わせた確認済みの台数を選びなさい。'
-        why += f'設置台数の合計20台から未確認の{series+1}台を引くと、確認済みは{choice}です。'
-    return dict(stem='点検担当者の記録を照合し、各設問に答えなさい。', image=image,
-                caption='練習用に作成した点検記録の抜粋。', parts=[
-                    short('record', request, [ids[target], ids[target]+'番'], why), more,
-                    symbol('decision', decision, options, choice, why, (index+2*series+1)%4)])
 
 
 def floor_plan(index):

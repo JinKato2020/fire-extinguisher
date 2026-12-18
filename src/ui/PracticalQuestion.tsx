@@ -22,6 +22,8 @@ export function PracticalQuestion({ practical, draft = {}, onChange, revealed = 
   const raster = useCached ? { uri: cachedUri } : asset ? practicalImages[asset] : undefined;
   const fallbackOnError = useCached ? () => setFailedUri(cachedUri) : undefined;
   const showAssessment = !review || Object.keys(draft).length > 0;
+  // Suppress retired photo credits if an older content cache is still present.
+  const showCaption = practical.caption && !('sourceUrl' in practical);
   return <View style={{ gap: 14, marginTop: 12 }}>
     <Pressable accessibilityRole="button" accessibilityLabel="問題図を拡大" onPress={() => changeZoom(true)}>
       <View style={{ backgroundColor: '#fff', borderRadius: 12, padding: 8, aspectRatio: 1.5 }}>
@@ -29,7 +31,7 @@ export function PracticalQuestion({ practical, draft = {}, onChange, revealed = 
       </View>
       <Text style={[s.guideBody, { color: c.accent, marginTop: 4 }]}>図をタップして拡大</Text>
     </Pressable>
-    {!practical.sourceUrl && practical.caption ? <Text style={[s.guideBody, { color: c.muted }]}>{practical.caption}</Text> : null}
+    {showCaption ? <Text style={[s.guideBody, { color: c.muted }]}>{practical.caption}</Text> : null}
     {practical.parts.map((part, i) => {
       const scored = assessPart(part, draft[part.id] ?? '');
       const correct = scored.earned === scored.total;

@@ -85,15 +85,15 @@ for (const value of [0, 1, 2]) {
 for (const invalid of [-1, 1.25, 3]) assert.equal(rules.gradePractical(co2, ambiguous, {reason:invalid}).reviewCount,1);
 // Independent answer keys calculated from the published diagrams and records.
 const walks = [23,28,15,27,27,22,14,24,14,18,14,17];
-const records = [['12','0.08'],['16','2.8'],['17','受付前'],['21','1'],
-  ['41','0.05'],['45','3.6'],['49','階段前'],['50','2'],
-  ['73','0.01'],['74','4.4'],['78','西廊下'],['82','3']];
+const records = ['ホース','店舗入口','上限','標識','3.7','22','C','安全栓の封',
+  '指示圧力計','3.5','ホース','R2'];
 visualSets.forEach((set,i) => {
   const cases = set.filter(q => q.practical).map(q => q.practical);
   const walk = cases.find(q => q.parts.some(p => p.id === 'distance'));
   assert.equal(Number(walk.parts[0].answers[0]), walks[i]);
   const sheet = cases.find(q => q.parts[0].id === 'record');
-  assert.deepEqual(sheet.parts.slice(0,2).map(p => p.answers[0]), records[i]);
+  assert.equal(sheet.parts[0].answers[0], records[i]);
+  assert.ok(sheet.parts.some(p => p.rubric && p.rubric.criteria.length));
 });
 const selectionPositions = new Map();
 for (const q of visualSets.flat().filter(q => q.practical)) {
@@ -197,9 +197,10 @@ const requireReview = { practical: co2.practical, draft: ambiguous, onSelfReview
 assert.ok(!render(requireReview).includes('採点保留'));
 assert.ok(render({ ...requireReview, review:true }).includes('採点保留'));
 assert.ok(render({ ...requireReview, review:true, selfReviewed:{reason:1} }).includes('自己確認済み'));
-const sourcedPhotos = visualSets.flat().map(q => q.practical).filter(p => p?.sourceUrl);
-assert.equal(sourcedPhotos.length, 12);
-for (const photo of sourcedPhotos) {
+const originalPhotos = visualSets.flat().map(q => q.practical).filter(p => /^photo\d{2}$/.test(p?.imageAsset ?? ''));
+assert.equal(originalPhotos.length, 12);
+for (const photo of originalPhotos) {
+  assert.ok(!photo.sourceUrl);
   const key = 'practical_' + photo.imageAsset;
   inspectZoom = true;
   assert.equal(render({ practical: photo }).split('src="../assets/figures/' + key + '.jpg"').length - 1, 2);
@@ -209,21 +210,12 @@ for (const photo of sourcedPhotos) {
   cachedFigures.delete(key);
   for (const mode of [{}, { revealed: true }, { review: true }]) {
     const screen = render({ practical: photo, ...mode });
-    assert.ok(!screen.includes(photo.caption) && !screen.includes('原資料を開く'));
+    assert.ok(screen.includes(photo.caption) && !screen.includes('原資料を開く'));
     assert.ok(screen.includes(photo.parts[0].prompt));
   }
 }
 const plan = sets[0].find(q => q.practical?.caption.includes('縮尺')).practical;
 assert.ok(render({ practical: plan }).includes(plan.caption));
-const { PracticalPhotoCredits } = load('src/ui/PracticalPhotoCredits.tsx', {
-  react: React, 'react-native': { View: host('div'), Text: host('div') },
-  '../data/questions': { getAllQuestions: () => sets.flat() },
-  '../data/chapterPractice': { getPracticeChapters: () => [{ sections: [{ questions: chapterGroups }] }] },
-  '../theme/ThemeContext': { useTheme: () => ({ c: theme }), useStyles: () => styles.makeStyles(theme) },
-});
-const credits = renderToStaticMarkup(React.createElement(PracticalPhotoCredits));
-assert.equal(credits.split(sourcedPhotos[0].caption).length - 1, 1);
-assert.equal(credits.split('role="link"').length - 1, 1);
 const { PracticalAssessment } = load('src/ui/PracticalAssessment.tsx', { react: React, 'react-native': { View: host('div'), Text: host('div') }, '../data/practical': rules, '../theme/ThemeContext': { useStyles: () => styles.makeStyles(theme) } });
 const report = renderToStaticMarkup(React.createElement(PracticalAssessment, { summary }));
 assert.ok(report.includes('理由・働きの説明'));

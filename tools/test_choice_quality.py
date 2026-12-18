@@ -1,6 +1,7 @@
 """Check the written mocks for answer-key and option-length regressions."""
 import json
 import unittest
+import unicodedata
 from pathlib import Path
 
 
@@ -16,6 +17,24 @@ def score_by_length(question, pick_extreme):
 
 
 class WrittenChoicesTest(unittest.TestCase):
+    def test_mock_questions_are_distinct_from_chapter_practice(self):
+        def identity(question):
+            def normalize(text):
+                return ''.join(unicodedata.normalize('NFKC', text).split())
+            return normalize(question['stem']), tuple(sorted(map(normalize, question['choices'])))
+
+        practice_identities = set()
+        for path in (ROOT / 'content/practice').glob('ch*.json'):
+            for chapter_section in json.loads(path.read_bytes())['sections']:
+                for question in chapter_section['questions']:
+                    if not question.get('practical'):
+                        practice_identities.add(identity(question))
+
+        for path in (ROOT / 'content/questions').glob('mock*.json'):
+            for question in json.loads(path.read_bytes()):
+                if not question.get('practical'):
+                    self.assertNotIn(identity(question), practice_identities, question['id'])
+
     def test_answer_keys_and_length_shortcuts(self):
         index = json.loads((ROOT / 'content/quizzes.json').read_text(encoding='utf-8'))
         all_questions = []

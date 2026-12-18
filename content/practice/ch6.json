@@ -2300,13 +2300,12 @@
         },
         {
           "id": "cp-photo-observe-09",
-          "stem": "写真は点検時の外観である。文字盤の色帯と赤い指針を観察しなさい。",
+          "stem": "画像は点検時の外観を再現したものである。文字盤の色帯と赤い指針を観察しなさい。",
           "practical": {
-            "stem": "写真は点検時の外観である。文字盤の色帯と赤い指針を観察しなさい。",
+            "stem": "画像は点検時の外観を再現したものである。文字盤の色帯と赤い指針を観察しなさい。",
             "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><image href=\"https://content.safa-lang.com/fire6/figures/practical_photo09.jpg\" width=\"600\" height=\"400\" preserveAspectRatio=\"xMidYMid meet\"/></svg>",
             "imageAsset": "photo09",
-            "caption": "写真出典　消防庁「自ら行う消火器の点検報告」。safaが教材用に抜粋・トリミング。",
-            "sourceUrl": "https://www.fdma.go.jp/mission/prevention/item/prevention001_04_shoukaki_pamphlet.pdf",
+            "caption": "点検場面を再現した学習用の写真調イラスト。",
             "parts": [
               {
                 "id": "name",
@@ -3183,13 +3182,12 @@
         },
         {
           "id": "cp-photo-observe-10",
-          "stem": "写真は点検時の外観である。操作部の上に、本来差し込まれている部品を確認しなさい。",
+          "stem": "画像は点検時の外観を再現したものである。操作部にある丸い差し込み穴を観察し、そこに取り付ける部品を考えなさい。",
           "practical": {
-            "stem": "写真は点検時の外観である。操作部の上に、本来差し込まれている部品を確認しなさい。",
+            "stem": "画像は点検時の外観を再現したものである。操作部にある丸い差し込み穴を観察し、そこに取り付ける部品を考えなさい。",
             "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><image href=\"https://content.safa-lang.com/fire6/figures/practical_photo10.jpg\" width=\"600\" height=\"400\" preserveAspectRatio=\"xMidYMid meet\"/></svg>",
             "imageAsset": "photo10",
-            "caption": "写真出典　消防庁「自ら行う消火器の点検報告」。safaが教材用に抜粋・トリミング。",
-            "sourceUrl": "https://www.fdma.go.jp/mission/prevention/item/prevention001_04_shoukaki_pamphlet.pdf",
+            "caption": "点検場面を再現した学習用の写真調イラスト。",
             "parts": [
               {
                 "id": "name",
@@ -3200,7 +3198,7 @@
                   "安全栓",
                   "安全ピン"
                 ],
-                "explain": "対象は安全栓です。本来見える環がなく、操作部に栓が差し込まれていません。抜けかけと脱落を区別します。"
+                "explain": "対象は安全栓です。差し込み穴が空で、環も軸も見えていません。栓が残る抜けかけとは異なります。"
               },
               {
                 "id": "finding",
@@ -3228,7 +3226,7 @@
                 "answers": [
                   "イ"
                 ],
-                "explain": "本来見える環がなく、操作部に栓が差し込まれていません。抜けかけと脱落を区別します。"
+                "explain": "差し込み穴が空で、環も軸も見えていません。栓が残る抜けかけとは異なります。"
               },
               {
                 "id": "reason",
@@ -3265,13 +3263,12 @@
         },
         {
           "id": "cp-photo-observe-12",
-          "stem": "写真は点検時の外観である。銀色の部品のすぐ下にある赤い容器表面を観察しなさい。",
+          "stem": "画像は点検時の外観を再現したものである。銀色の部品のすぐ下にある赤い容器表面を観察しなさい。",
           "practical": {
-            "stem": "写真は点検時の外観である。銀色の部品のすぐ下にある赤い容器表面を観察しなさい。",
+            "stem": "画像は点検時の外観を再現したものである。銀色の部品のすぐ下にある赤い容器表面を観察しなさい。",
             "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><image href=\"https://content.safa-lang.com/fire6/figures/practical_photo12.jpg\" width=\"600\" height=\"400\" preserveAspectRatio=\"xMidYMid meet\"/></svg>",
             "imageAsset": "photo12",
-            "caption": "写真出典　消防庁「自ら行う消火器の点検報告」。safaが教材用に抜粋・トリミング。",
-            "sourceUrl": "https://www.fdma.go.jp/mission/prevention/item/prevention001_04_shoukaki_pamphlet.pdf",
+            "caption": "点検場面を再現した学習用の写真調イラスト。",
             "parts": [
               {
                 "id": "name",
@@ -5286,13 +5283,12 @@
           "formerMockIds": [
             "m11-33-practical-v3"
           ],
-          "stem": "写真は点検時の外観である。放射口を覆う緑色の部品を観察しなさい。",
+          "stem": "画像は点検時の外観を再現したものである。放射口を覆う緑色の部品を観察しなさい。",
           "practical": {
-            "stem": "写真は点検時の外観である。放射口を覆う緑色の部品を観察しなさい。",
+            "stem": "画像は点検時の外観を再現したものである。放射口を覆う緑色の部品を観察しなさい。",
             "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><image href=\"https://content.safa-lang.com/fire6/figures/practical_photo11.jpg\" width=\"600\" height=\"400\" preserveAspectRatio=\"xMidYMid meet\"/></svg>",
             "imageAsset": "photo11",
-            "caption": "写真出典　消防庁「自ら行う消火器の点検報告」。safaが教材用に抜粋・トリミング。",
-            "sourceUrl": "https://www.fdma.go.jp/mission/prevention/item/prevention001_04_shoukaki_pamphlet.pdf",
+            "caption": "点検場面を再現した学習用の写真調イラスト。",
             "parts": [
               {
                 "id": "name",
@@ -6057,34 +6053,72 @@
           }
         },
         {
-          "id": "cp-98afdd3ed4e527eb",
-          "stem": "器具質量票（銘板薬剤量4 kg）を照合し、薬剤以外の部分を差し引いて判定しなさい。",
+          "id": "cp-98afdd3ed4e527eb-v2",
+          "stem": "図の「測定値を記録する」を読み、観察結果と点検票に記録する内容を判断しなさい。",
           "practical": {
-            "stem": "器具質量票（銘板薬剤量4 kg）を照合し、薬剤以外の部分を差し引いて判定しなさい。",
-            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 440\"><rect width=\"660\" height=\"440\" fill=\"white\"/><rect x=\"15\" y=\"18\" width=\"630\" height=\"55\" rx=\"8\" fill=\"#153747\"/><text x=\"32\" y=\"55\" font-family=\"sans-serif\" font-size=\"25\" fill=\"white\">同一条件の質量測定</text><rect x=\"16\" y=\"84\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#e9f3f1\"/><text x=\"28\" y=\"114\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">銘板の薬剤量</text><text x=\"192\" y=\"113\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">4 kg</text><rect x=\"16\" y=\"168\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#f1f4f5\"/><text x=\"28\" y=\"198\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">薬剤以外の質量</text><text x=\"192\" y=\"197\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">4.5 kg</text><rect x=\"16\" y=\"252\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#e9f3f1\"/><text x=\"28\" y=\"282\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">現在の総質量</text><text x=\"192\" y=\"281\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">8.4 kg</text></svg>",
-            "caption": "図はこの設問の条件を表します。",
+            "stem": "図の「測定値を記録する」を読み、観察結果と点検票に記録する内容を判断しなさい。",
+            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><text x=\"24\" y=\"47\" font-family=\"sans-serif\" font-size=\"30\" text-anchor=\"start\" fill=\"#18374a\">測定値を記録する</text><path d=\"M60 101h480m-445 0v14m410-14v14\" stroke=\"#627d87\" stroke-width=\"3\"/><rect x=\"26\" y=\"128\" width=\"264\" height=\"90\" rx=\"12\" fill=\"#e9f1f1\"/><text x=\"40\" y=\"155\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">銘板の薬剤量</text><text x=\"40\" y=\"188\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">4.0 kg</text><rect x=\"311\" y=\"128\" width=\"264\" height=\"90\" rx=\"12\" fill=\"#e9f1f1\"/><text x=\"325\" y=\"155\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">同じ条件の風袋</text><text x=\"325\" y=\"188\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">5.8 kg</text><rect x=\"26\" y=\"239\" width=\"264\" height=\"90\" rx=\"12\" fill=\"#f4f6f8\"/><text x=\"40\" y=\"266\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">実測総質量</text><text x=\"40\" y=\"299\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">9.6 kg</text><rect x=\"311\" y=\"239\" width=\"264\" height=\"90\" rx=\"12\" fill=\"#f4f6f8\"/><text x=\"325\" y=\"266\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">記録する欄</text><text x=\"325\" y=\"299\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">現在の薬剤量</text><text x=\"298\" y=\"374\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"middle\" fill=\"#18374a\">記録の項目と測定条件を照合する</text></svg>",
+            "caption": "練習用に作成した点検記録。記載はこの設問の条件です。",
             "parts": [
               {
-                "id": "mass",
-                "prompt": "実際の薬剤質量をkgで求めなさい。",
+                "id": "record",
+                "prompt": "現在の薬剤量をkgで記入しなさい。",
                 "kind": "text",
                 "category": "calculation",
                 "answers": [
-                  "3.9",
-                  "3.9kg"
+                  "3.8",
+                  "3.8kg"
                 ],
-                "explain": "8.4 − 4.5 = 3.9 kgです。"
+                "explain": "実測総質量から風袋を引いて残量を出す。表示4.0 kgとの差0.2 kgは不足量。"
               },
               {
-                "id": "diff",
-                "prompt": "銘板の薬剤量との差の大きさをkgで求めなさい。",
-                "kind": "text",
-                "category": "calculation",
-                "answers": [
-                  "0.1",
-                  "0.1kg"
+                "id": "decision",
+                "prompt": "この値の式として正しいものを選びなさい。",
+                "kind": "symbol",
+                "category": "selection",
+                "options": [
+                  {
+                    "symbol": "ア",
+                    "text": "4.0−3.8"
+                  },
+                  {
+                    "symbol": "イ",
+                    "text": "9.6＋5.8"
+                  },
+                  {
+                    "symbol": "ウ",
+                    "text": "9.6−5.8"
+                  },
+                  {
+                    "symbol": "エ",
+                    "text": "9.6−4.0"
+                  }
                 ],
-                "explain": "4 − 3.9 = 0.1 kgの不足です。"
+                "answers": [
+                  "ウ"
+                ],
+                "explain": "実測総質量から風袋を引いて残量を出す。表示4.0 kgとの差0.2 kgは不足量。"
+              },
+              {
+                "id": "reason",
+                "kind": "text",
+                "category": "reason",
+                "prompt": "0.2 kgを現在の薬剤量として記入できない理由を書きなさい。",
+                "answers": [
+                  "0.2 kgは表示量4.0 kgと実測で求めた残量3.8 kgとの差であり、残量そのものは3.8 kgだから。"
+                ],
+                "explain": "0.2 kgは表示量4.0 kgと実測で求めた残量3.8 kgとの差であり、残量そのものは3.8 kgだから。",
+                "rubric": {
+                  "criteria": [
+                    {
+                      "label": "不足量と残量を区別",
+                      "patterns": [
+                        "0[.．]2.{0,30}(差|不足)"
+                      ]
+                    }
+                  ],
+                  "contradictions": []
+                }
               }
             ]
           }
@@ -6190,101 +6224,144 @@
           }
         },
         {
-          "id": "cp-69a5ae5f07bfb292",
-          "stem": "点検票の測定圧力0.61 MPaを、その機器の色帯の下限・上限と照合しなさい。",
+          "id": "cp-69a5ae5f07bfb292-v2",
+          "stem": "図の「指針を範囲と比べる」を読み、観察結果と点検票に記録する内容を判断しなさい。",
           "practical": {
-            "stem": "点検票の測定圧力0.61 MPaを、その機器の色帯の下限・上限と照合しなさい。",
-            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 440\"><rect width=\"660\" height=\"440\" fill=\"white\"/><rect x=\"15\" y=\"18\" width=\"630\" height=\"55\" rx=\"8\" fill=\"#153747\"/><text x=\"32\" y=\"55\" font-family=\"sans-serif\" font-size=\"25\" fill=\"white\">使用温度内での点検結果</text><rect x=\"16\" y=\"84\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#e9f3f1\"/><text x=\"28\" y=\"114\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">色帯の下限</text><text x=\"192\" y=\"113\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">0.62 MPa</text><rect x=\"16\" y=\"168\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#f1f4f5\"/><text x=\"28\" y=\"198\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">色帯の上限</text><text x=\"192\" y=\"197\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">0.82 MPa</text><rect x=\"16\" y=\"252\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#e9f3f1\"/><text x=\"28\" y=\"282\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">測定値</text><text x=\"192\" y=\"281\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">0.61 MPa</text></svg>",
-            "caption": "図はこの設問の条件を表します。",
+            "stem": "図の「指針を範囲と比べる」を読み、観察結果と点検票に記録する内容を判断しなさい。",
+            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><text x=\"24\" y=\"47\" font-family=\"sans-serif\" font-size=\"30\" text-anchor=\"start\" fill=\"#18374a\">指針を範囲と比べる</text><g transform=\"translate(16 88) scale(1.65)\"><path d=\"M73 120h15v25H73Z\" fill=\"url(#steel)\" stroke=\"#263e49\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"80\" cy=\"76\" r=\"47\" fill=\"url(#steel)\" stroke=\"#263e49\" stroke-width=\"2\"/><circle cx=\"80\" cy=\"76\" r=\"40\" fill=\"#fcfcf7\" stroke=\"#263e49\" stroke-width=\"2\"/><path d=\"M56 50 Q80 32 104 50\" fill=\"none\" stroke=\"#52906f\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M48.5 81.6 l-3.9 0.7\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M48.5 70.4 l-3.9 -0.7\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M52.3 60.0 l-3.5 -2.0\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M59.4 51.5 l-2.6 -3.1\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M69.1 45.9 l-1.4 -3.8\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M80.0 44.0 l0.0 -4.0\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M90.9 45.9 l1.4 -3.8\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M100.6 51.5 l2.6 -3.1\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M107.7 60.0 l3.5 -2.0\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M111.5 70.4 l3.9 -0.7\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M111.5 81.6 l3.9 0.7\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M80 76 L51.2 62.0\" fill=\"none\" stroke=\"#b2463b\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"80\" cy=\"76\" r=\"4\" fill=\"#34494f\" stroke=\"#263e49\" stroke-width=\"2\"/></g><text x=\"140\" y=\"346\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"middle\" fill=\"#18374a\">低い  ←  圧力  →  高い</text><rect x=\"278\" y=\"78\" width=\"297\" height=\"82\" rx=\"12\" fill=\"#ebf3f5\"/><text x=\"292\" y=\"105\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">使用条件</text><text x=\"292\" y=\"138\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">常温</text><rect x=\"278\" y=\"174\" width=\"297\" height=\"82\" rx=\"12\" fill=\"#ebf3f5\"/><text x=\"292\" y=\"201\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">前回の圧力欄</text><text x=\"292\" y=\"234\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">範囲内</text><rect x=\"278\" y=\"270\" width=\"297\" height=\"82\" rx=\"12\" fill=\"#ebf3f5\"/><text x=\"292\" y=\"297\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">本体の表示</text><text x=\"292\" y=\"330\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">蓄圧式粉末</text></svg>",
+            "caption": "練習用に作成した点検記録。記載はこの設問の条件です。",
             "parts": [
               {
-                "id": "read",
-                "prompt": "色帯に対する位置を選びなさい。",
+                "id": "record",
+                "prompt": "確認した計器名を記入しなさい。",
+                "kind": "text",
+                "category": "name",
+                "answers": [
+                  "指示圧力計",
+                  "圧力計",
+                  "圧力ゲージ"
+                ],
+                "explain": "目盛は右側ほど高く、今回の赤い指針は緑色帯より左にある。"
+              },
+              {
+                "id": "decision",
+                "prompt": "今回の所見として正しいものを選びなさい。",
                 "kind": "symbol",
                 "category": "selection",
                 "options": [
                   {
                     "symbol": "ア",
-                    "text": "端と一致"
+                    "text": "使用圧力範囲の下限未満"
                   },
                   {
                     "symbol": "イ",
-                    "text": "下限より低い"
+                    "text": "使用圧力範囲内"
                   },
                   {
                     "symbol": "ウ",
-                    "text": "範囲の中央"
+                    "text": "使用圧力範囲の上限超過"
                   },
                   {
                     "symbol": "エ",
-                    "text": "上限より高い"
-                  }
-                ],
-                "answers": [
-                  "イ"
-                ],
-                "explain": "読み値は0.61 MPaです。下限・上限を薬剤量と混同しません。"
-              },
-              {
-                "id": "delta",
-                "prompt": "近い側の限界値との差の絶対値をMPaで答えなさい。",
-                "kind": "text",
-                "category": "calculation",
-                "answers": [
-                  "0.01",
-                  "0.01MPa"
-                ],
-                "explain": "読み値と近い側の限界との差は0.01 MPaです。"
-              }
-            ]
-          }
-        },
-        {
-          "id": "cp-7444baa6014c7462",
-          "stem": "質量票の3つの値を読み、目的に合った計算をしなさい。",
-          "practical": {
-            "stem": "質量票の3つの値を読み、目的に合った計算をしなさい。",
-            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 440\"><rect width=\"660\" height=\"440\" fill=\"white\"/><rect x=\"15\" y=\"18\" width=\"630\" height=\"55\" rx=\"8\" fill=\"#153747\"/><text x=\"32\" y=\"55\" font-family=\"sans-serif\" font-size=\"25\" fill=\"white\">同一条件の質量測定</text><rect x=\"16\" y=\"84\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#e9f3f1\"/><text x=\"28\" y=\"114\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">銘板の薬剤量</text><text x=\"192\" y=\"113\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">5 kg</text><rect x=\"16\" y=\"168\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#f1f4f5\"/><text x=\"28\" y=\"198\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">薬剤以外の質量</text><text x=\"192\" y=\"197\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">4.8 kg</text><rect x=\"16\" y=\"252\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#e9f3f1\"/><text x=\"28\" y=\"282\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">現在の総質量</text><text x=\"192\" y=\"281\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">9.6 kg</text></svg>",
-            "caption": "図はこの設問の条件を表します。",
-            "parts": [
-              {
-                "id": "charge",
-                "prompt": "銘板どおりの薬剤量なら、同じ構成での総質量はいくらか。kgで答えなさい。",
-                "kind": "text",
-                "category": "calculation",
-                "answers": [
-                  "9.8",
-                  "9.8kg"
-                ],
-                "explain": "薬剤5 kgと薬剤以外の部分4.8 kgを合わせると9.8 kg。"
-              },
-              {
-                "id": "interpret",
-                "prompt": "その総質量と実測総質量の差が表すものはどれか。",
-                "kind": "symbol",
-                "category": "selection",
-                "options": [
-                  {
-                    "symbol": "ア",
-                    "text": "薬剤の不足量"
-                  },
-                  {
-                    "symbol": "イ",
-                    "text": "現在の薬剤量"
-                  },
-                  {
-                    "symbol": "ウ",
-                    "text": "容器と付属品の質量"
-                  },
-                  {
-                    "symbol": "エ",
-                    "text": "銘板の薬剤量"
+                    "text": "使用圧力範囲の下限と一致"
                   }
                 ],
                 "answers": [
                   "ア"
                 ],
-                "explain": "薬剤以外の構成は同じなので、9.8－9.6＝0.2 kgが不足量。"
+                "explain": "目盛は右側ほど高く、今回の赤い指針は緑色帯より左にある。"
+              },
+              {
+                "id": "reason",
+                "kind": "text",
+                "category": "reason",
+                "prompt": "前回の記録と現在の指針が異なるときに採用する情報を書きなさい。",
+                "answers": [
+                  "今回の指針を対象機器の緑色帯と照合して、その時点での所見を記録する。"
+                ],
+                "explain": "今回の指針を対象機器の緑色帯と照合して、その時点での所見を記録する。",
+                "rubric": {
+                  "criteria": [
+                    {
+                      "label": "現在値で判断",
+                      "patterns": [
+                        "(今回|現在).{0,20}(指針|指示).{0,18}(緑色帯|記録|照合)"
+                      ]
+                    }
+                  ],
+                  "contradictions": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "cp-7444baa6014c7462-v2",
+          "stem": "図の「測定条件の変化」を読み、観察結果と点検票に記録する内容を判断しなさい。",
+          "practical": {
+            "stem": "図の「測定条件の変化」を読み、観察結果と点検票に記録する内容を判断しなさい。",
+            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><text x=\"24\" y=\"47\" font-family=\"sans-serif\" font-size=\"30\" text-anchor=\"start\" fill=\"#18374a\">測定条件の変化</text><path d=\"M38 101V328\" stroke=\"#18374a\" stroke-width=\"3\"/><circle cx=\"38\" cy=\"103\" r=\"8\" fill=\"#a13c38\"/><rect x=\"66\" y=\"74\" width=\"505\" height=\"68\" rx=\"12\" fill=\"#f3f6f8\"/><text x=\"80\" y=\"101\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">初回の付属品</text><text x=\"80\" y=\"134\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">ホーンあり</text><circle cx=\"38\" cy=\"176\" r=\"8\" fill=\"#a13c38\"/><rect x=\"66\" y=\"147\" width=\"505\" height=\"68\" rx=\"12\" fill=\"#edf3f3\"/><text x=\"80\" y=\"174\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">風袋の表示</text><text x=\"80\" y=\"207\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">ホーンを含む</text><circle cx=\"38\" cy=\"249\" r=\"8\" fill=\"#a13c38\"/><rect x=\"66\" y=\"220\" width=\"505\" height=\"68\" rx=\"12\" fill=\"#f3f6f8\"/><text x=\"80\" y=\"247\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">再測定の付属品</text><text x=\"80\" y=\"280\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">ホーンなし</text><circle cx=\"38\" cy=\"322\" r=\"8\" fill=\"#a13c38\"/><rect x=\"66\" y=\"293\" width=\"505\" height=\"68\" rx=\"12\" fill=\"#edf3f3\"/><text x=\"80\" y=\"320\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">検討</text><text x=\"80\" y=\"353\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">残量を記録する</text></svg>",
+            "caption": "練習用に作成した点検記録。記載はこの設問の条件です。",
+            "parts": [
+              {
+                "id": "record",
+                "prompt": "再測定で含まれない付属品を書きなさい。",
+                "kind": "text",
+                "category": "name",
+                "answers": [
+                  "ホーン",
+                  "放射ホーン"
+                ],
+                "explain": "同じ付属品構成で測定した総質量と風袋を使うことで、薬剤だけの質量を求められる。"
+              },
+              {
+                "id": "decision",
+                "prompt": "この風袋を適用するために必要なことを選びなさい。",
+                "kind": "symbol",
+                "category": "selection",
+                "options": [
+                  {
+                    "symbol": "ア",
+                    "text": "風袋と実測の付属品をそろえる"
+                  },
+                  {
+                    "symbol": "イ",
+                    "text": "ホーンを外したまま表示量を総質量に足す"
+                  },
+                  {
+                    "symbol": "ウ",
+                    "text": "初回と再測定の値を平均する"
+                  },
+                  {
+                    "symbol": "エ",
+                    "text": "風袋を使わず総質量をそのまま記入する"
+                  }
+                ],
+                "answers": [
+                  "ア"
+                ],
+                "explain": "同じ付属品構成で測定した総質量と風袋を使うことで、薬剤だけの質量を求められる。"
+              },
+              {
+                "id": "reason",
+                "kind": "text",
+                "category": "reason",
+                "prompt": "ホーンなしの測定値からホーン込みの風袋を引くとどうなるか説明しなさい。",
+                "answers": [
+                  "実測に含まれないホーンの質量を差し引くため、薬剤の残量が少なく算出される。"
+                ],
+                "explain": "実測に含まれないホーンの質量を差し引くため、薬剤の残量が少なく算出される。",
+                "rubric": {
+                  "criteria": [
+                    {
+                      "label": "過小算出の理由",
+                      "patterns": [
+                        "ホーン.{0,22}(引|差し引).{0,22}(少|過小)"
+                      ]
+                    }
+                  ],
+                  "contradictions": []
+                }
               }
             ]
           }
@@ -6390,101 +6467,146 @@
           }
         },
         {
-          "id": "cp-164ccb6e0171a9a8",
-          "stem": "点検票の測定圧力0.86 MPaを、その機器の色帯の下限・上限と照合しなさい。",
+          "id": "cp-164ccb6e0171a9a8-v2",
+          "stem": "図の「点検票の所見を正す」を読み、観察結果と点検票に記録する内容を判断しなさい。",
           "practical": {
-            "stem": "点検票の測定圧力0.86 MPaを、その機器の色帯の下限・上限と照合しなさい。",
-            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 440\"><rect width=\"660\" height=\"440\" fill=\"white\"/><rect x=\"15\" y=\"18\" width=\"630\" height=\"55\" rx=\"8\" fill=\"#153747\"/><text x=\"32\" y=\"55\" font-family=\"sans-serif\" font-size=\"25\" fill=\"white\">使用温度内での点検結果</text><rect x=\"16\" y=\"84\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#e9f3f1\"/><text x=\"28\" y=\"114\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">色帯の下限</text><text x=\"192\" y=\"113\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">0.64 MPa</text><rect x=\"16\" y=\"168\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#f1f4f5\"/><text x=\"28\" y=\"198\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">色帯の上限</text><text x=\"192\" y=\"197\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">0.84 MPa</text><rect x=\"16\" y=\"252\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#e9f3f1\"/><text x=\"28\" y=\"282\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">測定値</text><text x=\"192\" y=\"281\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">0.86 MPa</text></svg>",
-            "caption": "図はこの設問の条件を表します。",
+            "stem": "図の「点検票の所見を正す」を読み、観察結果と点検票に記録する内容を判断しなさい。",
+            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><text x=\"24\" y=\"47\" font-family=\"sans-serif\" font-size=\"30\" text-anchor=\"start\" fill=\"#18374a\">点検票の所見を正す</text><rect x=\"23\" y=\"70\" width=\"554\" height=\"299\" rx=\"12\" fill=\"#f5f7f7\" stroke=\"#71909b\"/><rect x=\"34\" y=\"80\" width=\"532\" height=\"64\" fill=\"#e6eef1\"/><text x=\"50\" y=\"107\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#18374a\">観察した部位</text><text x=\"50\" y=\"132\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"start\" fill=\"#18374a\">容器肩部</text><rect x=\"34\" y=\"150\" width=\"532\" height=\"64\" fill=\"#f9fbfb\"/><text x=\"50\" y=\"177\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#18374a\">現物での所見</text><text x=\"50\" y=\"202\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"start\" fill=\"#18374a\">赤い塗膜の下に広いさび</text><rect x=\"34\" y=\"220\" width=\"532\" height=\"64\" fill=\"#e6eef1\"/><text x=\"50\" y=\"247\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#18374a\">転記した欄</text><text x=\"50\" y=\"272\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"start\" fill=\"#18374a\">ホース</text><rect x=\"34\" y=\"290\" width=\"532\" height=\"64\" fill=\"#f9fbfb\"/><text x=\"50\" y=\"317\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#18374a\">対応</text><text x=\"50\" y=\"342\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"start\" fill=\"#18374a\">安全側に判定</text></svg>",
+            "caption": "練習用に作成した点検記録。記載はこの設問の条件です。",
             "parts": [
               {
-                "id": "read",
-                "prompt": "色帯に対する位置を選びなさい。",
+                "id": "record",
+                "prompt": "所見を記載する点検項目を部品名で書きなさい。",
+                "kind": "text",
+                "category": "name",
+                "answers": [
+                  "本体容器",
+                  "容器",
+                  "本体"
+                ],
+                "explain": "さびは本体容器の所見。著しい腐食が疑われる場合、圧力だけでは容器の安全性を判定できない。"
+              },
+              {
+                "id": "decision",
+                "prompt": "この器具の扱いとして優先するものを選びなさい。",
                 "kind": "symbol",
                 "category": "selection",
                 "options": [
                   {
                     "symbol": "ア",
-                    "text": "下限より低い"
+                    "text": "腐食の上に色を塗り使用する"
                   },
                   {
                     "symbol": "イ",
-                    "text": "範囲の中央"
+                    "text": "場所を変えてそのまま設置する"
                   },
                   {
                     "symbol": "ウ",
-                    "text": "上限より高い"
+                    "text": "使用を避け、専門の点検・交換を検討する"
                   },
                   {
                     "symbol": "エ",
-                    "text": "端と一致"
+                    "text": "圧力が範囲内なら使用継続とする"
                   }
                 ],
                 "answers": [
                   "ウ"
                 ],
-                "explain": "読み値は0.86 MPaです。下限・上限を薬剤量と混同しません。"
+                "explain": "さびは本体容器の所見。著しい腐食が疑われる場合、圧力だけでは容器の安全性を判定できない。"
               },
               {
-                "id": "delta",
-                "prompt": "近い側の限界値との差の絶対値をMPaで答えなさい。",
+                "id": "reason",
                 "kind": "text",
-                "category": "calculation",
+                "category": "reason",
+                "prompt": "点検票に「ホースの腐食」と記録できない理由を書きなさい。",
                 "answers": [
-                  "0.02",
-                  "0.02MPa"
+                  "さびが見られたのは容器肩部であり、ホースを観察した所見ではない。"
                 ],
-                "explain": "読み値と近い側の限界との差は0.02 MPaです。"
+                "explain": "さびが見られたのは容器肩部であり、ホースを観察した所見ではない。",
+                "rubric": {
+                  "criteria": [
+                    {
+                      "label": "所見の位置を特定",
+                      "patterns": [
+                        "(容器肩部|本体容器|容器).{0,20}(さび|腐食|所見)"
+                      ]
+                    }
+                  ],
+                  "contradictions": []
+                }
               }
             ]
           }
         },
         {
-          "id": "cp-cf074a5a0121967e",
-          "stem": "質量票の3つの値を読み、目的に合った計算をしなさい。",
+          "id": "cp-cf074a5a0121967e-v2",
+          "stem": "図の「色だけで確定できるか」を読み、観察結果と点検票に記録する内容を判断しなさい。",
           "practical": {
-            "stem": "質量票の3つの値を読み、目的に合った計算をしなさい。",
-            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 440\"><rect width=\"660\" height=\"440\" fill=\"white\"/><rect x=\"15\" y=\"18\" width=\"630\" height=\"55\" rx=\"8\" fill=\"#153747\"/><text x=\"32\" y=\"55\" font-family=\"sans-serif\" font-size=\"25\" fill=\"white\">同一条件の質量測定</text><rect x=\"16\" y=\"84\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#e9f3f1\"/><text x=\"28\" y=\"114\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">銘板の薬剤量</text><text x=\"192\" y=\"113\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">6 kg</text><rect x=\"16\" y=\"168\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#f1f4f5\"/><text x=\"28\" y=\"198\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">薬剤以外の質量</text><text x=\"192\" y=\"197\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">5.1 kg</text><rect x=\"16\" y=\"252\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#e9f3f1\"/><text x=\"28\" y=\"282\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">現在の総質量</text><text x=\"192\" y=\"281\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">10.8 kg</text></svg>",
-            "caption": "図はこの設問の条件を表します。",
+            "stem": "図の「色だけで確定できるか」を読み、観察結果と点検票に記録する内容を判断しなさい。",
+            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><text x=\"24\" y=\"47\" font-family=\"sans-serif\" font-size=\"30\" text-anchor=\"start\" fill=\"#18374a\">色だけで確定できるか</text><rect x=\"24\" y=\"81\" width=\"266\" height=\"114\" rx=\"12\" fill=\"#eaf1f1\"/><text x=\"38\" y=\"108\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">付箋A</text><text x=\"38\" y=\"141\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">粉末の色が薄い青</text><rect x=\"310\" y=\"81\" width=\"266\" height=\"114\" rx=\"12\" fill=\"#f1f3f8\"/><text x=\"324\" y=\"108\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">付箋B</text><text x=\"324\" y=\"141\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">容器の銘板は読める</text><rect x=\"24\" y=\"216\" width=\"266\" height=\"114\" rx=\"12\" fill=\"#eaf1f1\"/><text x=\"38\" y=\"243\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">台帳の種別</text><text x=\"38\" y=\"276\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">空欄</text><rect x=\"310\" y=\"216\" width=\"266\" height=\"114\" rx=\"12\" fill=\"#f1f3f8\"/><text x=\"324\" y=\"243\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">誤った下書き</text><text x=\"324\" y=\"276\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">色だけから転記</text><path d=\"M300 90v225\" stroke=\"#a5b7c0\" stroke-width=\"2\" stroke-dasharray=\"6 6\"/></svg>",
+            "caption": "練習用に作成した点検記録。記載はこの設問の条件です。",
             "parts": [
               {
-                "id": "mass",
-                "prompt": "実際の薬剤質量をkgで求めなさい。",
+                "id": "record",
+                "prompt": "点検票の種別を確認するため、まず照合する本体側の表示を記入しなさい。",
                 "kind": "text",
-                "category": "calculation",
+                "category": "name",
                 "answers": [
-                  "5.7",
-                  "5.7kg"
+                  "銘板",
+                  "本体の銘板",
+                  "本体表示",
+                  "本体の表示"
                 ],
-                "explain": "10.8 − 5.1 = 5.7 kgです。"
+                "explain": "薬剤の識別色は手掛かりになるが、現物の種別・薬剤表示を照合して確定する。"
               },
               {
-                "id": "units",
-                "prompt": "実測総質量から銘板薬剤量を引いた値を「現在の薬剤量」と記入した。使用すべき式を選びなさい。",
+                "id": "decision",
+                "prompt": "色だけを見た時点での適切な扱いを選びなさい。",
                 "kind": "symbol",
                 "category": "selection",
                 "options": [
                   {
                     "symbol": "ア",
-                    "text": "銘板薬剤量＋薬剤以外の質量"
+                    "text": "淡い青なら二酸化炭素と記録する"
                   },
                   {
                     "symbol": "イ",
-                    "text": "実測総質量－薬剤以外の質量"
+                    "text": "色を見れば銘板の確認は不要とする"
                   },
                   {
                     "symbol": "ウ",
-                    "text": "銘板薬剤量－薬剤以外の質量"
+                    "text": "銘板の薬剤種別を照合してから記録する"
                   },
                   {
                     "symbol": "エ",
-                    "text": "実測総質量－銘板薬剤量"
+                    "text": "淡い青ならABCと確定する"
                   }
                 ],
                 "answers": [
-                  "イ"
+                  "ウ"
                 ],
-                "explain": "薬剤を残すには、はかりに載った薬剤以外の部分（5.1 kg）を引く。"
+                "explain": "薬剤の識別色は手掛かりになるが、現物の種別・薬剤表示を照合して確定する。"
+              },
+              {
+                "id": "reason",
+                "kind": "text",
+                "category": "reason",
+                "prompt": "粉末の色を手掛かりとしつつ銘板を読む理由を書きなさい。",
+                "answers": [
+                  "色の似た外観だけでは薬剤の主成分を確定できず、個々の製品の銘板にある種別の表示を確かめられるから。"
+                ],
+                "explain": "色の似た外観だけでは薬剤の主成分を確定できず、個々の製品の銘板にある種別の表示を確かめられるから。",
+                "rubric": {
+                  "criteria": [
+                    {
+                      "label": "色と製品表示の区別",
+                      "patterns": [
+                        "色.{0,30}(銘板|表示).{0,22}(照合|確|調)"
+                      ]
+                    }
+                  ],
+                  "contradictions": []
+                }
               }
             ]
           }
@@ -6586,34 +6708,73 @@
           }
         },
         {
-          "id": "cp-897f8543e49c600b",
-          "stem": "器具質量票（銘板薬剤量7 kg）を照合し、薬剤以外の部分を差し引いて判定しなさい。",
+          "id": "cp-897f8543e49c600b-v2",
+          "stem": "図の「指示の是正後の記録」を読み、観察結果と点検票に記録する内容を判断しなさい。",
           "practical": {
-            "stem": "器具質量票（銘板薬剤量7 kg）を照合し、薬剤以外の部分を差し引いて判定しなさい。",
-            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 440\"><rect width=\"660\" height=\"440\" fill=\"white\"/><rect x=\"15\" y=\"18\" width=\"630\" height=\"55\" rx=\"8\" fill=\"#153747\"/><text x=\"32\" y=\"55\" font-family=\"sans-serif\" font-size=\"25\" fill=\"white\">同一条件の質量測定</text><rect x=\"16\" y=\"84\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#e9f3f1\"/><text x=\"28\" y=\"114\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">銘板の薬剤量</text><text x=\"192\" y=\"113\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">7 kg</text><rect x=\"16\" y=\"168\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#f1f4f5\"/><text x=\"28\" y=\"198\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">薬剤以外の質量</text><text x=\"192\" y=\"197\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">5.4 kg</text><rect x=\"16\" y=\"252\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#e9f3f1\"/><text x=\"28\" y=\"282\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">現在の総質量</text><text x=\"192\" y=\"281\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">12 kg</text></svg>",
-            "caption": "図はこの設問の条件を表します。",
+            "stem": "図の「指示の是正後の記録」を読み、観察結果と点検票に記録する内容を判断しなさい。",
+            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><text x=\"24\" y=\"47\" font-family=\"sans-serif\" font-size=\"30\" text-anchor=\"start\" fill=\"#18374a\">指示の是正後の記録</text><path d=\"M38 101V328\" stroke=\"#18374a\" stroke-width=\"3\"/><circle cx=\"38\" cy=\"103\" r=\"8\" fill=\"#a13c38\"/><rect x=\"66\" y=\"74\" width=\"505\" height=\"68\" rx=\"12\" fill=\"#f3f6f8\"/><text x=\"80\" y=\"101\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">初回</text><text x=\"80\" y=\"134\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">指針が緑色帯より左</text><circle cx=\"38\" cy=\"176\" r=\"8\" fill=\"#a13c38\"/><rect x=\"66\" y=\"147\" width=\"505\" height=\"68\" rx=\"12\" fill=\"#edf3f3\"/><text x=\"80\" y=\"174\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">後日</text><text x=\"80\" y=\"207\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">代替機器に交換</text><circle cx=\"38\" cy=\"249\" r=\"8\" fill=\"#a13c38\"/><rect x=\"66\" y=\"220\" width=\"505\" height=\"68\" rx=\"12\" fill=\"#f3f6f8\"/><text x=\"80\" y=\"247\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">再点検</text><text x=\"80\" y=\"280\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">指針が緑色帯内</text><circle cx=\"38\" cy=\"322\" r=\"8\" fill=\"#a13c38\"/><rect x=\"66\" y=\"293\" width=\"505\" height=\"68\" rx=\"12\" fill=\"#edf3f3\"/><text x=\"80\" y=\"320\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">確認対象</text><text x=\"80\" y=\"353\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">交換後の機器</text></svg>",
+            "caption": "練習用に作成した点検記録。記載はこの設問の条件です。",
             "parts": [
               {
-                "id": "mass",
-                "prompt": "実際の薬剤質量をkgで求めなさい。",
+                "id": "record",
+                "prompt": "再点検で記録した指示の範囲を記入しなさい。",
                 "kind": "text",
-                "category": "calculation",
+                "category": "name",
                 "answers": [
-                  "6.6",
-                  "6.6kg"
+                  "範囲内",
+                  "使用圧力範囲内",
+                  "緑色帯内"
                 ],
-                "explain": "12 − 5.4 = 6.6 kgです。"
+                "explain": "機器を交換したため、初回所見と交換後の所見は機器と日付を区別して記録する。"
               },
               {
-                "id": "diff",
-                "prompt": "銘板の薬剤量との差の大きさをkgで求めなさい。",
-                "kind": "text",
-                "category": "calculation",
-                "answers": [
-                  "0.4",
-                  "0.4kg"
+                "id": "decision",
+                "prompt": "交換前の所見の扱いを選びなさい。",
+                "kind": "symbol",
+                "category": "selection",
+                "options": [
+                  {
+                    "symbol": "ア",
+                    "text": "交換後も同じ機器の所見として引き継ぐ"
+                  },
+                  {
+                    "symbol": "イ",
+                    "text": "旧記録も範囲内に書き換える"
+                  },
+                  {
+                    "symbol": "ウ",
+                    "text": "今後の記録には機器番号を付けない"
+                  },
+                  {
+                    "symbol": "エ",
+                    "text": "旧機器の不適合として残す"
+                  }
                 ],
-                "explain": "7 − 6.6 = 0.4 kgの不足です。"
+                "answers": [
+                  "エ"
+                ],
+                "explain": "機器を交換したため、初回所見と交換後の所見は機器と日付を区別して記録する。"
+              },
+              {
+                "id": "reason",
+                "kind": "text",
+                "category": "reason",
+                "prompt": "初回と再点検の結果を同じ欄で上書きしない理由を書きなさい。",
+                "answers": [
+                  "確認した機器が変わったため、旧機器の不適合と交換後の確認結果を区別できるようにする。"
+                ],
+                "explain": "確認した機器が変わったため、旧機器の不適合と交換後の確認結果を区別できるようにする。",
+                "rubric": {
+                  "criteria": [
+                    {
+                      "label": "交換前後を機器単位で区別",
+                      "patterns": [
+                        "(機器|交換).{0,24}(旧|不適合|区別|異なる)"
+                      ]
+                    }
+                  ],
+                  "contradictions": []
+                }
               }
             ]
           }
@@ -6719,101 +6880,143 @@
           }
         },
         {
-          "id": "cp-5c9ac4b2d87e906c",
-          "stem": "点検票の測定圧力0.92 MPaを、その機器の色帯の下限・上限と照合しなさい。",
+          "id": "cp-5c9ac4b2d87e906c-v2",
+          "stem": "図の「放射経路の所見欄」を読み、観察結果と点検票に記録する内容を判断しなさい。",
           "practical": {
-            "stem": "点検票の測定圧力0.92 MPaを、その機器の色帯の下限・上限と照合しなさい。",
-            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 440\"><rect width=\"660\" height=\"440\" fill=\"white\"/><rect x=\"15\" y=\"18\" width=\"630\" height=\"55\" rx=\"8\" fill=\"#153747\"/><text x=\"32\" y=\"55\" font-family=\"sans-serif\" font-size=\"25\" fill=\"white\">使用温度内での点検結果</text><rect x=\"16\" y=\"84\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#e9f3f1\"/><text x=\"28\" y=\"114\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">色帯の下限</text><text x=\"192\" y=\"113\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">0.68 MPa</text><rect x=\"16\" y=\"168\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#f1f4f5\"/><text x=\"28\" y=\"198\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">色帯の上限</text><text x=\"192\" y=\"197\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">0.88 MPa</text><rect x=\"16\" y=\"252\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#e9f3f1\"/><text x=\"28\" y=\"282\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">測定値</text><text x=\"192\" y=\"281\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">0.92 MPa</text></svg>",
-            "caption": "図はこの設問の条件を表します。",
+            "stem": "図の「放射経路の所見欄」を読み、観察結果と点検票に記録する内容を判断しなさい。",
+            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><text x=\"24\" y=\"47\" font-family=\"sans-serif\" font-size=\"30\" text-anchor=\"start\" fill=\"#18374a\">放射経路の所見欄</text><rect x=\"23\" y=\"70\" width=\"554\" height=\"299\" rx=\"12\" fill=\"#f5f7f7\" stroke=\"#71909b\"/><rect x=\"34\" y=\"80\" width=\"532\" height=\"64\" fill=\"#e6eef1\"/><text x=\"50\" y=\"107\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#18374a\">観察した部分</text><text x=\"50\" y=\"132\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"start\" fill=\"#18374a\">吐出口の先端</text><rect x=\"34\" y=\"150\" width=\"532\" height=\"64\" fill=\"#f9fbfb\"/><text x=\"50\" y=\"177\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#18374a\">先端の状態</text><text x=\"50\" y=\"202\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"start\" fill=\"#18374a\">縁に欠け</text><rect x=\"34\" y=\"220\" width=\"532\" height=\"64\" fill=\"#e6eef1\"/><text x=\"50\" y=\"247\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#18374a\">ホースの途中</text><text x=\"50\" y=\"272\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"start\" fill=\"#18374a\">亀裂は見られない</text><rect x=\"34\" y=\"290\" width=\"532\" height=\"64\" fill=\"#f9fbfb\"/><text x=\"50\" y=\"317\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#18374a\">本体側の接続</text><text x=\"50\" y=\"342\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"start\" fill=\"#18374a\">緩みは見られない</text></svg>",
+            "caption": "練習用に作成した点検記録。記載はこの設問の条件です。",
             "parts": [
               {
-                "id": "read",
-                "prompt": "色帯に対する位置を選びなさい。",
+                "id": "record",
+                "prompt": "損傷を記入する部品名を書きなさい。",
+                "kind": "text",
+                "category": "name",
+                "answers": [
+                  "ノズル",
+                  "放射ノズル"
+                ],
+                "explain": "観察所見は吐出口の縁である。ホース、接続部、本体容器は別の点検箇所なので混同しない。"
+              },
+              {
+                "id": "decision",
+                "prompt": "写真説明として適切な記録を選びなさい。",
                 "kind": "symbol",
                 "category": "selection",
                 "options": [
                   {
                     "symbol": "ア",
-                    "text": "上限より高い"
+                    "text": "ホースの途中に破断"
                   },
                   {
                     "symbol": "イ",
-                    "text": "端と一致"
+                    "text": "容器側の接続部に緩み"
                   },
                   {
                     "symbol": "ウ",
-                    "text": "下限より低い"
+                    "text": "本体容器に局所的なへこみ"
                   },
                   {
                     "symbol": "エ",
-                    "text": "範囲の中央"
+                    "text": "ノズルの縁に欠け"
                   }
                 ],
                 "answers": [
-                  "ア"
+                  "エ"
                 ],
-                "explain": "読み値は0.92 MPaです。下限・上限を薬剤量と混同しません。"
+                "explain": "観察所見は吐出口の縁である。ホース、接続部、本体容器は別の点検箇所なので混同しない。"
               },
               {
-                "id": "delta",
-                "prompt": "近い側の限界値との差の絶対値をMPaで答えなさい。",
+                "id": "reason",
                 "kind": "text",
-                "category": "calculation",
+                "category": "reason",
+                "prompt": "損傷が薬剤の放射に影響する理由を書きなさい。",
                 "answers": [
-                  "0.04",
-                  "0.04MPa"
+                  "ノズルの吐出口が欠けると薬剤の流れが乱れ、狙った方向に放射しにくくなることがある。"
                 ],
-                "explain": "読み値と近い側の限界との差は0.04 MPaです。"
+                "explain": "ノズルの吐出口が欠けると薬剤の流れが乱れ、狙った方向に放射しにくくなることがある。",
+                "rubric": {
+                  "criteria": [
+                    {
+                      "label": "出口の損傷と放射への影響",
+                      "patterns": [
+                        "(欠け|吐出口).{0,30}(流れ|放射).{0,22}(乱|にく|支障)"
+                      ]
+                    }
+                  ],
+                  "contradictions": []
+                }
               }
             ]
           }
         },
         {
-          "id": "cp-6096d2cf40922f8d",
-          "stem": "質量票の3つの値を読み、目的に合った計算をしなさい。",
+          "id": "cp-6096d2cf40922f8d-v2",
+          "stem": "図の「点検項目間の独立」を読み、観察結果と点検票に記録する内容を判断しなさい。",
           "practical": {
-            "stem": "質量票の3つの値を読み、目的に合った計算をしなさい。",
-            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 440\"><rect width=\"660\" height=\"440\" fill=\"white\"/><rect x=\"15\" y=\"18\" width=\"630\" height=\"55\" rx=\"8\" fill=\"#153747\"/><text x=\"32\" y=\"55\" font-family=\"sans-serif\" font-size=\"25\" fill=\"white\">同一条件の質量測定</text><rect x=\"16\" y=\"84\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#e9f3f1\"/><text x=\"28\" y=\"114\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">銘板の薬剤量</text><text x=\"192\" y=\"113\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">8 kg</text><rect x=\"16\" y=\"168\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#f1f4f5\"/><text x=\"28\" y=\"198\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">薬剤以外の質量</text><text x=\"192\" y=\"197\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">5.7 kg</text><rect x=\"16\" y=\"252\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#e9f3f1\"/><text x=\"28\" y=\"282\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">現在の総質量</text><text x=\"192\" y=\"281\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">13.2 kg</text></svg>",
-            "caption": "図はこの設問の条件を表します。",
+            "stem": "図の「点検項目間の独立」を読み、観察結果と点検票に記録する内容を判断しなさい。",
+            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><text x=\"24\" y=\"47\" font-family=\"sans-serif\" font-size=\"30\" text-anchor=\"start\" fill=\"#18374a\">点検項目間の独立</text><rect x=\"24\" y=\"81\" width=\"266\" height=\"114\" rx=\"12\" fill=\"#eaf1f1\"/><text x=\"38\" y=\"108\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">配置</text><text x=\"38\" y=\"141\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">前面に台車</text><rect x=\"310\" y=\"81\" width=\"266\" height=\"114\" rx=\"12\" fill=\"#f1f3f8\"/><text x=\"324\" y=\"108\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">表示</text><text x=\"324\" y=\"141\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">標識を視認できる</text><rect x=\"24\" y=\"216\" width=\"266\" height=\"114\" rx=\"12\" fill=\"#eaf1f1\"/><text x=\"38\" y=\"243\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">圧力</text><text x=\"38\" y=\"276\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">緑色帯内</text><rect x=\"310\" y=\"216\" width=\"266\" height=\"114\" rx=\"12\" fill=\"#f1f3f8\"/><text x=\"324\" y=\"243\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">本体</text><text x=\"324\" y=\"276\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">著しい腐食なし</text><path d=\"M300 90v225\" stroke=\"#a5b7c0\" stroke-width=\"2\" stroke-dasharray=\"6 6\"/></svg>",
+            "caption": "練習用に作成した点検記録。記載はこの設問の条件です。",
             "parts": [
               {
-                "id": "charge",
-                "prompt": "銘板どおりの薬剤量なら、同じ構成での総質量はいくらか。kgで答えなさい。",
+                "id": "record",
+                "prompt": "使用時の取り出しに支障を及ぼす物を記入しなさい。",
                 "kind": "text",
-                "category": "calculation",
+                "category": "name",
                 "answers": [
-                  "13.7",
-                  "13.7kg"
+                  "台車",
+                  "前面の台車"
                 ],
-                "explain": "薬剤8 kgと薬剤以外の部分5.7 kgを合わせると13.7 kg。"
+                "explain": "台車が前面をふさぎ、取り出しに影響する。標識は見えており、圧力も緑色帯内である。"
               },
               {
-                "id": "interpret",
-                "prompt": "その総質量と実測総質量の差が表すものはどれか。",
+                "id": "decision",
+                "prompt": "点検票で不適合を記録する区分を選びなさい。",
                 "kind": "symbol",
                 "category": "selection",
                 "options": [
                   {
                     "symbol": "ア",
-                    "text": "容器と付属品の質量"
+                    "text": "本体容器の腐食"
                   },
                   {
                     "symbol": "イ",
-                    "text": "銘板の薬剤量"
+                    "text": "指示圧力計の指示"
                   },
                   {
                     "symbol": "ウ",
-                    "text": "薬剤の不足量"
+                    "text": "設置状況の標識"
                   },
                   {
                     "symbol": "エ",
-                    "text": "現在の薬剤量"
+                    "text": "設置状況の設置場所"
                   }
                 ],
                 "answers": [
-                  "ウ"
+                  "エ"
                 ],
-                "explain": "薬剤以外の構成は同じなので、13.7－13.2＝0.5 kgが不足量。"
+                "explain": "台車が前面をふさぎ、取り出しに影響する。標識は見えており、圧力も緑色帯内である。"
+              },
+              {
+                "id": "reason",
+                "kind": "text",
+                "category": "reason",
+                "prompt": "標識が見えていても設置場所を是正する理由を書きなさい。",
+                "answers": [
+                  "標識が見えても台車が前面の経路をふさぎ、必要時に取り出しにくくなるため。"
+                ],
+                "explain": "標識が見えても台車が前面の経路をふさぎ、必要時に取り出しにくくなるため。",
+                "rubric": {
+                  "criteria": [
+                    {
+                      "label": "取り出しの支障を説明",
+                      "patterns": [
+                        "台車.{0,25}(取り出|取出|持ち出).{0,18}(にく|妨|支障)"
+                      ]
+                    }
+                  ],
+                  "contradictions": []
+                }
               }
             ]
           }
@@ -6919,101 +7122,144 @@
           }
         },
         {
-          "id": "cp-39c2184c8c158d66",
-          "stem": "点検票の測定圧力0.65 MPaを、その機器の色帯の下限・上限と照合しなさい。",
+          "id": "cp-39c2184c8c158d66-v2",
+          "stem": "図の「不足量から残量を逆算」を読み、観察結果と点検票に記録する内容を判断しなさい。",
           "practical": {
-            "stem": "点検票の測定圧力0.65 MPaを、その機器の色帯の下限・上限と照合しなさい。",
-            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 440\"><rect width=\"660\" height=\"440\" fill=\"white\"/><rect x=\"15\" y=\"18\" width=\"630\" height=\"55\" rx=\"8\" fill=\"#153747\"/><text x=\"32\" y=\"55\" font-family=\"sans-serif\" font-size=\"25\" fill=\"white\">使用温度内での点検結果</text><rect x=\"16\" y=\"84\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#e9f3f1\"/><text x=\"28\" y=\"114\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">色帯の下限</text><text x=\"192\" y=\"113\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">0.70 MPa</text><rect x=\"16\" y=\"168\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#f1f4f5\"/><text x=\"28\" y=\"198\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">色帯の上限</text><text x=\"192\" y=\"197\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">0.90 MPa</text><rect x=\"16\" y=\"252\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#e9f3f1\"/><text x=\"28\" y=\"282\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">測定値</text><text x=\"192\" y=\"281\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">0.65 MPa</text></svg>",
-            "caption": "図はこの設問の条件を表します。",
+            "stem": "図の「不足量から残量を逆算」を読み、観察結果と点検票に記録する内容を判断しなさい。",
+            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><text x=\"24\" y=\"47\" font-family=\"sans-serif\" font-size=\"30\" text-anchor=\"start\" fill=\"#18374a\">不足量から残量を逆算</text><path d=\"M60 101h480m-445 0v14m410-14v14\" stroke=\"#627d87\" stroke-width=\"3\"/><rect x=\"26\" y=\"128\" width=\"264\" height=\"90\" rx=\"12\" fill=\"#e9f1f1\"/><text x=\"40\" y=\"155\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">表示薬剤量</text><text x=\"40\" y=\"188\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">5.0 kg</text><rect x=\"311\" y=\"128\" width=\"264\" height=\"90\" rx=\"12\" fill=\"#e9f1f1\"/><text x=\"325\" y=\"155\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">不足量の点検記録</text><text x=\"325\" y=\"188\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">0.4 kg</text><rect x=\"26\" y=\"239\" width=\"264\" height=\"90\" rx=\"12\" fill=\"#f4f6f8\"/><text x=\"40\" y=\"266\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">別に確認済み</text><text x=\"40\" y=\"299\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">同じ構成の風袋</text><rect x=\"311\" y=\"239\" width=\"264\" height=\"90\" rx=\"12\" fill=\"#f4f6f8\"/><text x=\"325\" y=\"266\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">求める値</text><text x=\"325\" y=\"299\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">残存薬剤量</text><text x=\"298\" y=\"374\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"middle\" fill=\"#18374a\">記録の項目と測定条件を照合する</text></svg>",
+            "caption": "練習用に作成した点検記録。記載はこの設問の条件です。",
             "parts": [
               {
-                "id": "read",
-                "prompt": "色帯に対する位置を選びなさい。",
+                "id": "record",
+                "prompt": "薬剤の残量をkgで記入しなさい。",
+                "kind": "text",
+                "category": "calculation",
+                "answers": [
+                  "4.6",
+                  "4.6kg"
+                ],
+                "explain": "不足量は表示薬剤量から残量を引いた値。式を変形し、表示薬剤量から不足量を引く。"
+              },
+              {
+                "id": "decision",
+                "prompt": "残量を計算する式を選びなさい。",
                 "kind": "symbol",
                 "category": "selection",
                 "options": [
                   {
                     "symbol": "ア",
-                    "text": "端と一致"
+                    "text": "0.4−5.0"
                   },
                   {
                     "symbol": "イ",
-                    "text": "下限より低い"
+                    "text": "5.0×0.4"
                   },
                   {
                     "symbol": "ウ",
-                    "text": "範囲の中央"
+                    "text": "5.0−0.4"
                   },
                   {
                     "symbol": "エ",
-                    "text": "上限より高い"
-                  }
-                ],
-                "answers": [
-                  "イ"
-                ],
-                "explain": "読み値は0.65 MPaです。下限・上限を薬剤量と混同しません。"
-              },
-              {
-                "id": "delta",
-                "prompt": "近い側の限界値との差の絶対値をMPaで答えなさい。",
-                "kind": "text",
-                "category": "calculation",
-                "answers": [
-                  "0.05",
-                  "0.05MPa"
-                ],
-                "explain": "読み値と近い側の限界との差は0.05 MPaです。"
-              }
-            ]
-          }
-        },
-        {
-          "id": "cp-19def68f8738a251",
-          "stem": "質量票の3つの値を読み、目的に合った計算をしなさい。",
-          "practical": {
-            "stem": "質量票の3つの値を読み、目的に合った計算をしなさい。",
-            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 440\"><rect width=\"660\" height=\"440\" fill=\"white\"/><rect x=\"15\" y=\"18\" width=\"630\" height=\"55\" rx=\"8\" fill=\"#153747\"/><text x=\"32\" y=\"55\" font-family=\"sans-serif\" font-size=\"25\" fill=\"white\">同一条件の質量測定</text><rect x=\"16\" y=\"84\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#e9f3f1\"/><text x=\"28\" y=\"114\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">銘板の薬剤量</text><text x=\"192\" y=\"113\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">9 kg</text><rect x=\"16\" y=\"168\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#f1f4f5\"/><text x=\"28\" y=\"198\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">薬剤以外の質量</text><text x=\"192\" y=\"197\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">6 kg</text><rect x=\"16\" y=\"252\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#e9f3f1\"/><text x=\"28\" y=\"282\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">現在の総質量</text><text x=\"192\" y=\"281\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">14.4 kg</text></svg>",
-            "caption": "図はこの設問の条件を表します。",
-            "parts": [
-              {
-                "id": "mass",
-                "prompt": "実際の薬剤質量をkgで求めなさい。",
-                "kind": "text",
-                "category": "calculation",
-                "answers": [
-                  "8.4",
-                  "8.4kg"
-                ],
-                "explain": "14.4 − 6 = 8.4 kgです。"
-              },
-              {
-                "id": "units",
-                "prompt": "実測総質量から銘板薬剤量を引いた値を「現在の薬剤量」と記入した。使用すべき式を選びなさい。",
-                "kind": "symbol",
-                "category": "selection",
-                "options": [
-                  {
-                    "symbol": "ア",
-                    "text": "実測総質量－銘板薬剤量"
-                  },
-                  {
-                    "symbol": "イ",
-                    "text": "銘板薬剤量＋薬剤以外の質量"
-                  },
-                  {
-                    "symbol": "ウ",
-                    "text": "実測総質量－薬剤以外の質量"
-                  },
-                  {
-                    "symbol": "エ",
-                    "text": "銘板薬剤量－薬剤以外の質量"
+                    "text": "5.0＋0.4"
                   }
                 ],
                 "answers": [
                   "ウ"
                 ],
-                "explain": "薬剤を残すには、はかりに載った薬剤以外の部分（6 kg）を引く。"
+                "explain": "不足量は表示薬剤量から残量を引いた値。式を変形し、表示薬剤量から不足量を引く。"
+              },
+              {
+                "id": "reason",
+                "kind": "text",
+                "category": "reason",
+                "prompt": "不足量と残量の関係を説明しなさい。",
+                "answers": [
+                  "表示量に満たない量が不足量なので、表示量から不足量を引くと現時点の残量を求められる。"
+                ],
+                "explain": "表示量に満たない量が不足量なので、表示量から不足量を引くと現時点の残量を求められる。",
+                "rubric": {
+                  "criteria": [
+                    {
+                      "label": "両者の関係",
+                      "patterns": [
+                        "表示.{0,22}不足.{0,19}(引|差|残量)"
+                      ]
+                    }
+                  ],
+                  "contradictions": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "cp-19def68f8738a251-v2",
+          "stem": "図の「圧力計を読めないとき」を読み、観察結果と点検票に記録する内容を判断しなさい。",
+          "practical": {
+            "stem": "図の「圧力計を読めないとき」を読み、観察結果と点検票に記録する内容を判断しなさい。",
+            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><text x=\"24\" y=\"47\" font-family=\"sans-serif\" font-size=\"30\" text-anchor=\"start\" fill=\"#18374a\">圧力計を読めないとき</text><rect x=\"24\" y=\"81\" width=\"266\" height=\"114\" rx=\"12\" fill=\"#eaf1f1\"/><text x=\"38\" y=\"108\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">計器の外観</text><text x=\"38\" y=\"141\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">窓が白く曇る</text><rect x=\"310\" y=\"81\" width=\"266\" height=\"114\" rx=\"12\" fill=\"#f1f3f8\"/><text x=\"324\" y=\"108\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">指針の先</text><text x=\"324\" y=\"141\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">確認できない</text><rect x=\"24\" y=\"216\" width=\"266\" height=\"114\" rx=\"12\" fill=\"#eaf1f1\"/><text x=\"38\" y=\"243\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">過去の圧力</text><text x=\"38\" y=\"276\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">範囲内と記載</text><rect x=\"310\" y=\"216\" width=\"266\" height=\"114\" rx=\"12\" fill=\"#f1f3f8\"/><text x=\"324\" y=\"243\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">外形点検</text><text x=\"324\" y=\"276\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"start\" fill=\"#18374a\">容器に目立つ異常なし</text><path d=\"M300 90v225\" stroke=\"#a5b7c0\" stroke-width=\"2\" stroke-dasharray=\"6 6\"/></svg>",
+            "caption": "練習用に作成した点検記録。記載はこの設問の条件です。",
+            "parts": [
+              {
+                "id": "record",
+                "prompt": "今回の圧力の状態は「範囲内」「範囲外」「未確認」のどれかを記入しなさい。",
+                "kind": "text",
+                "category": "name",
+                "answers": [
+                  "未確認",
+                  "確認不能",
+                  "判定不能"
+                ],
+                "explain": "窓の状態は観察できるが、指針の位置が見えないので、圧力や薬剤量は確定できない。"
+              },
+              {
+                "id": "decision",
+                "prompt": "記録する観察所見を選びなさい。",
+                "kind": "symbol",
+                "category": "selection",
+                "options": [
+                  {
+                    "symbol": "ア",
+                    "text": "窓の曇りで指針の位置が読めない"
+                  },
+                  {
+                    "symbol": "イ",
+                    "text": "緑色帯内を指している"
+                  },
+                  {
+                    "symbol": "ウ",
+                    "text": "圧力が下限を下回る"
+                  },
+                  {
+                    "symbol": "エ",
+                    "text": "薬剤が不足している"
+                  }
+                ],
+                "answers": [
+                  "ア"
+                ],
+                "explain": "窓の状態は観察できるが、指針の位置が見えないので、圧力や薬剤量は確定できない。"
+              },
+              {
+                "id": "reason",
+                "kind": "text",
+                "category": "reason",
+                "prompt": "過去の指針の記録を今回の結果として書けない理由を書きなさい。",
+                "answers": [
+                  "以前の結果は現在の指針の位置を確認したものではなく、今回の測定値は窓の曇りで未確認だから。"
+                ],
+                "explain": "以前の結果は現在の指針の位置を確認したものではなく、今回の測定値は窓の曇りで未確認だから。",
+                "rubric": {
+                  "criteria": [
+                    {
+                      "label": "現在の測定と過去記録の区別",
+                      "patterns": [
+                        "(以前|過去|今回).{0,34}(指針|測定値).{0,20}(未確認|確認)"
+                      ]
+                    }
+                  ],
+                  "contradictions": []
+                }
               }
             ]
           }
@@ -7115,34 +7361,72 @@
           }
         },
         {
-          "id": "cp-90a199acacbf5ec0",
-          "stem": "器具質量票（銘板薬剤量10 kg）を照合し、薬剤以外の部分を差し引いて判定しなさい。",
+          "id": "cp-90a199acacbf5ec0-v2",
+          "stem": "図の「配置の再測定」を読み、観察結果と点検票に記録する内容を判断しなさい。",
           "practical": {
-            "stem": "器具質量票（銘板薬剤量10 kg）を照合し、薬剤以外の部分を差し引いて判定しなさい。",
-            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 440\"><rect width=\"660\" height=\"440\" fill=\"white\"/><rect x=\"15\" y=\"18\" width=\"630\" height=\"55\" rx=\"8\" fill=\"#153747\"/><text x=\"32\" y=\"55\" font-family=\"sans-serif\" font-size=\"25\" fill=\"white\">同一条件の質量測定</text><rect x=\"16\" y=\"84\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#e9f3f1\"/><text x=\"28\" y=\"114\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">銘板の薬剤量</text><text x=\"192\" y=\"113\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">10 kg</text><rect x=\"16\" y=\"168\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#f1f4f5\"/><text x=\"28\" y=\"198\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">薬剤以外の質量</text><text x=\"192\" y=\"197\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">6.3 kg</text><rect x=\"16\" y=\"252\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#e9f3f1\"/><text x=\"28\" y=\"282\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">現在の総質量</text><text x=\"192\" y=\"281\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">15.6 kg</text></svg>",
-            "caption": "図はこの設問の条件を表します。",
+            "stem": "図の「配置の再測定」を読み、観察結果と点検票に記録する内容を判断しなさい。",
+            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><text x=\"24\" y=\"47\" font-family=\"sans-serif\" font-size=\"30\" text-anchor=\"start\" fill=\"#18374a\">配置の再測定</text><path d=\"M38 101V328\" stroke=\"#18374a\" stroke-width=\"3\"/><circle cx=\"38\" cy=\"103\" r=\"8\" fill=\"#a13c38\"/><rect x=\"66\" y=\"74\" width=\"505\" height=\"68\" rx=\"12\" fill=\"#f3f6f8\"/><text x=\"80\" y=\"101\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">前回</text><text x=\"80\" y=\"134\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">直線距離16 m</text><circle cx=\"38\" cy=\"176\" r=\"8\" fill=\"#a13c38\"/><rect x=\"66\" y=\"147\" width=\"505\" height=\"68\" rx=\"12\" fill=\"#edf3f3\"/><text x=\"80\" y=\"174\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">再測定</text><text x=\"80\" y=\"207\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">曲がり角まで11 m</text><circle cx=\"38\" cy=\"249\" r=\"8\" fill=\"#a13c38\"/><rect x=\"66\" y=\"220\" width=\"505\" height=\"68\" rx=\"12\" fill=\"#f3f6f8\"/><text x=\"80\" y=\"247\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">再測定</text><text x=\"80\" y=\"280\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">角から消火器まで10 m</text><circle cx=\"38\" cy=\"322\" r=\"8\" fill=\"#a13c38\"/><rect x=\"66\" y=\"293\" width=\"505\" height=\"68\" rx=\"12\" fill=\"#edf3f3\"/><text x=\"80\" y=\"320\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">機器</text><text x=\"80\" y=\"353\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">大型以外</text></svg>",
+            "caption": "練習用に作成した点検記録。記載はこの設問の条件です。",
             "parts": [
               {
-                "id": "mass",
-                "prompt": "実際の薬剤質量をkgで求めなさい。",
+                "id": "record",
+                "prompt": "実際の最短歩行距離をmで記入しなさい。",
                 "kind": "text",
                 "category": "calculation",
                 "answers": [
-                  "9.3",
-                  "9.3kg"
+                  "21",
+                  "21m"
                 ],
-                "explain": "15.6 − 6.3 = 9.3 kgです。"
+                "explain": "通行できる経路は11＋10＝21 m。大型以外の上限20 mを超える。"
               },
               {
-                "id": "diff",
-                "prompt": "銘板の薬剤量との差の大きさをkgで求めなさい。",
-                "kind": "text",
-                "category": "calculation",
-                "answers": [
-                  "0.7",
-                  "0.7kg"
+                "id": "decision",
+                "prompt": "現時点の配置判定を選びなさい。",
+                "kind": "symbol",
+                "category": "selection",
+                "options": [
+                  {
+                    "symbol": "ア",
+                    "text": "直線16 mなので適合"
+                  },
+                  {
+                    "symbol": "イ",
+                    "text": "30 m以下なので適合"
+                  },
+                  {
+                    "symbol": "ウ",
+                    "text": "20 mの基準を超える"
+                  },
+                  {
+                    "symbol": "エ",
+                    "text": "20 mちょうどなので適合"
+                  }
                 ],
-                "explain": "10 − 9.3 = 0.7 kgの不足です。"
+                "answers": [
+                  "ウ"
+                ],
+                "explain": "通行できる経路は11＋10＝21 m。大型以外の上限20 mを超える。"
+              },
+              {
+                "id": "reason",
+                "kind": "text",
+                "category": "reason",
+                "prompt": "直線距離を規格判定に用いない理由を書きなさい。",
+                "answers": [
+                  "配置基準は通行できる経路に沿う歩行距離を使うため、壁などを無視した直線距離では判定できない。"
+                ],
+                "explain": "配置基準は通行できる経路に沿う歩行距離を使うため、壁などを無視した直線距離では判定できない。",
+                "rubric": {
+                  "criteria": [
+                    {
+                      "label": "通行経路に沿って測る",
+                      "patterns": [
+                        "(通行|経路|歩行距離).{0,24}(直線|基準|判定)"
+                      ]
+                    }
+                  ],
+                  "contradictions": []
+                }
               }
             ]
           }
@@ -7248,101 +7532,144 @@
           }
         },
         {
-          "id": "cp-cf452fe6d111759c",
-          "stem": "点検票の測定圧力0.67 MPaを、その機器の色帯の下限・上限と照合しなさい。",
+          "id": "cp-cf452fe6d111759c-v2",
+          "stem": "図の「銘板から点検票へ記入」を読み、観察結果と点検票に記録する内容を判断しなさい。",
           "practical": {
-            "stem": "点検票の測定圧力0.67 MPaを、その機器の色帯の下限・上限と照合しなさい。",
-            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 440\"><rect width=\"660\" height=\"440\" fill=\"white\"/><rect x=\"15\" y=\"18\" width=\"630\" height=\"55\" rx=\"8\" fill=\"#153747\"/><text x=\"32\" y=\"55\" font-family=\"sans-serif\" font-size=\"25\" fill=\"white\">使用温度内での点検結果</text><rect x=\"16\" y=\"84\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#e9f3f1\"/><text x=\"28\" y=\"114\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">色帯の下限</text><text x=\"192\" y=\"113\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">0.74 MPa</text><rect x=\"16\" y=\"168\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#f1f4f5\"/><text x=\"28\" y=\"198\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">色帯の上限</text><text x=\"192\" y=\"197\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">0.94 MPa</text><rect x=\"16\" y=\"252\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#e9f3f1\"/><text x=\"28\" y=\"282\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">測定値</text><text x=\"192\" y=\"281\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">0.67 MPa</text></svg>",
-            "caption": "図はこの設問の条件を表します。",
+            "stem": "図の「銘板から点検票へ記入」を読み、観察結果と点検票に記録する内容を判断しなさい。",
+            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><text x=\"24\" y=\"47\" font-family=\"sans-serif\" font-size=\"30\" text-anchor=\"start\" fill=\"#18374a\">銘板から点検票へ記入</text><rect x=\"23\" y=\"70\" width=\"554\" height=\"299\" rx=\"12\" fill=\"#f5f7f7\" stroke=\"#71909b\"/><rect x=\"34\" y=\"80\" width=\"532\" height=\"64\" fill=\"#e6eef1\"/><text x=\"50\" y=\"107\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#18374a\">銘板の薬剤種別</text><text x=\"50\" y=\"132\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"start\" fill=\"#18374a\">ABC粉末</text><rect x=\"34\" y=\"150\" width=\"532\" height=\"64\" fill=\"#f9fbfb\"/><text x=\"50\" y=\"177\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#18374a\">銘板の能力単位</text><text x=\"50\" y=\"202\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"start\" fill=\"#18374a\">A-3・B-7</text><rect x=\"34\" y=\"220\" width=\"532\" height=\"64\" fill=\"#e6eef1\"/><text x=\"50\" y=\"247\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#18374a\">適応表示</text><text x=\"50\" y=\"272\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"start\" fill=\"#18374a\">A・B・C</text><rect x=\"34\" y=\"290\" width=\"532\" height=\"64\" fill=\"#f9fbfb\"/><text x=\"50\" y=\"317\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#18374a\">点検票の未記入欄</text><text x=\"50\" y=\"342\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"start\" fill=\"#18374a\">消火薬剤の種類</text></svg>",
+            "caption": "練習用に作成した点検記録。記載はこの設問の条件です。",
             "parts": [
               {
-                "id": "read",
-                "prompt": "色帯に対する位置を選びなさい。",
+                "id": "record",
+                "prompt": "点検票の種別欄に入れる薬剤の種類を記入しなさい。",
+                "kind": "text",
+                "category": "name",
+                "answers": [
+                  "粉末",
+                  "粉末消火薬剤",
+                  "ABC粉末"
+                ],
+                "explain": "Cは通電中の電気火災への適応表示で、AやBのような能力単位を示す記号ではない。"
+              },
+              {
+                "id": "decision",
+                "prompt": "記号Cを転記する場合に表すものを選びなさい。",
                 "kind": "symbol",
                 "category": "selection",
                 "options": [
                   {
                     "symbol": "ア",
-                    "text": "範囲の中央"
+                    "text": "電気火災への適応"
                   },
                   {
                     "symbol": "イ",
-                    "text": "上限より高い"
+                    "text": "C火災の能力単位"
                   },
                   {
                     "symbol": "ウ",
-                    "text": "端と一致"
+                    "text": "薬剤の質量"
                   },
                   {
                     "symbol": "エ",
-                    "text": "下限より低い"
+                    "text": "加圧方式の分類"
                   }
                 ],
                 "answers": [
-                  "エ"
+                  "ア"
                 ],
-                "explain": "読み値は0.67 MPaです。下限・上限を薬剤量と混同しません。"
+                "explain": "Cは通電中の電気火災への適応表示で、AやBのような能力単位を示す記号ではない。"
               },
               {
-                "id": "delta",
-                "prompt": "近い側の限界値との差の絶対値をMPaで答えなさい。",
+                "id": "reason",
                 "kind": "text",
-                "category": "calculation",
+                "category": "reason",
+                "prompt": "種別欄にABCだけを移すと伝わらない情報を書きなさい。",
                 "answers": [
-                  "0.07",
-                  "0.07MPa"
+                  "ABCだけでは適応火災の区分と混同するため、消火薬剤が粉末であることを種別欄に記入する。"
                 ],
-                "explain": "読み値と近い側の限界との差は0.07 MPaです。"
+                "explain": "ABCだけでは適応火災の区分と混同するため、消火薬剤が粉末であることを種別欄に記入する。",
+                "rubric": {
+                  "criteria": [
+                    {
+                      "label": "適応表示と薬剤種別を区別",
+                      "patterns": [
+                        "(abc|適応).{0,30}(粉末|薬剤)"
+                      ]
+                    }
+                  ],
+                  "contradictions": []
+                }
               }
             ]
           }
         },
         {
-          "id": "cp-39224e26d7368a61",
-          "stem": "質量票の3つの値を読み、目的に合った計算をしなさい。",
+          "id": "cp-39224e26d7368a61-v2",
+          "stem": "図の「圧力所見の記載を選ぶ」を読み、観察結果と点検票に記録する内容を判断しなさい。",
           "practical": {
-            "stem": "質量票の3つの値を読み、目的に合った計算をしなさい。",
-            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 440\"><rect width=\"660\" height=\"440\" fill=\"white\"/><rect x=\"15\" y=\"18\" width=\"630\" height=\"55\" rx=\"8\" fill=\"#153747\"/><text x=\"32\" y=\"55\" font-family=\"sans-serif\" font-size=\"25\" fill=\"white\">同一条件の質量測定</text><rect x=\"16\" y=\"84\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#e9f3f1\"/><text x=\"28\" y=\"114\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">銘板の薬剤量</text><text x=\"192\" y=\"113\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">11 kg</text><rect x=\"16\" y=\"168\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#f1f4f5\"/><text x=\"28\" y=\"198\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">薬剤以外の質量</text><text x=\"192\" y=\"197\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">6.6 kg</text><rect x=\"16\" y=\"252\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#e9f3f1\"/><text x=\"28\" y=\"282\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">現在の総質量</text><text x=\"192\" y=\"281\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">16.8 kg</text></svg>",
-            "caption": "図はこの設問の条件を表します。",
+            "stem": "図の「圧力所見の記載を選ぶ」を読み、観察結果と点検票に記録する内容を判断しなさい。",
+            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><text x=\"24\" y=\"47\" font-family=\"sans-serif\" font-size=\"30\" text-anchor=\"start\" fill=\"#18374a\">圧力所見の記載を選ぶ</text><rect x=\"24\" y=\"81\" width=\"266\" height=\"114\" rx=\"12\" fill=\"#eaf1f1\"/><text x=\"38\" y=\"108\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">測定時の表示</text><text x=\"38\" y=\"141\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">0.82 MPa</text><rect x=\"310\" y=\"81\" width=\"266\" height=\"114\" rx=\"12\" fill=\"#f1f3f8\"/><text x=\"324\" y=\"108\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">機器の下限</text><text x=\"324\" y=\"141\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">0.75 MPa</text><rect x=\"24\" y=\"216\" width=\"266\" height=\"114\" rx=\"12\" fill=\"#eaf1f1\"/><text x=\"38\" y=\"243\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">機器の上限</text><text x=\"38\" y=\"276\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">0.82 MPa</text><rect x=\"310\" y=\"216\" width=\"266\" height=\"114\" rx=\"12\" fill=\"#f1f3f8\"/><text x=\"324\" y=\"243\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">測定時の温度</text><text x=\"324\" y=\"276\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">使用温度範囲内</text><path d=\"M300 90v225\" stroke=\"#a5b7c0\" stroke-width=\"2\" stroke-dasharray=\"6 6\"/></svg>",
+            "caption": "練習用に作成した点検記録。記載はこの設問の条件です。",
             "parts": [
               {
-                "id": "charge",
-                "prompt": "銘板どおりの薬剤量なら、同じ構成での総質量はいくらか。kgで答えなさい。",
+                "id": "record",
+                "prompt": "指示値と一致する限界を「上限」「下限」のいずれかで記入しなさい。",
                 "kind": "text",
-                "category": "calculation",
+                "category": "name",
                 "answers": [
-                  "17.6",
-                  "17.6kg"
+                  "上限",
+                  "上限値"
                 ],
-                "explain": "薬剤11 kgと薬剤以外の部分6.6 kgを合わせると17.6 kg。"
+                "explain": "測定値は0.75以上0.82以下の条件を満たす。端の値は範囲に含まれる。"
               },
               {
-                "id": "interpret",
-                "prompt": "その総質量と実測総質量の差が表すものはどれか。",
+                "id": "decision",
+                "prompt": "この圧力の適否を選びなさい。",
                 "kind": "symbol",
                 "category": "selection",
                 "options": [
                   {
                     "symbol": "ア",
-                    "text": "現在の薬剤量"
+                    "text": "下限を下回り範囲外"
                   },
                   {
                     "symbol": "イ",
-                    "text": "容器と付属品の質量"
+                    "text": "上限と等しく範囲内"
                   },
                   {
                     "symbol": "ウ",
-                    "text": "銘板の薬剤量"
+                    "text": "上限と等しいので範囲外"
                   },
                   {
                     "symbol": "エ",
-                    "text": "薬剤の不足量"
+                    "text": "下限と等しく範囲内"
                   }
                 ],
                 "answers": [
-                  "エ"
+                  "イ"
                 ],
-                "explain": "薬剤以外の構成は同じなので、17.6－16.8＝0.8 kgが不足量。"
+                "explain": "測定値は0.75以上0.82以下の条件を満たす。端の値は範囲に含まれる。"
+              },
+              {
+                "id": "reason",
+                "kind": "text",
+                "category": "reason",
+                "prompt": "0.82 MPaちょうどを正常範囲に含める根拠を書きなさい。",
+                "answers": [
+                  "上限は0.82 MPa以下という条件なので、上限と等しい値を含む。"
+                ],
+                "explain": "上限は0.82 MPa以下という条件なので、上限と等しい値を含む。",
+                "rubric": {
+                  "criteria": [
+                    {
+                      "label": "上限と等しい値を含む",
+                      "patterns": [
+                        "上限.{0,22}(等し|以下|含)"
+                      ]
+                    }
+                  ],
+                  "contradictions": []
+                }
               }
             ]
           }
@@ -7448,101 +7775,144 @@
           }
         },
         {
-          "id": "cp-09032478efe8eadd",
-          "stem": "点検票の測定圧力1.04 MPaを、その機器の色帯の下限・上限と照合しなさい。",
+          "id": "cp-09032478efe8eadd-v2",
+          "stem": "図の「見た目の異常と経過年数」を読み、観察結果と点検票に記録する内容を判断しなさい。",
           "practical": {
-            "stem": "点検票の測定圧力1.04 MPaを、その機器の色帯の下限・上限と照合しなさい。",
-            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 440\"><rect width=\"660\" height=\"440\" fill=\"white\"/><rect x=\"15\" y=\"18\" width=\"630\" height=\"55\" rx=\"8\" fill=\"#153747\"/><text x=\"32\" y=\"55\" font-family=\"sans-serif\" font-size=\"25\" fill=\"white\">使用温度内での点検結果</text><rect x=\"16\" y=\"84\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#e9f3f1\"/><text x=\"28\" y=\"114\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">色帯の下限</text><text x=\"192\" y=\"113\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">0.76 MPa</text><rect x=\"16\" y=\"168\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#f1f4f5\"/><text x=\"28\" y=\"198\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">色帯の上限</text><text x=\"192\" y=\"197\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">0.96 MPa</text><rect x=\"16\" y=\"252\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#e9f3f1\"/><text x=\"28\" y=\"282\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">測定値</text><text x=\"192\" y=\"281\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">1.04 MPa</text></svg>",
-            "caption": "図はこの設問の条件を表します。",
+            "stem": "図の「見た目の異常と経過年数」を読み、観察結果と点検票に記録する内容を判断しなさい。",
+            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><text x=\"24\" y=\"47\" font-family=\"sans-serif\" font-size=\"30\" text-anchor=\"start\" fill=\"#18374a\">見た目の異常と経過年数</text><path d=\"M38 101V328\" stroke=\"#18374a\" stroke-width=\"3\"/><circle cx=\"38\" cy=\"103\" r=\"8\" fill=\"#a13c38\"/><rect x=\"66\" y=\"74\" width=\"505\" height=\"68\" rx=\"12\" fill=\"#f3f6f8\"/><text x=\"80\" y=\"101\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">器種</text><text x=\"80\" y=\"134\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">業務用の蓄圧式粉末</text><circle cx=\"38\" cy=\"176\" r=\"8\" fill=\"#a13c38\"/><rect x=\"66\" y=\"147\" width=\"505\" height=\"68\" rx=\"12\" fill=\"#edf3f3\"/><text x=\"80\" y=\"174\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">年数</text><text x=\"80\" y=\"207\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">製造年から4年</text><circle cx=\"38\" cy=\"249\" r=\"8\" fill=\"#a13c38\"/><rect x=\"66\" y=\"220\" width=\"505\" height=\"68\" rx=\"12\" fill=\"#f3f6f8\"/><text x=\"80\" y=\"247\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">外形点検</text><text x=\"80\" y=\"280\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">指針は緑色帯より左</text><circle cx=\"38\" cy=\"322\" r=\"8\" fill=\"#a13c38\"/><rect x=\"66\" y=\"293\" width=\"505\" height=\"68\" rx=\"12\" fill=\"#edf3f3\"/><text x=\"80\" y=\"320\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">次の記録</text><text x=\"80\" y=\"353\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">異常の有無と確認方法</text></svg>",
+            "caption": "練習用に作成した点検記録。記載はこの設問の条件です。",
             "parts": [
               {
-                "id": "read",
-                "prompt": "色帯に対する位置を選びなさい。",
+                "id": "record",
+                "prompt": "緑色帯のどちら側の限界を下回るか記入しなさい。",
+                "kind": "text",
+                "category": "name",
+                "answers": [
+                  "下限",
+                  "下限値"
+                ],
+                "explain": "年数による対象条件と、外形点検での異常に応じた確認は別である。"
+              },
+              {
+                "id": "decision",
+                "prompt": "異常を踏まえた点検の考え方を選びなさい。",
                 "kind": "symbol",
                 "category": "selection",
                 "options": [
                   {
                     "symbol": "ア",
-                    "text": "上限より高い"
+                    "text": "5年までは指針の異常を記録しない"
                   },
                   {
                     "symbol": "イ",
-                    "text": "端と一致"
+                    "text": "4年経過なら適合に訂正する"
                   },
                   {
                     "symbol": "ウ",
-                    "text": "下限より低い"
+                    "text": "薬剤量だけを銘板から転記して異常なしにする"
                   },
                   {
                     "symbol": "エ",
-                    "text": "範囲の中央"
+                    "text": "年数とは別に外形異常に応じて確認する"
                   }
                 ],
                 "answers": [
-                  "ア"
+                  "エ"
                 ],
-                "explain": "読み値は1.04 MPaです。下限・上限を薬剤量と混同しません。"
+                "explain": "年数による対象条件と、外形点検での異常に応じた確認は別である。"
               },
               {
-                "id": "delta",
-                "prompt": "近い側の限界値との差の絶対値をMPaで答えなさい。",
+                "id": "reason",
                 "kind": "text",
-                "category": "calculation",
+                "category": "reason",
+                "prompt": "製造年だけで対応を決められない理由を書きなさい。",
                 "answers": [
-                  "0.08",
-                  "0.08MPa"
+                  "経過年数の条件を満たさなくても、指針が緑色帯外という外形異常があり、異常の内容に応じた確認が必要だから。"
                 ],
-                "explain": "読み値と近い側の限界との差は0.08 MPaです。"
+                "explain": "経過年数の条件を満たさなくても、指針が緑色帯外という外形異常があり、異常の内容に応じた確認が必要だから。",
+                "rubric": {
+                  "criteria": [
+                    {
+                      "label": "外形異常を独立して判断",
+                      "patterns": [
+                        "(指針|外形|異常).{0,27}(異常|確認|点検)"
+                      ]
+                    }
+                  ],
+                  "contradictions": []
+                }
               }
             ]
           }
         },
         {
-          "id": "cp-c2100b71e426a776",
-          "stem": "質量票の3つの値を読み、目的に合った計算をしなさい。",
+          "id": "cp-c2100b71e426a776-v2",
+          "stem": "図の「点検票にない判断を加えない」を読み、観察結果と点検票に記録する内容を判断しなさい。",
           "practical": {
-            "stem": "質量票の3つの値を読み、目的に合った計算をしなさい。",
-            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 440\"><rect width=\"660\" height=\"440\" fill=\"white\"/><rect x=\"15\" y=\"18\" width=\"630\" height=\"55\" rx=\"8\" fill=\"#153747\"/><text x=\"32\" y=\"55\" font-family=\"sans-serif\" font-size=\"25\" fill=\"white\">同一条件の質量測定</text><rect x=\"16\" y=\"84\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#e9f3f1\"/><text x=\"28\" y=\"114\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">銘板の薬剤量</text><text x=\"192\" y=\"113\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">12 kg</text><rect x=\"16\" y=\"168\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#f1f4f5\"/><text x=\"28\" y=\"198\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">薬剤以外の質量</text><text x=\"192\" y=\"197\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">6.9 kg</text><rect x=\"16\" y=\"252\" width=\"628\" height=\"80\" rx=\"3\" fill=\"#e9f3f1\"/><text x=\"28\" y=\"282\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">現在の総質量</text><text x=\"192\" y=\"281\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">18 kg</text></svg>",
-            "caption": "図はこの設問の条件を表します。",
+            "stem": "図の「点検票にない判断を加えない」を読み、観察結果と点検票に記録する内容を判断しなさい。",
+            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><text x=\"24\" y=\"47\" font-family=\"sans-serif\" font-size=\"30\" text-anchor=\"start\" fill=\"#18374a\">点検票にない判断を加えない</text><rect x=\"23\" y=\"70\" width=\"554\" height=\"299\" rx=\"12\" fill=\"#f5f7f7\" stroke=\"#71909b\"/><rect x=\"34\" y=\"80\" width=\"532\" height=\"64\" fill=\"#e6eef1\"/><text x=\"50\" y=\"107\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#18374a\">本体外観</text><text x=\"50\" y=\"132\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"start\" fill=\"#18374a\">さびは見られない</text><rect x=\"34\" y=\"150\" width=\"532\" height=\"64\" fill=\"#f9fbfb\"/><text x=\"50\" y=\"177\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#18374a\">操作部</text><text x=\"50\" y=\"202\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"start\" fill=\"#18374a\">安全栓の封が切れている</text><rect x=\"34\" y=\"220\" width=\"532\" height=\"64\" fill=\"#e6eef1\"/><text x=\"50\" y=\"247\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#18374a\">放射の有無</text><text x=\"50\" y=\"272\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"start\" fill=\"#18374a\">直接確認していない</text><rect x=\"34\" y=\"290\" width=\"532\" height=\"64\" fill=\"#f9fbfb\"/><text x=\"50\" y=\"317\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#18374a\">圧力の指示</text><text x=\"50\" y=\"342\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"start\" fill=\"#18374a\">範囲内</text></svg>",
+            "caption": "練習用に作成した点検記録。記載はこの設問の条件です。",
             "parts": [
               {
-                "id": "mass",
-                "prompt": "実際の薬剤質量をkgで求めなさい。",
+                "id": "record",
+                "prompt": "切れている部品の名称を記入しなさい。",
                 "kind": "text",
-                "category": "calculation",
+                "category": "name",
                 "answers": [
-                  "11.1",
-                  "11.1kg"
+                  "安全栓の封",
+                  "安全栓の封紙",
+                  "封紙"
                 ],
-                "explain": "18 − 6.9 = 11.1 kgです。"
+                "explain": "確認できるのは封の切れ。圧力や外観の結果から、使用の有無や薬剤残量を断定できない。"
               },
               {
-                "id": "units",
-                "prompt": "実測総質量から銘板薬剤量を引いた値を「現在の薬剤量」と記入した。使用すべき式を選びなさい。",
+                "id": "decision",
+                "prompt": "この観察だけで確実に書ける記録を選びなさい。",
                 "kind": "symbol",
                 "category": "selection",
                 "options": [
                   {
                     "symbol": "ア",
-                    "text": "実測総質量－薬剤以外の質量"
+                    "text": "薬剤が全量残っている"
                   },
                   {
                     "symbol": "イ",
-                    "text": "銘板薬剤量－薬剤以外の質量"
+                    "text": "本体容器に腐食がある"
                   },
                   {
                     "symbol": "ウ",
-                    "text": "実測総質量－銘板薬剤量"
+                    "text": "安全栓の封に切れがある"
                   },
                   {
                     "symbol": "エ",
-                    "text": "銘板薬剤量＋薬剤以外の質量"
+                    "text": "薬剤が使い切られている"
                   }
                 ],
                 "answers": [
-                  "ア"
+                  "ウ"
                 ],
-                "explain": "薬剤を残すには、はかりに載った薬剤以外の部分（6.9 kg）を引く。"
+                "explain": "確認できるのは封の切れ。圧力や外観の結果から、使用の有無や薬剤残量を断定できない。"
+              },
+              {
+                "id": "reason",
+                "kind": "text",
+                "category": "reason",
+                "prompt": "封の切れと放射履歴を区別する理由を書きなさい。",
+                "answers": [
+                  "封が切れていることは外観で確認できるが、それだけでは薬剤を放射したことまで確定できない。"
+                ],
+                "explain": "封が切れていることは外観で確認できるが、それだけでは薬剤を放射したことまで確定できない。",
+                "rubric": {
+                  "criteria": [
+                    {
+                      "label": "封の所見と放射履歴の区別",
+                      "patterns": [
+                        "封.{0,26}(放射|使用).{0,20}(確定|判定|確認)"
+                      ]
+                    }
+                  ],
+                  "contradictions": []
+                }
               }
             ]
           }
@@ -7644,65 +8014,76 @@
           }
         },
         {
-          "id": "drill-m9-31-practical-v3",
+          "id": "drill-m9-31-case3-practical-v3",
           "formerMockIds": [
             "m9-31-practical-v3"
           ],
-          "stem": "点検担当者の記録を照合し、各設問に答えなさい。",
+          "stem": "図の「圧力は判定できるか」を読み、観察結果と点検票に記録する内容を判断しなさい。",
           "practical": {
-            "stem": "点検担当者の記録を照合し、各設問に答えなさい。",
-            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><text x=\"24\" y=\"46\" font-family=\"sans-serif\" font-size=\"30\" text-anchor=\"start\" fill=\"#18374a\">機器点検票　圧力の照合</text><rect x=\"16\" y=\"70\" width=\"568\" height=\"52\" fill=\"#d9e8ed\"/><text x=\"74\" y=\"105\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">番号</text><text x=\"232\" y=\"105\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">使用範囲／MPa</text><text x=\"451\" y=\"105\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">測定値／MPa</text><rect x=\"16\" y=\"123\" width=\"568\" height=\"52\" fill=\"#edf4f6\"/><text x=\"74\" y=\"158\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">71</text><text x=\"232\" y=\"158\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">0.70～0.98</text><text x=\"451\" y=\"158\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">0.85</text><rect x=\"16\" y=\"176\" width=\"568\" height=\"52\" fill=\"#fafafa\"/><text x=\"74\" y=\"211\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">72</text><text x=\"232\" y=\"211\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">0.70～0.90</text><text x=\"451\" y=\"211\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">0.90</text><rect x=\"16\" y=\"229\" width=\"568\" height=\"52\" fill=\"#edf4f6\"/><text x=\"74\" y=\"264\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">73</text><text x=\"232\" y=\"264\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">0.80～1.00</text><text x=\"451\" y=\"264\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">0.79</text><text x=\"24\" y=\"360\" font-family=\"sans-serif\" font-size=\"21\" text-anchor=\"start\" fill=\"#18374a\">範囲の両端を含む。常温時の測定記録。</text></svg>",
-            "caption": "練習用に作成した点検記録の抜粋。",
+            "stem": "図の「圧力は判定できるか」を読み、観察結果と点検票に記録する内容を判断しなさい。",
+            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><text x=\"24\" y=\"47\" font-family=\"sans-serif\" font-size=\"30\" text-anchor=\"start\" fill=\"#18374a\">圧力は判定できるか</text><g transform=\"translate(16 88) scale(1.65)\"><path d=\"M73 120h15v25H73Z\" fill=\"url(#steel)\" stroke=\"#263e49\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"80\" cy=\"76\" r=\"47\" fill=\"url(#steel)\" stroke=\"#263e49\" stroke-width=\"2\"/><circle cx=\"80\" cy=\"76\" r=\"40\" fill=\"#fcfcf7\" stroke=\"#263e49\" stroke-width=\"2\"/><path d=\"M56 50 Q80 32 104 50\" fill=\"none\" stroke=\"#52906f\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M48.5 81.6 l-3.9 0.7\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M48.5 70.4 l-3.9 -0.7\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M52.3 60.0 l-3.5 -2.0\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M59.4 51.5 l-2.6 -3.1\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M69.1 45.9 l-1.4 -3.8\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M80.0 44.0 l0.0 -4.0\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M90.9 45.9 l1.4 -3.8\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M100.6 51.5 l2.6 -3.1\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M107.7 60.0 l3.5 -2.0\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M111.5 70.4 l3.9 -0.7\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M111.5 81.6 l3.9 0.7\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M80 76 L51.2 62.0\" fill=\"none\" stroke=\"#b2463b\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"80\" cy=\"76\" r=\"4\" fill=\"#34494f\" stroke=\"#263e49\" stroke-width=\"2\"/><circle cx=\"80\" cy=\"76\" r=\"39\" fill=\"#e3e9e8\" opacity=\".96\"/><path d=\"M52 53l30 24-8 18 17 13 M82 77l20-19 M74 95l-22 4\" fill=\"none\" stroke=\"#697b81\" stroke-width=\"2\"/></g><text x=\"140\" y=\"346\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"middle\" fill=\"#18374a\">低い  ←  圧力  →  高い</text><rect x=\"278\" y=\"78\" width=\"297\" height=\"82\" rx=\"12\" fill=\"#ebf3f5\"/><text x=\"292\" y=\"105\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">本体の外観</text><text x=\"292\" y=\"138\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">目視で著しい腐食なし</text><rect x=\"278\" y=\"174\" width=\"297\" height=\"82\" rx=\"12\" fill=\"#ebf3f5\"/><text x=\"292\" y=\"201\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">旧記録</text><text x=\"292\" y=\"234\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">圧力は範囲内</text><rect x=\"278\" y=\"270\" width=\"297\" height=\"82\" rx=\"12\" fill=\"#ebf3f5\"/><text x=\"292\" y=\"297\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">今回の記録</text><text x=\"292\" y=\"330\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">所見を分けて残す</text></svg>",
+            "caption": "練習用に作成した点検記録。記載はこの設問の条件です。",
             "parts": [
               {
                 "id": "record",
-                "prompt": "銘板の使用範囲から外れる機器の番号を記入しなさい。",
+                "prompt": "不具合が見つかった計器名を記入しなさい。",
                 "kind": "text",
                 "category": "name",
                 "answers": [
-                  "73",
-                  "73番"
+                  "指示圧力計",
+                  "圧力計",
+                  "圧力ゲージ"
                 ],
-                "explain": "73番は0.79 MPa。使用範囲0.80～1.00 MPaの下限より低い状態です。"
-              },
-              {
-                "id": "difference",
-                "prompt": "近い方の限界値との差を正の数で答えなさい（MPa）。",
-                "kind": "text",
-                "category": "calculation",
-                "answers": [
-                  "0.01",
-                  "0.01MPa"
-                ],
-                "explain": "73番は0.79 MPa。使用範囲0.80～1.00 MPaの下限より低い状態です。"
+                "explain": "損傷で指針を読めないので、現在値の適否を確定できない。本体の腐食の有無はその判断を補わない。"
               },
               {
                 "id": "decision",
-                "prompt": "該当する指針の状態を選びなさい。",
+                "prompt": "現在の圧力欄の記録に適するものを選びなさい。",
                 "kind": "symbol",
                 "category": "selection",
                 "options": [
                   {
                     "symbol": "ア",
-                    "text": "上限と一致"
+                    "text": "下限未満と記入"
                   },
                   {
                     "symbol": "イ",
-                    "text": "下限より低い"
+                    "text": "上限超過と記入"
                   },
                   {
                     "symbol": "ウ",
-                    "text": "上限より高い"
+                    "text": "表示部が損傷し圧力値は未確認"
                   },
                   {
                     "symbol": "エ",
-                    "text": "下限と一致"
+                    "text": "旧記録を根拠に範囲内と記入"
                   }
                 ],
                 "answers": [
-                  "イ"
+                  "ウ"
                 ],
-                "explain": "73番は0.79 MPa。使用範囲0.80～1.00 MPaの下限より低い状態です。"
+                "explain": "損傷で指針を読めないので、現在値の適否を確定できない。本体の腐食の有無はその判断を補わない。"
+              },
+              {
+                "id": "reason",
+                "kind": "text",
+                "category": "reason",
+                "prompt": "旧記録で「範囲内」を確定できない理由を書きなさい。",
+                "answers": [
+                  "以前の読み取り値であり、現在は表示部の損傷により指針の位置が未確認だから。"
+                ],
+                "explain": "以前の読み取り値であり、現在は表示部の損傷により指針の位置が未確認だから。",
+                "rubric": {
+                  "criteria": [
+                    {
+                      "label": "現在の指示が未確認",
+                      "patterns": [
+                        "(損傷|破損|以前|旧記録).{0,28}(指針|圧力値|現在).{0,24}(未確認|読み取れない|確定)"
+                      ]
+                    }
+                  ],
+                  "contradictions": []
+                }
               }
             ]
           }
@@ -7836,128 +8217,149 @@
           }
         },
         {
-          "id": "drill-m10-35-practical-v3",
+          "id": "drill-m10-35-case3-practical-v3",
           "formerMockIds": [
             "m10-35-practical-v3"
           ],
-          "stem": "点検担当者の記録を照合し、各設問に答えなさい。",
+          "stem": "図の「表示が違う二つの機器」を読み、観察結果と点検票に記録する内容を判断しなさい。",
           "practical": {
-            "stem": "点検担当者の記録を照合し、各設問に答えなさい。",
-            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><text x=\"24\" y=\"46\" font-family=\"sans-serif\" font-size=\"30\" text-anchor=\"start\" fill=\"#18374a\">点検記録　質量測定</text><rect x=\"16\" y=\"70\" width=\"568\" height=\"52\" fill=\"#d9e8ed\"/><text x=\"74\" y=\"105\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">番号</text><text x=\"232\" y=\"105\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">総質量／kg</text><text x=\"451\" y=\"105\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">薬剤以外／kg</text><rect x=\"16\" y=\"123\" width=\"568\" height=\"52\" fill=\"#edf4f6\"/><text x=\"74\" y=\"158\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">74</text><text x=\"232\" y=\"158\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">13.1</text><text x=\"451\" y=\"158\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">8.7</text><rect x=\"16\" y=\"176\" width=\"568\" height=\"52\" fill=\"#fafafa\"/><text x=\"74\" y=\"211\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">75</text><text x=\"232\" y=\"211\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">12.2</text><text x=\"451\" y=\"211\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">7.2</text><rect x=\"16\" y=\"229\" width=\"568\" height=\"52\" fill=\"#edf4f6\"/><text x=\"74\" y=\"264\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">76</text><text x=\"232\" y=\"264\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">13.1</text><text x=\"451\" y=\"264\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">8.1</text><text x=\"24\" y=\"360\" font-family=\"sans-serif\" font-size=\"21\" text-anchor=\"start\" fill=\"#18374a\">3台とも表示薬剤量 5 kg。同じ条件で測定。</text></svg>",
-            "caption": "練習用に作成した点検記録の抜粋。",
+            "stem": "図の「表示が違う二つの機器」を読み、観察結果と点検票に記録する内容を判断しなさい。",
+            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><text x=\"24\" y=\"47\" font-family=\"sans-serif\" font-size=\"30\" text-anchor=\"start\" fill=\"#18374a\">表示が違う二つの機器</text><path d=\"M60 101h480m-445 0v14m410-14v14\" stroke=\"#627d87\" stroke-width=\"3\"/><rect x=\"26\" y=\"128\" width=\"264\" height=\"90\" rx=\"12\" fill=\"#e9f1f1\"/><text x=\"40\" y=\"155\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">甲の総質量</text><text x=\"40\" y=\"188\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">9.8 kg</text><rect x=\"311\" y=\"128\" width=\"264\" height=\"90\" rx=\"12\" fill=\"#e9f1f1\"/><text x=\"325\" y=\"155\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">甲の風袋</text><text x=\"325\" y=\"188\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">6.6 kg</text><rect x=\"26\" y=\"239\" width=\"264\" height=\"90\" rx=\"12\" fill=\"#f4f6f8\"/><text x=\"40\" y=\"266\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">乙の総質量</text><text x=\"40\" y=\"299\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">9.5 kg</text><rect x=\"311\" y=\"239\" width=\"264\" height=\"90\" rx=\"12\" fill=\"#f4f6f8\"/><text x=\"325\" y=\"266\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">乙の風袋</text><text x=\"325\" y=\"299\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">6.0 kg</text><text x=\"298\" y=\"374\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"middle\" fill=\"#18374a\">記録の項目と測定条件を照合する</text></svg>",
+            "caption": "練習用に作成した点検記録。記載はこの設問の条件です。",
             "parts": [
               {
                 "id": "record",
-                "prompt": "実測から求める薬剤量が表示薬剤量より少ない機器の番号を記入しなさい。",
-                "kind": "text",
-                "category": "name",
-                "answers": [
-                  "74",
-                  "74番"
-                ],
-                "explain": "74番は13.1－8.7＝4.4 kg。表示量と実測値を照合します。"
-              },
-              {
-                "id": "charge",
-                "prompt": "その機器の現在の薬剤量を求めなさい（kg）。",
+                "prompt": "乙の残存薬剤量をkgで記入しなさい。",
                 "kind": "text",
                 "category": "calculation",
                 "answers": [
-                  "4.4",
-                  "4.4kg"
+                  "3.5",
+                  "3.5kg"
                 ],
-                "explain": "74番は13.1－8.7＝4.4 kg。表示量と実測値を照合します。"
+                "explain": "甲は9.8−6.6＝3.2 kg、乙は9.5−6.0＝3.5 kg。総質量と薬剤量の大小が逆転する。"
               },
               {
                 "id": "decision",
-                "prompt": "現在の薬剤量を求める式を選びなさい。",
+                "prompt": "残存薬剤量が多い機器と、その差を選びなさい。",
                 "kind": "symbol",
                 "category": "selection",
                 "options": [
                   {
                     "symbol": "ア",
-                    "text": "銘板上の総質量 − 表示薬剤量"
+                    "text": "乙が0.6 kg多い"
                   },
                   {
                     "symbol": "イ",
-                    "text": "実測総質量 − 表示薬剤量"
+                    "text": "甲が0.6 kg多い"
                   },
                   {
                     "symbol": "ウ",
-                    "text": "実測総質量 − その機器の風袋"
+                    "text": "乙が0.3 kg多い"
                   },
                   {
                     "symbol": "エ",
-                    "text": "銘板上の総質量 − 実測総質量"
+                    "text": "甲が0.3 kg多い"
                   }
                 ],
                 "answers": [
                   "ウ"
                 ],
-                "explain": "74番は13.1－8.7＝4.4 kg。表示量と実測値を照合します。"
+                "explain": "甲は9.8−6.6＝3.2 kg、乙は9.5−6.0＝3.5 kg。総質量と薬剤量の大小が逆転する。"
+              },
+              {
+                "id": "reason",
+                "kind": "text",
+                "category": "reason",
+                "prompt": "総質量だけで機器を比較できない理由を書きなさい。",
+                "answers": [
+                  "機器ごとに風袋が異なり、総質量からそれぞれの風袋を引いた値が薬剤質量になるため。"
+                ],
+                "explain": "機器ごとに風袋が異なり、総質量からそれぞれの風袋を引いた値が薬剤質量になるため。",
+                "rubric": {
+                  "criteria": [
+                    {
+                      "label": "風袋の差を考慮",
+                      "patterns": [
+                        "風袋.{0,24}(異な|違|引)"
+                      ]
+                    }
+                  ],
+                  "contradictions": []
+                }
               }
             ]
           }
         },
         {
-          "id": "drill-m11-34-practical-v3",
+          "id": "drill-m11-34-case3-practical-v3",
           "formerMockIds": [
             "m11-34-practical-v3"
           ],
-          "stem": "点検担当者の記録を照合し、各設問に答えなさい。",
+          "stem": "図の「設備の是正と再点検」を読み、観察結果と点検票に記録する内容を判断しなさい。",
           "practical": {
-            "stem": "点検担当者の記録を照合し、各設問に答えなさい。",
-            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><text x=\"24\" y=\"46\" font-family=\"sans-serif\" font-size=\"30\" text-anchor=\"start\" fill=\"#18374a\">巡回点検票　配置と標識</text><rect x=\"16\" y=\"70\" width=\"568\" height=\"52\" fill=\"#d9e8ed\"/><text x=\"74\" y=\"105\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">番号</text><text x=\"232\" y=\"105\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">場所</text><text x=\"451\" y=\"105\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">観察記録</text><rect x=\"16\" y=\"123\" width=\"568\" height=\"52\" fill=\"#edf4f6\"/><text x=\"74\" y=\"158\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">77</text><text x=\"232\" y=\"158\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">受付前</text><text x=\"451\" y=\"158\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">視認・取出し可</text><rect x=\"16\" y=\"176\" width=\"568\" height=\"52\" fill=\"#fafafa\"/><text x=\"74\" y=\"211\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">78</text><text x=\"232\" y=\"211\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">西廊下</text><text x=\"451\" y=\"211\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">保管棚の奥</text><rect x=\"16\" y=\"229\" width=\"568\" height=\"52\" fill=\"#edf4f6\"/><text x=\"74\" y=\"264\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">79</text><text x=\"232\" y=\"264\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">階段前</text><text x=\"451\" y=\"264\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">視認・取出し可</text><text x=\"24\" y=\"360\" font-family=\"sans-serif\" font-size=\"21\" text-anchor=\"start\" fill=\"#18374a\">抜粋　3か所とも同一階。</text></svg>",
-            "caption": "練習用に作成した点検記録の抜粋。",
+            "stem": "図の「設備の是正と再点検」を読み、観察結果と点検票に記録する内容を判断しなさい。",
+            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><text x=\"24\" y=\"47\" font-family=\"sans-serif\" font-size=\"30\" text-anchor=\"start\" fill=\"#18374a\">設備の是正と再点検</text><path d=\"M38 101V328\" stroke=\"#18374a\" stroke-width=\"3\"/><circle cx=\"38\" cy=\"103\" r=\"8\" fill=\"#a13c38\"/><rect x=\"66\" y=\"74\" width=\"505\" height=\"68\" rx=\"12\" fill=\"#f3f6f8\"/><text x=\"80\" y=\"101\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">09:10 外観</text><text x=\"80\" y=\"134\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">ホースに亀裂</text><circle cx=\"38\" cy=\"176\" r=\"8\" fill=\"#a13c38\"/><rect x=\"66\" y=\"147\" width=\"505\" height=\"68\" rx=\"12\" fill=\"#edf3f3\"/><text x=\"80\" y=\"174\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">10:30 記録</text><text x=\"80\" y=\"207\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">指定の交換部品に変更</text><circle cx=\"38\" cy=\"249\" r=\"8\" fill=\"#a13c38\"/><rect x=\"66\" y=\"220\" width=\"505\" height=\"68\" rx=\"12\" fill=\"#f3f6f8\"/><text x=\"80\" y=\"247\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">10:45 再確認</text><text x=\"80\" y=\"280\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">取付け部とホースに異常なし</text><circle cx=\"38\" cy=\"322\" r=\"8\" fill=\"#a13c38\"/><rect x=\"66\" y=\"293\" width=\"505\" height=\"68\" rx=\"12\" fill=\"#edf3f3\"/><text x=\"80\" y=\"320\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">同日</text><text x=\"80\" y=\"353\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">圧力の欄は未記入</text></svg>",
+            "caption": "練習用に作成した点検記録。記載はこの設問の条件です。",
             "parts": [
               {
                 "id": "record",
-                "prompt": "他の2か所と異なり、配置または標識の確認が必要な番号を記入しなさい。",
+                "prompt": "最初に不適合があった部品名を記入しなさい。",
                 "kind": "text",
                 "category": "name",
                 "answers": [
-                  "78",
-                  "78番"
+                  "ホース",
+                  "放射ホース"
                 ],
-                "explain": "西廊下の所見は「保管棚の奥」。取り出しを妨げる物を除くことが所見に対応します。"
-              },
-              {
-                "id": "site",
-                "prompt": "記録に転記する設置場所名を答えなさい。",
-                "kind": "text",
-                "category": "name",
-                "answers": [
-                  "西廊下"
-                ],
-                "explain": "78番の場所欄を読みます。"
+                "explain": "ホースは交換後に外観と取付けを再確認した。圧力欄は未記入であり、確認済みにできない。"
               },
               {
                 "id": "decision",
-                "prompt": "この所見を受けて優先する対応を選びなさい。",
+                "prompt": "最終時点の各点検欄の扱いを選びなさい。",
                 "kind": "symbol",
                 "category": "selection",
                 "options": [
                   {
                     "symbol": "ア",
-                    "text": "標識が見えるように設ける"
+                    "text": "ホースも圧力も再点検済み"
                   },
                   {
                     "symbol": "イ",
-                    "text": "設置する高さを測り直す"
+                    "text": "ホースは不適合、圧力は確認済み"
                   },
                   {
                     "symbol": "ウ",
-                    "text": "配置間の歩行距離を測り直す"
+                    "text": "ホースと圧力の両方が不適合"
                   },
                   {
                     "symbol": "エ",
-                    "text": "取り出しを妨げる物を除く"
+                    "text": "ホースは再点検済み、圧力は未確認"
                   }
                 ],
                 "answers": [
                   "エ"
                 ],
-                "explain": "西廊下の所見は「保管棚の奥」。取り出しを妨げる物を除くことが所見に対応します。"
+                "explain": "ホースは交換後に外観と取付けを再確認した。圧力欄は未記入であり、確認済みにできない。"
+              },
+              {
+                "id": "reason",
+                "kind": "text",
+                "category": "reason",
+                "prompt": "部品の再点検結果だけで機器すべてを良好と記録できない理由を書きなさい。",
+                "answers": [
+                  "再確認したのはホースだけで、圧力の確認結果は記録されていないため。"
+                ],
+                "explain": "再確認したのはホースだけで、圧力の確認結果は記録されていないため。",
+                "rubric": {
+                  "criteria": [
+                    {
+                      "label": "確認項目の範囲を区別",
+                      "patterns": [
+                        "ホース.{0,20}圧力.{0,15}(別|記録|未確認)"
+                      ]
+                    }
+                  ],
+                  "contradictions": []
+                }
               }
             ]
           }
@@ -8027,51 +8429,41 @@
           }
         },
         {
-          "id": "drill-m12-33-practical-v3",
+          "id": "drill-m12-33-case3-practical-v3",
           "formerMockIds": [
             "m12-33-practical-v3"
           ],
-          "stem": "点検担当者の記録を照合し、各設問に答えなさい。",
+          "stem": "図の「点検記録の識別と台数」を読み、観察結果と点検票に記録する内容を判断しなさい。",
           "practical": {
-            "stem": "点検担当者の記録を照合し、各設問に答えなさい。",
-            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><text x=\"24\" y=\"46\" font-family=\"sans-serif\" font-size=\"30\" text-anchor=\"start\" fill=\"#18374a\">機器点検票　台数の照合</text><rect x=\"16\" y=\"70\" width=\"568\" height=\"52\" fill=\"#d9e8ed\"/><text x=\"74\" y=\"105\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">区画</text><text x=\"232\" y=\"105\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">設置台数</text><text x=\"451\" y=\"105\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">確認済み台数</text><rect x=\"16\" y=\"123\" width=\"568\" height=\"52\" fill=\"#edf4f6\"/><text x=\"74\" y=\"158\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">80</text><text x=\"232\" y=\"158\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">5</text><text x=\"451\" y=\"158\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">5</text><rect x=\"16\" y=\"176\" width=\"568\" height=\"52\" fill=\"#fafafa\"/><text x=\"74\" y=\"211\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">81</text><text x=\"232\" y=\"211\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">8</text><text x=\"451\" y=\"211\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">8</text><rect x=\"16\" y=\"229\" width=\"568\" height=\"52\" fill=\"#edf4f6\"/><text x=\"74\" y=\"264\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">82</text><text x=\"232\" y=\"264\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">7</text><text x=\"451\" y=\"264\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">4</text><text x=\"24\" y=\"360\" font-family=\"sans-serif\" font-size=\"21\" text-anchor=\"start\" fill=\"#18374a\">同一日の記録。重複して数えた機器はない。</text></svg>",
-            "caption": "練習用に作成した点検記録の抜粋。",
+            "stem": "図の「点検記録の識別と台数」を読み、観察結果と点検票に記録する内容を判断しなさい。",
+            "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><text x=\"24\" y=\"47\" font-family=\"sans-serif\" font-size=\"30\" text-anchor=\"start\" fill=\"#18374a\">点検記録の識別と台数</text><rect x=\"23\" y=\"70\" width=\"554\" height=\"299\" rx=\"12\" fill=\"#f5f7f7\" stroke=\"#71909b\"/><rect x=\"34\" y=\"80\" width=\"532\" height=\"64\" fill=\"#e6eef1\"/><text x=\"50\" y=\"107\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#18374a\">設置一覧</text><text x=\"50\" y=\"132\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"start\" fill=\"#18374a\">R1・R2・R3</text><rect x=\"34\" y=\"150\" width=\"532\" height=\"64\" fill=\"#f9fbfb\"/><text x=\"50\" y=\"177\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#18374a\">現物の確認済み</text><text x=\"50\" y=\"202\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"start\" fill=\"#18374a\">R1・R3</text><rect x=\"34\" y=\"220\" width=\"532\" height=\"64\" fill=\"#e6eef1\"/><text x=\"50\" y=\"247\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#18374a\">転記された一覧</text><text x=\"50\" y=\"272\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"start\" fill=\"#18374a\">R1・R1・R3</text><rect x=\"34\" y=\"290\" width=\"532\" height=\"64\" fill=\"#f9fbfb\"/><text x=\"50\" y=\"317\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#18374a\">当日未確認</text><text x=\"50\" y=\"342\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"start\" fill=\"#18374a\">未確認のまま残す</text></svg>",
+            "caption": "練習用に作成した点検記録。記載はこの設問の条件です。",
             "parts": [
               {
                 "id": "record",
-                "prompt": "設置した機器すべての確認が済んでいない区画番号を記入しなさい。",
+                "prompt": "未確認の識別番号を点検メモに記入しなさい。",
                 "kind": "text",
                 "category": "name",
                 "answers": [
-                  "82",
-                  "82番"
+                  "R2",
+                  "R-2",
+                  "R2番"
                 ],
-                "explain": "82番の差は3台。他の区画では設置・確認済みの台数が一致します。設置台数の合計20台から未確認の3台を引くと、確認済みは17台です。"
-              },
-              {
-                "id": "count",
-                "prompt": "その区画の未確認台数を求めなさい。",
-                "kind": "text",
-                "category": "calculation",
-                "answers": [
-                  "3",
-                  "3台"
-                ],
-                "explain": "82番の差は3台。他の区画では設置・確認済みの台数が一致します。"
+                "explain": "確認した固有の番号はR1とR3の2つ。R1の重複記載は加算せず、R2は未確認とする。"
               },
               {
                 "id": "decision",
-                "prompt": "3区画を合わせた確認済みの台数を選びなさい。",
+                "prompt": "当日の確認済みの台数を選びなさい。",
                 "kind": "symbol",
                 "category": "selection",
                 "options": [
                   {
                     "symbol": "ア",
-                    "text": "17台"
+                    "text": "2台"
                   },
                   {
                     "symbol": "イ",
-                    "text": "20台"
+                    "text": "1台"
                   },
                   {
                     "symbol": "ウ",
@@ -8079,13 +8471,34 @@
                   },
                   {
                     "symbol": "エ",
-                    "text": "4台"
+                    "text": "0台"
                   }
                 ],
                 "answers": [
                   "ア"
                 ],
-                "explain": "82番の差は3台。他の区画では設置・確認済みの台数が一致します。設置台数の合計20台から未確認の3台を引くと、確認済みは17台です。"
+                "explain": "確認した固有の番号はR1とR3の2つ。R1の重複記載は加算せず、R2は未確認とする。"
+              },
+              {
+                "id": "reason",
+                "kind": "text",
+                "category": "reason",
+                "prompt": "転記表が3行あっても、3台と数えない根拠を書きなさい。",
+                "answers": [
+                  "R1が重複しており、設置一覧にあるR2を確認した記録がない。"
+                ],
+                "explain": "R1が重複しており、設置一覧にあるR2を確認した記録がない。",
+                "rubric": {
+                  "criteria": [
+                    {
+                      "label": "重複と未確認を識別",
+                      "patterns": [
+                        "(重複|同じ).{0,23}(r2|未確認|確認)"
+                      ]
+                    }
+                  ],
+                  "contradictions": []
+                }
               }
             ]
           }

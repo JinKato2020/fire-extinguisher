@@ -1,4 +1,4 @@
-"""Original practical-question source. Regenerates the five practical groups in each mock.
+"""Original practical-question source. Regenerates the practical mock groups and revised chapter practice cases.
 
 The legacy choice fields remain valid for older OTA clients; practical-aware clients
 use the original SVG and subquestions. Official exam artwork is never copied.
@@ -8,13 +8,43 @@ import argparse
 import html
 import json
 import math
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 from practical_comparisons import REVISED, review_case
 from practical_art import plan
 from practical_rubrics import explanation, short, symbol
-from practical_materials import photo, inspection, floor_plan
+from practical_materials import photo, floor_plan
+from practical_inspection_cases import CASES, new_inspection
+
+
+def refresh_practice(path, check):
+    chapter = json.loads(path.read_bytes())
+    for section in chapter["sections"]:
+        for q in section["questions"]:
+            old = next(iter(q.get("formerMockIds", [])), "")
+            key = q["id"].removesuffix("-v2")
+            practical = q.get("practical") or {}
+            asset = practical.get("imageAsset", "")
+            if key in CASES:
+                q["id"] = key + "-v2"
+                case = new_inspection(key)
+            elif (match := re.match(r"m(9|10|11|12)-", old)) and (practical.get("parts") or [{}])[0].get("id") == "record":
+                base_id = q["id"].split("-practical-v")[0].removesuffix("-case3")
+                q["id"] = base_id + "-case3-practical-v3"
+                case = new_inspection(f"m{match[1]}")
+            elif re.fullmatch(r"photo[0-9]{2}", asset):
+                case = photo(int(asset[-2:]) - 1)
+            else:
+                continue
+            q["stem"] = case["stem"]
+            q["practical"] = case
+    generated = (json.dumps(chapter, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    changed = path.read_bytes() != generated
+    if changed and not check:
+        path.write_bytes(generated)
+    return changed
 
 def make(family, variant):
     if family == 0:
@@ -97,7 +127,7 @@ def question_variants():
         for family in pair:
             groups.append(make(family, counts[family]))
             counts[family] += 1
-        groups.extend([photo(index), inspection(index), floor_plan(index)])
+        groups.extend([photo(index), new_inspection(f"m{index + 1}"), floor_plan(index)])
         offset = index % len(groups)
         for i, group in enumerate(groups[offset:] + groups[:offset]):
             yield index + 1, i, review_case(index + 1, i + 1, group)
@@ -105,7 +135,8 @@ def question_variants():
 
 def main():
     check = argparse.ArgumentParser(); check.add_argument('--check', action='store_true'); args = check.parse_args()
-    changed = 0
+    chapter_path = ROOT / "content/practice/ch6.json"
+    changed = int(refresh_practice(chapter_path, args.check))
     variants = {(mock, i): q for mock, i, q in question_variants()}
     for mock in range(1, 9):
         path = ROOT / 'content' / 'questions' / f'mock{mock}.json'
@@ -113,10 +144,13 @@ def main():
         practical = [q for q in questions if str(q['chapter']) == '6']
         assert len(questions) == 35 and len(practical) == 5
         for i, q in enumerate(practical):
-            base_id = q['id'].split('-practical-v')[0].removesuffix('-case2')
+            base_id = q['id'].split('-practical-v')[0].removesuffix('-case2').removesuffix('-case3')
             revised = (mock, i + 1) in REVISED
-            q['id'] = base_id + ('-case2' if revised else '') + '-practical-v3'
-            q['practical'] = variants[mock, i]
+            case = variants[mock, i]
+            inspection_case = case['parts'][0]['id'] == 'record'
+            revision = '-case3' if inspection_case else '-case2' if revised else ''
+            q['id'] = base_id + revision + '-practical-v3'
+            q['practical'] = case
             q['topic'] = '鑑別等（図解・複数設問）'
         generated = json.dumps(questions, ensure_ascii=False, separators=(',', ':')) + '\n'
         if path.read_text(encoding='utf-8') != generated:
@@ -127,7 +161,7 @@ def main():
     if not args.check:
         cards = []
         retired = {}
-        chapter = json.loads((ROOT / 'content/practice/ch6.json').read_bytes())
+        chapter = json.loads(chapter_path.read_bytes())
         for section in chapter['sections']:
             for question in section['questions']:
                 for old_id in question.get('formerMockIds', []):
@@ -144,8 +178,6 @@ def main():
                 filename = (asset if asset and asset.startswith('ch') else 'practical_' + (asset or ''))
                 art = f'<img src="../assets/figures/{filename}.jpg" alt="問題図">' if asset and not q.get('imageCrop') else q['image'].replace('https://content.safa-lang.com/fire6/figures/', '../assets/figures/')
                 credit = html.escape(q['caption'])
-                if q.get('sourceUrl'):
-                    credit += ' <a href="' + html.escape(q['sourceUrl']) + '">原資料</a>'
                 location = f'第{mock}回' if mock <= 8 else f'章別（旧第{mock}回）'
                 cards.append(f'<article><h2>{location}・鑑別{i+1}</h2><p>' + html.escape(q['stem']) + '</p>' + art + '<small>' + credit + '</small><ol>' + ''.join(questions) + '</ol></article>')
         page = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>鑑別60大問・全図レビュー</title><style>body{font:16px Meiryo;margin:20px;background:#edf1f6}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}article{background:white;border-radius:12px;padding:16px;break-inside:avoid}h2{margin:0;font-size:18px}svg,img{width:100%;height:auto}p,li{line-height:1.8}details{color:#36536b}summary{cursor:pointer}</style><h1>鑑別60大問・全図レビュー</h1><p>オリジナル練習問題。公式問題の写真・図の転載ではありません。</p><main>' + ''.join(cards) + '</main>'

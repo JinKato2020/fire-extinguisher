@@ -21,7 +21,6 @@ import { activityState, bodyTag, initActivity, rememberLesson } from './src/data
 import { useReadingActivity } from './src/ui/useStudyActivity';
 import { PracticalAssessment } from './src/ui/PracticalAssessment';
 import { PracticalQuestion } from './src/ui/PracticalQuestion';
-import { PracticalPhotoCredits } from './src/ui/PracticalPhotoCredits';
 import { ChapterPracticeScreen, HomeNotice, NoticeScreen, PracticeExercise } from './src/ui/ChapterPracticeScreen';
 import { getNotices, getPracticeChapters, loadProgress, type DrillChapter, type Notice } from './src/data/chapterPractice';
 import { assessmentSummary, gradePractical, type Points, questionStem, sectionScores, practicePassed } from './src/data/practical';
@@ -919,7 +918,6 @@ function SettingsScreen({ onModal, onSync, syncing, pro }: { onModal: (m: ModalK
             <Text style={s.setLabel}>バージョン</Text>
             <Text style={s.setValue}>{Application.nativeApplicationVersion ?? "開発版"} · Build {Application.nativeBuildVersion ?? BUILD_NUMBER}</Text>
           </Pressable>
-          <PracticalPhotoCredits />
         </View>
 
         <View style={s.setGroup}>
