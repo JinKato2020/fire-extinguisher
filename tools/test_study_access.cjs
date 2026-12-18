@@ -43,9 +43,10 @@ assert.equal(json('content/access-policy.json').enrollmentOpen, false);
 
 const baseline = json('content/extinguisher-atlas.json');
 let catalogue = baseline;
-const { availableExtinguishers } = load(read('src/data/extinguisherAtlas.ts'), {
+const { getExtinguisherAtlas } = load(read('src/data/extinguisherAtlas.ts'), {
   '../../content/extinguisher-atlas.json': baseline, './contentStore': { getContent: () => catalogue },
 });
+const availableExtinguishers = pro => getExtinguisherAtlas(pro).entries;
 assert.deepEqual(Array.from(availableExtinguishers(false), e => e.id), ['abc-stored', 'water']);
 assert.equal(availableExtinguishers(true).length, baseline.entries.length);
 for (const entry of baseline.entries) {
@@ -55,6 +56,11 @@ for (const entry of baseline.entries) {
     assert.ok(fs.existsSync('assets/figures/'+view.plate.asset+'.png'));
     assert.ok(fs.existsSync('assets/figures/'+view.figure+'.jpg'));
     assert.ok(view.plate.callouts.length >= 2);
+    assert.ok(view.study.clue && view.study.trap && view.study.question && view.study.answer);
+    for (const { label } of view.plate.callouts) {
+      const part = getExtinguisherAtlas(true).parts[label];
+      assert.ok(part?.role && part.exam, 'missing detail for ' + label);
+    }
   }
 }
 const extra = { ...baseline.entries[0], id: 'ota-only', title: '更新機種', section: { ...baseline.entries[0].section, figure: 'new_cutaway' } };
@@ -69,6 +75,15 @@ const legacySection = { ...extra.section };
 delete legacySection.plate;
 catalogue = { schema:1, entries:[{ ...extra, section: legacySection }] };
 assert.equal(availableExtinguishers(true)[0].id, 'ota-only');
+const oldNoLessons = { ...extra, section: { ...legacySection } };
+delete oldNoLessons.section.study;
+catalogue = { schema: 1, entries: [oldNoLessons] };
+assert.equal(availableExtinguishers(true)[0].id, 'ota-only');
+assert.ok(getExtinguisherAtlas(true).parts['指示圧力計'].exam.includes('緑帯'));
+const updatedPart = { role: '更新した機能', exam: '鑑別の手掛かり' };
+catalogue = { schema: 1, entries: [extra], parts: { '指示圧力計': updatedPart } };
+assert.equal(getExtinguisherAtlas(true).parts['指示圧力計'].role, updatedPart.role);
+assert.ok(getExtinguisherAtlas(true).parts['安全栓'].role);
 catalogue = { schema:1, entries:[{}] };
 assert.equal(availableExtinguishers(true)[0].id, 'abc-stored');
 
