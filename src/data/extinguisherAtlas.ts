@@ -6,7 +6,7 @@ export type AtlasPlate = { asset: string; callouts: AtlasCallout[] };
 export type AtlasView = { svg: string; text: string; figure?: string; plate?: AtlasPlate };
 export type AtlasEntry = {
   id: string; title: string; mechanism: string; feature: string;
-  exterior: AtlasView; section: AtlasView; detailFigure?: string;
+  exterior: AtlasView; section: AtlasView;
 };
 type Catalogue = { schema: 1; entries: AtlasEntry[] };
 const key = 'content/extinguisher-atlas.json';
@@ -33,8 +33,7 @@ function validCatalogue(value: unknown): value is Catalogue {
   const ids = new Set<string>();
   return data.entries.every(entry => {
     if (!entry || ![entry.id, entry.title, entry.mechanism, entry.feature].every(v => typeof v === 'string' && v.trim())
-      || ids.has(entry.id) || !validView(entry.exterior) || !validView(entry.section)
-      || (entry.detailFigure !== undefined && !validFigure(entry.detailFigure))) return false;
+      || ids.has(entry.id) || !validView(entry.exterior) || !validView(entry.section)) return false;
     ids.add(entry.id);
     return true;
   });

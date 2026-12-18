@@ -50,9 +50,10 @@ assert.deepEqual(Array.from(availableExtinguishers(false), e => e.id), ['abc-sto
 assert.equal(availableExtinguishers(true).length, baseline.entries.length);
 for (const entry of baseline.entries) {
   assert.notEqual(entry.exterior.svg, entry.section.svg);
-  assert.ok(fs.existsSync('assets/figures/'+entry.detailFigure+'.jpg'));
+  assert.equal('detailFigure' in entry, false);
   for (const view of [entry.exterior, entry.section]) {
     assert.ok(fs.existsSync('assets/figures/'+view.plate.asset+'.png'));
+    assert.ok(fs.existsSync('assets/figures/'+view.figure+'.jpg'));
     assert.ok(view.plate.callouts.length >= 2);
   }
 }

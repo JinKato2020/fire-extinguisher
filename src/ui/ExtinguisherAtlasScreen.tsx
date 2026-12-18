@@ -6,7 +6,6 @@ import { getFigureUri } from '../data/contentStore';
 import { publishedFigureUrl } from '../data/contentOta';
 import { useTheme } from '../theme/ThemeContext';
 import type { Colors } from '../theme/colors';
-import { ImageZoom } from './ImageZoom';
 
 const bundledAtlas: Record<string, number> = {
   atlas_abc_stored_exterior_cutout: require('../../assets/figures/atlas_abc_stored_exterior_cutout.png'),
@@ -49,14 +48,12 @@ const bundledAtlas: Record<string, number> = {
   ch4_f05: require('../../assets/figures/ch4_f05.jpg'),
   ch4_f04: require('../../assets/figures/ch4_f04.jpg'),
   ch4_f08: require('../../assets/figures/ch4_f08.jpg'),
-  ch4_f09: require('../../assets/figures/ch4_f09.jpg'),
 };
 
 function AtlasPlate({ view, label, section, styles: a, leaderColor, plateBackground }: {
   view: AtlasView; label: string; section: boolean; styles: ReturnType<typeof makeStyles>; leaderColor: string; plateBackground: string;
 }) {
   const [failed, setFailed] = useState<string[]>([]);
-  const [open, setOpen] = useState(false);
   const candidates = ([['png', view.plate?.asset], ['jpg', view.figure]] as const).flatMap(([extension, asset]) => {
     if (!asset) return [];
     const bundled = bundledAtlas[asset];
@@ -65,57 +62,35 @@ function AtlasPlate({ view, label, section, styles: a, leaderColor, plateBackgro
   });
   const source = candidates.find(({ uri }) => !failed.includes(uri));
   const callouts = source?.technical ? view.plate?.callouts ?? [] : [];
-  const renderPlate = (onError: () => void) => source ? (
-    <>
-      <View style={source.technical ? a.cutout : StyleSheet.absoluteFill}>
-        <Image source={{ uri: source.uri }} resizeMode="contain" style={a.plateImage} onError={onError} />
-      </View>
-      {source.technical && <View pointerEvents="none" style={StyleSheet.absoluteFill} accessible={false}>
-        <Svg viewBox="0 0 100 100" width="100%" height="100%" style={StyleSheet.absoluteFill}>
-          {callouts.map(({ label: name, x, y, row, side }) => {
-            const start = side === 'left' ? 21 : 79;
-            const jog = side === 'left' ? 25 : 75;
-            return <React.Fragment key={name}>
-              <Path d={`M ${start} ${row} H ${jog} L ${x} ${y}`} stroke={leaderColor} strokeWidth={0.33} fill="none" />
-              <Circle cx={x} cy={y} r={0.82} fill={leaderColor} stroke={plateBackground} strokeWidth={0.29} />
-            </React.Fragment>;
-          })}
-        </Svg>
-        {callouts.map(pin => <View key={pin.label} style={[a.callout, { top: `${pin.row}%` }, pin.side === 'left' ? a.calloutLeft : a.calloutRight]}>
-          <Text style={a.calloutText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.78}>{pin.label}</Text>
-        </View>)}
-      </View>}
-    </>
-  ) : <SvgXml xml={view.svg} width="100%" height="100%" />;
-
-  return <>
-    <Pressable accessibilityRole="button" accessibilityLabel={label + 'を拡大'}
-      accessibilityHint={callouts.map(pin => pin.label).join('、')} style={a.gallery} onPress={() => setOpen(true)}>
-      <View pointerEvents="none" style={a.plate}>
-        {renderPlate(() => {
-          if (source) setFailed(previous => [...previous, source.uri]);
-        })}
-      </View>
-      <View style={a.galleryFooter}>
-        <Text style={a.caption}>{section ? '構造の再現図・内部色は識別用' : '外観の再現図'}</Text>
-        <Text style={a.zoomLabel}>タップで拡大 ＋</Text>
-      </View>
-    </Pressable>
-    {open && (source && !source.technical
-      ? <ImageZoom uri={source.uri} onClose={() => setOpen(false)} followTheme />
-      : <ImageZoom artwork={{ size: { width: 1, height: 1 }, render: renderPlate }}
-          onClose={() => setOpen(false)} followTheme />)}
-  </>;
-}
-
-function DetailPlate({ asset, styles: a }: { asset: string; styles: ReturnType<typeof makeStyles> }) {
-  const [open, setOpen] = useState(false);
-  const fallback = bundledAtlas[asset] ? Image.resolveAssetSource(bundledAtlas[asset])?.uri : undefined;
-  const uri = getFigureUri(asset) ?? fallback ?? publishedFigureUrl(asset);
-  return <>
-    <Pressable accessibilityRole="button" style={a.more} onPress={() => setOpen(true)}><Text style={a.action}>詳しい部品図を拡大 ›</Text></Pressable>
-    {open && <ImageZoom uri={uri} onClose={() => setOpen(false)} followTheme />}
-  </>;
+  const accessibilityLabel = [label, ...callouts.map(pin => pin.label)].join('、');
+  return <View style={a.gallery}>
+    <View accessible accessibilityRole="image" accessibilityLabel={accessibilityLabel} style={a.plate}>
+      {source ? <>
+        <View style={source.technical ? a.cutout : StyleSheet.absoluteFill}>
+          <Image source={{ uri: source.uri }} resizeMode="contain" style={a.plateImage}
+            onError={() => setFailed(previous => [...previous, source.uri])} />
+        </View>
+        {source.technical && <View pointerEvents="none" style={StyleSheet.absoluteFill} accessible={false}>
+          <Svg viewBox="0 0 100 100" width="100%" height="100%" style={StyleSheet.absoluteFill}>
+            {callouts.map(({ label: name, x, y, row, side }) => {
+              const start = side === 'left' ? 21 : 79;
+              const jog = side === 'left' ? 25 : 75;
+              return <React.Fragment key={name}>
+                <Path d={`M ${start} ${row} H ${jog} L ${x} ${y}`} stroke={leaderColor} strokeWidth={0.33} fill="none" />
+                <Circle cx={x} cy={y} r={0.82} fill={leaderColor} stroke={plateBackground} strokeWidth={0.29} />
+              </React.Fragment>;
+            })}
+          </Svg>
+          {callouts.map(pin => <View key={pin.label} style={[a.callout, { top: `${pin.row}%` }, pin.side === 'left' ? a.calloutLeft : a.calloutRight]}>
+            <Text style={a.calloutText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.78}>{pin.label}</Text>
+          </View>)}
+        </View>}
+      </> : <SvgXml xml={view.svg} width="100%" height="100%" />}
+    </View>
+    <View style={a.galleryFooter}>
+      <Text style={a.caption}>{section ? '構造の再現図・内部色は識別用' : '外観の再現図'}</Text>
+    </View>
+  </View>;
 }
 
 export function ExtinguisherAtlasScreen({ pro, onClose, onPaywall }: { pro: boolean; onClose: () => void; onPaywall: () => void }) {
@@ -152,7 +127,6 @@ export function ExtinguisherAtlasScreen({ pro, onClose, onPaywall }: { pro: bool
         label={entry.title + (section ? 'の断面図' : 'の外観図')} />
       <Text style={a.focus}>{section ? '内部のしくみ' : '外観の見どころ'}</Text>
       <Text style={a.explain}>{view.text}</Text>
-      {entry.detailFigure && entry.detailFigure !== view.figure && <DetailPlate key={entry.id} asset={entry.detailFigure} styles={a} />}
       {!pro && <Pressable accessibilityRole="button" onPress={onPaywall} style={a.more}><Text style={a.action}>Proで図鑑の全機種を見る ›</Text></Pressable>}
     </ScrollView>
   </View>;
@@ -184,10 +158,9 @@ function makeStyles(c: Colors, palette: typeof darkPlate) {
     calloutLeft: { left: '1.5%' },
     calloutRight: { right: '1.5%' },
     calloutText: { color: palette.ink, fontSize: 10, lineHeight: 12, fontWeight: '800', textAlign: 'center' },
-    galleryFooter: { flexDirection: 'row', justifyContent: 'space-between', borderTopWidth: StyleSheet.hairlineWidth,
+    galleryFooter: { borderTopWidth: StyleSheet.hairlineWidth,
       borderColor: palette.border, paddingHorizontal: 10, paddingVertical: 7 },
     caption: { fontSize: 11, color: c.muted },
-    zoomLabel: { fontSize: 12, fontWeight: '800', color: palette.ink },
     focus:{fontSize:18,color:c.fg,fontWeight:'700',marginTop:18},explain:{fontSize:16,lineHeight:26,color:c.fg,marginTop:6},
     more:{marginTop:24,borderTopWidth:1,borderColor:c.line,paddingVertical:14},
   });
