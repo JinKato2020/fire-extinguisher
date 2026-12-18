@@ -6,9 +6,16 @@ export type AtlasPlate = { asset: string; callouts: AtlasCallout[] };
 export type AtlasPart = { role: string; exam: string };
 export type AtlasStudy = { clue: string; trap: string; question: string; answer: string };
 export type AtlasView = { svg: string; text: string; figure?: string; plate?: AtlasPlate; study?: AtlasStudy };
+export type AtlasSpecRow = { label: string; value: string };
+export type AtlasSpecExample = { model: string; source: string; rows: AtlasSpecRow[] };
+export type AtlasSpecs = {
+  agent: string; fires: string;
+  standards: AtlasSpecRow[]; limits: AtlasSpecRow[];
+  example?: AtlasSpecExample;
+};
 export type AtlasEntry = {
   id: string; title: string; mechanism: string; feature: string;
-  exterior: AtlasView; section: AtlasView;
+  exterior: AtlasView; section: AtlasView; specs?: AtlasSpecs;
 };
 type Catalogue = { schema: 1; entries: AtlasEntry[]; parts?: Record<string, AtlasPart> };
 const key = 'content/extinguisher-atlas.json';
@@ -34,6 +41,19 @@ function validParts(value: unknown): value is Record<string, AtlasPart> {
   return Object.entries(value).every(([name, part]) => hasText(name)
     && part && hasText(part.role) && hasText(part.exam));
 }
+function validSpecRows(value: unknown): value is AtlasSpecRow[] {
+  return Array.isArray(value) && value.length > 0
+    && value.every(row => row && hasText(row.label) && hasText(row.value));
+}
+function validSpecs(value: unknown): value is AtlasSpecs {
+  if (!value || typeof value !== 'object') return false;
+  const specs = value as Partial<AtlasSpecs>;
+  const example = specs.example;
+  return hasText(specs.agent) && hasText(specs.fires)
+    && validSpecRows(specs.standards) && validSpecRows(specs.limits)
+    && (example === undefined || (example && hasText(example.model)
+      && hasText(example.source) && validSpecRows(example.rows)));
+}
 function validView(value: unknown): value is AtlasView {
   if (!value || typeof value !== 'object') return false;
   const v = value as Partial<AtlasView>;
@@ -50,7 +70,8 @@ function validCatalogue(value: unknown): value is Catalogue {
   const ids = new Set<string>();
   return data.entries.every(entry => {
     if (!entry || ![entry.id, entry.title, entry.mechanism, entry.feature].every(v => typeof v === 'string' && v.trim())
-      || ids.has(entry.id) || !validView(entry.exterior) || !validView(entry.section)) return false;
+      || ids.has(entry.id) || !validView(entry.exterior) || !validView(entry.section)
+      || (entry.specs !== undefined && !validSpecs(entry.specs))) return false;
     ids.add(entry.id);
     return true;
   });
@@ -64,7 +85,9 @@ export function getExtinguisherAtlas(pro: boolean) {
   const data = getContent(key);
   const catalogue = validCatalogue(data) ? data : defaultCatalogue;
   return {
-    entries: pro ? catalogue.entries : catalogue.entries.slice(0, 2),
+    entries: (pro ? catalogue.entries : catalogue.entries.slice(0, 2)).map(entry => (
+      entry.specs ? entry : { ...entry, specs: defaultCatalogue.entries.find(item => item.id === entry.id)?.specs }
+    )),
     parts: { ...defaultCatalogue.parts, ...catalogue.parts },
   };
 }

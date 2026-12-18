@@ -51,6 +51,13 @@ assert.deepEqual(Array.from(availableExtinguishers(false), e => e.id), ['abc-sto
 assert.equal(availableExtinguishers(true).length, baseline.entries.length);
 for (const entry of baseline.entries) {
   assert.notEqual(entry.exterior.svg, entry.section.svg);
+  assert.ok(entry.specs.agent && entry.specs.fires);
+  assert.ok(entry.specs.standards.length >= 5 && entry.specs.limits.length >= 3);
+  assert.ok(entry.specs.standards.some(row => row.label === '放射性能' && row.value.includes('20 ℃で10秒以上')));
+  if (entry.specs.example) {
+    assert.ok(entry.specs.example.model && entry.specs.example.source);
+    assert.ok(entry.specs.example.rows.some(row => row.label === '放射距離'));
+  }
   assert.equal('detailFigure' in entry, false);
   for (const view of [entry.exterior, entry.section]) {
     assert.ok(fs.existsSync('assets/figures/'+view.plate.asset+'.png'));
@@ -77,6 +84,13 @@ catalogue = { schema:1, entries:[{ ...extra, section: legacySection }] };
 assert.equal(availableExtinguishers(true)[0].id, 'ota-only');
 const oldNoLessons = { ...extra, section: { ...legacySection } };
 delete oldNoLessons.section.study;
+const knownWithoutSpecs = { ...baseline.entries[0] };
+delete knownWithoutSpecs.specs;
+catalogue = { schema: 1, entries: [knownWithoutSpecs] };
+assert.equal(availableExtinguishers(false)[0].specs.agent, baseline.entries[0].specs.agent);
+const malformedSpecs = { ...knownWithoutSpecs, specs: { standards: [] } };
+catalogue = { schema: 1, entries: [malformedSpecs] };
+assert.equal(availableExtinguishers(true).length, baseline.entries.length);
 catalogue = { schema: 1, entries: [oldNoLessons] };
 assert.equal(availableExtinguishers(true)[0].id, 'ota-only');
 assert.ok(getExtinguisherAtlas(true).parts['指示圧力計'].exam.includes('緑帯'));

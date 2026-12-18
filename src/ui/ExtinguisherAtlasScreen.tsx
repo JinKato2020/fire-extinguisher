@@ -6,7 +6,7 @@ import { getFigureUri } from '../data/contentStore';
 import { publishedFigureUrl } from '../data/contentOta';
 import { useTheme } from '../theme/ThemeContext';
 import type { Colors } from '../theme/colors';
-import { AtlasPartSheet, AtlasStudyPanel } from './AtlasLearning';
+import { AtlasPartSheet, AtlasSpecsPanel, AtlasStudyPanel } from './AtlasLearning';
 import { darkAtlas, lightAtlas, type AtlasPalette } from './atlasPalette';
 
 const bundledAtlas: Record<string, number> = {
@@ -85,16 +85,14 @@ function AtlasPlate({ view, label, section, styles: a, palette, parts }: {
   });
   const source = candidates.find(({ uri }) => !failed.includes(uri));
   const callouts = source?.technical ? view.plate?.callouts ?? [] : [];
-  const partNames = [...new Set(view.plate?.callouts.map(pin => pin.label))].filter(name => Object.prototype.hasOwnProperty.call(parts, name));
+  const hasPart = (name: string) => Object.prototype.hasOwnProperty.call(parts, name);
   const part = selectedPart ? parts[selectedPart] : undefined;
-  function partButton(name: string, style: StyleProp<ViewStyle>, inline = false) {
-    if (!partNames.includes(name)) return <View key={name} style={style}>
-      <Text style={a.calloutText}>{name}</Text>
-    </View>;
+  function partButton(name: string, style: StyleProp<ViewStyle>) {
+    const title = <Text style={a.calloutText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.86}>{name}</Text>;
+    if (!hasPart(name)) return <View key={name} style={style}>{title}</View>;
     return <Pressable key={name} accessibilityRole="button" accessibilityLabel={name + 'の解説'}
-      onPress={() => setSelectedPart(name)} style={style}>
-      <Text style={inline ? a.calloutText : a.partName} numberOfLines={inline ? 2 : undefined} adjustsFontSizeToFit={inline} minimumFontScale={0.86}>{name}</Text>
-      {!inline && <Text aria-hidden style={a.partChevron}>›</Text>}
+      hitSlop={{ left: 6, right: 6, top: 2, bottom: 2 }} onPress={() => setSelectedPart(name)} style={style}>
+      {title}
     </Pressable>;
   }
   return <View style={a.gallery}>
@@ -116,12 +114,12 @@ function AtlasPlate({ view, label, section, styles: a, palette, parts }: {
               </React.Fragment>;
             })}
           </Svg>
-          {callouts.filter(pin => partNames.includes(pin.label)).map(pin => (
+          {callouts.filter(pin => hasPart(pin.label)).map(pin => (
             <Pressable key={pin.label + '-anchor'} accessible={false} style={[a.pin, { left: `${pin.x}%`, top: `${pin.y}%` }]}
               onPress={() => setSelectedPart(pin.label)} />
           ))}
           {callouts.map(pin => partButton(pin.label, [a.callout, { top: `${pin.row}%` },
-            pin.side === 'left' ? a.calloutLeft : a.calloutRight], true))}
+            pin.side === 'left' ? a.calloutLeft : a.calloutRight]))}
         </View>}
       </> : <View accessible accessibilityRole="image" accessibilityLabel={label} style={StyleSheet.absoluteFill}>
         <SvgXml xml={view.svg} width="100%" height="100%" />
@@ -129,10 +127,7 @@ function AtlasPlate({ view, label, section, styles: a, palette, parts }: {
     </View>
     <View style={a.galleryFooter}>
       <Text style={a.caption}>{section ? '構造の再現図・内部色は識別用' : '外観の再現図'}</Text>
-      {partNames.length > 0 && <>
-        <Text accessibilityRole="header" style={a.partsHeading}>部品を選んでしくみを確認</Text>
-        <View style={a.parts}>{partNames.map(name => partButton(name, a.partButton))}</View>
-      </>}
+      {callouts.some(pin => hasPart(pin.label)) && <Text style={a.caption}>部品名をタップで解説</Text>}
     </View>
     {selectedPart && part && <AtlasPartSheet name={selectedPart} part={part} palette={palette} onClose={() => setSelectedPart(null)} />}
   </View>;
@@ -170,6 +165,7 @@ export function ExtinguisherAtlasScreen({ pro, onClose, onPaywall }: { pro: bool
         </Pressable>)}</View>
       <AtlasPlate key={viewKey} view={view} section={section} styles={a} palette={palette} parts={parts}
         label={entry.title + (section ? 'の断面図' : 'の外観図')} />
+      {entry.specs && <AtlasSpecsPanel key={entry.id} specs={entry.specs} palette={palette} />}
       <AtlasStudyPanel key={viewKey} view={view} section={section} palette={palette} />
       {!pro && <Pressable accessibilityRole="button" onPress={onPaywall} style={a.more}><Text style={a.action}>Proで図鑑の全機種を見る ›</Text></Pressable>}
     </ScrollView>
@@ -196,15 +192,8 @@ function makeStyles(c: Colors, palette: AtlasPalette) {
     calloutRight: { right: '1.5%' },
     calloutText: { color: palette.ink, fontSize: 12, lineHeight: 14, fontWeight: '800', textAlign: 'center' },
     pin: { position: 'absolute', width: 24, height: 24, transform: [{ translateX: -12 }, { translateY: -12 }] },
-    galleryFooter: { borderTopWidth: 1, borderColor: palette.border, padding: 10, gap: 8 },
+    galleryFooter: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', borderTopWidth: 1, borderColor: palette.border, padding: 10, gap: 8 },
     caption: { fontSize: 12, color: c.muted },
-    partsHeading: { color: c.fg, fontSize: 15, fontWeight: '800' },
-    parts: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-    partButton: { width: '48.5%', minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
-      gap: 4, borderTopWidth: 1, borderRightWidth: 1, borderBottomWidth: 1, borderColor: palette.border, borderLeftWidth: 2,
-      borderLeftColor: palette.leader, backgroundColor: palette.tag, borderRadius: 4, paddingHorizontal: 8, paddingVertical: 6 },
-    partName: { color: palette.ink, fontSize: 15, lineHeight: 21, fontWeight: '800', flex: 1 },
-    partChevron: { color: palette.ink, fontSize: 18, fontWeight: '700' },
     more:{marginTop:24,borderTopWidth:1,borderColor:c.line,paddingVertical:14},
   });
 }
