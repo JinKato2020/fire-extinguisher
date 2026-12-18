@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import { Image, Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View, type StyleProp, type ViewStyle } from 'react-native';
 import Svg, { Circle, Defs, Path, Pattern, RadialGradient, Rect, Stop, SvgXml } from 'react-native-svg';
-import { getExtinguisherAtlas, type AtlasPart, type AtlasView } from '../data/extinguisherAtlas';
+import { getExtinguisherAtlas, type AtlasCallout, type AtlasPart, type AtlasView } from '../data/extinguisherAtlas';
 import { getFigureUri } from '../data/contentStore';
 import { publishedFigureUrl } from '../data/contentOta';
 import { useTheme } from '../theme/ThemeContext';
@@ -52,6 +52,31 @@ const bundledAtlas: Record<string, number> = {
   ch4_f08: require('../../assets/figures/ch4_f08.jpg'),
 };
 
+const calloutHeight = 44;
+const calloutFontSize = 16;
+const calloutWidth = 28;
+const sideInset = 1.5;
+const calloutPadding = 3;
+const markerSize = 24;
+
+function spaceCallouts(callouts: AtlasCallout[], plateWidth: number, height: number) {
+  const halfHeight = (height / 2 / plateWidth) * 100;
+  const spacing = ((height + 5) / plateWidth) * 100;
+
+  // The plate is square, so both label height and row positions use its width.
+  return (['left', 'right'] as const).flatMap(side => {
+    const column = callouts.map((pin, index) => ({ ...pin, number: index + 1 }))
+      .filter(pin => pin.side === side).sort((a, b) => a.row - b.row);
+    let nextRow = halfHeight;
+    return column.map((pin, index) => {
+      const lastRow = 100 - halfHeight - spacing * (column.length - index - 1);
+      const row = Math.min(lastRow, Math.max(nextRow, pin.row));
+      nextRow = row + spacing;
+      return { ...pin, row };
+    });
+  });
+}
+
 function AtlasBackdrop({ palette }: { palette: AtlasPalette }) {
   return <Svg pointerEvents="none" accessible={false} viewBox="0 0 100 100" style={StyleSheet.absoluteFill}>
     <Defs>
@@ -77,6 +102,8 @@ function AtlasPlate({ view, label, section, styles: a, palette, parts }: {
 }) {
   const [failed, setFailed] = useState<string[]>([]);
   const [selectedPart, setSelectedPart] = useState<string | null>(null);
+  const [plateWidth, setPlateWidth] = useState(0);
+  const { fontScale } = useWindowDimensions();
   const candidates = ([['png', view.plate?.asset], ['jpg', view.figure]] as const).flatMap(([extension, asset]) => {
     if (!asset) return [];
     const bundled = bundledAtlas[asset];
@@ -84,50 +111,67 @@ function AtlasPlate({ view, label, section, styles: a, palette, parts }: {
       .flatMap(uri => uri ? [{ uri, technical: extension === 'png' }] : []);
   });
   const source = candidates.find(({ uri }) => !failed.includes(uri));
-  const callouts = source?.technical ? view.plate?.callouts ?? [] : [];
+  const callouts = view.plate?.callouts ?? [];
+  const labelWidth = plateWidth * calloutWidth / 100 - (calloutPadding + 1) * 2;
+  const charsPerLine = Math.floor(labelWidth / calloutFontSize);
+  const inline = source?.technical && plateWidth >= 260 && fontScale <= 1
+    && callouts.every(pin => pin.label.length <= charsPerLine * 2);
+  const numbered = source?.technical && !inline && plateWidth > 0;
+  const showLabelsBelow = !source?.technical || numbered;
+  const positioned = inline || numbered ? spaceCallouts(callouts, plateWidth, inline ? calloutHeight : markerSize) : [];
+  const lineInset = inline ? sideInset + calloutWidth : (markerSize / 2 + 5) / plateWidth * 100;
+  const startX = (side: AtlasCallout['side']) => side === 'left' ? lineInset : 100 - lineInset;
   const hasPart = (name: string) => Object.prototype.hasOwnProperty.call(parts, name);
   const part = selectedPart ? parts[selectedPart] : undefined;
-  function partButton(name: string, style: StyleProp<ViewStyle>) {
-    const title = <Text style={a.calloutText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.86}>{name}</Text>;
+  function partButton(name: string, style: StyleProp<ViewStyle>, number?: number) {
+    const title = <>
+      {number !== undefined && <Text accessible={false} allowFontScaling={false} style={a.keyNumber}>{number}</Text>}
+      <Text style={[a.calloutText, showLabelsBelow && a.keyText]}>{name}</Text>
+    </>;
     if (!hasPart(name)) return <View key={name} style={style}>{title}</View>;
     return <Pressable key={name} accessibilityRole="button" accessibilityLabel={name + 'の解説'}
-      hitSlop={{ left: 6, right: 6, top: 2, bottom: 2 }} onPress={() => setSelectedPart(name)} style={style}>
+      onPress={() => setSelectedPart(name)} style={style}>
       {title}
     </Pressable>;
   }
   return <View style={a.gallery}>
-    <View style={a.plate}>
+    <View style={a.plate} onLayout={event => setPlateWidth(event.nativeEvent.layout.width)}>
       <AtlasBackdrop palette={palette} />
       {source ? <>
         <View pointerEvents="none" style={source.technical ? a.cutout : StyleSheet.absoluteFill}>
           <Image source={{ uri: source.uri }} resizeMode="contain" style={a.plateImage}
             accessible accessibilityLabel={label} onError={() => setFailed(previous => [...previous, source.uri])} />
         </View>
-        {source.technical && <View pointerEvents="box-none" style={StyleSheet.absoluteFill}>
+        {(inline || numbered) && <View pointerEvents="box-none" style={StyleSheet.absoluteFill}>
           <Svg pointerEvents="none" accessible={false} viewBox="0 0 100 100" width="100%" height="100%" style={StyleSheet.absoluteFill}>
-            {callouts.map(({ label: name, x, y, row, side }) => {
-              const start = side === 'left' ? 24 : 76;
-              const jog = side === 'left' ? 27 : 73;
+            {positioned.map(({ label: name, x, y, row, side }) => {
               return <React.Fragment key={name}>
-                <Path d={`M ${start} ${row} H ${jog} L ${x} ${y}`} stroke={palette.leader} strokeWidth={0.33} fill="none" />
+                <Path d={`M ${startX(side)} ${row} L ${x} ${y}`} stroke={palette.leader} strokeWidth={0.44} fill="none" />
                 <Circle cx={x} cy={y} r={0.82} fill={palette.leader} stroke={palette.plate} strokeWidth={0.29} />
               </React.Fragment>;
             })}
           </Svg>
-          {callouts.filter(pin => hasPart(pin.label)).map(pin => (
+          {positioned.filter(pin => hasPart(pin.label)).map(pin => (
             <Pressable key={pin.label + '-anchor'} accessible={false} style={[a.pin, { left: `${pin.x}%`, top: `${pin.y}%` }]}
               onPress={() => setSelectedPart(pin.label)} />
           ))}
-          {callouts.map(pin => partButton(pin.label, [a.callout, { top: `${pin.row}%` },
-            pin.side === 'left' ? a.calloutLeft : a.calloutRight]))}
+          {positioned.map(pin => inline ? partButton(pin.label, [a.callout, { top: `${pin.row}%` },
+            pin.side === 'left' ? a.calloutLeft : a.calloutRight])
+            : <View key={pin.label} pointerEvents="none" accessible={false}
+              style={[a.pin, a.numberPin, { left: `${startX(pin.side)}%`, top: `${pin.row}%` }]}>
+              <Text accessible={false} allowFontScaling={false} style={a.keyNumber}>{pin.number}</Text>
+            </View>)}
         </View>}
       </> : <View accessible accessibilityRole="image" accessibilityLabel={label} style={StyleSheet.absoluteFill}>
         <SvgXml xml={view.svg} width="100%" height="100%" />
       </View>}
     </View>
+    {showLabelsBelow && callouts.length > 0 && <View style={a.calloutKey}>
+      {callouts.map((pin, index) => partButton(pin.label, a.keyButton, numbered ? index + 1 : undefined))}
+    </View>}
     <View style={a.galleryFooter}>
       <Text style={a.caption}>{section ? '構造の再現図・内部色は識別用' : '外観の再現図'}</Text>
-      {callouts.some(pin => hasPart(pin.label)) && <Text style={a.caption}>部品名をタップで解説</Text>}
+      {callouts.some(pin => hasPart(pin.label)) && <Text style={a.caption}>部品名をタップすると解説を表示</Text>}
     </View>
     {selectedPart && part && <AtlasPartSheet name={selectedPart} part={part} palette={palette} onClose={() => setSelectedPart(null)} />}
   </View>;
@@ -185,15 +229,23 @@ function makeStyles(c: Colors, palette: AtlasPalette) {
     plate: { width: '100%', aspectRatio: 1 },
     plateImage: { width: '100%', height: '100%' },
     cutout: { position: 'absolute', left: '13%', right: '13%', top: '5%', bottom: '5%' },
-    callout: { position: 'absolute', width: '22.5%', transform: [{ translateY: -13 }], minHeight: 26,
-      justifyContent: 'center', alignItems: 'center', paddingHorizontal: 2, backgroundColor: palette.tag,
-      borderWidth: StyleSheet.hairlineWidth, borderColor: palette.border, borderRadius: 3 },
-    calloutLeft: { left: '1.5%' },
-    calloutRight: { right: '1.5%' },
-    calloutText: { color: palette.ink, fontSize: 12, lineHeight: 14, fontWeight: '800', textAlign: 'center' },
-    pin: { position: 'absolute', width: 24, height: 24, transform: [{ translateX: -12 }, { translateY: -12 }] },
+    callout: { position: 'absolute', width: `${calloutWidth}%`, transform: [{ translateY: -calloutHeight / 2 }],
+      minHeight: calloutHeight, justifyContent: 'center', alignItems: 'center', paddingHorizontal: calloutPadding,
+      backgroundColor: palette.tag, borderWidth: 1, borderColor: palette.border, borderRadius: 5 },
+    calloutLeft: { left: `${sideInset}%` },
+    calloutRight: { right: `${sideInset}%` },
+    calloutText: { color: palette.ink, fontSize: calloutFontSize, lineHeight: 20, fontWeight: '800', textAlign: 'center' },
+    pin: { position: 'absolute', width: markerSize, height: markerSize,
+      transform: [{ translateX: -markerSize / 2 }, { translateY: -markerSize / 2 }] },
+    numberPin: { borderRadius: markerSize / 2, borderWidth: 1, borderColor: palette.leader, backgroundColor: palette.tag,
+      justifyContent: 'center', alignItems: 'center' },
+    calloutKey: { padding: 10, gap: 6, borderTopWidth: StyleSheet.hairlineWidth, borderColor: palette.border },
+    keyButton: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 10,
+      paddingVertical: 8, borderRadius: 5, backgroundColor: palette.tag },
+    keyNumber: { minWidth: 24, textAlign: 'center', color: palette.ink, fontSize: 14, fontWeight: '800' },
+    keyText: { flex: 1, textAlign: 'left' },
     galleryFooter: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', borderTopWidth: 1, borderColor: palette.border, padding: 10, gap: 8 },
-    caption: { fontSize: 12, color: c.muted },
+    caption: { fontSize: 14, color: c.muted },
     more:{marginTop:24,borderTopWidth:1,borderColor:c.line,paddingVertical:14},
   });
 }
