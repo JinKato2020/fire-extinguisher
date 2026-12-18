@@ -12,8 +12,8 @@ const APP_ID = 'fire6';
 const BASE = `https://content.safa-lang.com/${APP_ID}/`;
 
 /** Load a published JPEG on demand before an offline copy is available. */
-export function publishedFigureUrl(asset: string): string {
-  return BASE + `figures/${encodeURIComponent(asset)}.jpg`;
+export function publishedFigureUrl(asset: string, extension: 'jpg' | 'png' = 'jpg'): string {
+  return BASE + `figures/${encodeURIComponent(asset)}.${extension}`;
 }
 
 // 保存先は documentDirectory(恒久領域)。cacheDirectory はOSが空き容量不足で勝手に削除するため使わない。

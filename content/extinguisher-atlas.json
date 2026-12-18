@@ -9,12 +9,71 @@
       "exterior": {
         "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 342 285\"><defs>\n    <linearGradient id=\"body\"><stop stop-color=\"#77282f\"/><stop offset=\".3\" stop-color=\"#ee6a5e\"/><stop offset=\".53\" stop-color=\"#bd3838\"/><stop offset=\"1\" stop-color=\"#63232f\"/></linearGradient>\n    <linearGradient id=\"metal\"><stop stop-color=\"#4b606a\"/><stop offset=\".32\" stop-color=\"#e3eaeb\"/><stop offset=\".6\" stop-color=\"#a2b0b6\"/><stop offset=\"1\" stop-color=\"#445a64\"/></linearGradient>\n    <clipPath id=\"bore\"><path d=\"M110 119 Q110 104 123 97 L130 91 V81 H149 V91 L158 97 Q171 103 171 119 V242 Q171 249 163 250 H118 Q110 250 110 242 Z\"/></clipPath></defs>\n    <rect width=\"342\" height=\"285\" rx=\"15\" fill=\"#14252c\"/>\n    <path d=\"M26 257H318 M26 182H318 M26 107H318 M60 25V260 M140 25V260 M220 25V260 M300 25V260\" stroke=\"#21353b\" fill=\"none\"/>\n    <ellipse cx=\"137\" cy=\"261\" rx=\"56\" ry=\"5\" fill=\"#0b191f\"/>\n    <path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#69808a\" fill=\"none\" stroke-width=\"8\"/><path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#222f38\" fill=\"none\" stroke-width=\"5\"/>\n    <path d=\"M54 162 l12 1 -1 18 -3 14 -8 -1 -1 -13 Z\" fill=\"url(#metal)\"/><path d=\"M104 119 Q104 99 119 93 L126 88 V78 H153 V88 L161 92 Q177 99 177 119 V243 Q177 256 164 256 H117 Q104 256 104 243 Z\" fill=\"url(#body)\" stroke=\"#c0c8bf\" stroke-width=\"1.1\"/><rect x=\"113\" y=\"146\" width=\"47\" height=\"55\" rx=\"2\" fill=\"#dfddd0\"/><path d=\"M117 157h37m-37 7h27m-27 8h35m-35 5h35m-35 5h25\" stroke=\"#6b7778\" stroke-width=\"2\"/>\n    <rect x=\"124\" y=\"70\" width=\"32\" height=\"11\" rx=\"2\" fill=\"url(#metal)\"/><path d=\"M128 67 Q146 42 164 43 L189 46 187 51 159 51 143 66 Z\" fill=\"url(#metal)\"/><path d=\"m142 62 39 7 -2 6 -36 -5 Z\" fill=\"#91a8ae\"/><circle cx=\"137\" cy=\"62\" r=\"6\" fill=\"none\" stroke=\"#f2bc54\" stroke-width=\"3\"/><circle cx=\"120\" cy=\"77\" r=\"9\" fill=\"#cddbd9\" stroke=\"#526870\" stroke-width=\"2\"/><path d=\"M114 77 Q120 65 126 77\" fill=\"none\" stroke=\"#517d65\" stroke-width=\"2\"/><path d=\"m120 77 1 -5\" stroke=\"#263743\" stroke-width=\"1.5\"/><path d=\"M120 76 L203 82 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"120\" cy=\"76\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"87\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">指示圧力計</text><path d=\"M59 184 L203 207 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"59\" cy=\"184\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"212\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">放射部</text><path d=\"M169 239 L203 244 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"169\" cy=\"239\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"249\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">本体容器</text></svg>",
         "text": "レバーのそばに指示圧力計があります。ここで読めるのは容器内の圧力です。",
-        "figure": "atlas_abc_stored_exterior"
+        "figure": "atlas_abc_stored_exterior",
+        "plate": {
+          "asset": "atlas_abc_stored_exterior_cutout",
+          "callouts": [
+            {
+              "label": "安全栓",
+              "x": 50,
+              "y": 13,
+              "row": 15,
+              "side": "left"
+            },
+            {
+              "label": "指示圧力計",
+              "x": 50,
+              "y": 24,
+              "row": 29,
+              "side": "right"
+            },
+            {
+              "label": "ホース",
+              "x": 36,
+              "y": 52,
+              "row": 58,
+              "side": "left"
+            }
+          ]
+        }
       },
       "section": {
         "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 342 285\"><defs>\n    <linearGradient id=\"body\"><stop stop-color=\"#77282f\"/><stop offset=\".3\" stop-color=\"#ee6a5e\"/><stop offset=\".53\" stop-color=\"#bd3838\"/><stop offset=\"1\" stop-color=\"#63232f\"/></linearGradient>\n    <linearGradient id=\"metal\"><stop stop-color=\"#4b606a\"/><stop offset=\".32\" stop-color=\"#e3eaeb\"/><stop offset=\".6\" stop-color=\"#a2b0b6\"/><stop offset=\"1\" stop-color=\"#445a64\"/></linearGradient>\n    <clipPath id=\"bore\"><path d=\"M110 119 Q110 104 123 97 L130 91 V81 H149 V91 L158 97 Q171 103 171 119 V242 Q171 249 163 250 H118 Q110 250 110 242 Z\"/></clipPath></defs>\n    <rect width=\"342\" height=\"285\" rx=\"15\" fill=\"#14252c\"/>\n    <path d=\"M26 257H318 M26 182H318 M26 107H318 M60 25V260 M140 25V260 M220 25V260 M300 25V260\" stroke=\"#21353b\" fill=\"none\"/>\n    <ellipse cx=\"137\" cy=\"261\" rx=\"56\" ry=\"5\" fill=\"#0b191f\"/>\n    <path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#69808a\" fill=\"none\" stroke-width=\"8\"/><path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#222f38\" fill=\"none\" stroke-width=\"5\"/>\n    <path d=\"M54 162 l12 1 -1 18 -3 14 -8 -1 -1 -13 Z\" fill=\"url(#metal)\"/><path d=\"M104 119 Q104 99 119 93 L126 88 V78 H153 V88 L161 92 Q177 99 177 119 V243 Q177 256 164 256 H117 Q104 256 104 243 Z\" fill=\"url(#body)\" stroke=\"#c0c8bf\" stroke-width=\"1.1\"/><g clip-path=\"url(#bore)\">\n    <rect x=\"108\" y=\"83\" width=\"65\" height=\"170\" fill=\"#27454e\"/>\n    <path d=\"M106 139 Q122 136 140 139 T175 139 V255 H106 Z\" fill=\"#e8af9d\"/>\n    <path d=\"M110 160 l55 4 m-52 11 48 3 m-45 11 46 2 m-50 16 51 -2 m-50 16 50 0\" stroke=\"#ba8074\" opacity=\".65\" stroke-dasharray=\"1 4\" stroke-width=\"2\"/>\n    <path d=\"M144 79 V109 Q144 116 151 119 V238\" fill=\"none\" stroke=\"#344c56\" stroke-width=\"8\"/><path d=\"M144 79 V109 Q144 116 151 119 V238\" fill=\"none\" stroke=\"#d3dddd\" stroke-width=\"3\"/>\n    \n    </g>\n    <rect x=\"124\" y=\"70\" width=\"32\" height=\"11\" rx=\"2\" fill=\"url(#metal)\"/><path d=\"M128 67 Q146 42 164 43 L189 46 187 51 159 51 143 66 Z\" fill=\"url(#metal)\"/><path d=\"m142 62 39 7 -2 6 -36 -5 Z\" fill=\"#91a8ae\"/><circle cx=\"137\" cy=\"62\" r=\"6\" fill=\"none\" stroke=\"#f2bc54\" stroke-width=\"3\"/><circle cx=\"120\" cy=\"77\" r=\"9\" fill=\"#cddbd9\" stroke=\"#526870\" stroke-width=\"2\"/><path d=\"M114 77 Q120 65 126 77\" fill=\"none\" stroke=\"#517d65\" stroke-width=\"2\"/><path d=\"m120 77 1 -5\" stroke=\"#263743\" stroke-width=\"1.5\"/><path d=\"M161 118 L203 87 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"161\" cy=\"118\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"92\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">加圧ガス</text><path d=\"M164 171 L203 166 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"164\" cy=\"171\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"171\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">ABC粉末</text><path d=\"M151 230 L203 239 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"151\" cy=\"230\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"244\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">サイホン管</text></svg>",
         "text": "粉末の上に加圧ガスの空間があります。弁が開くと、その圧力で粉末が底部からサイホン管を通って放射部へ進みます。",
-        "figure": "ch4_f11"
+        "figure": "ch4_f11",
+        "plate": {
+          "asset": "atlas_abc_stored_section_cutout",
+          "callouts": [
+            {
+              "label": "指示圧力計",
+              "x": 55,
+              "y": 26,
+              "row": 22,
+              "side": "right"
+            },
+            {
+              "label": "加圧ガス",
+              "x": 59,
+              "y": 44,
+              "row": 45,
+              "side": "right"
+            },
+            {
+              "label": "粉末薬剤",
+              "x": 46,
+              "y": 64,
+              "row": 67,
+              "side": "left"
+            },
+            {
+              "label": "サイホン管",
+              "x": 52,
+              "y": 76,
+              "row": 83,
+              "side": "right"
+            }
+          ]
+        }
       },
       "detailFigure": "ch4_f11"
     },
@@ -26,12 +85,64 @@
       "exterior": {
         "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 342 285\"><defs>\n    <linearGradient id=\"body\"><stop stop-color=\"#77282f\"/><stop offset=\".3\" stop-color=\"#ee6a5e\"/><stop offset=\".53\" stop-color=\"#bd3838\"/><stop offset=\"1\" stop-color=\"#63232f\"/></linearGradient>\n    <linearGradient id=\"metal\"><stop stop-color=\"#4b606a\"/><stop offset=\".32\" stop-color=\"#e3eaeb\"/><stop offset=\".6\" stop-color=\"#a2b0b6\"/><stop offset=\"1\" stop-color=\"#445a64\"/></linearGradient>\n    <clipPath id=\"bore\"><path d=\"M110 119 Q110 104 123 97 L130 91 V81 H149 V91 L158 97 Q171 103 171 119 V242 Q171 249 163 250 H118 Q110 250 110 242 Z\"/></clipPath></defs>\n    <rect width=\"342\" height=\"285\" rx=\"15\" fill=\"#14252c\"/>\n    <path d=\"M26 257H318 M26 182H318 M26 107H318 M60 25V260 M140 25V260 M220 25V260 M300 25V260\" stroke=\"#21353b\" fill=\"none\"/>\n    <ellipse cx=\"137\" cy=\"261\" rx=\"56\" ry=\"5\" fill=\"#0b191f\"/>\n    <path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#69808a\" fill=\"none\" stroke-width=\"8\"/><path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#222f38\" fill=\"none\" stroke-width=\"5\"/>\n    <path d=\"M54 162 l12 1 -1 18 -3 14 -8 -1 -1 -13 Z\" fill=\"url(#metal)\"/><path d=\"M104 119 Q104 99 119 93 L126 88 V78 H153 V88 L161 92 Q177 99 177 119 V243 Q177 256 164 256 H117 Q104 256 104 243 Z\" fill=\"url(#body)\" stroke=\"#c0c8bf\" stroke-width=\"1.1\"/><rect x=\"113\" y=\"146\" width=\"47\" height=\"55\" rx=\"2\" fill=\"#dfddd0\"/><path d=\"M117 157h37m-37 7h27m-27 8h35m-35 5h35m-35 5h25\" stroke=\"#6b7778\" stroke-width=\"2\"/>\n    <rect x=\"124\" y=\"70\" width=\"32\" height=\"11\" rx=\"2\" fill=\"url(#metal)\"/><path d=\"M128 67 Q146 42 164 43 L189 46 187 51 159 51 143 66 Z\" fill=\"url(#metal)\"/><path d=\"m142 62 39 7 -2 6 -36 -5 Z\" fill=\"#91a8ae\"/><circle cx=\"137\" cy=\"62\" r=\"6\" fill=\"none\" stroke=\"#f2bc54\" stroke-width=\"3\"/><circle cx=\"120\" cy=\"77\" r=\"9\" fill=\"#cddbd9\" stroke=\"#526870\" stroke-width=\"2\"/><path d=\"M114 77 Q120 65 126 77\" fill=\"none\" stroke=\"#517d65\" stroke-width=\"2\"/><path d=\"m120 77 1 -5\" stroke=\"#263743\" stroke-width=\"1.5\"/><path d=\"M120 76 L203 82 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"120\" cy=\"76\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"87\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">指示圧力計</text><path d=\"M59 184 L203 207 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"59\" cy=\"184\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"212\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">放射部</text><path d=\"M169 239 L203 244 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"169\" cy=\"239\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"249\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">本体容器</text></svg>",
         "text": "外観だけで水と強化液を区別するのは困難です。本体の薬剤名を確かめます。",
-        "figure": "atlas_water_exterior"
+        "figure": "atlas_water_exterior",
+        "plate": {
+          "asset": "atlas_water_exterior_cutout",
+          "callouts": [
+            {
+              "label": "安全栓",
+              "x": 53,
+              "y": 10,
+              "row": 13,
+              "side": "left"
+            },
+            {
+              "label": "指示圧力計",
+              "x": 51,
+              "y": 21,
+              "row": 28,
+              "side": "right"
+            },
+            {
+              "label": "ノズル",
+              "x": 39,
+              "y": 83,
+              "row": 81,
+              "side": "left"
+            }
+          ]
+        }
       },
       "section": {
         "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 342 285\"><defs>\n    <linearGradient id=\"body\"><stop stop-color=\"#77282f\"/><stop offset=\".3\" stop-color=\"#ee6a5e\"/><stop offset=\".53\" stop-color=\"#bd3838\"/><stop offset=\"1\" stop-color=\"#63232f\"/></linearGradient>\n    <linearGradient id=\"metal\"><stop stop-color=\"#4b606a\"/><stop offset=\".32\" stop-color=\"#e3eaeb\"/><stop offset=\".6\" stop-color=\"#a2b0b6\"/><stop offset=\"1\" stop-color=\"#445a64\"/></linearGradient>\n    <clipPath id=\"bore\"><path d=\"M110 119 Q110 104 123 97 L130 91 V81 H149 V91 L158 97 Q171 103 171 119 V242 Q171 249 163 250 H118 Q110 250 110 242 Z\"/></clipPath></defs>\n    <rect width=\"342\" height=\"285\" rx=\"15\" fill=\"#14252c\"/>\n    <path d=\"M26 257H318 M26 182H318 M26 107H318 M60 25V260 M140 25V260 M220 25V260 M300 25V260\" stroke=\"#21353b\" fill=\"none\"/>\n    <ellipse cx=\"137\" cy=\"261\" rx=\"56\" ry=\"5\" fill=\"#0b191f\"/>\n    <path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#69808a\" fill=\"none\" stroke-width=\"8\"/><path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#222f38\" fill=\"none\" stroke-width=\"5\"/>\n    <path d=\"M54 162 l12 1 -1 18 -3 14 -8 -1 -1 -13 Z\" fill=\"url(#metal)\"/><path d=\"M104 119 Q104 99 119 93 L126 88 V78 H153 V88 L161 92 Q177 99 177 119 V243 Q177 256 164 256 H117 Q104 256 104 243 Z\" fill=\"url(#body)\" stroke=\"#c0c8bf\" stroke-width=\"1.1\"/><g clip-path=\"url(#bore)\">\n    <rect x=\"108\" y=\"83\" width=\"65\" height=\"170\" fill=\"#27454e\"/>\n    <path d=\"M106 139 Q122 136 140 139 T175 139 V255 H106 Z\" fill=\"#6cb6db\"/>\n    \n    <path d=\"M144 79 V109 Q144 116 151 119 V238\" fill=\"none\" stroke=\"#344c56\" stroke-width=\"8\"/><path d=\"M144 79 V109 Q144 116 151 119 V238\" fill=\"none\" stroke=\"#d3dddd\" stroke-width=\"3\"/>\n    \n    </g>\n    <rect x=\"124\" y=\"70\" width=\"32\" height=\"11\" rx=\"2\" fill=\"url(#metal)\"/><path d=\"M128 67 Q146 42 164 43 L189 46 187 51 159 51 143 66 Z\" fill=\"url(#metal)\"/><path d=\"m142 62 39 7 -2 6 -36 -5 Z\" fill=\"#91a8ae\"/><circle cx=\"137\" cy=\"62\" r=\"6\" fill=\"none\" stroke=\"#f2bc54\" stroke-width=\"3\"/><circle cx=\"120\" cy=\"77\" r=\"9\" fill=\"#cddbd9\" stroke=\"#526870\" stroke-width=\"2\"/><path d=\"M114 77 Q120 65 126 77\" fill=\"none\" stroke=\"#517d65\" stroke-width=\"2\"/><path d=\"m120 77 1 -5\" stroke=\"#263743\" stroke-width=\"1.5\"/><path d=\"M161 118 L203 87 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"161\" cy=\"118\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"92\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">加圧ガス</text><path d=\"M164 171 L203 166 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"164\" cy=\"171\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"171\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">水系薬剤</text><path d=\"M151 230 L203 239 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"151\" cy=\"230\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"244\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">サイホン管</text></svg>",
         "text": "この例では本体にガスと水系薬剤を収めています。液面の上から圧力がかかり、底部の液が管を上ります。",
-        "figure": "ch4_f32"
+        "figure": "ch4_f32",
+        "plate": {
+          "asset": "atlas_water_section_cutout",
+          "callouts": [
+            {
+              "label": "指示圧力計",
+              "x": 54,
+              "y": 28,
+              "row": 22,
+              "side": "right"
+            },
+            {
+              "label": "液面",
+              "x": 59,
+              "y": 52,
+              "row": 46,
+              "side": "right"
+            },
+            {
+              "label": "サイホン管",
+              "x": 53,
+              "y": 71,
+              "row": 69,
+              "side": "left"
+            }
+          ]
+        }
       },
       "detailFigure": "ch4_f32"
     },
@@ -43,12 +154,64 @@
       "exterior": {
         "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 342 285\"><defs>\n    <linearGradient id=\"body\"><stop stop-color=\"#77282f\"/><stop offset=\".3\" stop-color=\"#ee6a5e\"/><stop offset=\".53\" stop-color=\"#bd3838\"/><stop offset=\"1\" stop-color=\"#63232f\"/></linearGradient>\n    <linearGradient id=\"metal\"><stop stop-color=\"#4b606a\"/><stop offset=\".32\" stop-color=\"#e3eaeb\"/><stop offset=\".6\" stop-color=\"#a2b0b6\"/><stop offset=\"1\" stop-color=\"#445a64\"/></linearGradient>\n    <clipPath id=\"bore\"><path d=\"M110 119 Q110 104 123 97 L130 91 V81 H149 V91 L158 97 Q171 103 171 119 V242 Q171 249 163 250 H118 Q110 250 110 242 Z\"/></clipPath></defs>\n    <rect width=\"342\" height=\"285\" rx=\"15\" fill=\"#14252c\"/>\n    <path d=\"M26 257H318 M26 182H318 M26 107H318 M60 25V260 M140 25V260 M220 25V260 M300 25V260\" stroke=\"#21353b\" fill=\"none\"/>\n    <ellipse cx=\"137\" cy=\"261\" rx=\"56\" ry=\"5\" fill=\"#0b191f\"/>\n    <path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#69808a\" fill=\"none\" stroke-width=\"8\"/><path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#222f38\" fill=\"none\" stroke-width=\"5\"/>\n    <path d=\"M54 162 l12 1 -1 18 -3 14 -8 -1 -1 -13 Z\" fill=\"url(#metal)\"/><path d=\"M104 119 Q104 99 119 93 L126 88 V78 H153 V88 L161 92 Q177 99 177 119 V243 Q177 256 164 256 H117 Q104 256 104 243 Z\" fill=\"url(#body)\" stroke=\"#c0c8bf\" stroke-width=\"1.1\"/><rect x=\"113\" y=\"146\" width=\"47\" height=\"55\" rx=\"2\" fill=\"#dfddd0\"/><path d=\"M117 157h37m-37 7h27m-27 8h35m-35 5h35m-35 5h25\" stroke=\"#6b7778\" stroke-width=\"2\"/>\n    <rect x=\"124\" y=\"70\" width=\"32\" height=\"11\" rx=\"2\" fill=\"url(#metal)\"/><path d=\"M128 67 Q146 42 164 43 L189 46 187 51 159 51 143 66 Z\" fill=\"url(#metal)\"/><path d=\"m142 62 39 7 -2 6 -36 -5 Z\" fill=\"#91a8ae\"/><circle cx=\"137\" cy=\"62\" r=\"6\" fill=\"none\" stroke=\"#f2bc54\" stroke-width=\"3\"/><path d=\"M148 60 L203 82 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"148\" cy=\"60\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"87\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">レバー</text><path d=\"M59 184 L203 207 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"59\" cy=\"184\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"212\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">放射部</text><path d=\"M169 239 L203 244 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"169\" cy=\"239\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"249\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">本体容器</text></svg>",
         "text": "蓄圧式とよく似た外観です。方式の表示と、断面にある独立したガス容器を照合します。",
-        "figure": "atlas_powder_cartridge_exterior"
+        "figure": "atlas_powder_cartridge_exterior",
+        "plate": {
+          "asset": "atlas_powder_cartridge_exterior_cutout",
+          "callouts": [
+            {
+              "label": "安全栓",
+              "x": 50,
+              "y": 15,
+              "row": 15,
+              "side": "right"
+            },
+            {
+              "label": "ホース",
+              "x": 33,
+              "y": 51,
+              "row": 56,
+              "side": "left"
+            },
+            {
+              "label": "ノズル",
+              "x": 38,
+              "y": 86,
+              "row": 81,
+              "side": "right"
+            }
+          ]
+        }
       },
       "section": {
         "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 342 285\"><defs>\n    <linearGradient id=\"body\"><stop stop-color=\"#77282f\"/><stop offset=\".3\" stop-color=\"#ee6a5e\"/><stop offset=\".53\" stop-color=\"#bd3838\"/><stop offset=\"1\" stop-color=\"#63232f\"/></linearGradient>\n    <linearGradient id=\"metal\"><stop stop-color=\"#4b606a\"/><stop offset=\".32\" stop-color=\"#e3eaeb\"/><stop offset=\".6\" stop-color=\"#a2b0b6\"/><stop offset=\"1\" stop-color=\"#445a64\"/></linearGradient>\n    <clipPath id=\"bore\"><path d=\"M110 119 Q110 104 123 97 L130 91 V81 H149 V91 L158 97 Q171 103 171 119 V242 Q171 249 163 250 H118 Q110 250 110 242 Z\"/></clipPath></defs>\n    <rect width=\"342\" height=\"285\" rx=\"15\" fill=\"#14252c\"/>\n    <path d=\"M26 257H318 M26 182H318 M26 107H318 M60 25V260 M140 25V260 M220 25V260 M300 25V260\" stroke=\"#21353b\" fill=\"none\"/>\n    <ellipse cx=\"137\" cy=\"261\" rx=\"56\" ry=\"5\" fill=\"#0b191f\"/>\n    <path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#69808a\" fill=\"none\" stroke-width=\"8\"/><path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#222f38\" fill=\"none\" stroke-width=\"5\"/>\n    <path d=\"M54 162 l12 1 -1 18 -3 14 -8 -1 -1 -13 Z\" fill=\"url(#metal)\"/><path d=\"M104 119 Q104 99 119 93 L126 88 V78 H153 V88 L161 92 Q177 99 177 119 V243 Q177 256 164 256 H117 Q104 256 104 243 Z\" fill=\"url(#body)\" stroke=\"#c0c8bf\" stroke-width=\"1.1\"/><g clip-path=\"url(#bore)\">\n    <rect x=\"108\" y=\"83\" width=\"65\" height=\"170\" fill=\"#27454e\"/>\n    <path d=\"M106 139 Q122 136 140 139 T175 139 V255 H106 Z\" fill=\"#e8af9d\"/>\n    <path d=\"M110 160 l55 4 m-52 11 48 3 m-45 11 46 2 m-50 16 51 -2 m-50 16 50 0\" stroke=\"#ba8074\" opacity=\".65\" stroke-dasharray=\"1 4\" stroke-width=\"2\"/>\n    <path d=\"M144 79 V109 Q144 116 151 119 V238\" fill=\"none\" stroke=\"#344c56\" stroke-width=\"8\"/><path d=\"M144 79 V109 Q144 116 151 119 V238\" fill=\"none\" stroke=\"#d3dddd\" stroke-width=\"3\"/>\n    <path d=\"M117 101 h6 v9 q5 2 5 9 v39 q-5 7-12 0 v-39 q0-6 4-9 v-9\" fill=\"#81a8cc\" stroke=\"#dae2e9\" stroke-width=\"2\"/><path d=\"M121 105 V95 H132 V177\" fill=\"none\" stroke=\"#becbd0\" stroke-width=\"2\"/>\n    </g>\n    <rect x=\"124\" y=\"70\" width=\"32\" height=\"11\" rx=\"2\" fill=\"url(#metal)\"/><path d=\"M128 67 Q146 42 164 43 L189 46 187 51 159 51 143 66 Z\" fill=\"url(#metal)\"/><path d=\"m142 62 39 7 -2 6 -36 -5 Z\" fill=\"#91a8ae\"/><circle cx=\"137\" cy=\"62\" r=\"6\" fill=\"none\" stroke=\"#f2bc54\" stroke-width=\"3\"/><path d=\"M121 128 L203 87 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"121\" cy=\"128\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"92\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">ガス容器</text><path d=\"M164 171 L203 166 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"164\" cy=\"171\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"171\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">粉末薬剤</text><path d=\"M151 230 L203 239 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"151\" cy=\"230\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"244\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">サイホン管</text></svg>",
         "text": "使用前のガスは小容器の中にあります。作動するとガスが本体側へ入り、粉末を押し出す圧力が生まれます。",
-        "figure": "ch4_f12"
+        "figure": "ch4_f12",
+        "plate": {
+          "asset": "atlas_powder_cartridge_section_cutout",
+          "callouts": [
+            {
+              "label": "加圧用ガス容器",
+              "x": 59,
+              "y": 42,
+              "row": 38,
+              "side": "right"
+            },
+            {
+              "label": "粉末薬剤",
+              "x": 49,
+              "y": 72,
+              "row": 66,
+              "side": "left"
+            },
+            {
+              "label": "サイホン管",
+              "x": 60,
+              "y": 78,
+              "row": 83,
+              "side": "right"
+            }
+          ]
+        }
       },
       "detailFigure": "ch4_f12"
     },
@@ -60,12 +223,64 @@
       "exterior": {
         "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 342 285\"><defs>\n    <linearGradient id=\"body\"><stop stop-color=\"#77282f\"/><stop offset=\".3\" stop-color=\"#ee6a5e\"/><stop offset=\".53\" stop-color=\"#bd3838\"/><stop offset=\"1\" stop-color=\"#63232f\"/></linearGradient>\n    <linearGradient id=\"metal\"><stop stop-color=\"#4b606a\"/><stop offset=\".32\" stop-color=\"#e3eaeb\"/><stop offset=\".6\" stop-color=\"#a2b0b6\"/><stop offset=\"1\" stop-color=\"#445a64\"/></linearGradient>\n    <clipPath id=\"bore\"><path d=\"M110 119 Q110 104 123 97 L130 91 V81 H149 V91 L158 97 Q171 103 171 119 V242 Q171 249 163 250 H118 Q110 250 110 242 Z\"/></clipPath></defs>\n    <rect width=\"342\" height=\"285\" rx=\"15\" fill=\"#14252c\"/>\n    <path d=\"M26 257H318 M26 182H318 M26 107H318 M60 25V260 M140 25V260 M220 25V260 M300 25V260\" stroke=\"#21353b\" fill=\"none\"/>\n    <ellipse cx=\"137\" cy=\"261\" rx=\"56\" ry=\"5\" fill=\"#0b191f\"/>\n    <path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#69808a\" fill=\"none\" stroke-width=\"8\"/><path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#222f38\" fill=\"none\" stroke-width=\"5\"/>\n    <path d=\"M54 162 l12 1 -1 18 -3 14 -8 -1 -1 -13 Z\" fill=\"url(#metal)\"/><path d=\"M104 119 Q104 99 119 93 L126 88 V78 H153 V88 L161 92 Q177 99 177 119 V243 Q177 256 164 256 H117 Q104 256 104 243 Z\" fill=\"url(#body)\" stroke=\"#c0c8bf\" stroke-width=\"1.1\"/><rect x=\"113\" y=\"146\" width=\"47\" height=\"55\" rx=\"2\" fill=\"#dfddd0\"/><path d=\"M117 157h37m-37 7h27m-27 8h35m-35 5h35m-35 5h25\" stroke=\"#6b7778\" stroke-width=\"2\"/>\n    <rect x=\"124\" y=\"70\" width=\"32\" height=\"11\" rx=\"2\" fill=\"url(#metal)\"/><path d=\"M128 67 Q146 42 164 43 L189 46 187 51 159 51 143 66 Z\" fill=\"url(#metal)\"/><path d=\"m142 62 39 7 -2 6 -36 -5 Z\" fill=\"#91a8ae\"/><circle cx=\"137\" cy=\"62\" r=\"6\" fill=\"none\" stroke=\"#f2bc54\" stroke-width=\"3\"/><circle cx=\"120\" cy=\"77\" r=\"9\" fill=\"#cddbd9\" stroke=\"#526870\" stroke-width=\"2\"/><path d=\"M114 77 Q120 65 126 77\" fill=\"none\" stroke=\"#517d65\" stroke-width=\"2\"/><path d=\"m120 77 1 -5\" stroke=\"#263743\" stroke-width=\"1.5\"/><path d=\"M120 76 L203 82 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"120\" cy=\"76\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"87\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">指示圧力計</text><path d=\"M59 184 L203 207 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"59\" cy=\"184\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"212\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">放射部</text><path d=\"M169 239 L203 244 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"169\" cy=\"239\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"249\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">本体容器</text></svg>",
         "text": "図は霧状放射の例です。ノズルの形だけで判断せず、薬剤名と適応表示を読みます。",
-        "figure": "atlas_enhanced_exterior"
+        "figure": "atlas_enhanced_exterior",
+        "plate": {
+          "asset": "atlas_enhanced_exterior_cutout",
+          "callouts": [
+            {
+              "label": "安全栓",
+              "x": 50,
+              "y": 8,
+              "row": 14,
+              "side": "left"
+            },
+            {
+              "label": "指示圧力計",
+              "x": 50,
+              "y": 22,
+              "row": 30,
+              "side": "right"
+            },
+            {
+              "label": "霧状ノズル",
+              "x": 38,
+              "y": 77,
+              "row": 77,
+              "side": "left"
+            }
+          ]
+        }
       },
       "section": {
         "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 342 285\"><defs>\n    <linearGradient id=\"body\"><stop stop-color=\"#77282f\"/><stop offset=\".3\" stop-color=\"#ee6a5e\"/><stop offset=\".53\" stop-color=\"#bd3838\"/><stop offset=\"1\" stop-color=\"#63232f\"/></linearGradient>\n    <linearGradient id=\"metal\"><stop stop-color=\"#4b606a\"/><stop offset=\".32\" stop-color=\"#e3eaeb\"/><stop offset=\".6\" stop-color=\"#a2b0b6\"/><stop offset=\"1\" stop-color=\"#445a64\"/></linearGradient>\n    <clipPath id=\"bore\"><path d=\"M110 119 Q110 104 123 97 L130 91 V81 H149 V91 L158 97 Q171 103 171 119 V242 Q171 249 163 250 H118 Q110 250 110 242 Z\"/></clipPath></defs>\n    <rect width=\"342\" height=\"285\" rx=\"15\" fill=\"#14252c\"/>\n    <path d=\"M26 257H318 M26 182H318 M26 107H318 M60 25V260 M140 25V260 M220 25V260 M300 25V260\" stroke=\"#21353b\" fill=\"none\"/>\n    <ellipse cx=\"137\" cy=\"261\" rx=\"56\" ry=\"5\" fill=\"#0b191f\"/>\n    <path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#69808a\" fill=\"none\" stroke-width=\"8\"/><path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#222f38\" fill=\"none\" stroke-width=\"5\"/>\n    <path d=\"M54 162 l12 1 -1 18 -3 14 -8 -1 -1 -13 Z\" fill=\"url(#metal)\"/><path d=\"M104 119 Q104 99 119 93 L126 88 V78 H153 V88 L161 92 Q177 99 177 119 V243 Q177 256 164 256 H117 Q104 256 104 243 Z\" fill=\"url(#body)\" stroke=\"#c0c8bf\" stroke-width=\"1.1\"/><g clip-path=\"url(#bore)\">\n    <rect x=\"108\" y=\"83\" width=\"65\" height=\"170\" fill=\"#27454e\"/>\n    <path d=\"M106 139 Q122 136 140 139 T175 139 V255 H106 Z\" fill=\"#64c4c5\"/>\n    \n    <path d=\"M144 79 V109 Q144 116 151 119 V238\" fill=\"none\" stroke=\"#344c56\" stroke-width=\"8\"/><path d=\"M144 79 V109 Q144 116 151 119 V238\" fill=\"none\" stroke=\"#d3dddd\" stroke-width=\"3\"/>\n    \n    </g>\n    <rect x=\"124\" y=\"70\" width=\"32\" height=\"11\" rx=\"2\" fill=\"url(#metal)\"/><path d=\"M128 67 Q146 42 164 43 L189 46 187 51 159 51 143 66 Z\" fill=\"url(#metal)\"/><path d=\"m142 62 39 7 -2 6 -36 -5 Z\" fill=\"#91a8ae\"/><circle cx=\"137\" cy=\"62\" r=\"6\" fill=\"none\" stroke=\"#f2bc54\" stroke-width=\"3\"/><circle cx=\"120\" cy=\"77\" r=\"9\" fill=\"#cddbd9\" stroke=\"#526870\" stroke-width=\"2\"/><path d=\"M114 77 Q120 65 126 77\" fill=\"none\" stroke=\"#517d65\" stroke-width=\"2\"/><path d=\"m120 77 1 -5\" stroke=\"#263743\" stroke-width=\"1.5\"/><path d=\"M161 118 L203 87 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"161\" cy=\"118\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"92\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">加圧ガス</text><path d=\"M164 171 L203 166 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"164\" cy=\"171\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"171\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">強化液</text><path d=\"M151 230 L203 239 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"151\" cy=\"230\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"244\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">サイホン管</text></svg>",
         "text": "アルカリ金属塩類を含む水溶液を収めます。蓄圧式では、強化液を押すガスをあらかじめ本体に封入しています。",
-        "figure": "ch4_f03"
+        "figure": "ch4_f03",
+        "plate": {
+          "asset": "atlas_enhanced_section_cutout",
+          "callouts": [
+            {
+              "label": "加圧ガス",
+              "x": 54,
+              "y": 43,
+              "row": 34,
+              "side": "right"
+            },
+            {
+              "label": "強化液",
+              "x": 61,
+              "y": 62,
+              "row": 55,
+              "side": "right"
+            },
+            {
+              "label": "サイホン管",
+              "x": 53,
+              "y": 73,
+              "row": 78,
+              "side": "left"
+            }
+          ]
+        }
       },
       "detailFigure": "ch4_f03"
     },
@@ -77,12 +292,64 @@
       "exterior": {
         "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 342 285\"><defs>\n    <linearGradient id=\"body\"><stop stop-color=\"#77282f\"/><stop offset=\".3\" stop-color=\"#ee6a5e\"/><stop offset=\".53\" stop-color=\"#bd3838\"/><stop offset=\"1\" stop-color=\"#63232f\"/></linearGradient>\n    <linearGradient id=\"metal\"><stop stop-color=\"#4b606a\"/><stop offset=\".32\" stop-color=\"#e3eaeb\"/><stop offset=\".6\" stop-color=\"#a2b0b6\"/><stop offset=\"1\" stop-color=\"#445a64\"/></linearGradient>\n    <clipPath id=\"bore\"><path d=\"M110 119 Q110 104 123 97 L130 91 V81 H149 V91 L158 97 Q171 103 171 119 V242 Q171 249 163 250 H118 Q110 250 110 242 Z\"/></clipPath></defs>\n    <rect width=\"342\" height=\"285\" rx=\"15\" fill=\"#14252c\"/>\n    <path d=\"M26 257H318 M26 182H318 M26 107H318 M60 25V260 M140 25V260 M220 25V260 M300 25V260\" stroke=\"#21353b\" fill=\"none\"/>\n    <ellipse cx=\"137\" cy=\"261\" rx=\"56\" ry=\"5\" fill=\"#0b191f\"/>\n    <path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#69808a\" fill=\"none\" stroke-width=\"8\"/><path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#222f38\" fill=\"none\" stroke-width=\"5\"/>\n    <path d=\"M54 162 l12 1 -1 18 -3 14 -8 -1 -1 -13 Z\" fill=\"url(#metal)\"/><path d=\"M104 119 Q104 99 119 93 L126 88 V78 H153 V88 L161 92 Q177 99 177 119 V243 Q177 256 164 256 H117 Q104 256 104 243 Z\" fill=\"url(#body)\" stroke=\"#c0c8bf\" stroke-width=\"1.1\"/><rect x=\"113\" y=\"146\" width=\"47\" height=\"55\" rx=\"2\" fill=\"#dfddd0\"/><path d=\"M117 157h37m-37 7h27m-27 8h35m-35 5h35m-35 5h25\" stroke=\"#6b7778\" stroke-width=\"2\"/>\n    <rect x=\"124\" y=\"70\" width=\"32\" height=\"11\" rx=\"2\" fill=\"url(#metal)\"/><path d=\"M128 67 Q146 42 164 43 L189 46 187 51 159 51 143 66 Z\" fill=\"url(#metal)\"/><path d=\"m142 62 39 7 -2 6 -36 -5 Z\" fill=\"#91a8ae\"/><circle cx=\"137\" cy=\"62\" r=\"6\" fill=\"none\" stroke=\"#f2bc54\" stroke-width=\"3\"/><path d=\"M148 60 L203 82 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"148\" cy=\"60\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"87\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">レバー</text><path d=\"M59 184 L203 207 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"59\" cy=\"184\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"212\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">放射部</text><path d=\"M169 239 L203 244 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"169\" cy=\"239\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"249\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">本体容器</text></svg>",
         "text": "車輪付きの例です。赤い本体容器の横に、加圧用ガス容器があります。",
-        "figure": "atlas_enhanced_cartridge_exterior"
+        "figure": "atlas_enhanced_cartridge_exterior",
+        "plate": {
+          "asset": "atlas_enhanced_cartridge_exterior_cutout",
+          "callouts": [
+            {
+              "label": "加圧用ガス容器",
+              "x": 37,
+              "y": 42,
+              "row": 44,
+              "side": "left"
+            },
+            {
+              "label": "本体容器",
+              "x": 52,
+              "y": 51,
+              "row": 50,
+              "side": "right"
+            },
+            {
+              "label": "車輪",
+              "x": 67,
+              "y": 79,
+              "row": 84,
+              "side": "right"
+            }
+          ]
+        }
       },
       "section": {
         "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 342 285\"><defs>\n    <linearGradient id=\"body\"><stop stop-color=\"#77282f\"/><stop offset=\".3\" stop-color=\"#ee6a5e\"/><stop offset=\".53\" stop-color=\"#bd3838\"/><stop offset=\"1\" stop-color=\"#63232f\"/></linearGradient>\n    <linearGradient id=\"metal\"><stop stop-color=\"#4b606a\"/><stop offset=\".32\" stop-color=\"#e3eaeb\"/><stop offset=\".6\" stop-color=\"#a2b0b6\"/><stop offset=\"1\" stop-color=\"#445a64\"/></linearGradient>\n    <clipPath id=\"bore\"><path d=\"M110 119 Q110 104 123 97 L130 91 V81 H149 V91 L158 97 Q171 103 171 119 V242 Q171 249 163 250 H118 Q110 250 110 242 Z\"/></clipPath></defs>\n    <rect width=\"342\" height=\"285\" rx=\"15\" fill=\"#14252c\"/>\n    <path d=\"M26 257H318 M26 182H318 M26 107H318 M60 25V260 M140 25V260 M220 25V260 M300 25V260\" stroke=\"#21353b\" fill=\"none\"/>\n    <ellipse cx=\"137\" cy=\"261\" rx=\"56\" ry=\"5\" fill=\"#0b191f\"/>\n    <path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#69808a\" fill=\"none\" stroke-width=\"8\"/><path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#222f38\" fill=\"none\" stroke-width=\"5\"/>\n    <path d=\"M54 162 l12 1 -1 18 -3 14 -8 -1 -1 -13 Z\" fill=\"url(#metal)\"/><path d=\"M104 119 Q104 99 119 93 L126 88 V78 H153 V88 L161 92 Q177 99 177 119 V243 Q177 256 164 256 H117 Q104 256 104 243 Z\" fill=\"url(#body)\" stroke=\"#c0c8bf\" stroke-width=\"1.1\"/><g clip-path=\"url(#bore)\">\n    <rect x=\"108\" y=\"83\" width=\"65\" height=\"170\" fill=\"#27454e\"/>\n    <path d=\"M106 139 Q122 136 140 139 T175 139 V255 H106 Z\" fill=\"#64c4c5\"/>\n    \n    <path d=\"M144 79 V109 Q144 116 151 119 V238\" fill=\"none\" stroke=\"#344c56\" stroke-width=\"8\"/><path d=\"M144 79 V109 Q144 116 151 119 V238\" fill=\"none\" stroke=\"#d3dddd\" stroke-width=\"3\"/>\n    <path d=\"M117 101 h6 v9 q5 2 5 9 v39 q-5 7-12 0 v-39 q0-6 4-9 v-9\" fill=\"#81a8cc\" stroke=\"#dae2e9\" stroke-width=\"2\"/><path d=\"M121 105 V95 H132 V177\" fill=\"none\" stroke=\"#becbd0\" stroke-width=\"2\"/>\n    </g>\n    <rect x=\"124\" y=\"70\" width=\"32\" height=\"11\" rx=\"2\" fill=\"url(#metal)\"/><path d=\"M128 67 Q146 42 164 43 L189 46 187 51 159 51 143 66 Z\" fill=\"url(#metal)\"/><path d=\"m142 62 39 7 -2 6 -36 -5 Z\" fill=\"#91a8ae\"/><circle cx=\"137\" cy=\"62\" r=\"6\" fill=\"none\" stroke=\"#f2bc54\" stroke-width=\"3\"/><path d=\"M121 128 L203 87 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"121\" cy=\"128\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"92\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">ガス容器</text><path d=\"M164 171 L203 166 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"164\" cy=\"171\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"171\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">強化液</text><path d=\"M151 230 L203 239 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"151\" cy=\"230\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"244\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">サイホン管</text></svg>",
         "text": "側面の小容器からガスが本体に入り、液面を押します。強化液は底部からサイホン管を通って放射部へ進みます。",
-        "figure": "ch4_f33"
+        "figure": "ch4_f33",
+        "plate": {
+          "asset": "atlas_enhanced_cartridge_section_cutout",
+          "callouts": [
+            {
+              "label": "加圧用ガス容器",
+              "x": 27,
+              "y": 46,
+              "row": 47,
+              "side": "left"
+            },
+            {
+              "label": "強化液",
+              "x": 47,
+              "y": 64,
+              "row": 63,
+              "side": "left"
+            },
+            {
+              "label": "サイホン管",
+              "x": 55,
+              "y": 70,
+              "row": 75,
+              "side": "right"
+            }
+          ]
+        }
       },
       "detailFigure": "ch4_f33"
     },
@@ -94,12 +361,57 @@
       "exterior": {
         "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 342 285\"><defs>\n    <linearGradient id=\"body\"><stop stop-color=\"#77282f\"/><stop offset=\".3\" stop-color=\"#ee6a5e\"/><stop offset=\".53\" stop-color=\"#bd3838\"/><stop offset=\"1\" stop-color=\"#63232f\"/></linearGradient>\n    <linearGradient id=\"metal\"><stop stop-color=\"#4b606a\"/><stop offset=\".32\" stop-color=\"#e3eaeb\"/><stop offset=\".6\" stop-color=\"#a2b0b6\"/><stop offset=\"1\" stop-color=\"#445a64\"/></linearGradient>\n    <clipPath id=\"bore\"><path d=\"M110 119 Q110 104 123 97 L130 91 V81 H149 V91 L158 97 Q171 103 171 119 V242 Q171 249 163 250 H118 Q110 250 110 242 Z\"/></clipPath></defs>\n    <rect width=\"342\" height=\"285\" rx=\"15\" fill=\"#14252c\"/>\n    <path d=\"M26 257H318 M26 182H318 M26 107H318 M60 25V260 M140 25V260 M220 25V260 M300 25V260\" stroke=\"#21353b\" fill=\"none\"/>\n    <ellipse cx=\"137\" cy=\"261\" rx=\"56\" ry=\"5\" fill=\"#0b191f\"/>\n    <path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#69808a\" fill=\"none\" stroke-width=\"8\"/><path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#222f38\" fill=\"none\" stroke-width=\"5\"/>\n    <path d=\"M53 162 h13 v12 l4 7 v36 h-22 v-36 l5-7 Z\" fill=\"url(#metal)\"/><circle cx=\"55\" cy=\"181\" r=\"2.4\" fill=\"#121b22\"/><circle cx=\"64\" cy=\"181\" r=\"2.4\" fill=\"#121b22\"/><path d=\"M104 119 Q104 99 119 93 L126 88 V78 H153 V88 L161 92 Q177 99 177 119 V243 Q177 256 164 256 H117 Q104 256 104 243 Z\" fill=\"url(#body)\" stroke=\"#c0c8bf\" stroke-width=\"1.1\"/><rect x=\"113\" y=\"146\" width=\"47\" height=\"55\" rx=\"2\" fill=\"#dfddd0\"/><path d=\"M117 157h37m-37 7h27m-27 8h35m-35 5h35m-35 5h25\" stroke=\"#6b7778\" stroke-width=\"2\"/>\n    <rect x=\"124\" y=\"70\" width=\"32\" height=\"11\" rx=\"2\" fill=\"url(#metal)\"/><path d=\"M128 67 Q146 42 164 43 L189 46 187 51 159 51 143 66 Z\" fill=\"url(#metal)\"/><path d=\"m142 62 39 7 -2 6 -36 -5 Z\" fill=\"#91a8ae\"/><circle cx=\"137\" cy=\"62\" r=\"6\" fill=\"none\" stroke=\"#f2bc54\" stroke-width=\"3\"/><circle cx=\"120\" cy=\"77\" r=\"9\" fill=\"#cddbd9\" stroke=\"#526870\" stroke-width=\"2\"/><path d=\"M114 77 Q120 65 126 77\" fill=\"none\" stroke=\"#517d65\" stroke-width=\"2\"/><path d=\"m120 77 1 -5\" stroke=\"#263743\" stroke-width=\"1.5\"/><path d=\"M120 76 L203 82 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"120\" cy=\"76\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"87\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">指示圧力計</text><path d=\"M59 181 L203 207 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"59\" cy=\"181\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"212\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">空気吸入口</text><path d=\"M169 239 L203 244 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"169\" cy=\"239\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"249\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">本体容器</text></svg>",
         "text": "発泡ノズルの側面にある空気吸入口に注目します。薬剤の通り道に外気を取り込む構造です。",
-        "figure": "atlas_mechanical_foam_exterior"
+        "figure": "atlas_mechanical_foam_exterior",
+        "plate": {
+          "asset": "atlas_mechanical_foam_exterior_cutout",
+          "callouts": [
+            {
+              "label": "指示圧力計",
+              "x": 51,
+              "y": 22,
+              "row": 22,
+              "side": "right"
+            },
+            {
+              "label": "空気吸入口",
+              "x": 34,
+              "y": 73,
+              "row": 71,
+              "side": "left"
+            }
+          ]
+        }
       },
       "section": {
         "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 342 285\"><defs>\n    <linearGradient id=\"body\"><stop stop-color=\"#77282f\"/><stop offset=\".3\" stop-color=\"#ee6a5e\"/><stop offset=\".53\" stop-color=\"#bd3838\"/><stop offset=\"1\" stop-color=\"#63232f\"/></linearGradient>\n    <linearGradient id=\"metal\"><stop stop-color=\"#4b606a\"/><stop offset=\".32\" stop-color=\"#e3eaeb\"/><stop offset=\".6\" stop-color=\"#a2b0b6\"/><stop offset=\"1\" stop-color=\"#445a64\"/></linearGradient>\n    <clipPath id=\"bore\"><path d=\"M110 119 Q110 104 123 97 L130 91 V81 H149 V91 L158 97 Q171 103 171 119 V242 Q171 249 163 250 H118 Q110 250 110 242 Z\"/></clipPath></defs>\n    <rect width=\"342\" height=\"285\" rx=\"15\" fill=\"#14252c\"/>\n    <path d=\"M26 257H318 M26 182H318 M26 107H318 M60 25V260 M140 25V260 M220 25V260 M300 25V260\" stroke=\"#21353b\" fill=\"none\"/>\n    <ellipse cx=\"137\" cy=\"261\" rx=\"56\" ry=\"5\" fill=\"#0b191f\"/>\n    <path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#69808a\" fill=\"none\" stroke-width=\"8\"/><path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#222f38\" fill=\"none\" stroke-width=\"5\"/>\n    <path d=\"M53 162 h13 v12 l4 7 v36 h-22 v-36 l5-7 Z\" fill=\"url(#metal)\"/><circle cx=\"55\" cy=\"181\" r=\"2.4\" fill=\"#121b22\"/><circle cx=\"64\" cy=\"181\" r=\"2.4\" fill=\"#121b22\"/><path d=\"M104 119 Q104 99 119 93 L126 88 V78 H153 V88 L161 92 Q177 99 177 119 V243 Q177 256 164 256 H117 Q104 256 104 243 Z\" fill=\"url(#body)\" stroke=\"#c0c8bf\" stroke-width=\"1.1\"/><g clip-path=\"url(#bore)\">\n    <rect x=\"108\" y=\"83\" width=\"65\" height=\"170\" fill=\"#27454e\"/>\n    <path d=\"M106 139 Q122 136 140 139 T175 139 V255 H106 Z\" fill=\"#85b7cb\"/>\n    \n    <path d=\"M144 79 V109 Q144 116 151 119 V238\" fill=\"none\" stroke=\"#344c56\" stroke-width=\"8\"/><path d=\"M144 79 V109 Q144 116 151 119 V238\" fill=\"none\" stroke=\"#d3dddd\" stroke-width=\"3\"/>\n    \n    </g>\n    <rect x=\"124\" y=\"70\" width=\"32\" height=\"11\" rx=\"2\" fill=\"url(#metal)\"/><path d=\"M128 67 Q146 42 164 43 L189 46 187 51 159 51 143 66 Z\" fill=\"url(#metal)\"/><path d=\"m142 62 39 7 -2 6 -36 -5 Z\" fill=\"#91a8ae\"/><circle cx=\"137\" cy=\"62\" r=\"6\" fill=\"none\" stroke=\"#f2bc54\" stroke-width=\"3\"/><circle cx=\"120\" cy=\"77\" r=\"9\" fill=\"#cddbd9\" stroke=\"#526870\" stroke-width=\"2\"/><path d=\"M114 77 Q120 65 126 77\" fill=\"none\" stroke=\"#517d65\" stroke-width=\"2\"/><path d=\"m120 77 1 -5\" stroke=\"#263743\" stroke-width=\"1.5\"/><path d=\"M161 118 L203 87 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"161\" cy=\"118\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"92\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">加圧ガス</text><path d=\"M164 171 L203 166 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"164\" cy=\"171\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"171\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">泡薬剤水溶液</text><path d=\"M151 230 L203 239 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"151\" cy=\"230\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"244\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">サイホン管</text></svg>",
         "text": "本体から出る段階では薬剤は水溶液です。発泡ノズルで空気を混ぜて泡にします。",
-        "figure": "ch4_f05"
+        "figure": "ch4_f05",
+        "plate": {
+          "asset": "atlas_mechanical_foam_section_cutout",
+          "callouts": [
+            {
+              "label": "機械泡薬剤",
+              "x": 60,
+              "y": 59,
+              "row": 56,
+              "side": "right"
+            },
+            {
+              "label": "サイホン管",
+              "x": 58,
+              "y": 68,
+              "row": 75,
+              "side": "right"
+            },
+            {
+              "label": "発泡ノズル",
+              "x": 30,
+              "y": 76,
+              "row": 75,
+              "side": "left"
+            }
+          ]
+        }
       },
       "detailFigure": "ch4_f05"
     },
@@ -111,12 +423,64 @@
       "exterior": {
         "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 342 285\"><defs>\n    <linearGradient id=\"body\"><stop stop-color=\"#77282f\"/><stop offset=\".3\" stop-color=\"#ee6a5e\"/><stop offset=\".53\" stop-color=\"#bd3838\"/><stop offset=\"1\" stop-color=\"#63232f\"/></linearGradient>\n    <linearGradient id=\"metal\"><stop stop-color=\"#4b606a\"/><stop offset=\".32\" stop-color=\"#e3eaeb\"/><stop offset=\".6\" stop-color=\"#a2b0b6\"/><stop offset=\"1\" stop-color=\"#445a64\"/></linearGradient>\n    <clipPath id=\"bore\"><path d=\"M110 119 Q110 104 123 97 L130 91 V81 H149 V91 L158 97 Q171 103 171 119 V242 Q171 249 163 250 H118 Q110 250 110 242 Z\"/></clipPath></defs>\n    <rect width=\"342\" height=\"285\" rx=\"15\" fill=\"#14252c\"/>\n    <path d=\"M26 257H318 M26 182H318 M26 107H318 M60 25V260 M140 25V260 M220 25V260 M300 25V260\" stroke=\"#21353b\" fill=\"none\"/>\n    <ellipse cx=\"137\" cy=\"261\" rx=\"56\" ry=\"5\" fill=\"#0b191f\"/>\n    <path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#69808a\" fill=\"none\" stroke-width=\"8\"/><path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#222f38\" fill=\"none\" stroke-width=\"5\"/>\n    <path d=\"M54 162 l12 1 -1 18 -3 14 -8 -1 -1 -13 Z\" fill=\"url(#metal)\"/><path d=\"M104 119 Q104 99 119 93 L126 88 V78 H153 V88 L161 92 Q177 99 177 119 V243 Q177 256 164 256 H117 Q104 256 104 243 Z\" fill=\"url(#body)\" stroke=\"#c0c8bf\" stroke-width=\"1.1\"/><rect x=\"113\" y=\"146\" width=\"47\" height=\"55\" rx=\"2\" fill=\"#dfddd0\"/><path d=\"M117 157h37m-37 7h27m-27 8h35m-35 5h35m-35 5h25\" stroke=\"#6b7778\" stroke-width=\"2\"/>\n    <rect x=\"124\" y=\"70\" width=\"32\" height=\"11\" rx=\"2\" fill=\"url(#metal)\"/><path d=\"M124 76 V60 Q123 41 135 40 H148 Q159 40 159 53 V65 H153 V53 Q153 47 147 47 H136 Q130 47 130 59 V76 Z\" fill=\"url(#metal)\"/><path d=\"M142 44 L203 82 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"142\" cy=\"44\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"87\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">取っ手</text><path d=\"M59 184 L203 207 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"59\" cy=\"184\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"212\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">放射部</text><path d=\"M169 239 L203 244 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"169\" cy=\"239\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"249\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">本体容器</text></svg>",
         "text": "図は転倒式の代表例です。外から見えない内筒が、機械泡と見分ける手掛かりになります。",
-        "figure": "atlas_chemical_foam_exterior"
+        "figure": "atlas_chemical_foam_exterior",
+        "plate": {
+          "asset": "atlas_chemical_foam_exterior_cutout",
+          "callouts": [
+            {
+              "label": "キャップ",
+              "x": 50,
+              "y": 15,
+              "row": 18,
+              "side": "right"
+            },
+            {
+              "label": "ホース",
+              "x": 36,
+              "y": 54,
+              "row": 51,
+              "side": "left"
+            },
+            {
+              "label": "ノズル",
+              "x": 37,
+              "y": 79,
+              "row": 81,
+              "side": "left"
+            }
+          ]
+        }
       },
       "section": {
         "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 342 285\"><defs>\n    <linearGradient id=\"body\"><stop stop-color=\"#77282f\"/><stop offset=\".3\" stop-color=\"#ee6a5e\"/><stop offset=\".53\" stop-color=\"#bd3838\"/><stop offset=\"1\" stop-color=\"#63232f\"/></linearGradient>\n    <linearGradient id=\"metal\"><stop stop-color=\"#4b606a\"/><stop offset=\".32\" stop-color=\"#e3eaeb\"/><stop offset=\".6\" stop-color=\"#a2b0b6\"/><stop offset=\"1\" stop-color=\"#445a64\"/></linearGradient>\n    <clipPath id=\"bore\"><path d=\"M110 119 Q110 104 123 97 L130 91 V81 H149 V91 L158 97 Q171 103 171 119 V242 Q171 249 163 250 H118 Q110 250 110 242 Z\"/></clipPath></defs>\n    <rect width=\"342\" height=\"285\" rx=\"15\" fill=\"#14252c\"/>\n    <path d=\"M26 257H318 M26 182H318 M26 107H318 M60 25V260 M140 25V260 M220 25V260 M300 25V260\" stroke=\"#21353b\" fill=\"none\"/>\n    <ellipse cx=\"137\" cy=\"261\" rx=\"56\" ry=\"5\" fill=\"#0b191f\"/>\n    <path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#69808a\" fill=\"none\" stroke-width=\"8\"/><path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#222f38\" fill=\"none\" stroke-width=\"5\"/>\n    <path d=\"M54 162 l12 1 -1 18 -3 14 -8 -1 -1 -13 Z\" fill=\"url(#metal)\"/><path d=\"M104 119 Q104 99 119 93 L126 88 V78 H153 V88 L161 92 Q177 99 177 119 V243 Q177 256 164 256 H117 Q104 256 104 243 Z\" fill=\"url(#body)\" stroke=\"#c0c8bf\" stroke-width=\"1.1\"/><g clip-path=\"url(#bore)\">\n    <rect x=\"108\" y=\"83\" width=\"65\" height=\"170\" fill=\"#27454e\"/>\n    <path d=\"M106 139 Q122 136 140 139 T175 139 V255 H106 Z\" fill=\"#6fb9b1\"/>\n    \n    <path d=\"M123 82 H150 V182 Q140 189 123 182 Z\" fill=\"#a7b5b6\" stroke=\"#dde8e7\" stroke-width=\"2\"/><path d=\"M126 110 H147 V180 H126 Z\" fill=\"#ddbe77\"/>\n    \n    </g>\n    <rect x=\"124\" y=\"70\" width=\"32\" height=\"11\" rx=\"2\" fill=\"url(#metal)\"/><path d=\"M124 76 V60 Q123 41 135 40 H148 Q159 40 159 53 V65 H153 V53 Q153 47 147 47 H136 Q130 47 130 59 V76 Z\" fill=\"url(#metal)\"/><path d=\"M135 152 L203 87 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"135\" cy=\"152\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"92\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">内筒液</text><path d=\"M164 171 L203 166 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"164\" cy=\"171\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"171\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">外筒液</text><path d=\"M110 216 L203 239 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"110\" cy=\"216\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"244\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">外筒</text></svg>",
         "text": "酸性の内筒液とアルカリ性の外筒液を別々に保持します。両液が混ざると二酸化炭素が発生し、泡と放射圧力が生まれます。",
-        "figure": "ch4_f04"
+        "figure": "ch4_f04",
+        "plate": {
+          "asset": "atlas_chemical_foam_section_cutout",
+          "callouts": [
+            {
+              "label": "内筒",
+              "x": 50,
+              "y": 59,
+              "row": 53,
+              "side": "right"
+            },
+            {
+              "label": "外筒",
+              "x": 62,
+              "y": 46,
+              "row": 37,
+              "side": "right"
+            },
+            {
+              "label": "外筒液",
+              "x": 39,
+              "y": 64,
+              "row": 64,
+              "side": "left"
+            }
+          ]
+        }
       },
       "detailFigure": "ch4_f04"
     },
@@ -128,12 +492,71 @@
       "exterior": {
         "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 342 285\"><defs>\n    <linearGradient id=\"body\"><stop stop-color=\"#15413e\"/><stop offset=\".3\" stop-color=\"#3c9477\"/><stop offset=\".53\" stop-color=\"#31775f\"/><stop offset=\"1\" stop-color=\"#163e3b\"/></linearGradient>\n    <linearGradient id=\"metal\"><stop stop-color=\"#4b606a\"/><stop offset=\".32\" stop-color=\"#e3eaeb\"/><stop offset=\".6\" stop-color=\"#a2b0b6\"/><stop offset=\"1\" stop-color=\"#445a64\"/></linearGradient>\n    <clipPath id=\"bore\"><path d=\"M110 119 Q110 104 123 97 L130 91 V81 H149 V91 L158 97 Q171 103 171 119 V242 Q171 249 163 250 H118 Q110 250 110 242 Z\"/></clipPath></defs>\n    <rect width=\"342\" height=\"285\" rx=\"15\" fill=\"#14252c\"/>\n    <path d=\"M26 257H318 M26 182H318 M26 107H318 M60 25V260 M140 25V260 M220 25V260 M300 25V260\" stroke=\"#21353b\" fill=\"none\"/>\n    <ellipse cx=\"137\" cy=\"261\" rx=\"56\" ry=\"5\" fill=\"#0b191f\"/>\n    <path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#69808a\" fill=\"none\" stroke-width=\"8\"/><path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#222f38\" fill=\"none\" stroke-width=\"5\"/>\n    <path d=\"M54 157 l14 2 -2 16 9 52 -34 -2 13 -50 Z\" fill=\"url(#metal)\" stroke=\"#afc4c9\"/><path d=\"M104 119 Q104 99 119 93 L126 88 V78 H153 V88 L161 92 Q177 99 177 119 V243 Q177 256 164 256 H117 Q104 256 104 243 Z\" fill=\"url(#body)\" stroke=\"#c0c8bf\" stroke-width=\"1.1\"/><rect x=\"113\" y=\"146\" width=\"47\" height=\"55\" rx=\"2\" fill=\"#dfddd0\"/><path d=\"M117 157h37m-37 7h27m-27 8h35m-35 5h35m-35 5h25\" stroke=\"#6b7778\" stroke-width=\"2\"/>\n    <rect x=\"124\" y=\"70\" width=\"32\" height=\"11\" rx=\"2\" fill=\"url(#metal)\"/><path d=\"M128 67 Q146 42 164 43 L189 46 187 51 159 51 143 66 Z\" fill=\"url(#metal)\"/><path d=\"m142 62 39 7 -2 6 -36 -5 Z\" fill=\"#91a8ae\"/><circle cx=\"137\" cy=\"62\" r=\"6\" fill=\"none\" stroke=\"#f2bc54\" stroke-width=\"3\"/><path d=\"M149 74 L203 82 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"149\" cy=\"74\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"87\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">容器弁</text><path d=\"M59 199 L203 207 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"59\" cy=\"199\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"212\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">放射ホーン</text><path d=\"M169 239 L203 244 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"169\" cy=\"239\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"249\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">本体容器</text></svg>",
         "text": "放射部は先端が広がったホーンです。放射すると冷えるため、指定された握り部を使います。",
-        "figure": "atlas_carbon_dioxide_exterior"
+        "figure": "atlas_carbon_dioxide_exterior",
+        "plate": {
+          "asset": "atlas_carbon_dioxide_exterior_cutout",
+          "callouts": [
+            {
+              "label": "安全栓",
+              "x": 51,
+              "y": 7,
+              "row": 15,
+              "side": "right"
+            },
+            {
+              "label": "本体容器",
+              "x": 51,
+              "y": 44,
+              "row": 43,
+              "side": "right"
+            },
+            {
+              "label": "ホーン",
+              "x": 35,
+              "y": 82,
+              "row": 81,
+              "side": "left"
+            }
+          ]
+        }
       },
       "section": {
         "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 342 285\"><defs>\n    <linearGradient id=\"body\"><stop stop-color=\"#15413e\"/><stop offset=\".3\" stop-color=\"#3c9477\"/><stop offset=\".53\" stop-color=\"#31775f\"/><stop offset=\"1\" stop-color=\"#163e3b\"/></linearGradient>\n    <linearGradient id=\"metal\"><stop stop-color=\"#4b606a\"/><stop offset=\".32\" stop-color=\"#e3eaeb\"/><stop offset=\".6\" stop-color=\"#a2b0b6\"/><stop offset=\"1\" stop-color=\"#445a64\"/></linearGradient>\n    <clipPath id=\"bore\"><path d=\"M110 119 Q110 104 123 97 L130 91 V81 H149 V91 L158 97 Q171 103 171 119 V242 Q171 249 163 250 H118 Q110 250 110 242 Z\"/></clipPath></defs>\n    <rect width=\"342\" height=\"285\" rx=\"15\" fill=\"#14252c\"/>\n    <path d=\"M26 257H318 M26 182H318 M26 107H318 M60 25V260 M140 25V260 M220 25V260 M300 25V260\" stroke=\"#21353b\" fill=\"none\"/>\n    <ellipse cx=\"137\" cy=\"261\" rx=\"56\" ry=\"5\" fill=\"#0b191f\"/>\n    <path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#69808a\" fill=\"none\" stroke-width=\"8\"/><path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#222f38\" fill=\"none\" stroke-width=\"5\"/>\n    <path d=\"M54 157 l14 2 -2 16 9 52 -34 -2 13 -50 Z\" fill=\"url(#metal)\" stroke=\"#afc4c9\"/><path d=\"M104 119 Q104 99 119 93 L126 88 V78 H153 V88 L161 92 Q177 99 177 119 V243 Q177 256 164 256 H117 Q104 256 104 243 Z\" fill=\"url(#body)\" stroke=\"#c0c8bf\" stroke-width=\"1.1\"/><g clip-path=\"url(#bore)\">\n    <rect x=\"108\" y=\"83\" width=\"65\" height=\"170\" fill=\"#27454e\"/>\n    <path d=\"M106 139 Q122 136 140 139 T175 139 V255 H106 Z\" fill=\"#96cdd0\"/>\n    \n    <path d=\"M144 79 V109 Q144 116 151 119 V238\" fill=\"none\" stroke=\"#344c56\" stroke-width=\"8\"/><path d=\"M144 79 V109 Q144 116 151 119 V238\" fill=\"none\" stroke=\"#d3dddd\" stroke-width=\"3\"/>\n    \n    </g>\n    <rect x=\"124\" y=\"70\" width=\"32\" height=\"11\" rx=\"2\" fill=\"url(#metal)\"/><path d=\"M128 67 Q146 42 164 43 L189 46 187 51 159 51 143 66 Z\" fill=\"url(#metal)\"/><path d=\"m142 62 39 7 -2 6 -36 -5 Z\" fill=\"#91a8ae\"/><circle cx=\"137\" cy=\"62\" r=\"6\" fill=\"none\" stroke=\"#f2bc54\" stroke-width=\"3\"/><path d=\"M161 118 L203 87 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"161\" cy=\"118\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"92\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">薬剤の気相</text><path d=\"M164 171 L203 166 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"164\" cy=\"171\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"171\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">液化CO₂</text><path d=\"M151 230 L203 239 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"151\" cy=\"230\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"244\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">サイホン管</text></svg>",
         "text": "液化した二酸化炭素とその気相が同じ容器にあります。薬剤自身の蒸気圧で放射し、残量は容器・付属品の質量を考慮して調べます。",
-        "figure": "ch4_f08"
+        "figure": "ch4_f08",
+        "plate": {
+          "asset": "atlas_carbon_dioxide_section_cutout",
+          "callouts": [
+            {
+              "label": "気相",
+              "x": 61,
+              "y": 43,
+              "row": 32,
+              "side": "right"
+            },
+            {
+              "label": "液相",
+              "x": 62,
+              "y": 60,
+              "row": 58,
+              "side": "right"
+            },
+            {
+              "label": "サイホン管",
+              "x": 59,
+              "y": 71,
+              "row": 78,
+              "side": "right"
+            },
+            {
+              "label": "ホーン",
+              "x": 35,
+              "y": 77,
+              "row": 82,
+              "side": "left"
+            }
+          ]
+        }
       },
       "detailFigure": "ch4_f08"
     },
@@ -145,12 +568,57 @@
       "exterior": {
         "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 342 285\"><defs>\n    <linearGradient id=\"body\"><stop stop-color=\"#77282f\"/><stop offset=\".3\" stop-color=\"#ee6a5e\"/><stop offset=\".53\" stop-color=\"#bd3838\"/><stop offset=\"1\" stop-color=\"#63232f\"/></linearGradient>\n    <linearGradient id=\"metal\"><stop stop-color=\"#4b606a\"/><stop offset=\".32\" stop-color=\"#e3eaeb\"/><stop offset=\".6\" stop-color=\"#a2b0b6\"/><stop offset=\"1\" stop-color=\"#445a64\"/></linearGradient>\n    <clipPath id=\"bore\"><path d=\"M110 119 Q110 104 123 97 L130 91 V81 H149 V91 L158 97 Q171 103 171 119 V242 Q171 249 163 250 H118 Q110 250 110 242 Z\"/></clipPath></defs>\n    <rect width=\"342\" height=\"285\" rx=\"15\" fill=\"#14252c\"/>\n    <path d=\"M26 257H318 M26 182H318 M26 107H318 M60 25V260 M140 25V260 M220 25V260 M300 25V260\" stroke=\"#21353b\" fill=\"none\"/>\n    <ellipse cx=\"137\" cy=\"261\" rx=\"56\" ry=\"5\" fill=\"#0b191f\"/>\n    <path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#69808a\" fill=\"none\" stroke-width=\"8\"/><path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#222f38\" fill=\"none\" stroke-width=\"5\"/>\n    <path d=\"M54 162 l12 1 -1 18 -3 14 -8 -1 -1 -13 Z\" fill=\"url(#metal)\"/><path d=\"M104 119 Q104 99 119 93 L126 88 V78 H153 V88 L161 92 Q177 99 177 119 V243 Q177 256 164 256 H117 Q104 256 104 243 Z\" fill=\"url(#body)\" stroke=\"#c0c8bf\" stroke-width=\"1.1\"/><rect x=\"113\" y=\"146\" width=\"47\" height=\"55\" rx=\"2\" fill=\"#dfddd0\"/><path d=\"M117 157h37m-37 7h27m-27 8h35m-35 5h35m-35 5h25\" stroke=\"#6b7778\" stroke-width=\"2\"/>\n    <rect x=\"124\" y=\"70\" width=\"32\" height=\"11\" rx=\"2\" fill=\"url(#metal)\"/><path d=\"M128 67 Q146 42 164 43 L189 46 187 51 159 51 143 66 Z\" fill=\"url(#metal)\"/><path d=\"m142 62 39 7 -2 6 -36 -5 Z\" fill=\"#91a8ae\"/><circle cx=\"137\" cy=\"62\" r=\"6\" fill=\"none\" stroke=\"#f2bc54\" stroke-width=\"3\"/><circle cx=\"120\" cy=\"77\" r=\"9\" fill=\"#cddbd9\" stroke=\"#526870\" stroke-width=\"2\"/><path d=\"M114 77 Q120 65 126 77\" fill=\"none\" stroke=\"#517d65\" stroke-width=\"2\"/><path d=\"m120 77 1 -5\" stroke=\"#263743\" stroke-width=\"1.5\"/><path d=\"M120 76 L203 82 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"120\" cy=\"76\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"87\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">指示圧力計</text><path d=\"M59 184 L203 207 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"59\" cy=\"184\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"212\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">放射部</text><path d=\"M169 239 L203 244 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"169\" cy=\"239\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"249\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">本体容器</text></svg>",
         "text": "銘板を読み、ハロン1211と1301を区別します。図は蓄圧式の例です。",
-        "figure": "atlas_halon_1211_exterior"
+        "figure": "atlas_halon_1211_exterior",
+        "plate": {
+          "asset": "atlas_halon_1211_exterior_cutout",
+          "callouts": [
+            {
+              "label": "指示圧力計",
+              "x": 49,
+              "y": 19,
+              "row": 25,
+              "side": "right"
+            },
+            {
+              "label": "ノズル",
+              "x": 36,
+              "y": 73,
+              "row": 76,
+              "side": "left"
+            }
+          ]
+        }
       },
       "section": {
         "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 342 285\"><defs>\n    <linearGradient id=\"body\"><stop stop-color=\"#77282f\"/><stop offset=\".3\" stop-color=\"#ee6a5e\"/><stop offset=\".53\" stop-color=\"#bd3838\"/><stop offset=\"1\" stop-color=\"#63232f\"/></linearGradient>\n    <linearGradient id=\"metal\"><stop stop-color=\"#4b606a\"/><stop offset=\".32\" stop-color=\"#e3eaeb\"/><stop offset=\".6\" stop-color=\"#a2b0b6\"/><stop offset=\"1\" stop-color=\"#445a64\"/></linearGradient>\n    <clipPath id=\"bore\"><path d=\"M110 119 Q110 104 123 97 L130 91 V81 H149 V91 L158 97 Q171 103 171 119 V242 Q171 249 163 250 H118 Q110 250 110 242 Z\"/></clipPath></defs>\n    <rect width=\"342\" height=\"285\" rx=\"15\" fill=\"#14252c\"/>\n    <path d=\"M26 257H318 M26 182H318 M26 107H318 M60 25V260 M140 25V260 M220 25V260 M300 25V260\" stroke=\"#21353b\" fill=\"none\"/>\n    <ellipse cx=\"137\" cy=\"261\" rx=\"56\" ry=\"5\" fill=\"#0b191f\"/>\n    <path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#69808a\" fill=\"none\" stroke-width=\"8\"/><path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#222f38\" fill=\"none\" stroke-width=\"5\"/>\n    <path d=\"M54 162 l12 1 -1 18 -3 14 -8 -1 -1 -13 Z\" fill=\"url(#metal)\"/><path d=\"M104 119 Q104 99 119 93 L126 88 V78 H153 V88 L161 92 Q177 99 177 119 V243 Q177 256 164 256 H117 Q104 256 104 243 Z\" fill=\"url(#body)\" stroke=\"#c0c8bf\" stroke-width=\"1.1\"/><g clip-path=\"url(#bore)\">\n    <rect x=\"108\" y=\"83\" width=\"65\" height=\"170\" fill=\"#27454e\"/>\n    <path d=\"M106 139 Q122 136 140 139 T175 139 V255 H106 Z\" fill=\"#b4b2df\"/>\n    \n    <path d=\"M144 79 V109 Q144 116 151 119 V238\" fill=\"none\" stroke=\"#344c56\" stroke-width=\"8\"/><path d=\"M144 79 V109 Q144 116 151 119 V238\" fill=\"none\" stroke=\"#d3dddd\" stroke-width=\"3\"/>\n    \n    </g>\n    <rect x=\"124\" y=\"70\" width=\"32\" height=\"11\" rx=\"2\" fill=\"url(#metal)\"/><path d=\"M128 67 Q146 42 164 43 L189 46 187 51 159 51 143 66 Z\" fill=\"url(#metal)\"/><path d=\"m142 62 39 7 -2 6 -36 -5 Z\" fill=\"#91a8ae\"/><circle cx=\"137\" cy=\"62\" r=\"6\" fill=\"none\" stroke=\"#f2bc54\" stroke-width=\"3\"/><circle cx=\"120\" cy=\"77\" r=\"9\" fill=\"#cddbd9\" stroke=\"#526870\" stroke-width=\"2\"/><path d=\"M114 77 Q120 65 126 77\" fill=\"none\" stroke=\"#517d65\" stroke-width=\"2\"/><path d=\"m120 77 1 -5\" stroke=\"#263743\" stroke-width=\"1.5\"/><path d=\"M161 118 L203 87 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"161\" cy=\"118\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"92\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">加圧ガス</text><path d=\"M164 171 L203 166 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"164\" cy=\"171\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"171\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">液化ハロン</text><path d=\"M151 230 L203 239 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"151\" cy=\"230\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"244\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">サイホン管</text></svg>",
         "text": "液化した薬剤を本体に収め、封入した加圧ガスを利用して放射します。図の上部の気相と、下部の液相を見比べましょう。",
-        "figure": "atlas_halon_1211_section"
+        "figure": "atlas_halon_1211_section",
+        "plate": {
+          "asset": "atlas_halon_1211_section_cutout",
+          "callouts": [
+            {
+              "label": "指示圧力計",
+              "x": 51,
+              "y": 16,
+              "row": 18,
+              "side": "right"
+            },
+            {
+              "label": "気相",
+              "x": 54,
+              "y": 41,
+              "row": 41,
+              "side": "right"
+            },
+            {
+              "label": "液相",
+              "x": 54,
+              "y": 68,
+              "row": 69,
+              "side": "right"
+            }
+          ]
+        }
       },
       "detailFigure": "ch4_f09"
     },
@@ -162,12 +630,57 @@
       "exterior": {
         "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 342 285\"><defs>\n    <linearGradient id=\"body\"><stop stop-color=\"#77282f\"/><stop offset=\".3\" stop-color=\"#ee6a5e\"/><stop offset=\".53\" stop-color=\"#bd3838\"/><stop offset=\"1\" stop-color=\"#63232f\"/></linearGradient>\n    <linearGradient id=\"metal\"><stop stop-color=\"#4b606a\"/><stop offset=\".32\" stop-color=\"#e3eaeb\"/><stop offset=\".6\" stop-color=\"#a2b0b6\"/><stop offset=\"1\" stop-color=\"#445a64\"/></linearGradient>\n    <clipPath id=\"bore\"><path d=\"M110 119 Q110 104 123 97 L130 91 V81 H149 V91 L158 97 Q171 103 171 119 V242 Q171 249 163 250 H118 Q110 250 110 242 Z\"/></clipPath></defs>\n    <rect width=\"342\" height=\"285\" rx=\"15\" fill=\"#14252c\"/>\n    <path d=\"M26 257H318 M26 182H318 M26 107H318 M60 25V260 M140 25V260 M220 25V260 M300 25V260\" stroke=\"#21353b\" fill=\"none\"/>\n    <ellipse cx=\"137\" cy=\"261\" rx=\"56\" ry=\"5\" fill=\"#0b191f\"/>\n    <path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#69808a\" fill=\"none\" stroke-width=\"8\"/><path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#222f38\" fill=\"none\" stroke-width=\"5\"/>\n    <path d=\"M54 162 l12 1 -1 18 -3 14 -8 -1 -1 -13 Z\" fill=\"url(#metal)\"/><path d=\"M104 119 Q104 99 119 93 L126 88 V78 H153 V88 L161 92 Q177 99 177 119 V243 Q177 256 164 256 H117 Q104 256 104 243 Z\" fill=\"url(#body)\" stroke=\"#c0c8bf\" stroke-width=\"1.1\"/><rect x=\"113\" y=\"146\" width=\"47\" height=\"55\" rx=\"2\" fill=\"#dfddd0\"/><path d=\"M117 157h37m-37 7h27m-27 8h35m-35 5h35m-35 5h25\" stroke=\"#6b7778\" stroke-width=\"2\"/>\n    <rect x=\"124\" y=\"70\" width=\"32\" height=\"11\" rx=\"2\" fill=\"url(#metal)\"/><path d=\"M128 67 Q146 42 164 43 L189 46 187 51 159 51 143 66 Z\" fill=\"url(#metal)\"/><path d=\"m142 62 39 7 -2 6 -36 -5 Z\" fill=\"#91a8ae\"/><circle cx=\"137\" cy=\"62\" r=\"6\" fill=\"none\" stroke=\"#f2bc54\" stroke-width=\"3\"/><path d=\"M149 74 L203 82 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"149\" cy=\"74\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"87\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">容器弁</text><path d=\"M59 184 L203 207 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"59\" cy=\"184\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"212\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">放射部</text><path d=\"M169 239 L203 244 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"169\" cy=\"239\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"249\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">本体容器</text></svg>",
         "text": "本体の銘板で薬剤の種類を確認します。容器の外形だけではハロンの種類を特定できません。",
-        "figure": "atlas_halon_exterior"
+        "figure": "atlas_halon_exterior",
+        "plate": {
+          "asset": "atlas_halon_exterior_cutout",
+          "callouts": [
+            {
+              "label": "安全栓",
+              "x": 51,
+              "y": 7,
+              "row": 15,
+              "side": "right"
+            },
+            {
+              "label": "ホース",
+              "x": 35,
+              "y": 50,
+              "row": 47,
+              "side": "left"
+            }
+          ]
+        }
       },
       "section": {
         "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 342 285\"><defs>\n    <linearGradient id=\"body\"><stop stop-color=\"#77282f\"/><stop offset=\".3\" stop-color=\"#ee6a5e\"/><stop offset=\".53\" stop-color=\"#bd3838\"/><stop offset=\"1\" stop-color=\"#63232f\"/></linearGradient>\n    <linearGradient id=\"metal\"><stop stop-color=\"#4b606a\"/><stop offset=\".32\" stop-color=\"#e3eaeb\"/><stop offset=\".6\" stop-color=\"#a2b0b6\"/><stop offset=\"1\" stop-color=\"#445a64\"/></linearGradient>\n    <clipPath id=\"bore\"><path d=\"M110 119 Q110 104 123 97 L130 91 V81 H149 V91 L158 97 Q171 103 171 119 V242 Q171 249 163 250 H118 Q110 250 110 242 Z\"/></clipPath></defs>\n    <rect width=\"342\" height=\"285\" rx=\"15\" fill=\"#14252c\"/>\n    <path d=\"M26 257H318 M26 182H318 M26 107H318 M60 25V260 M140 25V260 M220 25V260 M300 25V260\" stroke=\"#21353b\" fill=\"none\"/>\n    <ellipse cx=\"137\" cy=\"261\" rx=\"56\" ry=\"5\" fill=\"#0b191f\"/>\n    <path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#69808a\" fill=\"none\" stroke-width=\"8\"/><path d=\"M128 76 C78 60 63 85 61 132 L59 167\" stroke=\"#222f38\" fill=\"none\" stroke-width=\"5\"/>\n    <path d=\"M54 162 l12 1 -1 18 -3 14 -8 -1 -1 -13 Z\" fill=\"url(#metal)\"/><path d=\"M104 119 Q104 99 119 93 L126 88 V78 H153 V88 L161 92 Q177 99 177 119 V243 Q177 256 164 256 H117 Q104 256 104 243 Z\" fill=\"url(#body)\" stroke=\"#c0c8bf\" stroke-width=\"1.1\"/><g clip-path=\"url(#bore)\">\n    <rect x=\"108\" y=\"83\" width=\"65\" height=\"170\" fill=\"#27454e\"/>\n    <path d=\"M106 139 Q122 136 140 139 T175 139 V255 H106 Z\" fill=\"#b4b2df\"/>\n    \n    <path d=\"M144 79 V109 Q144 116 151 119 V238\" fill=\"none\" stroke=\"#344c56\" stroke-width=\"8\"/><path d=\"M144 79 V109 Q144 116 151 119 V238\" fill=\"none\" stroke=\"#d3dddd\" stroke-width=\"3\"/>\n    \n    </g>\n    <rect x=\"124\" y=\"70\" width=\"32\" height=\"11\" rx=\"2\" fill=\"url(#metal)\"/><path d=\"M128 67 Q146 42 164 43 L189 46 187 51 159 51 143 66 Z\" fill=\"url(#metal)\"/><path d=\"m142 62 39 7 -2 6 -36 -5 Z\" fill=\"#91a8ae\"/><circle cx=\"137\" cy=\"62\" r=\"6\" fill=\"none\" stroke=\"#f2bc54\" stroke-width=\"3\"/><path d=\"M161 118 L203 87 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"161\" cy=\"118\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"92\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">薬剤の気相</text><path d=\"M164 171 L203 166 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"164\" cy=\"171\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"171\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">液化ハロン</text><path d=\"M151 230 L203 239 H221\" fill=\"none\" stroke=\"#83acb6\" stroke-width=\"1.4\"/><circle cx=\"151\" cy=\"230\" r=\"3\" fill=\"#a7eee1\"/><text x=\"226\" y=\"244\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e5eef0\">サイホン管</text></svg>",
         "text": "図は薬剤自身の蒸気圧を利用する型の模式例です。液相と気相を区別し、粉末消火器の独立した加圧用ガス容器と見比べましょう。",
-        "figure": "atlas_halon_section"
+        "figure": "atlas_halon_section",
+        "plate": {
+          "asset": "atlas_halon_section_cutout",
+          "callouts": [
+            {
+              "label": "気相",
+              "x": 54,
+              "y": 44,
+              "row": 41,
+              "side": "right"
+            },
+            {
+              "label": "液相",
+              "x": 54,
+              "y": 67,
+              "row": 68,
+              "side": "right"
+            },
+            {
+              "label": "サイホン管",
+              "x": 49,
+              "y": 76,
+              "row": 77,
+              "side": "left"
+            }
+          ]
+        }
       },
       "detailFigure": "ch4_f09"
     }

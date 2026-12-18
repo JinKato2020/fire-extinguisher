@@ -5,6 +5,7 @@ import { getContent, getFigureUri } from '../data/contentStore';
 import { publishedFigureUrl } from '../data/contentOta';
 import { ImageZoom } from './ImageZoom';
 import { LessonFigure } from './LessonFigure';
+import { lessonFigureNeedsZoom } from '../data/lessonFigureDisplay';
 import { parseMarkdown } from './markdown';
 import { Inline, StudyCheck, StudySteps, StudyTable, type StudyTableData } from './StudyBlocks';
 import { readingSections } from './recall';
@@ -27,7 +28,7 @@ export function Markdown({ body, onLessonLink, hideTitle = false, onSectionLayou
           const [asset, cap] = b.text.split('\u0001');
           const table = tables[asset.replace(/_(?:full|\d+)$/, '')];
           if (table) return <StudyTable key={asset} table={table} sectionTitle={sectionTitle} />;
-          return <ResponsiveFigure key={i} uri={getFigureUri(asset) ?? publishedFigureUrl(asset)} caption={cap} onZoom={setZoomUri} />;
+          return <ResponsiveFigure key={i} asset={asset} uri={getFigureUri(asset) ?? publishedFigureUrl(asset)} caption={cap} onZoom={setZoomUri} />;
         }
         if (b.type === 'check') return <StudyCheck key={i + b.text} title={b.title!} question={b.text} answer={b.answer!} choice={b.choice} checkId={'check'+i} onLessonLink={onLessonLink} />;
         if (b.type === 'steps') return <StudySteps key={i} title={b.title!} items={b.items!} />;
@@ -87,10 +88,10 @@ export function Markdown({ body, onLessonLink, hideTitle = false, onSectionLayou
 }
 
 
-function ResponsiveFigure({uri, caption, onZoom}: {uri: string | null; caption: string; onZoom: (uri: string) => void}) {
+function ResponsiveFigure({asset, uri, caption, onZoom}: {asset: string; uri: string | null; caption: string; onZoom: (uri: string) => void}) {
   const {width} = useWindowDimensions();
   const [available, setAvailable] = useState(Math.max(1, Math.min(width, 440)-64));
   return <View onLayout={e => { if (e.nativeEvent.layout.width > 0) setAvailable(e.nativeEvent.layout.width); }}>
-    <LessonFigure uri={uri} caption={caption} width={available} captionSize={14} onZoom={onZoom} />
+    <LessonFigure uri={uri} caption={caption} width={available} captionSize={14} onZoom={lessonFigureNeedsZoom(asset, available) ? onZoom : undefined} />
   </View>;
 }

@@ -51,11 +51,23 @@ assert.equal(availableExtinguishers(true).length, baseline.entries.length);
 for (const entry of baseline.entries) {
   assert.notEqual(entry.exterior.svg, entry.section.svg);
   assert.ok(fs.existsSync('assets/figures/'+entry.detailFigure+'.jpg'));
+  for (const view of [entry.exterior, entry.section]) {
+    assert.ok(fs.existsSync('assets/figures/'+view.plate.asset+'.png'));
+    assert.ok(view.plate.callouts.length >= 2);
+  }
 }
 const extra = { ...baseline.entries[0], id: 'ota-only', title: '更新機種', section: { ...baseline.entries[0].section, figure: 'new_cutaway' } };
 catalogue = { schema:1, entries:[extra, ...baseline.entries] };
 assert.equal(availableExtinguishers(true)[0].section.figure, 'new_cutaway');
 assert.deepEqual(Array.from(availableExtinguishers(false), e => e.id), ['ota-only', 'abc-stored']);
+const invalidPin = { label: '安全栓', x: 48, y: 12, row: 125, side: 'right' };
+const invalidPlate = { ...extra.section, plate: { ...extra.section.plate, callouts: [invalidPin] } };
+catalogue = { schema:1, entries:[{ ...extra, section: invalidPlate }] };
+assert.equal(availableExtinguishers(true)[0].id, 'abc-stored');
+const legacySection = { ...extra.section };
+delete legacySection.plate;
+catalogue = { schema:1, entries:[{ ...extra, section: legacySection }] };
+assert.equal(availableExtinguishers(true)[0].id, 'ota-only');
 catalogue = { schema:1, entries:[{}] };
 assert.equal(availableExtinguishers(true)[0].id, 'abc-stored');
 

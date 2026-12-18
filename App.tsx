@@ -1331,7 +1331,7 @@ function Main() {
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }} onTouchStart={noteFeedbackInteraction}>
       <View style={[s.appCol, { width: Math.min(width, 440) }]}>
-        <View style={{ flex: 1, paddingTop: topPad, backgroundColor: c.bg }}>
+        <View style={{ flex: 1, paddingTop: topPad, backgroundColor: modal === 'atlas' && resolved === 'light' ? c.panel : c.bg }}>
           {showModal ? (
             <>
               {modal === 'bookmarks' && <BookmarksScreen chapters={practiceChapters} pro={pro} onPaywall={() => setModal('paywall')} onClose={() => setModal(null)} onBump={bump} />}
