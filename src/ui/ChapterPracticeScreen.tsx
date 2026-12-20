@@ -85,7 +85,8 @@ export function PracticeExercise({ q, number, onBack, onNext, onBump, backLabel 
   const lock = useRef(false);
   const practical = q.practical;
   const assessments = practical?.parts.map(p => assessPart(p,draft[p.id] ?? '')) ?? [];
-  const ready = practical ? practical.parts.every(p => draft[p.id]?.trim()) : pick !== undefined;
+  const ready = !!practical || pick !== undefined;
+  const hasBlanks = practical?.parts.some(p => !draft[p.id]?.trim());
   const pending = practical?.parts.some((p,i) => assessments[i].needsReview && self[p.id] === undefined);
   const ok = practical ? practical.parts.every((p,i) => (self[p.id] ?? assessments[i].earned) === assessments[i].total) : pick === q.answer;
   async function submit() {
@@ -125,7 +126,7 @@ export function PracticeExercise({ q, number, onBack, onNext, onBump, backLabel 
       <Text style={s.guideBody}>{q.explain}</Text>{pick!==q.answer && pick!==undefined && !!q.whyWrong?.[pick] && <Text style={s.guideBody}>選んだ肢　{q.whyWrong[pick]}</Text>}</View>}
     {stored ? <><Text style={[s.cardTitle,{color:ok?c.good:c.warn}]}>{ok?'○ 正解':'× 不正解 · 要復習'}　記録済み</Text>
       {onNext && <Action title="次の問題へ ›" onPress={onNext} />}<Action title={backLabel+'へ'} onPress={onBack}/></> :
-      <Action title={busy?'記録中…':revealed?'正誤を記録する':'採点する'} onPress={()=>void submit()} disabled={!ready || busy || (revealed && pending)} />}
+      <Action title={busy?'記録中…':revealed?'正誤を記録する':hasBlanks?'未回答を含めて採点する':'採点する'} onPress={()=>void submit()} disabled={!ready || busy || (revealed && pending)} />}
     {zoom ? <ImageZoom uri={zoom} onClose={() => setZoom(null)} /> : null}
   </ScrollView>;
 }

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { assessPart } from '../src/data/practical';
 import { parseMarkdown } from '../src/ui/markdown';
 import { parseLessons } from '../src/ui/lessons';
 
@@ -57,11 +58,18 @@ const sets = figuresInOrder.map((asset,i) => {
   assert.ok(q.stem.length > 20);
   return q.practical!.parts;
 });
-assert.deepEqual(sets.map(parts => parts.length), [3,3,3,3,3,4]);
+assert.deepEqual(sets.map(parts => parts.length), [3,3,3,3,3,5]);
 assert.ok(sets[0][1].answers.join('').includes('Aは下限未満、Cは上限超過'));
 assert.ok(sets[1][1].answers.includes('C、5.5kg'));
 assert.ok(sets[3][0].answers.includes('B、減圧孔'));
-assert.ok(sets[5][3].answers.includes('1.5L/kg、満たす'));
+const exercise = (section: number, number: number) => bank.sections[section - 1].questions[number - 1].practical;
+assert.equal(assessPart(exercise(3, 50).parts[3], '１．５０ L/kg').earned, 1);
+assert.equal(assessPart(exercise(3, 50).parts[3], '1.5 kg/L').earned, 0);
+assert.equal(assessPart(exercise(2, 53).parts[0], '減圧孔、B').earned, 0);
+assert.equal(assessPart(exercise(1, 8).parts[0], 'ホーン握り').earned, 1);
+assert.equal(assessPart(exercise(1, 8).parts[0], '放射ホーン').earned, 0);
+assert.equal(assessPart(exercise(3, 28).parts[0], 'A').earned, 1);
+for (const marker of ['A','B','C']) assert.ok(exercise(3, 50).image.includes('>' + marker + '</text>'));
 const figures = (s: string) => [...s.matchAll(/^\[\[fig:([^|]+)/gm)].map(m => m[1]);
 assert.deepEqual(figures(data.body), figures(body));
 assert.ok(figures(lessons[1].body).includes('ch6_f27'));
@@ -70,4 +78,4 @@ assert.ok(figures(lessons[2].body).includes('ch6_f33'));
 assert.ok(figures(lessons[3].body).includes('ch6_f45'));
 assert.ok(!figures(body).includes('ch6_f43'));
 for (const id of figures(body)) assert.ok(fs.existsSync(`assets/figures/${id}.jpg`), id);
-console.log('PASS: chapter 6: 6 image exercises / 19 subquestions, 12 canonical tables');
+console.log('PASS: chapter 6: 6 migrated image exercises / 20 subquestions, 12 canonical tables, revised identification and scoring');
