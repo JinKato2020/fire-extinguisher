@@ -1,0 +1,1661 @@
+{
+  "8-3": {
+    "stem": "図の「指示の是正後の記録」を読み、観察結果と点検票に記録する内容を判断しなさい。",
+    "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><text x=\"24\" y=\"47\" font-family=\"sans-serif\" font-size=\"30\" text-anchor=\"start\" fill=\"#18374a\">指示の是正後の記録</text><path d=\"M38 101V328\" stroke=\"#18374a\" stroke-width=\"3\"/><circle cx=\"38\" cy=\"103\" r=\"8\" fill=\"#a13c38\"/><rect x=\"66\" y=\"74\" width=\"505\" height=\"68\" rx=\"12\" fill=\"#f3f6f8\"/><text x=\"80\" y=\"101\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">初回</text><text x=\"80\" y=\"134\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">指針が緑色帯より左</text><circle cx=\"38\" cy=\"176\" r=\"8\" fill=\"#a13c38\"/><rect x=\"66\" y=\"147\" width=\"505\" height=\"68\" rx=\"12\" fill=\"#edf3f3\"/><text x=\"80\" y=\"174\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">後日</text><text x=\"80\" y=\"207\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">代替機器に交換</text><circle cx=\"38\" cy=\"249\" r=\"8\" fill=\"#a13c38\"/><rect x=\"66\" y=\"220\" width=\"505\" height=\"68\" rx=\"12\" fill=\"#f3f6f8\"/><text x=\"80\" y=\"247\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">再点検</text><text x=\"80\" y=\"280\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">下限0.70／上限0.98 MPa</text><circle cx=\"38\" cy=\"322\" r=\"8\" fill=\"#a13c38\"/><rect x=\"66\" y=\"293\" width=\"505\" height=\"68\" rx=\"12\" fill=\"#edf3f3\"/><text x=\"80\" y=\"320\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">確認対象</text><text x=\"80\" y=\"353\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">交換後の指示 0.84 MPa</text></svg>",
+    "caption": "練習用に作成した点検記録。記載はこの設問の条件です。",
+    "parts": [
+      {
+        "id": "record",
+        "prompt": "再点検で記録した指示の範囲を記入しなさい。",
+        "kind": "text",
+        "category": "name",
+        "answers": [
+          "範囲内",
+          "使用圧力範囲内",
+          "緑色帯内",
+          "緑帯内",
+          "使用圧力の範囲内",
+          "緑色帯の範囲内",
+          "緑色帯の中",
+          "緑色範囲内",
+          "正常範囲内",
+          "使用圧力範囲の中"
+        ],
+        "explain": "交換後の0.84 MPaは、下限0.70 MPaから上限0.98 MPaまでの使用圧力範囲に入る。"
+      },
+      {
+        "id": "decision",
+        "prompt": "交換前の所見の扱いを選びなさい。",
+        "kind": "symbol",
+        "category": "selection",
+        "options": [
+          {
+            "symbol": "ア",
+            "text": "交換後も同じ機器の所見として引き継ぐ"
+          },
+          {
+            "symbol": "イ",
+            "text": "旧記録も範囲内に書き換える"
+          },
+          {
+            "symbol": "ウ",
+            "text": "今後の記録には機器番号を付けない"
+          },
+          {
+            "symbol": "エ",
+            "text": "旧機器の不適合として残す"
+          }
+        ],
+        "answers": [
+          "エ"
+        ],
+        "explain": "機器を交換したため、初回所見と交換後の所見は機器と日付を区別して記録する。"
+      },
+      {
+        "id": "reason",
+        "kind": "text",
+        "category": "reason",
+        "prompt": "初回と再点検の結果を同じ欄で上書きしない理由を書きなさい。",
+        "answers": [
+          "確認した機器が変わったため、旧機器の不適合と交換後の確認結果を区別できるようにする。"
+        ],
+        "explain": "確認した機器が変わったため、旧機器の不適合と交換後の確認結果を区別できるようにする。",
+        "rubric": {
+          "criteria": [
+            {
+              "label": "交換前後を機器単位で区別",
+              "patterns": [
+                "(機器|交換).{0,24}(旧|不適合|区別|異なる)"
+              ]
+            }
+          ],
+          "contradictions": []
+        }
+      }
+    ]
+  },
+  "4-3": {
+    "stem": "消火器の上部を断面で示す。放射時に本体内の液がホースへ出る経路をたどりなさい。",
+    "parts": [
+      {
+        "id": "value",
+        "prompt": "異物を捕捉する部分は、経路の上流と下流のどちらか。",
+        "kind": "text",
+        "category": "name",
+        "answers": [
+          "上流",
+          "上流側"
+        ],
+        "explain": "本体内のPを通った液が、Qからホースへ流れる。"
+      },
+      {
+        "id": "inference",
+        "prompt": "Qから先を清掃しても流量が戻らない。Pで重点的に調べる所見はどれか。",
+        "kind": "symbol",
+        "category": "selection",
+        "options": [
+          {
+            "symbol": "ア",
+            "text": "ホース出口での噴霧角の広がり"
+          },
+          {
+            "symbol": "イ",
+            "text": "接続金具の外側の変色"
+          },
+          {
+            "symbol": "ウ",
+            "text": "網面に付着した異物の広がり"
+          },
+          {
+            "symbol": "エ",
+            "text": "網を外した状態でのホース外径"
+          }
+        ],
+        "answers": [
+          "ウ"
+        ],
+        "explain": "Pで有効な網目が減ると、下流が通じていても供給流量が低下する。"
+      }
+    ],
+    "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 360\"><rect width=\"600\" height=\"360\" fill=\"#fff\"/><path d=\"M125 305 V170 Q125 130 178 119 V96 H245 V119 Q299 130 299 170 V305Z\" fill=\"#cee7ed\" stroke=\"#23485b\" stroke-width=\"5\"/><path d=\"M186 177 L195 140 H228 L238 177Z\" fill=\"#d1dde1\" stroke=\"#405564\" stroke-width=\"4\"/><path d=\"M186 169 H235 M189 159 H232 M193 150 H228 M198 175 L205 144 M211 175 V142 M224 175 L218 144\" stroke=\"#456370\" stroke-width=\"2\"/><path d=\"M211 140 V85 Q211 57 255 57 H355 Q408 57 455 100 L490 132\" fill=\"none\" stroke=\"#344651\" stroke-width=\"17\"/><path d=\"M468 116 L504 141\" stroke=\"#869bab\" stroke-width=\"24\"/><path d=\"M210 201 V184 M244 57 H265\" stroke=\"#077ca0\" stroke-width=\"5\"/><path d=\"M103 192 L192 165 M356 103 L480 127 M421 191 L451 100\" fill=\"none\" stroke=\"#526a78\" stroke-width=\"2\"/><text x=\"40\" y=\"199\" font-size=\"22\" fill=\"#163449\">P　網</text><text x=\"289\" y=\"110\" font-size=\"22\" fill=\"#163449\">Q　接続口</text><text x=\"384\" y=\"212\" font-size=\"22\" fill=\"#163449\">ホース</text><text x=\"140\" y=\"265\" font-size=\"22\" fill=\"#163449\">本体内の液</text></svg>",
+    "caption": "設問用の模式図。"
+  },
+  "8-2": {
+    "stem": "鏡面を備えた点検器具を、口金から本体容器内へ向ける。",
+    "parts": [
+      {
+        "id": "value",
+        "prompt": "奥の側壁に付着物らしい像が映った。鏡面の汚れとの区別には、まずどの面自体の清浄を確認するか。",
+        "kind": "text",
+        "category": "name",
+        "answers": [
+          "鏡面",
+          "鏡の表面",
+          "鏡の面",
+          "鏡"
+        ],
+        "explain": "鏡面を清浄にして向きを変え、所見が容器の同じ位置に残るかを確認する。"
+      },
+      {
+        "id": "inference",
+        "prompt": "この器具だけでは測れないものを選びなさい。",
+        "kind": "symbol",
+        "category": "selection",
+        "options": [
+          {
+            "symbol": "ア",
+            "text": "反射像に傷が見えるか"
+          },
+          {
+            "symbol": "イ",
+            "text": "容器壁の残存厚さ"
+          },
+          {
+            "symbol": "ウ",
+            "text": "裏側に変色が見えるか"
+          },
+          {
+            "symbol": "エ",
+            "text": "内面に異物が見えるか"
+          }
+        ],
+        "answers": [
+          "イ"
+        ],
+        "explain": "光学的な外観観察と厚さの測定は別の検査。"
+      }
+    ],
+    "imageAsset": "ch6_f15",
+    "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><image href=\"https://content.safa-lang.com/fire6/figures/ch6_f15.jpg\" width=\"600\" height=\"400\" preserveAspectRatio=\"xMidYMid meet\"/></svg>",
+    "caption": "教材の図版から、設問の条件に関係する箇所を読み取る。"
+  },
+  "6-4": {
+    "stem": "図の「識別番号の照合」を読み、観察結果と点検票に記録する内容を判断しなさい。",
+    "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><text x=\"24\" y=\"47\" font-family=\"sans-serif\" font-size=\"30\" text-anchor=\"start\" fill=\"#18374a\">識別番号の照合</text><rect x=\"23\" y=\"70\" width=\"554\" height=\"299\" rx=\"12\" fill=\"#f5f7f7\" stroke=\"#71909b\"/><rect x=\"34\" y=\"80\" width=\"532\" height=\"64\" fill=\"#e6eef1\"/><text x=\"50\" y=\"107\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#18374a\">機器札 21</text><text x=\"50\" y=\"132\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"start\" fill=\"#18374a\">倉庫前</text><rect x=\"34\" y=\"150\" width=\"532\" height=\"64\" fill=\"#f9fbfb\"/><text x=\"50\" y=\"177\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#18374a\">機器札 22</text><text x=\"50\" y=\"202\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"start\" fill=\"#18374a\">機械室前</text><rect x=\"34\" y=\"220\" width=\"532\" height=\"64\" fill=\"#e6eef1\"/><text x=\"50\" y=\"247\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#18374a\">記録済み</text><text x=\"50\" y=\"272\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"start\" fill=\"#18374a\">21を2行</text><rect x=\"34\" y=\"290\" width=\"532\" height=\"64\" fill=\"#f9fbfb\"/><text x=\"50\" y=\"317\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#18374a\">当日の状態</text><text x=\"50\" y=\"342\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"start\" fill=\"#18374a\">記録票は以上の2行</text></svg>",
+    "caption": "練習用に作成した点検記録。記載はこの設問の条件です。",
+    "parts": [
+      {
+        "id": "record",
+        "prompt": "追加で現物を確認すべき機器番号を記入しなさい。",
+        "kind": "text",
+        "category": "name",
+        "answers": [
+          "22",
+          "22番"
+        ],
+        "explain": "2行あっても機器番号が同一なら2台の確認を裏付けない。22を現物で確認してから集計する。"
+      },
+      {
+        "id": "decision",
+        "prompt": "集計する前に必要な処理を選びなさい。",
+        "kind": "symbol",
+        "category": "selection",
+        "options": [
+          {
+            "symbol": "ア",
+            "text": "21の一方の結果を22へ転記する"
+          },
+          {
+            "symbol": "イ",
+            "text": "21の2行を2台として集計する"
+          },
+          {
+            "symbol": "ウ",
+            "text": "22は未確認でも適合と扱う"
+          },
+          {
+            "symbol": "エ",
+            "text": "21の重複を除き、22を確認する"
+          }
+        ],
+        "answers": [
+          "エ"
+        ],
+        "explain": "2行あっても機器番号が同一なら2台の確認を裏付けない。22を現物で確認してから集計する。"
+      },
+      {
+        "id": "reason",
+        "kind": "text",
+        "category": "reason",
+        "prompt": "記録行数だけで点検済みの台数を判断できない理由を書きなさい。",
+        "answers": [
+          "同じ番号の重複記載が含まれるため、機器番号を照合して確認済みの機器を区別する必要がある。"
+        ],
+        "explain": "同じ番号の重複記載が含まれるため、機器番号を照合して確認済みの機器を区別する必要がある。",
+        "rubric": {
+          "criteria": [
+            {
+              "label": "行の重複を照合",
+              "patterns": [
+                "(同じ番号|重複).{0,26}(照合|区別|台数)"
+              ]
+            }
+          ],
+          "contradictions": []
+        }
+      }
+    ]
+  },
+  "1-5": {
+    "stem": "Aに小型消火器を設置する。Cからの歩行距離の上限は20 m、階全体の必要能力は100 m²当たり1単位とする。両区画は同じ算定条件で、付加設置・緩和は考えない。",
+    "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><text x=\"22\" y=\"37\" font-family=\"sans-serif\" font-size=\"27\" text-anchor=\"start\" fill=\"#18374a\">同一階の平面図　通行できる廊下</text><rect x=\"22\" y=\"54\" width=\"556\" height=\"244\" rx=\"5\" fill=\"#edf3f4\" stroke=\"#34596a\" stroke-width=\"3\"/><rect x=\"32\" y=\"63\" width=\"200\" height=\"35\" fill=\"white\" stroke=\"#839ca7\"/><text x=\"132\" y=\"89\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">事務室</text><line x1=\"132\" y1=\"98\" x2=\"132\" y2=\"139\" stroke=\"#7898a4\" stroke-width=\"3\"/><rect x=\"368\" y=\"63\" width=\"200\" height=\"35\" fill=\"white\" stroke=\"#839ca7\"/><text x=\"468\" y=\"89\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">会議室</text><line x1=\"468\" y1=\"98\" x2=\"468\" y2=\"139\" stroke=\"#7898a4\" stroke-width=\"3\"/><rect x=\"32\" y=\"256\" width=\"200\" height=\"35\" fill=\"white\" stroke=\"#839ca7\"/><text x=\"132\" y=\"282\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">倉庫</text><line x1=\"132\" y1=\"256\" x2=\"132\" y2=\"229\" stroke=\"#7898a4\" stroke-width=\"3\"/><rect x=\"368\" y=\"256\" width=\"200\" height=\"35\" fill=\"white\" stroke=\"#839ca7\"/><text x=\"468\" y=\"282\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">受付</text><line x1=\"468\" y1=\"256\" x2=\"468\" y2=\"229\" stroke=\"#7898a4\" stroke-width=\"3\"/><line x1=\"132\" y1=\"139\" x2=\"468\" y2=\"139\" stroke=\"#317188\" stroke-width=\"8\"/><rect x=\"268\" y=\"124\" width=\"64\" height=\"30\" fill=\"white\"/><text x=\"300\" y=\"148\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"middle\" fill=\"#18374a\">8 m</text><line x1=\"468\" y1=\"139\" x2=\"468\" y2=\"229\" stroke=\"#317188\" stroke-width=\"8\"/><rect x=\"436\" y=\"169\" width=\"64\" height=\"30\" fill=\"white\"/><text x=\"468\" y=\"193\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"middle\" fill=\"#18374a\">9 m</text><line x1=\"468\" y1=\"229\" x2=\"132\" y2=\"229\" stroke=\"#317188\" stroke-width=\"8\"/><rect x=\"268\" y=\"214\" width=\"64\" height=\"30\" fill=\"white\"/><text x=\"300\" y=\"238\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"middle\" fill=\"#18374a\">6 m</text><circle cx=\"132\" cy=\"139\" r=\"20\" fill=\"white\" stroke=\"#174c61\" stroke-width=\"3\"/><text x=\"132\" y=\"147\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"middle\" fill=\"#18374a\">A</text><circle cx=\"468\" cy=\"139\" r=\"20\" fill=\"white\" stroke=\"#174c61\" stroke-width=\"3\"/><text x=\"468\" y=\"147\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"middle\" fill=\"#18374a\">B</text><circle cx=\"132\" cy=\"229\" r=\"20\" fill=\"white\" stroke=\"#174c61\" stroke-width=\"3\"/><text x=\"132\" y=\"237\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"middle\" fill=\"#18374a\">C</text><circle cx=\"468\" cy=\"229\" r=\"20\" fill=\"white\" stroke=\"#174c61\" stroke-width=\"3\"/><text x=\"468\" y=\"237\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"middle\" fill=\"#18374a\">D</text><text x=\"23\" y=\"335\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"start\" fill=\"#18374a\">床面積　東区画 135 m²　西区画 90 m²</text><text x=\"23\" y=\"373\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"start\" fill=\"#18374a\">各区画は廊下を含む。太線は歩行経路。</text></svg>",
+    "caption": "距離は太線に沿った実測値。図は縮尺を表しません。",
+    "parts": [
+      {
+        "id": "distance",
+        "prompt": "CからAまでの最短歩行距離を求めなさい（m）。",
+        "kind": "text",
+        "category": "calculation",
+        "answers": [
+          "23",
+          "23m"
+        ],
+        "explain": "太線の区間距離を足して経路を比較すると、最短は23 mです。"
+      },
+      {
+        "id": "count",
+        "prompt": "能力単位2の消火器だけを使う場合、面積の条件に必要な最少本数を求めなさい。",
+        "kind": "text",
+        "category": "calculation",
+        "answers": [
+          "2",
+          "2本"
+        ],
+        "explain": "東西で225 m²。100で割って切り上げると必要能力は3単位、1本2単位なので2本です。"
+      },
+      {
+        "id": "conditions",
+        "prompt": "別案としてAだけに計3単位を置く。Cからの距離と階全体の能力をそれぞれ判定しなさい（○は基準を満たす、×は満たさない）。",
+        "kind": "symbol",
+        "category": "selection",
+        "options": [
+          {
+            "symbol": "ア",
+            "text": "距離○・能力○"
+          },
+          {
+            "symbol": "イ",
+            "text": "距離○・能力×"
+          },
+          {
+            "symbol": "ウ",
+            "text": "距離×・能力○"
+          },
+          {
+            "symbol": "エ",
+            "text": "距離×・能力×"
+          }
+        ],
+        "answers": [
+          "ウ"
+        ],
+        "explain": "太線の区間距離を足して経路を比較すると、最短は23 mです。 上限は20 mです。能力は設置する3単位と必要な3単位を比較します。"
+      }
+    ]
+  },
+  "6-5": {
+    "stem": "薬剤欄を読んで台帳を作成する。ハロン番号は炭素・フッ素・塩素・臭素の原子数の順に表す。",
+    "parts": [
+      {
+        "id": "value",
+        "prompt": "機器乙の薬剤をハロン番号で記入しなさい。",
+        "kind": "text",
+        "category": "name",
+        "answers": [
+          "1211",
+          "ハロン1211"
+        ],
+        "explain": "CF₂ClBrはCが1、Fが2、Clが1、Brが1で1211。甲はClが0で1301。"
+      },
+      {
+        "id": "inference",
+        "kind": "symbol",
+        "category": "selection",
+        "prompt": "台帳にハロン消火器が2本ある。薬剤の違いと個体の両方を区別できる記録はどれか。",
+        "options": [
+          {
+            "symbol": "ア",
+            "text": "薬剤番号と製造番号"
+          },
+          {
+            "symbol": "イ",
+            "text": "薬剤番号と充てん量"
+          },
+          {
+            "symbol": "ウ",
+            "text": "設置階と製造年"
+          },
+          {
+            "symbol": "エ",
+            "text": "製造番号と設置階"
+          }
+        ],
+        "answers": [
+          "ア"
+        ],
+        "explain": "薬剤番号は種類を、製造番号は個体を示す。同じ薬剤・同じ充てん量でも別の個体がある。"
+      }
+    ],
+    "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 360\"><rect width=\"600\" height=\"360\" fill=\"#fff\"/><text x=\"24\" y=\"43\" font-size=\"28\" fill=\"#163449\">受入時に読み取った二つの銘板</text><rect x=\"20\" y=\"60\" width=\"560\" height=\"52\" rx=\"4\" fill=\"#eff4f6\"/><text x=\"34\" y=\"94\" font-size=\"22\" fill=\"#163449\">機器　甲</text><text x=\"250\" y=\"94\" font-size=\"22\" fill=\"#163449\">機器　乙</text><rect x=\"20\" y=\"117\" width=\"560\" height=\"52\" rx=\"4\" fill=\"#eff4f6\"/><text x=\"34\" y=\"151\" font-size=\"22\" fill=\"#163449\">薬剤　CF₃Br</text><text x=\"250\" y=\"151\" font-size=\"22\" fill=\"#163449\">薬剤　CF₂ClBr</text><rect x=\"20\" y=\"174\" width=\"560\" height=\"52\" rx=\"4\" fill=\"#eff4f6\"/><text x=\"34\" y=\"208\" font-size=\"22\" fill=\"#163449\">製造番号　418</text><text x=\"250\" y=\"208\" font-size=\"22\" fill=\"#163449\">製造番号　812</text><rect x=\"20\" y=\"231\" width=\"560\" height=\"52\" rx=\"4\" fill=\"#eff4f6\"/><text x=\"34\" y=\"265\" font-size=\"22\" fill=\"#163449\">薬剤量　3.0 kg</text><text x=\"250\" y=\"265\" font-size=\"22\" fill=\"#163449\">薬剤量　3.0 kg</text></svg>",
+    "caption": "設問用の模式図。"
+  },
+  "1-2": {
+    "stem": "図の消火器の外観と放射部の形状を観察し、各設問に答えなさい。",
+    "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><image href=\"https://content.safa-lang.com/fire6/figures/practical_co2.jpg\" x=\"0\" y=\"0\" width=\"600\" height=\"400\"/></svg>",
+    "caption": "教材と共通の画風による自作図です。実物写真ではなく、製品によって形状が異なります。",
+    "parts": [
+      {
+        "id": "name",
+        "prompt": "Aで示す部分の名称を記入しなさい。",
+        "kind": "text",
+        "category": "name",
+        "answers": [
+          "ホーン",
+          "放射ホーン",
+          "ラッパ状ホーン"
+        ],
+        "explain": "Aはホーンである。Aはラッパ状の放射ホーン、Bは薬剤を収容する本体容器、Cは操作レバーを指す。"
+      },
+      {
+        "id": "type",
+        "prompt": "この消火器の種類を記入しなさい。",
+        "kind": "text",
+        "category": "name",
+        "answers": [
+          "二酸化炭素消火器",
+          "CO2消火器",
+          "二酸化炭素"
+        ],
+        "explain": "二酸化炭素消火器には放射ホーンがあり、薬剤量は総質量等で確認する。"
+      },
+      {
+        "id": "reason",
+        "prompt": "この消火器の放射時に、指定された握り部を持つ理由を説明しなさい。",
+        "kind": "text",
+        "category": "reason",
+        "answers": [
+          "放射によってホーンが低温になるため、指定された握り部を持って凍傷を防ぐ。"
+        ],
+        "explain": "放射によってホーンが低温になるため、指定された握り部を持って凍傷を防ぐ。",
+        "rubric": {
+          "criteria": [
+            {
+              "label": "放射時の低温化",
+              "patterns": [
+                "(放射|放出|二酸化炭素|co2|ホーン).{0,18}(低温|冷え|冷却|温度.{0,3}下が)"
+              ]
+            },
+            {
+              "label": "凍傷を防ぐ",
+              "patterns": [
+                "(凍傷|低温やけど).{0,10}(防|避|予防|ならないよう|しないよう|負わないよう)",
+                "(防|避).{0,8}凍傷"
+              ]
+            }
+          ],
+          "contradictions": [
+            "(ホーン|放射部).{0,10}(高温|熱く)",
+            "凍傷.{0,8}(起きない|発生しない|しない)(?!よう)"
+          ]
+        }
+      },
+      {
+        "id": "orientation",
+        "prompt": "放射口が向いている位置と、レバー操作で放射を開始する位置を、図中の記号で順に選びなさい。",
+        "kind": "symbol",
+        "category": "selection",
+        "options": [
+          {
+            "symbol": "ア",
+            "text": "A・D"
+          },
+          {
+            "symbol": "イ",
+            "text": "C・A"
+          },
+          {
+            "symbol": "ウ",
+            "text": "A・C"
+          },
+          {
+            "symbol": "エ",
+            "text": "D・C"
+          }
+        ],
+        "answers": [
+          "ウ"
+        ],
+        "explain": "Aの開口から放射し、Cの操作レバーで弁を操作する。Dは途中のホースである。"
+      }
+    ],
+    "imageAsset": "co2"
+  },
+  "2-1": {
+    "stem": "図は消火器の点検・整備に使う器具の外観図である。記号Aに関する各設問に答えなさい。",
+    "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><image href=\"https://content.safa-lang.com/fire6/figures/practical_tools.jpg\" x=\"0\" y=\"0\" width=\"600\" height=\"400\"/></svg>",
+    "caption": "教材と共通の画風による自作図です。実物写真ではなく、製品によって形状が異なります。",
+    "parts": [
+      {
+        "id": "name",
+        "prompt": "Aの器具名を記入しなさい。",
+        "kind": "text",
+        "category": "name",
+        "answers": [
+          "クランプ台",
+          "消火器クランプ台",
+          "消火器保持具",
+          "本体容器保持具",
+          "クランプ"
+        ],
+        "explain": "クランプ台は「本体容器を固定する」ための器具である。"
+      },
+      {
+        "id": "purpose",
+        "prompt": "その器具の用途を語群から選びなさい。",
+        "kind": "symbol",
+        "category": "selection",
+        "options": [
+          {
+            "symbol": "ア",
+            "text": "本体容器を固定する"
+          },
+          {
+            "symbol": "イ",
+            "text": "キャップを回して開閉する"
+          },
+          {
+            "symbol": "ウ",
+            "text": "消火器の質量を測る"
+          },
+          {
+            "symbol": "エ",
+            "text": "指示圧力計の指示を比較点検する"
+          }
+        ],
+        "answers": [
+          "ア"
+        ],
+        "explain": "名称と用途を対応させる。クランプ台は「本体容器を固定する」。"
+      },
+      {
+        "id": "pair",
+        "prompt": "AとBを一緒に用いる作業で、回転力を加える対象と固定する対象の組合せはどれか。",
+        "kind": "symbol",
+        "category": "selection",
+        "options": [
+          {
+            "symbol": "ア",
+            "text": "本体に回転力／キャップを固定"
+          },
+          {
+            "symbol": "イ",
+            "text": "口金に回転力／ホースを固定"
+          },
+          {
+            "symbol": "ウ",
+            "text": "ホースに回転力／口金を固定"
+          },
+          {
+            "symbol": "エ",
+            "text": "キャップに回転力／本体を固定"
+          }
+        ],
+        "answers": [
+          "エ"
+        ],
+        "explain": "Bはキャップにかけるスパナ、Aは本体容器を保持する台である。"
+      }
+    ],
+    "imageAsset": "tools"
+  },
+  "2-4": {
+    "stem": "図の環と、その下の黒い可動部との位置関係を観察しなさい。",
+    "parts": [
+      {
+        "id": "value",
+        "prompt": "環の下にある軸が通る可動部は何か。",
+        "kind": "text",
+        "category": "name",
+        "answers": [
+          "レバー",
+          "操作レバー",
+          "上レバー"
+        ],
+        "explain": "栓はレバーの穴に通り、操作を機械的に制限する。"
+      },
+      {
+        "id": "inference",
+        "prompt": "装着状態の判断に直接役立つ追加所見はどれか。",
+        "kind": "symbol",
+        "category": "selection",
+        "options": [
+          {
+            "symbol": "ア",
+            "text": "ホースに折れがない"
+          },
+          {
+            "symbol": "イ",
+            "text": "点検日のシールがある"
+          },
+          {
+            "symbol": "ウ",
+            "text": "軸が所定の穴に入っている"
+          },
+          {
+            "symbol": "エ",
+            "text": "容器の薬剤名が読める"
+          }
+        ],
+        "answers": [
+          "ウ"
+        ],
+        "explain": "環の有無と、軸が操作部を拘束する位置にあるかは別の観察。"
+      }
+    ],
+    "imageAsset": "ch4_f40",
+    "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><svg width=\"600\" height=\"400\" viewBox=\"0 0 746 626\"><svg width=\"746\" height=\"626\" viewBox=\"134 244 746 626\" overflow=\"hidden\"><image href=\"https://content.safa-lang.com/fire6/figures/ch4_f40.jpg\" width=\"1536\" height=\"1024\"/></svg></svg></svg>",
+    "caption": "設問で観察する部分を拡大した図。",
+    "imageCrop": {
+      "x": 134,
+      "y": 244,
+      "width": 746,
+      "height": 626,
+      "sourceWidth": 1536,
+      "sourceHeight": 1024
+    }
+  },
+  "3-4": {
+    "stem": "写真の操作部を、未使用時の同一機種と比較して点検する。",
+    "parts": [
+      {
+        "id": "value",
+        "prompt": "図の表示装置は、キャップ側面とレバーの先端のどちらに位置するか。",
+        "kind": "text",
+        "category": "name",
+        "answers": [
+          "キャップ側面",
+          "キャップの側面",
+          "キャップ側"
+        ],
+        "explain": "レバー先端から離れた円形の座に作動の形跡が現れている。"
+      },
+      {
+        "id": "inference",
+        "prompt": "表示に変化を認めたとき、その所見だけで点検票に記載できる内容はどれか。",
+        "kind": "symbol",
+        "category": "selection",
+        "options": [
+          {
+            "symbol": "ア",
+            "text": "指示圧力は下限を下回る"
+          },
+          {
+            "symbol": "イ",
+            "text": "放射操作の形跡あり"
+          },
+          {
+            "symbol": "ウ",
+            "text": "規定薬剤量の全量を放射"
+          },
+          {
+            "symbol": "エ",
+            "text": "加圧ガス容器は完全に空"
+          }
+        ],
+        "answers": [
+          "イ"
+        ],
+        "explain": "表示は操作の形跡であり、薬剤量や圧力の実測値は示さない。"
+      }
+    ],
+    "imageAsset": "ch4_f16",
+    "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><svg width=\"600\" height=\"400\" viewBox=\"0 0 686 502\"><svg width=\"686\" height=\"502\" viewBox=\"785 268 686 502\" overflow=\"hidden\"><image href=\"https://content.safa-lang.com/fire6/figures/ch4_f16.jpg\" width=\"1536\" height=\"1024\"/></svg></svg></svg>",
+    "caption": "設問で観察する部分を拡大した図。",
+    "imageCrop": {
+      "x": 785,
+      "y": 268,
+      "width": 686,
+      "height": 502,
+      "sourceWidth": 1536,
+      "sourceHeight": 1024
+    }
+  },
+  "3-1": {
+    "stem": "円すい状の部品を観察し、異物を分ける働きと流路の関係を考えなさい。",
+    "parts": [
+      {
+        "id": "value",
+        "prompt": "細かい孔をもつこの部品の名称は何か。",
+        "kind": "text",
+        "category": "name",
+        "answers": [
+          "ろ過網",
+          "濾過網",
+          "ろか網"
+        ],
+        "explain": "多数の網目で薬剤流路に入る異物を捕らえる。"
+      },
+      {
+        "id": "inference",
+        "prompt": "異物を取り除いても網に裂け目が残った。健全な網と比べた主な問題はどれか。",
+        "kind": "symbol",
+        "category": "selection",
+        "options": [
+          {
+            "symbol": "ア",
+            "text": "開口面積が増えると容器圧力が上昇する"
+          },
+          {
+            "symbol": "イ",
+            "text": "網の下流で異物が捕捉されやすくなる"
+          },
+          {
+            "symbol": "ウ",
+            "text": "大きな異物も下流へ通り得る"
+          },
+          {
+            "symbol": "エ",
+            "text": "通過できる粒子の上限が小さくなる"
+          }
+        ],
+        "answers": [
+          "ウ"
+        ],
+        "explain": "破れた部分は所定の網目より大きく、ノズル側へ異物が移動し得る。"
+      }
+    ],
+    "imageAsset": "ch6_f23",
+    "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><svg width=\"600\" height=\"400\" viewBox=\"0 0 761 701\"><svg width=\"761\" height=\"701\" viewBox=\"373 144 761 701\" overflow=\"hidden\"><image href=\"https://content.safa-lang.com/fire6/figures/ch6_f23.jpg\" width=\"1536\" height=\"1024\"/></svg></svg></svg>",
+    "caption": "設問で観察する部分を拡大した図。",
+    "imageCrop": {
+      "x": 373,
+      "y": 144,
+      "width": 761,
+      "height": 701,
+      "sourceWidth": 1536,
+      "sourceHeight": 1024
+    }
+  },
+  "3-2": {
+    "stem": "図の「指針と外観の照合」を読み、観察結果と点検票に記録する内容を判断しなさい。",
+    "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><text x=\"24\" y=\"47\" font-family=\"sans-serif\" font-size=\"30\" text-anchor=\"start\" fill=\"#18374a\">指針と外観の照合</text><g transform=\"translate(16 88) scale(1.65)\"><path d=\"M73 120h15v25H73Z\" fill=\"url(#steel)\" stroke=\"#263e49\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"80\" cy=\"76\" r=\"47\" fill=\"url(#steel)\" stroke=\"#263e49\" stroke-width=\"2\"/><circle cx=\"80\" cy=\"76\" r=\"40\" fill=\"#fcfcf7\" stroke=\"#263e49\" stroke-width=\"2\"/><path d=\"M56 50 Q80 32 104 50\" fill=\"none\" stroke=\"#52906f\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M48.5 81.6 l-3.9 0.7\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M48.5 70.4 l-3.9 -0.7\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M52.3 60.0 l-3.5 -2.0\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M59.4 51.5 l-2.6 -3.1\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M69.1 45.9 l-1.4 -3.8\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M80.0 44.0 l0.0 -4.0\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M90.9 45.9 l1.4 -3.8\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M100.6 51.5 l2.6 -3.1\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M107.7 60.0 l3.5 -2.0\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M111.5 70.4 l3.9 -0.7\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M111.5 81.6 l3.9 0.7\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M80 76 L107.1 59.0\" fill=\"none\" stroke=\"#b2463b\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"80\" cy=\"76\" r=\"4\" fill=\"#34494f\" stroke=\"#263e49\" stroke-width=\"2\"/></g><text x=\"140\" y=\"346\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"middle\" fill=\"#18374a\">低い  ←  圧力  →  高い</text><rect x=\"278\" y=\"78\" width=\"297\" height=\"82\" rx=\"12\" fill=\"#ebf3f5\"/><text x=\"292\" y=\"105\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">圧力の旧記録</text><text x=\"292\" y=\"138\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">範囲内</text><rect x=\"278\" y=\"174\" width=\"297\" height=\"82\" rx=\"12\" fill=\"#ebf3f5\"/><text x=\"292\" y=\"201\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">ノズル</text><text x=\"292\" y=\"234\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">損傷なし</text><rect x=\"278\" y=\"270\" width=\"297\" height=\"82\" rx=\"12\" fill=\"#ebf3f5\"/><text x=\"292\" y=\"297\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">測定条件</text><text x=\"292\" y=\"330\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">使用温度範囲内</text></svg>",
+    "caption": "練習用に作成した点検記録。記載はこの設問の条件です。",
+    "parts": [
+      {
+        "id": "record",
+        "prompt": "指針は使用圧力範囲の上限と下限のどちらを超えているか。",
+        "kind": "text",
+        "category": "name",
+        "answers": [
+          "上限",
+          "上限値"
+        ],
+        "explain": "右に行くほど圧力が高い目盛で、指針は緑色帯より右。ノズルには異常が記録されていない。"
+      },
+      {
+        "id": "decision",
+        "prompt": "図と現物の所見で訂正する欄を選びなさい。",
+        "kind": "symbol",
+        "category": "selection",
+        "options": [
+          {
+            "symbol": "ア",
+            "text": "圧力の指示だけ"
+          },
+          {
+            "symbol": "イ",
+            "text": "ノズルの外観だけ"
+          },
+          {
+            "symbol": "ウ",
+            "text": "圧力の指示とノズルの外観"
+          },
+          {
+            "symbol": "エ",
+            "text": "どちらも訂正不要"
+          }
+        ],
+        "answers": [
+          "ア"
+        ],
+        "explain": "右に行くほど圧力が高い目盛で、指針は緑色帯より右。ノズルには異常が記録されていない。"
+      },
+      {
+        "id": "reason",
+        "kind": "text",
+        "category": "reason",
+        "prompt": "旧記録と現在の指針が異なる。今回の所見に測定時の温度条件も添えるのはなぜか。",
+        "answers": [
+          "容器内のガス圧は温度によって変わるため、同じ条件で比較できるようにする。"
+        ],
+        "explain": "容器内のガス圧は温度によって変わるため、同じ条件で比較できるようにする。",
+        "rubric": {
+          "criteria": [
+            {
+              "label": "温度が変化すると圧力も変わる",
+              "patterns": [
+                "(温度.{0,18}(圧力|ガス圧)|圧力.{0,18}温度).{0,12}(変|影響|左右)"
+              ]
+            }
+          ],
+          "contradictions": []
+        }
+      }
+    ]
+  },
+  "5-2": {
+    "stem": "同一の設定圧力で2回測定した。繰返しで結果が変わるかも調べる。",
+    "parts": [
+      {
+        "id": "value",
+        "prompt": "被検器の表示は標準器より何MPa低いか。",
+        "kind": "text",
+        "category": "calculation",
+        "answers": [
+          "0.04",
+          "0.04MPa"
+        ],
+        "explain": "0.81－0.77＝0.04 MPa。"
+      },
+      {
+        "id": "reason",
+        "kind": "text",
+        "category": "reason",
+        "prompt": "同じ圧力を同時に加えて、2台の指示値を比較する理由を説明しなさい。",
+        "answers": [
+          "測定条件をそろえれば、指示値の差を、加えた圧力の違いと取り違えずに評価できるから。"
+        ],
+        "explain": "測定条件をそろえれば、指示値の差を、加えた圧力の違いと取り違えずに評価できるから。",
+        "rubric": {
+          "criteria": [
+            {
+              "label": "基準側と被検側の圧力条件をそろえる",
+              "patterns": [
+                "(条件|圧力).{0,10}(同じ|そろ|揃|等しく)"
+              ]
+            },
+            {
+              "label": "指示値のずれを評価する",
+              "patterns": [
+                "(指示|表示|読み).{0,12}(差|ずれ|誤差).{0,12}(評価|確認|調べ|比較|わか|分か)"
+              ]
+            }
+          ],
+          "contradictions": [
+            "異なる圧力.{0,8}(比較すればよい|でよい)"
+          ]
+        }
+      },
+      {
+        "id": "repeat",
+        "prompt": "この結果で裏付けられる所見はどれか。",
+        "kind": "symbol",
+        "category": "selection",
+        "options": [
+          {
+            "symbol": "ア",
+            "text": "基準器の目盛にずれがある"
+          },
+          {
+            "symbol": "イ",
+            "text": "この圧力点で指示差が再現した"
+          },
+          {
+            "symbol": "ウ",
+            "text": "全目盛で同じ指示差が生じる"
+          },
+          {
+            "symbol": "エ",
+            "text": "被検器の針が作動しない"
+          }
+        ],
+        "answers": [
+          "イ"
+        ],
+        "explain": "2回とも同じ差だが、他の圧力での差や両器の絶対精度はこの記録だけでは分からない。"
+      }
+    ],
+    "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 360\"><rect width=\"600\" height=\"360\" fill=\"#fff\"/><text x=\"24\" y=\"43\" font-size=\"28\" fill=\"#163449\">並列につないだ二つの計器</text><rect x=\"20\" y=\"60\" width=\"560\" height=\"52\" rx=\"4\" fill=\"#eff4f6\"/><text x=\"34\" y=\"94\" font-size=\"22\" fill=\"#163449\">測定</text><text x=\"250\" y=\"94\" font-size=\"22\" fill=\"#163449\">基準器　／　被検器</text><rect x=\"20\" y=\"117\" width=\"560\" height=\"52\" rx=\"4\" fill=\"#eff4f6\"/><text x=\"34\" y=\"151\" font-size=\"22\" fill=\"#163449\">1回目</text><text x=\"250\" y=\"151\" font-size=\"22\" fill=\"#163449\">0.81　／　0.77 MPa</text><rect x=\"20\" y=\"174\" width=\"560\" height=\"52\" rx=\"4\" fill=\"#eff4f6\"/><text x=\"34\" y=\"208\" font-size=\"22\" fill=\"#163449\">2回目</text><text x=\"250\" y=\"208\" font-size=\"22\" fill=\"#163449\">0.81　／　0.77 MPa</text></svg>",
+    "caption": "設問用の模式図。"
+  },
+  "5-4": {
+    "stem": "2台とも指定された温度で測定した。次の計器記録から、使用圧力範囲からのずれを比較しなさい。",
+    "parts": [
+      {
+        "id": "value",
+        "prompt": "個体イの指示と近い方の境界値との差をMPaで答えなさい。",
+        "kind": "text",
+        "category": "calculation",
+        "answers": [
+          "0.08",
+          "0.08MPa"
+        ],
+        "explain": "0.70－0.62＝0.08 MPa。"
+      },
+      {
+        "id": "inference",
+        "prompt": "個体イとロの逸脱の大きさを比べた結果はどれか。",
+        "kind": "symbol",
+        "category": "selection",
+        "options": [
+          {
+            "symbol": "ア",
+            "text": "高い側だけが大きい"
+          },
+          {
+            "symbol": "イ",
+            "text": "一方だけが帯の中にある"
+          },
+          {
+            "symbol": "ウ",
+            "text": "上下の方向は逆だが等しい"
+          },
+          {
+            "symbol": "エ",
+            "text": "低い側だけが大きい"
+          }
+        ],
+        "answers": [
+          "ウ"
+        ],
+        "explain": "上限との差も1.06－0.98＝0.08 MPa。"
+      }
+    ],
+    "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 360\"><rect width=\"600\" height=\"360\" fill=\"#fff\"/><text x=\"24\" y=\"43\" font-size=\"28\" fill=\"#163449\">比較点検　単位 MPa</text><rect x=\"20\" y=\"60\" width=\"560\" height=\"52\" rx=\"4\" fill=\"#eff4f6\"/><text x=\"34\" y=\"94\" font-size=\"22\" fill=\"#163449\">銘板の範囲</text><text x=\"250\" y=\"94\" font-size=\"22\" fill=\"#163449\">0.70 ～ 0.98</text><rect x=\"20\" y=\"117\" width=\"560\" height=\"52\" rx=\"4\" fill=\"#eff4f6\"/><text x=\"34\" y=\"151\" font-size=\"22\" fill=\"#163449\">個体イ</text><text x=\"250\" y=\"151\" font-size=\"22\" fill=\"#163449\">0.62</text><rect x=\"20\" y=\"174\" width=\"560\" height=\"52\" rx=\"4\" fill=\"#eff4f6\"/><text x=\"34\" y=\"208\" font-size=\"22\" fill=\"#163449\">個体ロ</text><text x=\"250\" y=\"208\" font-size=\"22\" fill=\"#163449\">1.06</text></svg>",
+    "caption": "設問用の模式図。"
+  },
+  "7-1": {
+    "stem": "同じノズルに対するろ過網の検査記録である。径の上限は6 mm、網目合計面積の下限は1,500 mm²とする。",
+    "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 360\"><rect width=\"600\" height=\"360\" fill=\"#fff\"/><text x=\"24\" y=\"43\" font-size=\"28\" fill=\"#163449\">交換品検査　　最大径／合計面積</text><rect x=\"20\" y=\"60\" width=\"560\" height=\"52\" rx=\"4\" fill=\"#eff4f6\"/><text x=\"34\" y=\"94\" font-size=\"22\" fill=\"#163449\">甲</text><text x=\"250\" y=\"94\" font-size=\"22\" fill=\"#163449\">5 mm　／　1,480 mm²</text><rect x=\"20\" y=\"117\" width=\"560\" height=\"52\" rx=\"4\" fill=\"#eff4f6\"/><text x=\"34\" y=\"151\" font-size=\"22\" fill=\"#163449\">乙</text><text x=\"250\" y=\"151\" font-size=\"22\" fill=\"#163449\">6 mm　／　1,520 mm²</text><rect x=\"20\" y=\"174\" width=\"560\" height=\"52\" rx=\"4\" fill=\"#eff4f6\"/><text x=\"34\" y=\"208\" font-size=\"22\" fill=\"#163449\">丙</text><text x=\"250\" y=\"208\" font-size=\"22\" fill=\"#163449\">7 mm　／　1,550 mm²</text></svg>",
+    "caption": "設問用の模式図。",
+    "parts": [
+      {
+        "id": "candidate",
+        "prompt": "二つの条件を同時に満たす候補の記号を書きなさい。",
+        "kind": "text",
+        "category": "name",
+        "answers": [
+          "乙"
+        ],
+        "explain": "甲は面積不足、丙は最大径超過。乙は径が上限ちょうどで、合計面積も下限以上。"
+      },
+      {
+        "id": "redesign",
+        "prompt": "甲の網目を全て同じ径のまま設計変更する。適合に向かう変更はどれか。",
+        "kind": "symbol",
+        "category": "selection",
+        "options": [
+          {
+            "symbol": "ア",
+            "text": "目数を維持して網材を厚くする"
+          },
+          {
+            "symbol": "イ",
+            "text": "目数を維持して網材を薄くする"
+          },
+          {
+            "symbol": "ウ",
+            "text": "開いている目の数を増やす"
+          },
+          {
+            "symbol": "エ",
+            "text": "開いている目の数を減らす"
+          }
+        ],
+        "answers": [
+          "ウ"
+        ],
+        "explain": "1個の開口面積が変わらない条件なので、目数を増やすと開口の合計面積が増える。"
+      }
+    ]
+  },
+  "7-3": {
+    "stem": "図の「点検前に見る記録の種類」を読み、観察結果と点検票に記録する内容を判断しなさい。",
+    "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><text x=\"24\" y=\"47\" font-family=\"sans-serif\" font-size=\"30\" text-anchor=\"start\" fill=\"#18374a\">点検前に見る記録の種類</text><rect x=\"24\" y=\"81\" width=\"266\" height=\"114\" rx=\"12\" fill=\"#eaf1f1\"/><text x=\"38\" y=\"108\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">確認 A</text><text x=\"38\" y=\"141\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">収納状態を目視</text><rect x=\"310\" y=\"81\" width=\"266\" height=\"114\" rx=\"12\" fill=\"#f1f3f8\"/><text x=\"324\" y=\"108\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">確認 B</text><text x=\"324\" y=\"141\" font-family=\"sans-serif\" font-size=\"26\" text-anchor=\"start\" fill=\"#18374a\">指針位置を読む</text><rect x=\"24\" y=\"216\" width=\"266\" height=\"114\" rx=\"12\" fill=\"#eaf1f1\"/><text x=\"38\" y=\"243\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">確認 C</text><text x=\"38\" y=\"276\" font-family=\"sans-serif\" font-size=\"21\" text-anchor=\"start\" fill=\"#18374a\">粉末を試料皿に採り観察</text><rect x=\"310\" y=\"216\" width=\"266\" height=\"114\" rx=\"12\" fill=\"#f1f3f8\"/><text x=\"324\" y=\"243\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"start\" fill=\"#18374a\">確認 D</text><text x=\"324\" y=\"276\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"start\" fill=\"#18374a\">器具までの距離を測る</text><path d=\"M300 90v225\" stroke=\"#a5b7c0\" stroke-width=\"2\" stroke-dasharray=\"6 6\"/></svg>",
+    "caption": "練習用に作成した点検記録。記載はこの設問の条件です。",
+    "parts": [
+      {
+        "id": "record",
+        "prompt": "内部及び機能に係る確認に該当する記号を記入しなさい。",
+        "kind": "text",
+        "category": "name",
+        "answers": [
+          "C",
+          "C欄"
+        ],
+        "explain": "収納状態や歩行距離は設置状況。薬剤の内部確認は別の点検区分に当たる。"
+      },
+      {
+        "id": "decision",
+        "prompt": "AとDを点検票にまとめる欄を選びなさい。",
+        "kind": "symbol",
+        "category": "selection",
+        "options": [
+          {
+            "symbol": "ア",
+            "text": "設置状況"
+          },
+          {
+            "symbol": "イ",
+            "text": "外形の表示"
+          },
+          {
+            "symbol": "ウ",
+            "text": "内部及び機能"
+          },
+          {
+            "symbol": "エ",
+            "text": "耐圧性能"
+          }
+        ],
+        "answers": [
+          "ア"
+        ],
+        "explain": "収納状態や歩行距離は設置状況。薬剤の内部確認は別の点検区分に当たる。"
+      },
+      {
+        "id": "reason",
+        "kind": "text",
+        "category": "reason",
+        "prompt": "点検項目Dを現地で測るとき、図面上の直線だけでは距離を過小に見積もる場合があるのはなぜか。",
+        "answers": [
+          "壁や間仕切りを迂回するため、実際に歩ける経路は直線より長くなる場合がある。"
+        ],
+        "explain": "壁や間仕切りを迂回するため、実際に歩ける経路は直線より長くなる場合がある。",
+        "rubric": {
+          "criteria": [
+            {
+              "label": "壁等を迂回する実際の経路",
+              "patterns": [
+                "(壁|仕切|障害物).{0,16}(迂回|回り込|避け|回り道)"
+              ]
+            }
+          ],
+          "contradictions": []
+        }
+      }
+    ]
+  },
+  "7-4": {
+    "stem": "同じ計器を2回点検した。指針位置は写真で記録したが、2回目に目盛板がずれていた。",
+    "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><defs>\n<linearGradient id=\"steel\" x2=\".94\" y2=\".3\"><stop stop-color=\"#425b65\"/><stop offset=\".24\" stop-color=\"#dbe7e7\"/><stop offset=\".49\" stop-color=\"#abbcc0\"/><stop offset=\".76\" stop-color=\"#ebf0ef\"/><stop offset=\"1\" stop-color=\"#667e88\"/></linearGradient>\n<linearGradient id=\"red\"><stop stop-color=\"#893638\"/><stop offset=\".32\" stop-color=\"#eb7963\"/><stop offset=\".70\" stop-color=\"#c04438\"/><stop offset=\"1\" stop-color=\"#84373b\"/></linearGradient>\n<pattern id=\"mesh\" width=\"5\" height=\"5\" patternUnits=\"userSpaceOnUse\"><rect width=\"5\" height=\"5\" fill=\"#b2c0bf\"/><path d=\"M0 0h5v5\" stroke=\"#435a62\" fill=\"none\"/></pattern>\n</defs><rect width=\"600\" height=\"400\" rx=\"16\" fill=\"#f4f7f6\"/><text x=\"28\" y=\"46\" font-family=\"sans-serif\" font-size=\"26\" fill=\"#263e49\" text-anchor=\"start\">点検器材　形状を観察</text><g transform=\"translate(152 50) scale(1.73)\"><path d=\"M73 120h15v25H73Z\" fill=\"url(#steel)\" stroke=\"#263e49\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"80\" cy=\"76\" r=\"47\" fill=\"url(#steel)\" stroke=\"#263e49\" stroke-width=\"2\"/><circle cx=\"80\" cy=\"76\" r=\"40\" fill=\"#fcfcf7\" stroke=\"#263e49\" stroke-width=\"2\"/><path d=\"M56 50 Q80 32 104 50\" fill=\"none\" stroke=\"#52906f\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M48.5 81.6 l-3.9 0.7\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M48.5 70.4 l-3.9 -0.7\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M52.3 60.0 l-3.5 -2.0\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M59.4 51.5 l-2.6 -3.1\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M69.1 45.9 l-1.4 -3.8\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M80.0 44.0 l0.0 -4.0\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M90.9 45.9 l1.4 -3.8\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M100.6 51.5 l2.6 -3.1\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M107.7 60.0 l3.5 -2.0\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M111.5 70.4 l3.9 -0.7\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M111.5 81.6 l3.9 0.7\" fill=\"none\" stroke=\"#263e49\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M80 76 L80.0 44.0\" fill=\"none\" stroke=\"#b2463b\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"80\" cy=\"76\" r=\"4\" fill=\"#34494f\" stroke=\"#263e49\" stroke-width=\"2\"/></g><text x=\"26\" y=\"378\" font-family=\"sans-serif\" font-size=\"19\" fill=\"#263e49\" text-anchor=\"start\">形状を読み取るための模式図。縮尺は一定ではない。</text></svg>",
+    "caption": "部品・器具の形状を表した原図。寸法は機種によって異なる。",
+    "parts": [
+      {
+        "id": "name",
+        "prompt": "計器の指針を読み取る基準となる、線と数値を表示する部材名を書きなさい。",
+        "kind": "text",
+        "category": "name",
+        "answers": [
+          "目盛板",
+          "目盛り板",
+          "文字板"
+        ],
+        "explain": "指針は目盛板上の位置と組み合わせて値を示す。"
+      },
+      {
+        "id": "observation",
+        "prompt": "2回目の写真で針が同じ向きに見える。圧力の比較に必要な確認はどれか。",
+        "kind": "symbol",
+        "category": "selection",
+        "options": [
+          {
+            "symbol": "ア",
+            "text": "写真の針の長さが等しいか"
+          },
+          {
+            "symbol": "イ",
+            "text": "前後の写真の外径が等しいか"
+          },
+          {
+            "symbol": "ウ",
+            "text": "前後の写真で針の色が等しいか"
+          },
+          {
+            "symbol": "エ",
+            "text": "目盛板と指針の相対位置が正しいか"
+          }
+        ],
+        "answers": [
+          "エ"
+        ],
+        "explain": "目盛板のずれが疑われるので針の向きだけでは同じ圧力とは言えない。計器の健全性を確認する。"
+      }
+    ]
+  },
+  "7-5": {
+    "stem": "廊下に沿った距離を示す。小型消火器を置けるのはP・Qの一方のみで、上限は20 mである。",
+    "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 360\"><rect width=\"600\" height=\"360\" fill=\"#fff\"/><text x=\"24\" y=\"43\" font-size=\"28\" fill=\"#163449\">設置候補　各地点からの歩行距離</text><rect x=\"20\" y=\"60\" width=\"560\" height=\"52\" rx=\"4\" fill=\"#eff4f6\"/><text x=\"34\" y=\"94\" font-size=\"22\" fill=\"#163449\">地点</text><text x=\"250\" y=\"94\" font-size=\"22\" fill=\"#163449\">Pまで　／　Qまで</text><rect x=\"20\" y=\"117\" width=\"560\" height=\"52\" rx=\"4\" fill=\"#eff4f6\"/><text x=\"34\" y=\"151\" font-size=\"22\" fill=\"#163449\">売場奥</text><text x=\"250\" y=\"151\" font-size=\"22\" fill=\"#163449\">17 m　／　19 m</text><rect x=\"20\" y=\"174\" width=\"560\" height=\"52\" rx=\"4\" fill=\"#eff4f6\"/><text x=\"34\" y=\"208\" font-size=\"22\" fill=\"#163449\">倉庫奥</text><text x=\"250\" y=\"208\" font-size=\"22\" fill=\"#163449\">23 m　／　18 m</text><rect x=\"20\" y=\"231\" width=\"560\" height=\"52\" rx=\"4\" fill=\"#eff4f6\"/><text x=\"34\" y=\"265\" font-size=\"22\" fill=\"#163449\">事務室奥</text><text x=\"250\" y=\"265\" font-size=\"22\" fill=\"#163449\">12 m　／　14 m</text></svg>",
+    "caption": "設問用の模式図。",
+    "parts": [
+      {
+        "id": "site",
+        "prompt": "3地点すべてをカバーする候補を記号で答えなさい。",
+        "kind": "text",
+        "category": "name",
+        "answers": [
+          "Q"
+        ],
+        "explain": "Qの最長は19 m。Pでは倉庫奥から23 mとなる。"
+      },
+      {
+        "id": "change",
+        "prompt": "工事で売場奥からQまでが4 m延びる。工事後の評価はどれか。",
+        "kind": "symbol",
+        "category": "selection",
+        "options": [
+          {
+            "symbol": "ア",
+            "text": "P・Qの単独配置はいずれも不足"
+          },
+          {
+            "symbol": "イ",
+            "text": "Pだけで全地点をカバーできる"
+          },
+          {
+            "symbol": "ウ",
+            "text": "Qだけで全地点をカバーできる"
+          },
+          {
+            "symbol": "エ",
+            "text": "最長距離は変わるが両案とも適合"
+          }
+        ],
+        "answers": [
+          "ア"
+        ],
+        "explain": "Pの倉庫奥は23 mのまま、Qでは売場奥が23 mになり、それぞれ死角が残る。"
+      }
+    ]
+  },
+  "6-1": {
+    "stem": "収納箱の扉は手前に開く。標識は所定位置にあり、図は点検時の配置を上から見たものである。",
+    "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 360\"><rect width=\"600\" height=\"360\" fill=\"#fff\"/><rect x=\"25\" y=\"40\" width=\"550\" height=\"16\" fill=\"#788891\"/><rect x=\"180\" y=\"58\" width=\"250\" height=\"94\" fill=\"#e1eff2\" stroke=\"#263e50\" stroke-width=\"4\"/><text x=\"215\" y=\"111\" font-size=\"22\" fill=\"#163449\">消火器収納箱</text><path d=\"M180 152 L180 234 A82 82 0 0 0 262 152\" fill=\"none\" stroke=\"#d67332\" stroke-width=\"3\" stroke-dasharray=\"6 3\"/><rect x=\"189\" y=\"178\" width=\"165\" height=\"61\" rx=\"6\" fill=\"#c4d1d8\" stroke=\"#365368\" stroke-width=\"4\"/><text x=\"222\" y=\"219\" font-size=\"22\" fill=\"#163449\">台車</text><text x=\"27\" y=\"307\" font-size=\"22\" fill=\"#163449\">平面図　破線は扉を開く範囲</text></svg>",
+    "caption": "設問用の模式図。",
+    "parts": [
+      {
+        "id": "record",
+        "prompt": "使用時の取り出しに支障を及ぼす物を記入しなさい。",
+        "kind": "text",
+        "category": "name",
+        "answers": [
+          "台車",
+          "前面の台車"
+        ],
+        "explain": "台車が前面をふさぎ、取り出しに影響する。標識は見えており、圧力も緑色帯内である。"
+      },
+      {
+        "id": "decision",
+        "prompt": "点検票で不適合を記録する区分を選びなさい。",
+        "kind": "symbol",
+        "category": "selection",
+        "options": [
+          {
+            "symbol": "ア",
+            "text": "本体容器の腐食"
+          },
+          {
+            "symbol": "イ",
+            "text": "指示圧力計の指示"
+          },
+          {
+            "symbol": "ウ",
+            "text": "設置状況の標識"
+          },
+          {
+            "symbol": "エ",
+            "text": "設置状況の設置場所"
+          }
+        ],
+        "answers": [
+          "エ"
+        ],
+        "explain": "台車が前面をふさぎ、取り出しに影響する。標識は見えており、圧力も緑色帯内である。"
+      },
+      {
+        "id": "reason",
+        "kind": "text",
+        "category": "reason",
+        "prompt": "標識が見えていても設置場所を是正する理由を書きなさい。",
+        "answers": [
+          "標識が見えても台車が前面の経路をふさぎ、必要時に取り出しにくくなるため。"
+        ],
+        "explain": "標識が見えても台車が前面の経路をふさぎ、必要時に取り出しにくくなるため。",
+        "rubric": {
+          "criteria": [
+            {
+              "label": "取り出しの支障を説明",
+              "patterns": [
+                "台車.{0,25}(取り出|取出|持ち出).{0,18}(にく|妨|支障)"
+              ]
+            }
+          ],
+          "contradictions": []
+        }
+      }
+    ]
+  },
+  "6-2": {
+    "stem": "図は消火器の放射経路の一部を横から見たものである。矢印の位置と、その周囲の形状を観察しなさい。",
+    "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 360\"><rect width=\"600\" height=\"360\" fill=\"#fff\"/><path d=\"M75 225 Q180 130 304 170 T520 159\" fill=\"none\" stroke=\"#303942\" stroke-width=\"56\"/><path d=\"M76 215 Q184 121 306 160\" fill=\"none\" stroke=\"#62727d\" stroke-width=\"6\"/><path d=\"M328 153 l-8 13 10 5 -11 19 22 -19 -9 -8 7 -9Z\" fill=\"#eecc9a\"/><path d=\"M402 86 L348 143 M349 130 l-3 17 16 -6\" fill=\"none\" stroke=\"#bd4137\" stroke-width=\"5\"/><path d=\"M480 145 l53 -15 16 43 -53 18Z\" fill=\"#a2adb6\" stroke=\"#4c6070\" stroke-width=\"4\"/><text x=\"350\" y=\"68\" font-size=\"22\" fill=\"#163449\">観察箇所</text><text x=\"30\" y=\"315\" font-size=\"22\" fill=\"#163449\">放射経路の一部（側面）</text></svg>",
+    "caption": "設問用の模式図。",
+    "parts": [
+      {
+        "id": "location",
+        "prompt": "矢印の箇所に見える異常は、どの部品の点検欄に記入するか。",
+        "kind": "text",
+        "category": "name",
+        "answers": [
+          "ホース",
+          "放射ホース"
+        ],
+        "explain": "金属製の金具と隣接するが、開きはホース外皮にある。"
+      },
+      {
+        "id": "finding",
+        "prompt": "この図から直接記録できるものはどれか。",
+        "kind": "symbol",
+        "category": "selection",
+        "options": [
+          {
+            "symbol": "ア",
+            "text": "ホースの内層の全面剝離"
+          },
+          {
+            "symbol": "イ",
+            "text": "放射時の金具からの漏れ"
+          },
+          {
+            "symbol": "ウ",
+            "text": "ホース外皮の亀裂"
+          },
+          {
+            "symbol": "エ",
+            "text": "金具との締結ねじの緩み"
+          }
+        ],
+        "answers": [
+          "ウ"
+        ],
+        "explain": "外皮が裂けている。内部の状態、ねじの締結力、放射中の漏れは外観図だけでは確定できない。"
+      }
+    ]
+  },
+  "2-5": {
+    "stem": "図の消火器を保管場所から使用場所まで運ぶ場面を考えなさい。",
+    "parts": [
+      {
+        "id": "value",
+        "prompt": "外観に基づき、この機器の運搬方式を記入しなさい。",
+        "kind": "text",
+        "category": "name",
+        "answers": [
+          "車載式",
+          "車載式消火器"
+        ],
+        "explain": "本体を車輪付きの台車に載せ、人が押すか引いて運ぶ車載式である。自動車に備え付ける「自動車用」は用途を表す。"
+      },
+      {
+        "id": "inference",
+        "prompt": "この機器を定位置から扉を通して運ぶ計画で、図の構造上とくに確認が必要な組合せはどれか。",
+        "kind": "symbol",
+        "category": "selection",
+        "options": [
+          {
+            "symbol": "ア",
+            "text": "車輪の直径と扉の有効高さだけ"
+          },
+          {
+            "symbol": "イ",
+            "text": "車輪間を含む機体幅と通路の段差"
+          },
+          {
+            "symbol": "ウ",
+            "text": "車軸の高さと扉の有効幅だけ"
+          },
+          {
+            "symbol": "エ",
+            "text": "本体容器の直径と通路の天井高だけ"
+          }
+        ],
+        "answers": [
+          "イ"
+        ],
+        "explain": "車輪を備えた機体が扉を通過でき、段差で運搬が妨げられないかを確認する。"
+      }
+    ],
+    "imageAsset": "ch4_f31",
+    "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><svg width=\"600\" height=\"400\" viewBox=\"0 0 567 249\"><svg width=\"567\" height=\"249\" viewBox=\"949 666 567 249\" overflow=\"hidden\"><image href=\"https://content.safa-lang.com/fire6/figures/ch4_f31.jpg\" width=\"1536\" height=\"1024\"/></svg></svg></svg>",
+    "caption": "設問で観察する部分を拡大した図。",
+    "imageCrop": {
+      "x": 949,
+      "y": 666,
+      "width": 567,
+      "height": 249,
+      "sourceWidth": 1536,
+      "sourceHeight": 1024
+    }
+  },
+  "2-2": {
+    "stem": "図の試料と同じ外観に見える回収粉末がある。容器の表示は読めるが、回収後の保管容器にはラベルがない。",
+    "parts": [
+      {
+        "id": "value",
+        "prompt": "元の銘板に「ABC粉末」とある場合に想定する、普通火災への適応に関係する塩の名称を答えなさい。",
+        "kind": "text",
+        "category": "name",
+        "answers": [
+          "りん酸アンモニウム",
+          "リン酸アンモニウム",
+          "燐酸アンモニウム",
+          "第一リン酸アンモニウム"
+        ],
+        "explain": "りん酸塩が燃焼面を覆う作用がある。"
+      },
+      {
+        "id": "inference",
+        "prompt": "回収粉末が指定品であることを裏付ける資料はどれか。",
+        "kind": "symbol",
+        "category": "selection",
+        "options": [
+          {
+            "symbol": "ア",
+            "text": "同じ保管棚にある機器の充てん量一覧"
+          },
+          {
+            "symbol": "イ",
+            "text": "同じ識別色に見える別ロットの色見本"
+          },
+          {
+            "symbol": "ウ",
+            "text": "別の回収容器に貼られた同年製の銘板"
+          },
+          {
+            "symbol": "エ",
+            "text": "回収元の個体番号と指定薬剤を結びつけた履歴"
+          }
+        ],
+        "answers": [
+          "エ"
+        ],
+        "explain": "試料と回収元の対応関係が必要。別個体や色だけでは試料の来歴が分からない。"
+      }
+    ],
+    "imageAsset": "ch4_f35",
+    "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><svg width=\"600\" height=\"400\" viewBox=\"0 0 343 258\"><svg width=\"343\" height=\"258\" viewBox=\"25 258 343 258\" overflow=\"hidden\"><image href=\"https://content.safa-lang.com/fire6/figures/ch4_f35.jpg\" width=\"1536\" height=\"1024\"/></svg></svg></svg>",
+    "caption": "設問で観察する部分を拡大した図。",
+    "imageCrop": {
+      "x": 25,
+      "y": 258,
+      "width": 343,
+      "height": 258,
+      "sourceWidth": 1536,
+      "sourceHeight": 1024
+    }
+  },
+  "5-1": {
+    "stem": "図は能力試験で燃料を収容する模型を横から見た模式図である。",
+    "parts": [
+      {
+        "id": "value",
+        "prompt": "この模型に対応する能力単位の火災区分をアルファベットで答えなさい。",
+        "kind": "text",
+        "category": "name",
+        "answers": [
+          "B",
+          "Ｂ"
+        ],
+        "explain": "油火災の消火能力を評価する。"
+      },
+      {
+        "id": "inference",
+        "prompt": "その試験だけで決定できない表示はどれか。",
+        "kind": "symbol",
+        "category": "selection",
+        "options": [
+          {
+            "symbol": "ア",
+            "text": "燃焼液面への消火効果"
+          },
+          {
+            "symbol": "イ",
+            "text": "普通火災に対するAの能力単位"
+          },
+          {
+            "symbol": "ウ",
+            "text": "油火災に対する能力の評価"
+          },
+          {
+            "symbol": "エ",
+            "text": "対象がB火災であること"
+          }
+        ],
+        "answers": [
+          "イ"
+        ],
+        "explain": "AとBは対象火災と試験方法が異なる。"
+      }
+    ],
+    "imageAsset": "ch5_f10",
+    "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><svg width=\"600\" height=\"400\" viewBox=\"0 0 375 183\"><svg width=\"375\" height=\"183\" viewBox=\"629 219 375 183\" overflow=\"hidden\"><image href=\"https://content.safa-lang.com/fire6/figures/ch5_f10.jpg\" width=\"1080\" height=\"528\"/></svg></svg></svg>",
+    "caption": "設問で観察する部分を拡大した図。",
+    "imageCrop": {
+      "x": 629,
+      "y": 219,
+      "width": 375,
+      "height": 183,
+      "sourceWidth": 1080,
+      "sourceHeight": 528
+    }
+  },
+  "5-5": {
+    "stem": "断面から二酸化炭素の液相と気相を読み取る。",
+    "parts": [
+      {
+        "id": "value",
+        "prompt": "この例で放射の圧力源になるものは何か。",
+        "kind": "text",
+        "category": "name",
+        "answers": [
+          "薬剤自身の蒸気圧",
+          "蒸気圧",
+          "二酸化炭素の蒸気圧",
+          "自己蒸気圧"
+        ],
+        "explain": "液化薬剤とその気相が同じ容器にある。"
+      },
+      {
+        "id": "inference",
+        "prompt": "同じ容器を異なる室温で観測した。薬剤の液相と気相が共存している場合の説明はどれか。",
+        "kind": "symbol",
+        "category": "selection",
+        "options": [
+          {
+            "symbol": "ア",
+            "text": "圧力の上昇は液相の質量増加を示す"
+          },
+          {
+            "symbol": "イ",
+            "text": "圧力が変化しても温度変化の影響を含む"
+          },
+          {
+            "symbol": "ウ",
+            "text": "圧力差をそのまま漏れた質量に換算できる"
+          },
+          {
+            "symbol": "エ",
+            "text": "液相がある間は温度による圧力差は生じない"
+          }
+        ],
+        "answers": [
+          "イ"
+        ],
+        "explain": "液体と気体が共存する間は蒸気圧が温度に左右される。単独の圧力変化は漏れの証拠にならない。"
+      }
+    ],
+    "imageAsset": "ch4_f08",
+    "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><image href=\"https://content.safa-lang.com/fire6/figures/ch4_f08.jpg\" width=\"600\" height=\"400\" preserveAspectRatio=\"xMidYMid meet\"/></svg>",
+    "caption": "教材の図版から、設問の条件に関係する箇所を読み取る。"
+  },
+  "4-5": {
+    "stem": "断面の液面が低くなり、管の下端より下がったと仮定する。",
+    "parts": [
+      {
+        "id": "value",
+        "prompt": "弁へ薬剤を導く長い管の名称は何か。",
+        "kind": "text",
+        "category": "name",
+        "answers": [
+          "サイホン管",
+          "薬剤導出管"
+        ],
+        "explain": "管の入口は容器底部近くにある。"
+      },
+      {
+        "id": "inference",
+        "prompt": "弁を開いたまま液面が管の下端を下回ると、放射の様子はどう変わり得るか。",
+        "kind": "symbol",
+        "category": "selection",
+        "options": [
+          {
+            "symbol": "ア",
+            "text": "管内の液柱が長くなり液の放射が増す"
+          },
+          {
+            "symbol": "イ",
+            "text": "外気がホース先端から容器へ先に流れ込む"
+          },
+          {
+            "symbol": "ウ",
+            "text": "管の入口が気相に出ると容器の内圧が増す"
+          },
+          {
+            "symbol": "エ",
+            "text": "容器内に液が残っていてもガスが先に出る"
+          }
+        ],
+        "answers": [
+          "エ"
+        ],
+        "explain": "入口が液面上にあるとガスが流路に入る。薬剤が残っていても液を連続して導出できない。"
+      }
+    ],
+    "imageAsset": "ch4_f32",
+    "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><svg width=\"600\" height=\"400\" viewBox=\"0 0 567 865\"><svg width=\"567\" height=\"865\" viewBox=\"437 114 567 865\" overflow=\"hidden\"><image href=\"https://content.safa-lang.com/fire6/figures/ch4_f32.jpg\" width=\"1536\" height=\"1024\"/></svg></svg></svg>",
+    "caption": "設問で観察する部分を拡大した図。",
+    "imageCrop": {
+      "x": 437,
+      "y": 114,
+      "width": 567,
+      "height": 865,
+      "sourceWidth": 1536,
+      "sourceHeight": 1024
+    }
+  },
+  "4-2": {
+    "stem": "取り外した小容器を本体と区別して台帳に記載する。",
+    "parts": [
+      {
+        "id": "value",
+        "prompt": "本体と区別して台帳に記録すべき、この小容器の用途を「何を蓄えるか」で答えなさい。",
+        "kind": "text",
+        "category": "name",
+        "answers": [
+          "加圧用ガス",
+          "ガス"
+        ],
+        "explain": "本体内の薬剤を押し出す圧力源を収める。"
+      },
+      {
+        "id": "inference",
+        "prompt": "小容器の質量だけを量ったとき判定できないのはどれか。",
+        "kind": "symbol",
+        "category": "selection",
+        "options": [
+          {
+            "symbol": "ア",
+            "text": "既知の規定総質量との質量差"
+          },
+          {
+            "symbol": "イ",
+            "text": "同じ構成での前回測定値との差"
+          },
+          {
+            "symbol": "ウ",
+            "text": "本体に残る粉末の質量"
+          },
+          {
+            "symbol": "エ",
+            "text": "小容器の現在の総質量"
+          }
+        ],
+        "answers": [
+          "ウ"
+        ],
+        "explain": "粉末は別の本体容器にあり、小容器単独の計量には含まれない。"
+      }
+    ],
+    "imageAsset": "ch6_f10",
+    "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><svg width=\"600\" height=\"400\" viewBox=\"0 0 820 532\"><svg width=\"820\" height=\"532\" viewBox=\"303 244 820 532\" overflow=\"hidden\"><image href=\"https://content.safa-lang.com/fire6/figures/ch6_f10.jpg\" width=\"1536\" height=\"1024\"/></svg></svg></svg>",
+    "caption": "設問で観察する部分を拡大した図。",
+    "imageCrop": {
+      "x": 303,
+      "y": 244,
+      "width": 820,
+      "height": 532,
+      "sourceWidth": 1536,
+      "sourceHeight": 1024
+    }
+  },
+  "3-3": {
+    "stem": "本体を設置面に固定する装置と、操作を制限する装置を見分ける。",
+    "parts": [
+      {
+        "id": "value",
+        "prompt": "本体を支えるため壁などに設ける装置を何というか。",
+        "kind": "text",
+        "category": "name",
+        "answers": [
+          "保持装置",
+          "保持金具",
+          "取付金具",
+          "消火器保持装置",
+          "取り付け金具",
+          "取付け金具"
+        ],
+        "explain": "荷重を支えて本体を所定位置に保つ。"
+      },
+      {
+        "id": "inference",
+        "prompt": "本体を掛けたときだけ壁側が浮いた。図の装置で最初に確認する箇所はどこか。",
+        "kind": "symbol",
+        "category": "selection",
+        "options": [
+          {
+            "symbol": "ア",
+            "text": "指示圧力計の目盛"
+          },
+          {
+            "symbol": "イ",
+            "text": "保持装置と取付部"
+          },
+          {
+            "symbol": "ウ",
+            "text": "安全栓の封だけ"
+          },
+          {
+            "symbol": "エ",
+            "text": "ノズルの開口面積"
+          }
+        ],
+        "answers": [
+          "イ"
+        ],
+        "explain": "本体の姿勢に関わるのは支持側。安全栓の状態は別の観察。"
+      }
+    ],
+    "imageAsset": "ch5_f26",
+    "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><svg width=\"600\" height=\"400\" viewBox=\"0 0 543 472\"><svg width=\"543\" height=\"472\" viewBox=\"814 197 543 472\" overflow=\"hidden\"><image href=\"https://content.safa-lang.com/fire6/figures/ch5_f26.jpg\" width=\"1440\" height=\"810\"/></svg></svg></svg>",
+    "caption": "設問で観察する部分を拡大した図。",
+    "imageCrop": {
+      "x": 814,
+      "y": 197,
+      "width": 543,
+      "height": 472,
+      "sourceWidth": 1440,
+      "sourceHeight": 810
+    }
+  },
+  "7-2": {
+    "stem": "2台の機器カードを読み、構造による機種の識別と、銘板に基づく適応の比較を行いなさい。",
+    "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 440\"><rect width=\"660\" height=\"440\" fill=\"white\"/><rect x=\"15\" y=\"18\" width=\"630\" height=\"55\" rx=\"8\" fill=\"#153747\"/><text x=\"32\" y=\"55\" font-family=\"sans-serif\" font-size=\"25\" fill=\"white\">2台の機器カード</text><rect x=\"16\" y=\"84\" width=\"628\" height=\"60\" rx=\"3\" fill=\"#e9f3f1\"/><text x=\"28\" y=\"114\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">甲・放射部等</text><text x=\"192\" y=\"113\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">本体にガスを常時封入</text><rect x=\"16\" y=\"148\" width=\"628\" height=\"60\" rx=\"3\" fill=\"#f1f4f5\"/><text x=\"28\" y=\"178\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">甲・薬剤</text><text x=\"192\" y=\"177\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">淡紅色系の粉末</text><rect x=\"16\" y=\"212\" width=\"628\" height=\"60\" rx=\"3\" fill=\"#e9f3f1\"/><text x=\"28\" y=\"242\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">乙・放射部等</text><text x=\"192\" y=\"241\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">ノズルに空気吸入口</text><rect x=\"16\" y=\"276\" width=\"628\" height=\"60\" rx=\"3\" fill=\"#f1f4f5\"/><text x=\"28\" y=\"306\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">乙・薬剤</text><text x=\"192\" y=\"305\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">泡薬液の水溶液</text><rect x=\"16\" y=\"340\" width=\"628\" height=\"60\" rx=\"3\" fill=\"#e9f3f1\"/><text x=\"28\" y=\"370\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">適応表示</text><text x=\"192\" y=\"369\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#203949\">甲：A・B・C　乙：A・B</text></svg>",
+    "caption": "図はこの設問の条件を表します。",
+    "parts": [
+      {
+        "id": "name",
+        "prompt": "乙の消火器の種類を記しなさい。粉末の場合は加圧方式まで答える。",
+        "kind": "text",
+        "category": "name",
+        "answers": [
+          "機械泡消火器",
+          "機械泡"
+        ],
+        "explain": "ノズルに空気吸入口と泡薬液の水溶液を照合するので、機械泡消火器です。"
+      },
+      {
+        "id": "compareLabels",
+        "prompt": "紙を保管する棚の火災に対し、適応表示が確認できる機器をすべて含む組合せを選びなさい。",
+        "kind": "symbol",
+        "category": "selection",
+        "options": [
+          {
+            "symbol": "ア",
+            "text": "甲と乙の両方"
+          },
+          {
+            "symbol": "イ",
+            "text": "どちらにも表示なし"
+          },
+          {
+            "symbol": "ウ",
+            "text": "甲だけ"
+          },
+          {
+            "symbol": "エ",
+            "text": "乙だけ"
+          }
+        ],
+        "answers": [
+          "ア"
+        ],
+        "explain": "紙を保管する棚の火災はA。甲の表示はA・B・C、乙の表示はA・B。それぞれにAがあるかを確かめる。"
+      }
+    ]
+  },
+  "8-5": {
+    "stem": "仮置きする消火器を選ぶ。木箱と通電中の配電盤について、表示から適応を判断しなさい。",
+    "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\"><rect width=\"600\" height=\"400\" fill=\"white\"/><text x=\"24\" y=\"46\" font-family=\"sans-serif\" font-size=\"30\" text-anchor=\"start\" fill=\"#18374a\">候補機の銘板を照合</text><rect x=\"16\" y=\"70\" width=\"568\" height=\"52\" fill=\"#d9e8ed\"/><text x=\"74\" y=\"105\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">機器</text><text x=\"232\" y=\"105\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">適応表示</text><text x=\"451\" y=\"105\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">能力単位</text><rect x=\"16\" y=\"123\" width=\"568\" height=\"52\" fill=\"#edf4f6\"/><text x=\"74\" y=\"158\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">甲</text><text x=\"232\" y=\"158\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">A・B</text><text x=\"451\" y=\"158\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">A-2／B-3</text><rect x=\"16\" y=\"176\" width=\"568\" height=\"52\" fill=\"#fafafa\"/><text x=\"74\" y=\"211\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">乙</text><text x=\"232\" y=\"211\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">B・C</text><text x=\"451\" y=\"211\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">B-5</text><rect x=\"16\" y=\"229\" width=\"568\" height=\"52\" fill=\"#edf4f6\"/><text x=\"74\" y=\"264\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">丙</text><text x=\"232\" y=\"264\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">A・B・C</text><text x=\"451\" y=\"264\" font-family=\"sans-serif\" font-size=\"23\" text-anchor=\"middle\" fill=\"#18374a\">A-3／B-7</text><text x=\"24\" y=\"360\" font-family=\"sans-serif\" font-size=\"21\" text-anchor=\"start\" fill=\"#18374a\">各火災への適応だけを比較する。</text></svg>",
+    "caption": "この設問のために作成した資料。数値・記号は図内の条件による。",
+    "parts": [
+      {
+        "id": "units",
+        "prompt": "甲と丙を両方配置すると、普通火災に対する能力単位の合計はいくつか。",
+        "kind": "text",
+        "category": "name",
+        "answers": [
+          "5",
+          "5単位"
+        ],
+        "explain": "A区分同士を加える。甲の2単位と丙の3単位の合計は5単位。"
+      },
+      {
+        "id": "suitability",
+        "prompt": "木箱の火災と、通電中の配電盤の火災の両方に適応表示がある機器を選びなさい。",
+        "kind": "symbol",
+        "category": "selection",
+        "options": [
+          {
+            "symbol": "ア",
+            "text": "甲だけ"
+          },
+          {
+            "symbol": "イ",
+            "text": "乙だけ"
+          },
+          {
+            "symbol": "ウ",
+            "text": "丙だけ"
+          },
+          {
+            "symbol": "エ",
+            "text": "甲と丙"
+          }
+        ],
+        "answers": [
+          "ウ"
+        ],
+        "explain": "木箱はA、通電中の配電盤はC。甲にはC、乙にはAの表示がない。Cは電気火災への適応を示す。"
+      }
+    ]
+  }
+}

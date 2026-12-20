@@ -138,6 +138,7 @@ def main():
     chapter_path = ROOT / "content/practice/ch6.json"
     changed = int(refresh_practice(chapter_path, args.check))
     variants = {(mock, i): q for mock, i, q in question_variants()}
+    reviewed_cases = json.loads((ROOT / 'tools/mock_practical_cases.json').read_bytes())
     chapter = json.loads(chapter_path.read_bytes())
     sources = {q['id']: q for section in chapter['sections']
                for q in section.get('retiredQuestions', [])}
@@ -147,6 +148,9 @@ def main():
         practical = [q for q in questions if str(q['chapter']) == '6']
         assert len(questions) == 35 and len(practical) == 5
         for i, q in enumerate(practical):
+            if case := reviewed_cases.get(f'{mock}-{i + 1}'):
+                q['practical'] = variants[mock, i] = case
+                continue
             if source_id := q.get('practiceSourceId'):
                 case = sources[source_id]['practical']
                 variants[mock, i] = case

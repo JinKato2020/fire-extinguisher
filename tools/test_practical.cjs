@@ -27,6 +27,14 @@ for (let exam = 9; exam <= 12; exam++) {
   assert.ok(group.every(q => q?.practical));
   visualSets.push(group);
 }
+const reinspection = sets[7][32].practical.parts.find(part => part.id === 'record');
+for (const response of ['使用圧力の範囲内', '緑帯内', '使用圧力範囲内']) {
+  assert.equal(rules.partCorrect(reinspection, response), true, response);
+}
+for (const response of ['使用圧力範囲外', '緑帯より低い', '']) {
+  assert.equal(rules.partCorrect(reinspection, response), false, response);
+}
+
 const ids = new Set();
 let groups = 0, parts = 0;
 for (const qs of sets) {

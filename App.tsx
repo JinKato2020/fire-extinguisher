@@ -46,7 +46,7 @@ import {
 import { ThemeProvider, useTheme, useStyles } from './src/theme/ThemeContext';
 import type { Mode } from './src/theme/ThemeContext';
 import { CHAPTER_SHORT, subjectColor } from './src/theme/colors';
-import { Svg, Defs, LinearGradient, Stop, Rect } from 'react-native-svg';
+import { SvgXml, Svg, Defs, LinearGradient, Stop, Rect } from 'react-native-svg';
 import { Icon, Ring, RadarChart, StreakBars, Segmented, type RadarAxis, type RadarSeries } from './src/ui/components';
 import { ExtinguisherAtlasScreen } from './src/ui/ExtinguisherAtlasScreen';
 import { StudyChapterBar, StudyListHeading, StudyListRow } from './src/ui/StudyList';
@@ -705,6 +705,13 @@ function MockScoreScreen({ onBump, pro, onPaywall }: { onBump: () => void; pro: 
   );
 }
 
+function WrittenFigure({ question }: { question: Question }) {
+  if (!question.figure?.startsWith('<svg')) return null;
+  return <View style={{ aspectRatio: 2, backgroundColor: 'white', borderRadius: 8, overflow: 'hidden' }}>
+    <SvgXml xml={question.figure} width="100%" height="100%" />
+  </View>;
+}
+
 function QuizPlayer({ title, questions, limitSeconds, onExit, onBump }: { title: string; questions: Question[]; limitSeconds?: number; onExit: () => void; onBump: () => void }) {
   const { c } = useTheme();
   const s = useStyles();
@@ -797,6 +804,7 @@ function QuizPlayer({ title, questions, limitSeconds, onExit, onBump }: { title:
         </View>
         {review ? <View style={[s.card, { marginTop: 16 }]}>
           <Text style={s.cardTitle}>問{reviewIdx! + 1}</Text><Text style={s.qStem}>{questionStem(review)}</Text>
+          <WrittenFigure question={review} />
           {review.practical ? <PracticalQuestion practical={review.practical} draft={attempt.current.answers[review.id]?.text ?? {}} review
             selfReviewed={result[review.id].selfReviewed} onSelfReview={saving ? undefined : async (id, n) => {
               const previous = result[review.id];
@@ -838,6 +846,7 @@ function QuizPlayer({ title, questions, limitSeconds, onExit, onBump }: { title:
         {questions.map((item, i) => <Pressable key={item.id} onPress={() => navigate(i)} accessibilityLabel={`問${i + 1}${attempt.current.answered(item.id) ? ' 解答あり' : ' 未解答'}`} style={[s.ghostBtn, i === idx && { borderColor: c.accent }, { minWidth: 44 }]}><Text style={s.ghostBtnTxt}>{i + 1}{attempt.current.answers[item.id]?.flagged ? '★' : attempt.current.answered(item.id) ? '✓' : ''}</Text></Pressable>)}
       </View>
       <Text style={s.qStem}>問{idx + 1}　{questionStem(q)}</Text>
+      <WrittenFigure question={q} />
       {q.practical ? <PracticalQuestion key={q.id} practical={q.practical} draft={answer.text ?? {}} onChange={(id, value) => update({ text: { ...attempt.current.answers[q.id]?.text, [id]: value } })} /> : <View style={{ gap: 9, marginTop: 14 }}>
         {q.choices.map((choice, i) => <Pressable key={i} onPress={() => update({ choice: i })} accessibilityRole="radio" accessibilityState={{ checked: answer.choice === i }} style={[s.choice, answer.choice === i && s.choiceSel]}><Text style={s.choiceNum}>{QLABEL[i]}</Text><Text style={s.choiceTxt}>{choice}</Text></Pressable>)}
         <Pressable onPress={() => update({ choice: undefined })}><Text style={s.backTxt}>解答を取り消す</Text></Pressable>
@@ -1104,6 +1113,7 @@ function QuestionDetail({ question: q, onBack, onBump, review }: {
         {review ? <Text style={[s.qTopic, { color: c.muted }]}>間違えた問題 · 模試の問{review.questionNumber}</Text> : null}
         {q.topic ? <Text style={s.qTopic}>{q.topic}</Text> : null}
         <Text style={s.qStem}>{questionStem(q)}</Text>
+        <WrittenFigure question={q} />
         {q.practical ? <PracticalQuestion practical={q.practical} draft={previous?.answers ?? {}} review selfReviewed={previous?.selfReviewed}
           onSelfReview={previous ? async (id, n) => {
             const next = gradePractical(q, previous.answers ?? {}, { ...previous.selfReviewed, [id]: n });

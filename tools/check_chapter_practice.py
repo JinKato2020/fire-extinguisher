@@ -14,6 +14,17 @@ def read(key):
     return json.loads((ROOT / key).read_bytes())
 
 
+def decision_patterns(q):
+    # One case may ask the same decision twice. Count it once in that case,
+    # and count shared decisions even when the title or main topic differs.
+    decisions = q.get('decisions', {})
+    if practical := q.get('practical'):
+        assert set(decisions) == {part['id'] for part in practical['parts']}, q['id']
+    patterns = {q['pattern'], *decisions.values()}
+    assert all(re.fullmatch(r'[a-z][a-z0-9-]+', key) for key in patterns), q['id']
+    return patterns
+
+
 def check():
     index = read('content/practice/index.json')
     assert index['schema'] == 1 and index['chapters']
@@ -48,7 +59,7 @@ def check():
                 assert q['id'] and q['id'] not in seen and normalized, q['id']
                 seen.add(q['id'])
                 assert re.fullmatch(r'[a-z][a-z0-9-]+', q.get('pattern', '')), q['id']
-                practice_patterns[q['pattern']] += 1
+                practice_patterns.update(decision_patterns(q))
                 if not q.get('practical'):
                     active_written.add((normalized, tuple(sorted(q['choices']))))
                 for old_id in q.get('formerMockIds', []):
@@ -100,7 +111,7 @@ def check():
     for entry in active:
         for q in read(entry['file']):
             assert re.fullmatch(r'[a-z][a-z0-9-]+', q.get('pattern', '')), q['id']
-            mock_patterns[q['pattern']] += 1
+            mock_patterns.update(decision_patterns(q))
             if not q.get('practical'):
                 assert (' '.join(q['stem'].split()), tuple(sorted(q['choices']))) not in active_written, q['id']
         visual_groups.extend((q['id'], q['practical']) for q in read(entry['file']) if q.get('practical'))
