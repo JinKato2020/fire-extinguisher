@@ -997,11 +997,24 @@ function BookmarksScreen({ chapters, pro, onPaywall, onClose, onBump }: {
   const list = all.filter((q) => ids.has(q.id));
   const freeMockIds = new Set(getQuizSets().slice(0, FREE_MOCK_COUNT).flatMap(set => getQuestions(set.file).map(q => q.id)));
   const [drillID, setDrillID] = useState<string | null>(null);
-  const practice = chapters.flatMap(ch => ch.sections.flatMap(sec => sec.questions.flatMap((q, i) =>
-    ids.has(q.id) ? [{ question: q, number: i+1, chapter: ch.number, section: sec.title }] : [])));
+  const practice = chapters.flatMap(ch => ch.sections.flatMap(sec => {
+    const active = sec.questions.map((question, i) => ({
+      question, number: i + 1, label: `第${ch.number}章 · ${sec.title} · 問題${i + 1}`,
+      accessible: canAccessPracticeQuestion(i + 1, pro),
+    }));
+    const retired = (sec.retiredQuestions ?? []).map(question => ({
+      question, number: question.formerNumber,
+      label: question.formerExam
+        ? `旧模試${question.formerExam} · 問題${question.formerNumber}`
+        : `第${ch.number}章 · ${sec.title} · 改訂前の問題${question.formerNumber}`,
+      accessible: question.formerExam ? pro || question.formerExam <= FREE_MOCK_COUNT
+        : canAccessPracticeQuestion(question.formerNumber, pro),
+    }));
+    return [...active, ...retired].filter(item => ids.has(item.question.id));
+  }));
 
   const drill = practice.find(item => item.question.id === drillID);
-  if (drill && canAccessPracticeQuestion(drill.number, pro)) return <PracticeExercise q={drill.question} number={drill.number} onBack={() => setDrillID(null)}
+  if (drill?.accessible) return <PracticeExercise q={drill.question} number={drill.number} onBack={() => setDrillID(null)}
     backLabel="ブックマーク一覧" onBump={onBump} />;
   if (detail && (pro || freeMockIds.has(detail.id))) return <QuestionDetail question={detail} onBack={() => setDetail(null)} onBump={onBump} />;
 
@@ -1018,10 +1031,10 @@ function BookmarksScreen({ chapters, pro, onPaywall, onClose, onBump }: {
         <ScrollView style={{ flex: 1 }} contentContainerStyle={[s.pad, { paddingTop: 12, paddingBottom: 28, gap: 10 }]} showsVerticalScrollIndicator={false}>
           {practice.length > 0 && <Text style={s.cardTitle}>練習問題</Text>}
           {practice.map(item => {
-            const locked = !canAccessPracticeQuestion(item.number, pro);
+            const locked = !item.accessible;
             return <Pressable key={item.question.id} accessibilityRole="button"
               style={({ pressed }) => [s.ch, locked && s.chLocked, pressed && s.pressed]} onPress={() => locked ? onPaywall() : setDrillID(item.question.id)}>
-              <View style={{ flex: 1 }}><Text style={s.chSub}>第{item.chapter}章 · {item.section} · 問題{item.number}</Text>
+              <View style={{ flex: 1 }}><Text style={s.chSub}>{item.label}</Text>
                 {!locked && <Text style={s.chTitle} numberOfLines={2}>{item.question.stem}</Text>}</View>
               {locked ? <View style={s.proPill}><Text style={s.proPillTxt}>Pro</Text></View> : <Text style={s.chGo}>›</Text>}
             </Pressable>;

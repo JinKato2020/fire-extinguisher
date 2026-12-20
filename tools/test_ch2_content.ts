@@ -13,7 +13,7 @@ for (const version of [data.body, body, data.bodyV3]) {
   assert.ok(!parseMarkdown(version).some(b => b.type === 'check'));
   assert.doesNotMatch(version, /^## 復習|章末の「復習」|^#### 問\d+/m);
   const entries = parseLessons(version);
-  assert.match(entries[0].body, /消火器具には何が含まれるか[\s\S]*ch2_f10[\s\S]*ch2_f01/);
+  assert.match(entries[0].body, /消火器具には何が含まれるか[\s\S]*ch2_f10[\s\S]*木材[\s\S]*油面[\s\S]*ch2_t16_01/);
   assert.match(entries[5].body, /### 設置基準の早見表/);
   assert.match(entries[3].body, /350÷100＝3.5単位以上[\s\S]*1.75本 → 2本以上/);
   assert.match(version, /### 根拠法令・確認資料/);
@@ -37,8 +37,8 @@ for (const version of [data.body, data.bodyV2, data.bodyV3]) {
 const source = fs.readFileSync('../教材解説/第2章_図表データ.md', 'utf8').replace(/\r\n/g, '\n');
 const tables = JSON.parse(fs.readFileSync('content/lesson-tables.json', 'utf8'));
 const matches = [...source.matchAll(/^## (ch2_t\d+)\|([^\n]+)\n\n(.*?)(?=^## |$(?![\s\S]))/gms)];
-assert.equal(matches.length, 15);
-assert.equal(Object.keys(tables).filter(key => key.startsWith('ch2_')).length, 15);
+assert.equal(matches.length, 16);
+assert.equal(Object.keys(tables).filter(key => key.startsWith('ch2_')).length, 16);
 for (const [, id, title, text] of matches) {
   const rows = text.split('\n').filter(line => line.startsWith('|')).map(line => line.split('|').slice(1, -1).map(s => s.trim()))
     .filter(row => !row.every(cell => /^:?-+:?$/.test(cell)));
@@ -73,10 +73,25 @@ for (const match of body.matchAll(/^\[\[fig:([^|]+)/gm)) assert.ok(fs.existsSync
 assert.ok(!body.includes('要原本確認'));
 assert.ok(!body.includes('書き起こし'));
 const bank = JSON.parse(fs.readFileSync('content/practice/ch2.json', 'utf8'));
-const migratedNumbers = (section: { questions: { id: string }[] }) => section.questions
-  .filter(q => q.id.startsWith('drill-lesson-review-c2-')).map(q => Number(q.id.slice(-2)));
-assert.deepEqual(bank.sections.map(migratedNumbers), [[1, 2, 3], [7, 8, 9, 10, 16], [4, 5, 6], [11, 12, 13], [14, 15]]);
-const reduction = bank.sections[1].questions.at(-1);
-assert.equal(reduction.figure.asset, 'ch2_f09');
-assert.equal(reduction.choices[reduction.answer], `${9 + 6 - 6 / 3}単位・${9 + 6}単位`);
-console.log('PASS: chapter 2, 16 review questions moved into practice, 15 canonical tables and 195 legal matrix cells');
+type Drill = { id: string; stem: string; answer: number; choices: string[]; whyWrong: string[]; figure?: { asset: string } };
+type Section = { questions: Drill[]; retiredQuestions: Drill[] };
+const sections: Section[] = bank.sections;
+const active = sections.flatMap(s => s.questions);
+const migrated = sections.flatMap(s => [...s.questions, ...s.retiredQuestions])
+  .filter(q => q.id.startsWith('drill-lesson-review-c2-')).map(q => Number(q.id.slice(-2))).sort((a,b) => a-b);
+assert.deepEqual(migrated, Array.from({length:16}, (_,i) => i+1));
+for (const q of active) {
+  assert.equal(q.choices.length, 4, q.id);
+  assert.equal(q.whyWrong.length, 4, q.id);
+  q.whyWrong.forEach((why, i) => assert.equal(Boolean(why.trim()), i !== q.answer, q.id));
+}
+const hydrant = active.find(q => q.id === 'drill-extra-f440a142aa35e7')!;
+assert.match(hydrant.stem, /地上3階/);
+assert.equal(hydrant.choices[hydrant.answer], '12単位');
+assert.match(tables.ch2_t08.rows[1][1], /その他のもの/);
+const reduction = active.find(q => q.id === 'drill-lesson-review-c2-16')!;
+assert.equal(reduction.figure?.asset, 'ch2_f09');
+assert.equal(reduction.choices[reduction.answer], '13単位・15単位');
+const route = active.find(q => q.figure?.asset === 'ch2_f22')!;
+assert.equal(route.choices[route.answer], '候補Qのみ');
+console.log('PASS: chapter 2 lessons, migrated IDs, choices and feedback, route diagram, 16 canonical tables and 195 matrix cells');

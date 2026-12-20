@@ -3,8 +3,8 @@ import { Image, Pressable, Text, View } from 'react-native';
 import { useTheme } from '../theme/ThemeContext';
 
 /** Preserve natural proportions: tall tables must not shrink inside a landscape slot. */
-export function LessonFigure({ uri, caption, width, onZoom, captionSize = 12 }: {
-  uri: string | null; caption: string; width: number; onZoom?: (uri: string) => void; captionSize?: number;
+export function LessonFigure({ uri, caption, alt, width, onZoom, captionSize = 12 }: {
+  uri: string | null; caption: string; alt?: string; width: number; onZoom?: (uri: string) => void; captionSize?: number;
 }) {
   const { c } = useTheme();
   const [ratio, setRatio] = useState(1.5);
@@ -17,7 +17,7 @@ export function LessonFigure({ uri, caption, width, onZoom, captionSize = 12 }: 
   const ready = status === 'ready';
   const figure = uri && status !== 'failed' ? <>
     <Image source={{ uri }} style={imageStyle} resizeMode="contain"
-      accessible={!onZoom} accessibilityLabel={onZoom ? undefined : caption || '教材の図'}
+      accessible={!onZoom} accessibilityLabel={onZoom ? undefined : alt || caption || '教材の図'}
       onLoad={e => {
         const { width: w, height: h } = e.nativeEvent.source;
         if (w > 0 && h > 0) setRatio(w / h);
@@ -32,7 +32,7 @@ export function LessonFigure({ uri, caption, width, onZoom, captionSize = 12 }: 
   return <View style={{ marginVertical: 12, alignSelf: 'center', maxWidth: '100%' }}>
     {figure ? uri && onZoom
       ? <Pressable disabled={!ready} onPress={() => onZoom(uri)} accessibilityRole="button"
-          accessibilityLabel={`${caption || '図表'}${ready ? 'を全画面で拡大' : 'を読み込み中'}`}
+          accessibilityLabel={`${alt || caption || '図表'}${ready ? 'を全画面で拡大' : 'を読み込み中'}`}
           accessibilityHint={ready ? '拡大後はピンチ操作で文字や矢印を確認できます' : undefined}>
           {figure}
         </Pressable>

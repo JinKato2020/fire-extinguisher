@@ -4,8 +4,8 @@ import { localDay } from './studyActivity';
 import { getRec } from './history';
 import type { Practical } from './questions';
 
-export type DrillQuestion = { id: string; formerMockIds?: string[]; stem: string; choices?: string[]; answer?: number; whyWrong?: string[]; explain?: string; practical?: Practical; figure?: { asset: string; caption: string } };
-export type DrillSection = { id: string; number: number; title: string; questions: DrillQuestion[] };
+export type DrillQuestion = { id: string; formerMockIds?: string[]; stem: string; choices?: string[]; answer?: number; whyWrong?: string[]; explain?: string; practical?: Practical; figure?: { asset: string; caption: string; alt?: string } };
+export type DrillSection = { id: string; number: number; title: string; questions: DrillQuestion[]; retiredQuestions?: (DrillQuestion & { formerNumber: number; formerExam?: number })[] };
 type IndexEntry = { id: string; number: number; title: string; file: string };
 export type DrillChapter = IndexEntry & { sections: DrillSection[] };
 export type Notice = { id: string; date: string; title: string; body: string; destination?: 'practice'; minQuestions?: number };

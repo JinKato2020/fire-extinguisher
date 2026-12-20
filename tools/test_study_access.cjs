@@ -219,11 +219,16 @@ tap(tabs.render(), /^練習問題$/);
 assert.equal(openedTab, 'practice');
 
 const bookmarksSource = app.slice(app.indexOf('function BookmarksScreen('), app.indexOf('type WrongQuestionReview'));
+const curatedChapter = json('content/practice/ch4.json');
+const retired = curatedChapter.sections.flatMap(s => s.retiredQuestions);
+const retiredFree = retired.find(q => !q.formerExam && q.formerNumber <= 3);
+const retiredPaid = retired.find(q => q.formerExam > 1);
+assert.ok(retiredFree && retiredPaid);
 const bookmarks = mount(React => load(bookmarksSource + '\nmodule.exports = BookmarksScreen;', {}, {
   React, ...React, ...native, ...theme, ...access, ...mockData,
-  bookmarkedIds: () => new Set([first.id, premium.id, ...mockQuestions.map(q => q.id)]),
+  bookmarkedIds: () => new Set([retiredFree.id, retiredPaid.id, first.id, premium.id, ...mockQuestions.map(q => q.id)]),
   questionStem: q => q.stem, PracticeExercise: 'PracticeExercise', QuestionDetail: 'QuestionDetail',
-}), { chapters: [sample], pro: false, onPaywall, onBump });
+}), { chapters: [sample, curatedChapter], pro: false, onPaywall, onBump });
 tap(bookmarks.render(), /第1章.*問題4.*Pro/);
 assert.equal(paywall, 2);
 tap(bookmarks.render(), /第1章.*問題1/);
@@ -233,6 +238,15 @@ tap(bookmarks.render(), /^\d+.*Pro$/);
 assert.equal(paywall, 3);
 tap(bookmarks.render({ pro: true }), /第1章.*問題4/);
 assert.equal(bookmarks.render().props.q.id, premium.id);
+bookmarks.render().props.onBack();
+tap(bookmarks.render({pro: false}), /改訂前の問題[123]/);
+assert.equal(bookmarks.render().props.q.id, retiredFree.id);
+bookmarks.render().props.onBack();
+const beforeRetiredPaywall = paywall;
+tap(bookmarks.render(), /旧模試.*Pro/);
+assert.equal(paywall, beforeRetiredPaywall + 1);
+tap(bookmarks.render({pro: true}), /旧模試/);
+assert.equal(bookmarks.render().props.q.id, retiredPaid.id);
 
 const scoreSource = app.slice(app.indexOf('function MockScoreScreen('), app.indexOf('function QuizPlayer('));
 const mocks = mount(React => load(scoreSource + '\nmodule.exports = MockScoreScreen;', {}, {
@@ -242,9 +256,10 @@ const mocks = mount(React => load(scoreSource + '\nmodule.exports = MockScoreScr
   Alert: { alert: (_title, _message, buttons) => buttons[0].onPress() },
   Icon: 'Icon', Ring: 'Ring', QuizPlayer: 'QuizPlayer', MockResult: 'MockResult',
 }), { pro: false, onPaywall, onBump });
+const beforeLockedExam = paywall;
 tap(mocks.render(), /^🔒 試験を始める$/);
 tap(mocks.render(), /^成績を確認する · Pro$/);
-assert.equal(paywall, 5);
+assert.equal(paywall, beforeLockedExam + 2);
 tap(mocks.render(), /^試験を始める$/);
 assert.equal(mocks.render().type, 'QuizPlayer');
 assert.equal(mocks.render().props.title, sets[0].title);

@@ -10,6 +10,12 @@ const lessons = parseLessons(body);
 assert.deepEqual(lessons.map(l => l.key), ['intro', 'l0', 'l1', 'l2']);
 for (const lesson of lessons) assert.ok(parseMarkdown(lesson.body).every(b => b.type !== 'check'));
 const bank = JSON.parse(fs.readFileSync('content/practice/ch6.json', 'utf8'));
+// Include independently checked questions accessible through existing bookmarks.
+for (const section of bank.sections) {
+  for (const old of (section.retiredQuestions ?? []).filter((q: { formerExam?: number }) => !q.formerExam)) {
+    section.questions.splice(old.formerNumber - 1, 0, old);
+  }
+}
 type Migrated = { id: string; stem: string; explain?: string; figure?: {asset: string}; practical?: { image: string; imageAsset?: string; parts: { prompt: string; answers: string[]; explain: string }[] } };
 const moved: Migrated[] = bank.sections.flatMap((s: { questions: Migrated[] }) => s.questions).filter((q: Migrated) => q.id.startsWith('drill-c6-review-'));
 assert.equal(moved.length, 22);

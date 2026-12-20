@@ -54,7 +54,7 @@ export function chapterStats(chapters = getPracticeChapters()): Record<string, C
   const { totals } = progress();
   for (const chapter of chapters) {
     const key = String(chapter.number);
-    for (const section of chapter.sections) for (const q of section.questions) {
+    for (const section of chapter.sections) for (const q of [...section.questions, ...(section.retiredQuestions ?? [])]) {
       const tally = totals[q.id];
       if (tally) add(key, tally.answered, tally.correct);
       for (const oldId of q.formerMockIds ?? []) addMock(key, oldId);

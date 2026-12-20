@@ -19,6 +19,12 @@ assert.ok(!body.includes('要原本確認'));
 assert.ok(!body.includes('```'), 'Formulae must reflow as text, not fixed-width code');
 
 const bank = JSON.parse(fs.readFileSync('content/practice/ch3.json', 'utf8'));
+// Include independently checked questions accessible through existing bookmarks.
+for (const section of bank.sections) {
+  for (const old of (section.retiredQuestions ?? []).filter((q: { formerExam?: number }) => !q.formerExam)) {
+    section.questions.splice(old.formerNumber - 1, 0, old);
+  }
+}
 type MovedQuestion = { id: string; choices: string[]; answer: number; figure?: { asset: string } };
 const migrated = (section: { questions: MovedQuestion[] }) => section.questions.filter(q => q.id.startsWith('drill-lesson-review-c3-'));
 const migratedNumbers = (section: { questions: MovedQuestion[] }) => migrated(section).map(q => Number(q.id.slice(-2)));
@@ -36,11 +42,34 @@ const expected: [number, number, string][] = [
 for (const [number, value, unit] of expected) assert.equal(answer(number).replaceAll(',', ''), `${Number(value.toFixed(8))} ${unit}`);
 assert.equal(answer(2), '10 N');
 assert.equal(answer(8), '20 N');
-assert.equal(answer(13), '比例限度');
+assert.equal(answer(13), '荷重4 kN・伸び0.2 mm');
+assert.equal(question(13).figure?.asset, 'ch3_f53');
 assert.equal(answer(20), `3本分／${450 / 3} N／${(0.30 * 3).toFixed(2)} m`);
 assert.equal(question(20).figure?.asset, 'ch3_f36');
 const thinBar = 7850 / (3.14 * 5 ** 2);
 assert.equal(answer(21), `${thinBar} MPa／${thinBar / 4} MPa`);
+
+// Keep the units, inverse calculations and figure keys aligned with the authored questions.
+const at = (section: number, number: number) => bank.sections[section - 1].questions[number - 1];
+const key = (section: number, number: number) => {
+  const q = at(section, number);
+  return q.choices[q.answer];
+};
+assert.deepEqual(bank.sections.map((s: { questions: unknown[] }) => s.questions.length), [20, 25, 31, 21, 9, 34, 13, 13]);
+assert.equal(key(2, 6), (240 * (18 / 3.6) ** 2 / 2 / 1000) + ' kJ');
+assert.equal(key(2, 15), Math.sqrt(2 * 900 / 18) + ' m/s');
+assert.equal(key(3, 22), (60 * 0.21) + ' N·m');
+assert.match(at(3, 25).stem, /鉛直下向き/);
+assert.equal(key(3, 25), (20 * 0.2 / 0.5) + ' N');
+assert.equal(key(4, 13), (0.5 * 4.2 * (36 - 20)) + ' kJ');
+assert.equal(key(5, 4), (18 * 24 / 4) + ' N');
+assert.equal(key(6, 11), (12000 / 48) + ' mm²');
+assert.equal(key(6, 25), (18000 / 60 / 100).toFixed(1) + ' cm²');
+for (const [section, number, figure] of [[1, 11, 52], [3, 22, 51], [6, 19, 54], [6, 32, 53]]) {
+  const q = at(section, number);
+  assert.equal(q.figure?.asset, 'ch3_f' + figure);
+  assert.ok(q.figure.alt && fs.existsSync('assets/figures/' + q.figure.asset + '.jpg'));
+}
 
 const source = fs.readFileSync('../教材解説/第3章_図表データ.md', 'utf8').replace(/\r\n/g, '\n');
 const tables = JSON.parse(fs.readFileSync('content/lesson-tables.json', 'utf8'));

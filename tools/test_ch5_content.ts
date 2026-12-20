@@ -9,9 +9,27 @@ const lessons = parseLessons(body);
 assert.deepEqual(lessons.map(l => l.key), ['intro', ...Array.from({ length: 6 }, (_, i) => `l${i}`)]);
 for (const lesson of lessons) assert.ok(parseMarkdown(lesson.body).every(b => b.type !== 'check'));
 const bank = JSON.parse(fs.readFileSync('content/practice/ch5.json', 'utf8'));
+// Include independently checked questions accessible through existing bookmarks.
+for (const section of bank.sections) {
+  for (const old of (section.retiredQuestions ?? []).filter((q: { formerExam?: number }) => !q.formerExam)) {
+    section.questions.splice(old.formerNumber - 1, 0, old);
+  }
+}
 type Migrated = { id: string; stem: string; explain?: string; figure?: {asset: string}; practical?: { imageAsset: string; parts: { prompt: string; answers: string[]; explain: string }[] } };
 const moved: Migrated[] = bank.sections.flatMap((s: { questions: Migrated[] }) => s.questions).filter((q: Migrated) => q.id.startsWith('drill-c5-review-'));
 assert.equal(moved.length, 26);
+// A lower bound may be exceeded. The feedback must not call a compliant value invalid.
+const minimum = bank.sections[0].questions.find((q: Migrated) => q.id === 'drill-q-m1-25');
+for (const label of ['2単位', '5単位']) {
+  assert.match(minimum.whyWrong[minimum.choices.indexOf(label)], /規格に適合/);
+}
+const diagrams = bank.sections.flatMap((section: { questions: Migrated[] }) => section.questions)
+  .filter((q: Migrated) => ['drill-c5-review-23', 'drill-c5-review-24'].includes(q.id));
+assert.equal(diagrams.length, 2);
+for (const q of diagrams) {
+  assert.ok(q.figure.alt?.trim(), q.id);
+  assert.doesNotMatch(q.figure.caption, /イはノズル|9\.8|0\.98/, q.id);
+}
 const question = (key: string) => moved.find(q => q.id === 'drill-c5-review-' + key)!;
 const answer = (key: string) => question(key).explain!;
 
@@ -102,11 +120,11 @@ assert.deepEqual(figures(lessons[2].body), [
   'ch5_f15', 'ch5_t08_01', 'ch5_t09_01', 'ch5_t10_full', 'ch5_f14', 'ch5_t06_01', 'ch5_t07_01',
 ]);
 const operations: string[][] = tables.ch5_t10.rows.map((row: string[]) => row.slice(1));
-assert.deepEqual(tables.ch5_t10.rows.slice(5, 7).map((row: string[]) => row[0]), ['機械泡', '化学泡']);
+assert.deepEqual(tables.ch5_t10.rows.slice(5, 8).map((row: string[]) => row[0]), ['泡（規格）', '機械泡の代表例', '化学泡の代表例']);
 assert.deepEqual(operations, [
   ['－', '－', '－', '－', '○'], ['○', '－', '－', '－', '－'], ['○', '○', '－', '－', '－'],
-  ['○', '－', '－', '－', '－'], ['○', '○', '－', '－', '－'], ['○', '－', '－', '－', '－'],
-  ['－', '－', '○', '○', '－'],
+  ['○', '－', '－', '－', '－'], ['○', '○', '－', '－', '－'], ['○', '－', '○', '○', '－'],
+  ['例', '', '', '', ''], ['', '', '例', '例', ''],
   ['○', '－', '－', '－', '－'], ['○', '○', '－', '－', '－'],
   ['○', '－', '－', '－', '－'], ['○', '○', '－', '－', '－'],
 ]);

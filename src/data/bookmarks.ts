@@ -50,7 +50,7 @@ export function toggleBookmark(qid: string, formerIds: string[] = []): Promise<b
 export function bookmarkedIds(chapters: DrillChapter[]): Set<string> {
   const result = new Set(qset);
   if (!qset.size) return result;
-  for (const ch of chapters) for (const section of ch.sections) for (const q of section.questions) {
+  for (const ch of chapters) for (const section of ch.sections) for (const q of [...section.questions, ...(section.retiredQuestions ?? [])]) {
     for (const oldId of q.formerMockIds ?? []) {
       if (result.delete(oldId)) result.add(q.id);
     }

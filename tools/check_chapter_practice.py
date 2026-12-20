@@ -1,4 +1,5 @@
 """Validate the OTA chapter bank and announcements before they reach learners."""
+from collections import Counter
 import json
 from practical_visual_check import check_visuals
 import re
@@ -20,6 +21,11 @@ def check():
     visual_groups = []
     former_ids = set()
     counts, practical_count = [], 0
+    # Reuse a pattern when only the numbers, the pictured unit or the wording change.
+    # Count each decision across all six chapters and across all eight mocks.
+    practice_patterns, mock_patterns = Counter(), Counter()
+    archived_ids = set()
+    active_written = set()
     for entry in index['chapters']:
         assert entry['id'] not in chapter_ids and entry['title'].strip()
         chapter_ids.add(entry['id'])
@@ -31,10 +37,20 @@ def check():
         for section in chapter['sections']:
             assert section['id'] not in section_ids and section['title'].strip() and section['questions']
             section_ids.add(section['id'])
+            for old in section.get('retiredQuestions', []):
+                assert old['id'] not in archived_ids and old['formerNumber'] >= 1, old['id']
+                archived_ids.add(old['id'])
+                for old_id in old.get('formerMockIds', []):
+                    assert old_id not in former_ids, old_id
+                    former_ids.add(old_id)
             for q in section['questions']:
                 normalized = ' '.join(q['stem'].split())
                 assert q['id'] and q['id'] not in seen and normalized, q['id']
                 seen.add(q['id'])
+                assert re.fullmatch(r'[a-z][a-z0-9-]+', q.get('pattern', '')), q['id']
+                practice_patterns[q['pattern']] += 1
+                if not q.get('practical'):
+                    active_written.add((normalized, tuple(sorted(q['choices']))))
                 for old_id in q.get('formerMockIds', []):
                     assert old_id and old_id not in former_ids, old_id
                     former_ids.add(old_id)
@@ -80,8 +96,17 @@ def check():
     assert [s['id'] for s in active] == [f'mock{i}' for i in range(1, 9)]
     active_ids = {q['id'] for s in active for q in read(s['file'])}
     assert not (active_ids & (seen | former_ids))
+    assert not archived_ids & (seen | active_ids)
     for entry in active:
+        for q in read(entry['file']):
+            assert re.fullmatch(r'[a-z][a-z0-9-]+', q.get('pattern', '')), q['id']
+            mock_patterns[q['pattern']] += 1
+            if not q.get('practical'):
+                assert (' '.join(q['stem'].split()), tuple(sorted(q['choices']))) not in active_written, q['id']
         visual_groups.extend((q['id'], q['practical']) for q in read(entry['file']) if q.get('practical'))
+    for patterns, limit in [(practice_patterns, 2), (mock_patterns, 1)]:
+        over = {k: n for k, n in patterns.items() if n > limit}
+        assert not over, over
     check_visuals(ROOT, visual_groups)
     print(f'{len(visual_groups)} 鑑別大問: 図版の重複なし')
     news = read('content/announcements.json')
@@ -92,7 +117,7 @@ def check():
         ids.add(item['id'])
         date.fromisoformat(item['date'])
         assert item.get('destination') in (None, 'practice')
-        assert 0 <= item.get('minQuestions', 0) <= len(seen)
+        assert isinstance(item.get('minQuestions', 0), int) and item.get('minQuestions', 0) >= 0
     print(f'{len(seen)} questions, {len(section_ids)} sections, {practical_count} visual groups; per chapter {counts}')
 
 

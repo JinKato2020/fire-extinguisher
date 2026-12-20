@@ -35,6 +35,7 @@ const { parseLessons } = load('src/ui/lessons.ts');
 const { Markdown } = load('src/ui/LessonMarkdown.tsx', {
   ...shared, './markdown': { parseMarkdown }, './recall': load('src/ui/recall.ts'), './StudyBlocks': study,
   '../data/contentStore': { getContent: () => tables, getFigureUri: asset => asset === 'ch3_f35' ? null : `figures/${asset}.jpg` },
+  '../data/lessonFigureDisplay': load('src/data/lessonFigureDisplay.ts'),
   '../data/contentOta': { publishedFigureUrl: asset => `https://content.safa-lang.com/fire6/figures/${asset}.jpg` },
   './LessonFigure': { LessonFigure: ({ uri }) => React.createElement('figure', { 'data-uri': uri }) },
   './ImageZoom': { ImageZoom: host('dialog') },

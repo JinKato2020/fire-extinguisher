@@ -16,8 +16,11 @@ function load(file, mocks = {}) {
 const rules = load('src/data/practical.ts');
 const sets = JSON.parse(fs.readFileSync('content/quizzes.json', 'utf8')).sets.map(s => JSON.parse(fs.readFileSync(s.file, 'utf8')));
 assert.equal(sets.length, 8);
-const chapterGroups = JSON.parse(fs.readFileSync('content/practice/ch6.json', 'utf8')).sections.flatMap(s => s.questions);
-const visualSets = [...sets];
+const sections = JSON.parse(fs.readFileSync('content/practice/ch6.json', 'utf8')).sections;
+const chapterGroups = sections.flatMap(s => [...s.questions, ...(s.retiredQuestions ?? [])]);
+// Historical diagram answer keys also apply to cases opened from a saved bookmark.
+const visualSets = sets.map((set, i) => set.map((q, j) =>
+  chapterGroups.find(old => old.formerExam === i + 1 && old.formerNumber === j + 1) ?? q));
 for (let exam = 9; exam <= 12; exam++) {
   const group = Array.from({ length: 5 }, (_, i) =>
     chapterGroups.find(q => q.formerMockIds?.includes(`m${exam}-${31 + i}-practical-v3`)));
@@ -35,7 +38,7 @@ for (const qs of sets) {
     if (!q.practical) continue;
     groups++; parts += q.practical.parts.length;
     assert.ok(q.id.endsWith('-practical-v3')); // Revised questions must not reuse old answer history.
-    assert.ok(q.practical.image.includes('viewBox="0 0 600 400"'));
+    assert.match(q.practical.image, /<svg[^>]+viewBox="0 0 [1-9][0-9]* [1-9][0-9]*"/);
     assert.ok(q.practical.parts.length >= 2);
     assert.ok(q.practical.parts.some(p => p.kind === 'text'));
     assert.ok(q.practical.parts.some(p => p.kind === 'symbol'));

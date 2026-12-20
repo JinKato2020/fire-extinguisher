@@ -138,12 +138,20 @@ def main():
     chapter_path = ROOT / "content/practice/ch6.json"
     changed = int(refresh_practice(chapter_path, args.check))
     variants = {(mock, i): q for mock, i, q in question_variants()}
+    chapter = json.loads(chapter_path.read_bytes())
+    sources = {q['id']: q for section in chapter['sections']
+               for q in section.get('retiredQuestions', [])}
     for mock in range(1, 9):
         path = ROOT / 'content' / 'questions' / f'mock{mock}.json'
         questions = json.loads(path.read_text(encoding='utf-8'))
         practical = [q for q in questions if str(q['chapter']) == '6']
         assert len(questions) == 35 and len(practical) == 5
         for i, q in enumerate(practical):
+            if source_id := q.get('practiceSourceId'):
+                case = sources[source_id]['practical']
+                variants[mock, i] = case
+                q['practical'] = case
+                continue
             base_id = q['id'].split('-practical-v')[0].removesuffix('-case2').removesuffix('-case3')
             revised = (mock, i + 1) in REVISED
             case = variants[mock, i]
@@ -160,15 +168,9 @@ def main():
     if args.check and changed: raise SystemExit(1)
     if not args.check:
         cards = []
-        retired = {}
-        chapter = json.loads(chapter_path.read_bytes())
-        for section in chapter['sections']:
-            for question in section['questions']:
-                for old_id in question.get('formerMockIds', []):
-                    retired[old_id] = question['practical']
-        for mock in range(1, 13):
+        for mock in range(1, 9):
             for i in range(5):
-                q = variants[mock, i] if mock <= 8 else retired[f'm{mock}-{31+i}-practical-v3']
+                q = variants[mock, i]
                 questions = []
                 for part in q['parts']:
                     choices = ''.join('<li>' + html.escape(o['symbol']+'　'+o['text']) + '</li>' for o in part.get('options', []))
@@ -178,9 +180,9 @@ def main():
                 filename = (asset if asset and asset.startswith('ch') else 'practical_' + (asset or ''))
                 art = f'<img src="../assets/figures/{filename}.jpg" alt="問題図">' if asset and not q.get('imageCrop') else q['image'].replace('https://content.safa-lang.com/fire6/figures/', '../assets/figures/')
                 credit = html.escape(q['caption'])
-                location = f'第{mock}回' if mock <= 8 else f'章別（旧第{mock}回）'
+                location = f'第{mock}回'
                 cards.append(f'<article><h2>{location}・鑑別{i+1}</h2><p>' + html.escape(q['stem']) + '</p>' + art + '<small>' + credit + '</small><ol>' + ''.join(questions) + '</ol></article>')
-        page = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>鑑別60大問・全図レビュー</title><style>body{font:16px Meiryo;margin:20px;background:#edf1f6}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}article{background:white;border-radius:12px;padding:16px;break-inside:avoid}h2{margin:0;font-size:18px}svg,img{width:100%;height:auto}p,li{line-height:1.8}details{color:#36536b}summary{cursor:pointer}</style><h1>鑑別60大問・全図レビュー</h1><p>オリジナル練習問題。公式問題の写真・図の転載ではありません。</p><main>' + ''.join(cards) + '</main>'
+        page = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>模試の鑑別40大問・全図レビュー</title><style>body{font:16px Meiryo;margin:20px;background:#edf1f6}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}article{background:white;border-radius:12px;padding:16px;break-inside:avoid}h2{margin:0;font-size:18px}svg,img{width:100%;height:auto}p,li{line-height:1.8}details{color:#36536b}summary{cursor:pointer}</style><h1>模試の鑑別40大問・全図レビュー</h1><p>オリジナル練習問題。公式問題の写真・図の転載ではありません。</p><main>' + ''.join(cards) + '</main>'
         (ROOT / 'docs' / 'practical-figures-review.html').write_bytes(page.encode('utf-8'))
 
 

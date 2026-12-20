@@ -113,7 +113,7 @@ export function PracticeExercise({ q, number, onBack, onNext, onBump, backLabel 
     <Text style={s.qStem}>{q.stem}</Text>
     {q.figure ? <View onLayout={e => setFigureWidth(e.nativeEvent.layout.width)}>
       {figureWidth > 0 ? <LessonFigure uri={getFigureUri(q.figure.asset) ?? publishedFigureUrl(q.figure.asset)}
-        caption={q.figure.caption} width={figureWidth} onZoom={setZoom} /> : null}
+        caption={q.figure.caption} alt={q.figure.alt} width={figureWidth} onZoom={setZoom} /> : null}
     </View> : null}
     {practical ? <><Text style={s.guideBody}>全小問に正解すると「正解」、復習する小問があれば「要復習」に記録します。</Text>
       <PracticalQuestion practical={practical} draft={draft} onChange={(id,v)=>setDraft(d=>({...d,[id]:v}))}

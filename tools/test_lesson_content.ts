@@ -124,6 +124,25 @@ for (const version of [data.body, data.bodyV2, data.bodyV3]) {
   assert.match(lesson17, /発見から.*10日以内.*再交付をした知事/);
   assert.match(lesson17, /2027年4月1日.*2029年3月31日/);
 }
+// The definition in Order 4-2-2 also governs both installation inspection and qualified inspection.
+for (const version of [data.body, data.bodyV2, data.bodyV3]) {
+  const lessons = parseLessons(version);
+  for (const n of [11, 12]) {
+    assert.match(lessons[n].body, /1階・2階/);
+    assert.match(lessons[n].body, /避難上有効な開口部のない壁/);
+  }
+  assert.match(lessons[16].body, /転居だけで書換えは生じません/);
+}
+const practice = JSON.parse(fs.readFileSync('content/practice/ch1.json', 'utf8'));
+const active = practice.sections.flatMap((section: { questions: object[] }) => section.questions);
+const correct = (pattern: string) => {
+  const question = active.find((q: { pattern: string }) => q.pattern === pattern);
+  assert.ok(question, pattern);
+  return question.choices[question.answer];
+};
+assert.match(correct('related-place'), /防火対象物または消防対象物/);
+assert.match(correct('work-exclusion'), /第1類・配管部分は独占対象外/);
+assert.ok(active.every((q: { stem: string }) => !q.stem.includes('①、②の順に判定')));
 assert.equal(tables.ch1_t11, undefined);
 assert.equal(tables.ch1_t14, undefined);
 assert.equal(tables.ch1_t16, undefined);

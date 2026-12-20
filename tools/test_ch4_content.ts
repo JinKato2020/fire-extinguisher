@@ -53,6 +53,31 @@ assert.deepEqual(tables.ch4_t11.rows.map(([agent, , fires]: string[]) => [agent,
 assert.deepEqual(tables.ch4_t12.rows.map((row: string[]) => row[0]), ['圧力源', '指示圧力計']);
 assert.deepEqual(tables.ch4_t22.rows[2], ['2以上5未満', '**−100g**', '**＋300g**']);
 const practice = JSON.parse(fs.readFileSync('content/practice/ch4.json', 'utf8'));
+// Include independently checked questions accessible through existing bookmarks.
+for (const section of practice.sections) {
+  for (const old of (section.retiredQuestions ?? []).filter((q: { formerExam?: number }) => !q.formerExam)) {
+    section.questions.splice(old.formerNumber - 1, 0, old);
+  }
+}
+const item = (section: number, number: number) => practice.sections[section - 1].questions[number - 1];
+const keyed = (section: number, number: number) => {
+  const q = item(section, number);
+  return q.choices[q.answer];
+};
+assert.equal(keyed(1, 1), 'ガス加圧式');
+assert.doesNotMatch(JSON.stringify(practice), /水消火器は蓄圧式のみ/);
+assert.equal(keyed(8, 1), '乙だけ');
+assert.match(item(8, 1).stem, /甲は2年11か月、乙はちょうど3年/);
+assert.match(keyed(11, 6), /内圧/);
+assert.match(keyed(11, 13), /総質量/);
+assert.equal(keyed(11, 14), '許容差4 g、下限を1 g下回る');
+assert.match(tables.ch4_t24.rows.at(-1)[1], /第8節/);
+assert.ok(tables.ch4_t19.rows.some(([agent]: string[]) => agent === 'ハロン1211'));
+for (const [s, n, asset] of [[2,13,58], [3,22,57], [6,14,59], [7,9,62], [8,28,60], [10,12,61]]) {
+  const figure = item(s,n).figure;
+  assert.equal(figure.asset, 'ch4_f' + asset);
+  assert.ok(figure.alt && fs.existsSync('assets/figures/' + figure.asset + '.jpg'));
+}
 type ReviewQuestion = {id: string; choices: string[]; answer: number; figure?: {asset: string; caption: string}};
 const expectedSections = [1, 5, 2, 3, 3, 5, 5, 4, 6, 6, 7, 7, 7, 7, 8, 8, 8, 8, 11, 10, 11, 9, 6, 10, 5];
 const migrated = new Map<number, ReviewQuestion>();
