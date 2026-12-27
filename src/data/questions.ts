@@ -32,6 +32,8 @@ export type Question = {
 
 export type QuizSet = {
   id: string;
+  publishedYM?: number;
+  practiceOnly?: boolean; // 既刊回を追加するときは true。公表年月にかかわらず練習問題に表示。
   chapter: string;
   title: string;
   file: string;          // content/questions/<x>.json
@@ -40,11 +42,23 @@ export type QuizSet = {
 
 type QuizzesFile = { sets: QuizSet[] };
 
-/** 問題セットの目次（章別）。 */
+/** 旧版の第9〜12回はすでに章別練習へ移動済み。 */
 export function getQuizSets(): QuizSet[] {
   const q = getContent<QuizzesFile>('content/quizzes.json');
-  // An older R2 catalogue may still be cached when the eight-exam build is installed.
-  return (q?.sets ?? []).filter(s => !['mock9', 'mock10', 'mock11', 'mock12'].includes(s.id));
+  return (Array.isArray(q?.sets) ? q.sets : []).filter(s => !['mock9', 'mock10', 'mock11', 'mock12'].includes(s.id))
+    .map(set => {
+      // 旧版の目次が端末に残っている場合も同じ回名を表示する。
+      const round = set.id.match(/^mock([1-8])$/)?.[1];
+      return round && set.title.includes('模試') ? { ...set, title: `過去問対策 第${round}回` } : set;
+    });
+}
+
+/** 公表年月がない自作問題は従来の掲載順。表示順と無料対象の回は独立させる。 */
+export function getPaperGroups() {
+  const ordered = getQuizSets().sort((a, b) => (b.publishedYM ?? 0) - (a.publishedYM ?? 0));
+  const recent = ordered.filter(set => !set.practiceOnly).slice(0, 4);
+  const earlier = ordered.filter(set => !recent.includes(set));
+  return { recent, earlier };
 }
 
 /** 1セット分の問題配列を引く（file はセットの file キー）。 */

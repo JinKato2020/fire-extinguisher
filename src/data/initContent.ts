@@ -19,9 +19,10 @@ async function applyCache(): Promise<void> {
 export async function initContent(onApplied?: () => void): Promise<void> {
   await applyCache();
   onApplied?.();  // 同梱＋キャッシュを反映した時点で一度描画
-  void syncContent().then(async (r) => {
-    if (!r || r.updated <= 0) return;  // 更新なしなら何もしない
-    await applyCache();                // 取り込んだ差分を同セッションで反映
-    onApplied?.();                     // 画面へ「反映した」と通知（再描画）
-  }).catch(() => {});
+  const refresh = async () => {
+    await applyCache();
+    onApplied?.();
+  };
+  const result = await syncContent(refresh);
+  if (result.updated > 0) await refresh();
 }

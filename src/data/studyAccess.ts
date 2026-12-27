@@ -1,6 +1,11 @@
 import type { Lesson } from '../ui/lessons';
 
 export const FREE_MOCK_COUNT = 1;
+export function canAccessPaper(id: string, pro: boolean): boolean {
+  const round = id.match(/^mock([1-9]\d*)$/)?.[1];
+  return pro || (!!round && Number(round) <= FREE_MOCK_COUNT);
+}
+
 export const FREE_PRACTICE_QUESTIONS_PER_SECTION = 3;
 
 export const FREE_GLOSSARY_TERMS_PER_CHAPTER = 3;

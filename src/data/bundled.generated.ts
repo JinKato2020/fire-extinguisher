@@ -26,9 +26,5 @@ export const BUNDLED: Record<string, unknown> = {
   'content/questions/mock2.json': require('../../content/questions/mock2.json'),
   'content/questions/mock3.json': require('../../content/questions/mock3.json'),
   'content/questions/mock4.json': require('../../content/questions/mock4.json'),
-  'content/questions/mock5.json': require('../../content/questions/mock5.json'),
-  'content/questions/mock6.json': require('../../content/questions/mock6.json'),
-  'content/questions/mock7.json': require('../../content/questions/mock7.json'),
-  'content/questions/mock8.json': require('../../content/questions/mock8.json'),
   'content/quizzes.json': require('../../content/quizzes.json'),
 };

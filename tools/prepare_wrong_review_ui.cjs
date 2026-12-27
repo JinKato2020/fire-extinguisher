@@ -13,12 +13,14 @@ export const useStyles = () => makeStyles(c);`);
 fs.writeFileSync(path.join(out,'svg.jsx'), `import React from 'react';
 export const SvgXml = ({xml,width,height}) => <div style={{width,height}} dangerouslySetInnerHTML={{__html:xml}}/>;`);
 const source = fs.readFileSync(path.join(root, 'App.tsx'), 'utf8');
-const result = source.slice(source.indexOf('function mockStat('), source.indexOf('function MockScoreScreen('));
+const result = source.slice(source.indexOf('function mockStat('), source.indexOf('type PaperScreenProps'));
+const figure = source.slice(source.indexOf('function WrittenFigure('), source.indexOf('function QuizPlayer('));
 const detail = source.slice(source.indexOf('type WrongQuestionReview ='), source.indexOf('// ---- モーダル: Pro'));
 const entry = `
 import React, {useState, useRef, useMemo} from 'react';
 import {createRoot} from 'react-dom/client';
 import {View,Text,ScrollView,Pressable,PanResponder} from 'react-native';
+import {SvgXml} from 'react-native-svg';
 import {light,dark,CHAPTER_SHORT} from './src/theme/colors';
 import {makeStyles} from './src/ui/styles';
 import {PracticalQuestion} from './src/ui/PracticalQuestion';
@@ -43,12 +45,13 @@ const Ring = ({pct,label}) => <Text>{pct}% {label}</Text>;
 const PracticalAssessment = () => null;
 window.reviewFixture = {wrongIndices,questions:questions.map(q=>({id:q.id,stem:questionStem(q)}))};
 ${result}
+${figure}
 ${detail}
 function Harness(){
   const [,bump] = useState(0);
   return <View style={{flex:1,backgroundColor:colors.bg}}>{params.get('case')==='bookmark'
     ? <QuestionDetail question={questions[0]} onBack={()=>{}} onBump={()=>bump(n=>n+1)} />
-    : <MockResult set={{file:'mock1',title:'第1回 模試'}} onBack={()=>{window.closedResults=true}} onBump={()=>bump(n=>n+1)} />}</View>;
+    : <MockResult set={{file:'mock1',title:'過去問対策 第1回'}} onBack={()=>{window.closedResults=true}} onBump={()=>bump(n=>n+1)} />}</View>;
 }
 createRoot(document.getElementById('root')).render(<Harness/>);
 `;

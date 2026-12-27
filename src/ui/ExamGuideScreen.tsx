@@ -11,7 +11,8 @@ export function ExamGuideScreen({ onClose }: { onClose: () => void }) {
   const { c, resolved } = useTheme();
   const { fontScale } = useWindowDimensions();
   const candidate = getContent<typeof bundled>('content/exam-guide.json');
-  const guide = candidate?.schema === 1 && typeof candidate.body === 'string' && candidate.stats?.length === 3 ? candidate : bundled;
+  const guide = candidate?.schema === 1 && typeof candidate.body === 'string' &&
+    !candidate.body.includes('105分で開始') && candidate.stats?.length === 3 ? candidate : bundled;
   return <View style={{ flex: 1 }}>
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 6, borderBottomWidth: 1, borderColor: c.line }}>
       <Text accessibilityRole="header" style={{ color: c.fg, fontSize: 19, lineHeight: 29, fontWeight: '800', flex: 1 }}>試験の総合解説</Text>
@@ -28,7 +29,7 @@ export function ExamGuideScreen({ onClose }: { onClose: () => void }) {
           <Text style={{ color: c.muted, fontSize: 11, lineHeight: 20 }}>{stat.detail}</Text>
         </View>)}
       </View>
-      <Markdown body={guide.body} hideTitle />
+      <Markdown body={guide.body.replaceAll('模試', '過去問対策')} hideTitle />
     </ScrollView>
   </View>;
 }

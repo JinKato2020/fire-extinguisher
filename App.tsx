@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  View, Text, ScrollView, Pressable, Image, TextInput,
+  View, Text, ScrollView, Pressable, Image, TextInput, Linking,
   useWindowDimensions, PanResponder, Alert, ActivityIndicator, Modal, Switch, AppState,
 } from 'react-native';
 import type { PurchasesPackage } from 'react-native-purchases';
@@ -10,7 +10,7 @@ import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-cont
 import { BUILD_NUMBER } from './src/buildInfo';
 import * as Application from 'expo-application';
 import { initLaunchAccess, isLaunchFreeActive, launchAccessStatus } from './src/data/launchAccess';
-import { canAccessPracticeQuestion, canReadLesson, freeLessonLimit, FREE_GLOSSARY_TERMS_PER_CHAPTER, FREE_MOCK_COUNT, FREE_PRACTICE_QUESTIONS_PER_SECTION } from './src/data/studyAccess';
+import { canAccessPaper, canAccessPracticeQuestion, canReadLesson, freeLessonLimit, FREE_GLOSSARY_TERMS_PER_CHAPTER, FREE_MOCK_COUNT, FREE_PRACTICE_QUESTIONS_PER_SECTION } from './src/data/studyAccess';
 import { initFeedback, openAppReview, feedbackDevToolsAvailable, triggerReviewForDevelopment } from './src/data/feedback';
 import { FeedbackCard } from './src/ui/FeedbackCard';
 import { useStudyFeedback } from './src/ui/useStudyFeedback';
@@ -32,8 +32,8 @@ import { getFigureUri } from './src/data/contentStore';
 import { ImageZoom } from './src/ui/ImageZoom';
 import { LessonStudy } from './src/ui/LessonStudy';
 import { parseLessons } from './src/ui/lessons';
-import { getQuizSets, getQuestions, getAllQuestions, type Question, type QuizSet } from './src/data/questions';
-import { loadHistory, recordAnswer, updateReviewedPoints, selectReview, overallStats, getRec } from './src/data/history';
+import { getPaperGroups, getQuizSets, getQuestions, getAllQuestions, type Question, type QuizSet } from './src/data/questions';
+import { loadHistory, recordAnswer, updateReviewedPoints, selectReview, getRec } from './src/data/history';
 import { GlossaryScreen } from './src/ui/GlossaryScreen';
 import {
   loadBookmarks, isBookmarked, toggleBookmark, bookmarkedIds,
@@ -64,7 +64,7 @@ function SubjectRadar({ compact, stats }: { compact?: boolean; stats: ReturnType
   const s = useStyles();
   const answered = Object.values(stats).reduce((a, x) => a + x.graded, 0);
   if (answered === 0) {
-    return <Text style={s.radarEmpty}>{'問題を解くと、分野ごとの実力が\nここにレーダーで表示されます。'}</Text>;
+    return <Text style={s.radarEmpty}>{'問題を解くと、分野別の正答率が\nここにレーダーで表示されます。'}</Text>;
   }
   const axes: RadarAxis[] = ['1', '2', '3', '4', '5', '6'].map((k) => ({
     key: k, label: CHAPTER_SHORT[k], color: subjectColor(k, c),
@@ -180,7 +180,7 @@ function HomeScreen({ onGo, onModal, onTerms, ver, notices, practiceChapters }: 
         {/* 分野別レーダー */}
         <View style={s.radarCard}>
           <View style={s.radarHead}>
-            <Text style={s.cardTitle}>分野ごとの実力</Text>
+            <Text style={s.cardTitle}>分野別の正答率</Text>
             {graded > 0 ? (
               <View style={[s.radarBadge, { backgroundColor: c.card2 }]}>
                 <Text style={[s.radarBadgeTxt, { color: c.fg }]}>全体正答率 {Math.round(100 * correct / graded)}%</Text>
@@ -188,7 +188,7 @@ function HomeScreen({ onGo, onModal, onTerms, ver, notices, practiceChapters }: 
             ) : null}
           </View>
           <SubjectRadar compact stats={cs} />
-          <Text style={s.radarHelp}>模試と練習問題で、採点が確定した解答の正答率を表示します。</Text>
+          <Text style={s.radarHelp}>過去問と練習問題で、採点が確定した解答の正答率を表示します。</Text>
         </View>
 
         {/* メニュー6カード(2列×3段) */}
@@ -436,8 +436,8 @@ function LessonReader({ chapters, chapterNo, lessonKey, onBack, onNav, pro, onPa
 }
 
 // ---- 用語集 ----
-// ---- 模試・成績 ----
-// その模試の問題群に対する現在の成績(最新の正誤で集計)。
+// ---- 過去問 ----
+// その回の問題群に対する現在の成績(最新の正誤で集計)。
 function mockStat(questions: Question[]) {
   let answered = 0, graded = 0, correct = 0;
   const perCh: Record<string, [number, number]> = {};
@@ -462,7 +462,7 @@ function mockStat(questions: Question[]) {
   return { answered, graded, correct, pct, total: questions.length, perCh, wrong, assessment: assessmentSummary(questions, points), scores: sectionScores(questions, points), passed: practicePassed(questions, points) };
 }
 
-// ---- 成績を確認する(クレーン同等の結果画面) ----
+// ---- 回ごとの解答・復習 ----
 function MockResult({ set, onBack, onBump }: { set: QuizSet; onBack: () => void; onBump: () => void }) {
   const { c } = useTheme();
   const s = useStyles();
@@ -482,18 +482,20 @@ function MockResult({ set, onBack, onBump }: { set: QuizSet; onBack: () => void;
       <View style={{ flex: 1, opacity: detail ? 0 : 1 }} pointerEvents={detail ? 'none' : 'auto'}
         accessibilityElementsHidden={!!detail} importantForAccessibility={detail ? 'no-hide-descendants' : 'auto'}>
       <View style={s.readerBar}>
-        <Pressable onPress={onBack} hitSlop={10} style={({ pressed }) => [s.backBtn, pressed && s.pressed]}><Text style={s.backTxt}>‹ 模試一覧</Text></Pressable>
+        <Pressable onPress={onBack} hitSlop={10} style={({ pressed }) => [s.backBtn, pressed && s.pressed]}><Text style={s.backTxt}>‹ 一覧へ</Text></Pressable>
         <Text style={s.qProgress} numberOfLines={1}>{set.title} 成績</Text>
       </View>
       <ScrollView style={{ flex: 1 }} contentContainerStyle={[s.pad, { paddingBottom: 40 }]} showsVerticalScrollIndicator={false}>
         {st.answered === 0 ? (
-          <View style={s.soon}><Text style={s.soonBig}>未受験</Text><Text style={s.soonTxt}>この模試はまだ解いていません。「試験を始める」から挑戦しましょう。</Text></View>
+          <View style={s.soon}><Text style={s.soonBig}>未受験</Text><Text style={s.soonTxt}>この回はまだ解いていません。</Text></View>
         ) : (
           <>
             <View style={s.resultHero}>
               <Ring pct={st.pct} label="全問正解率" />
               <Text style={[s.verdict, pass ? s.vOk : s.vNg, { marginTop: 10, textAlign: 'center' }]}>
-                {st.assessment.reviewCount ? '合格目安の判定は記述の自己確認後に表示します' : pass ? '練習用の合格目安を満たしています' : '分野別・鑑別の得点を確認して復習しましょう'}
+                {st.answered < st.total ? '全問の解答後に合格目安を表示します' :
+                  st.assessment.reviewCount ? '合格目安の判定は記述の自己確認後に表示します' :
+                  pass ? '練習用の合格目安を満たしています' : '分野別・鑑別の得点を確認して復習しましょう'}
               </Text>
             </View>
             <View style={s.statRow}>
@@ -569,37 +571,162 @@ function MockResult({ set, onBack, onBump }: { set: QuizSet; onBack: () => void;
   );
 }
 
-function MockScoreScreen({ onBump, pro, onPaywall }: { onBump: () => void; pro: boolean; onPaywall: () => void }) {
+type PaperScreenProps = { onBump: () => void; pro: boolean; onPaywall: () => void };
+
+function PaperList({ sets, practice, pro, onPaywall, onStart, onReview }: {
+  sets: QuizSet[]; practice: boolean; pro: boolean; onPaywall: () => void;
+  onStart: (set: QuizSet) => void; onReview: (set: QuizSet) => void;
+}) {
+  const s = useStyles();
+  const { c } = useTheme();
+  return <View style={{ gap: 12 }}>
+    {sets.map(set => {
+      const locked = !canAccessPaper(set.id, pro);
+      const questions = getQuestions(set.file);
+      if (!questions.length || questions.length !== set.count) {
+        return <View key={set.id} style={s.mockCard}>
+          <Text style={s.mockTitle}>{set.title}</Text>
+          <Text style={s.guideBody}>初回は通信が必要です。取得できない場合は設定の「教材・問題を更新」をお試しください。</Text>
+        </View>;
+      }
+      const st = mockStat(questions);
+      const taken = !locked && st.answered > 0;
+      const passed = st.answered === st.total && st.passed && !st.assessment.reviewCount;
+      const score = practice
+        ? `回答済み ${st.answered}/${st.total}問`
+        : `筆記 ${st.scores.writtenPct ?? 0}%・鑑別 ${st.assessment.reviewCount ? '自己確認待ち' : (st.scores.practicalPct ?? 0) + '%'}`;
+      return <View key={set.id} style={[s.mockCard, locked && s.chLocked]}>
+        <Pressable disabled={!taken} onPress={() => onReview(set)} style={s.mockHead}
+          accessibilityRole={taken ? 'link' : undefined} accessibilityHint={taken ? '解答を振り返る' : undefined}>
+          <View style={s.mockNo}><Icon name={practice ? 'pencil' : 'doc'} size={21} color={c.accent} /></View>
+          <View style={{ flex: 1, minWidth: 0 }}>
+            <Text style={s.mockTitle}>{set.title}</Text>
+            <Text style={s.mockMeta}>全{st.total}問 ・ {practice ? '時間制限なし' : '本番形式'}</Text>
+            <View style={s.mockPillRow}>
+              {locked ? (
+                <View style={[s.mockPill, s.mockPillPro]}><Text style={[s.mockPillTxt, s.mockPillProTxt]}>Proで解放</Text></View>
+              ) : taken ? (
+                <View style={[s.mockPill, passed ? s.mockPillPass : s.mockPillWarn]}>
+                  <Text style={[s.mockPillTxt, passed ? s.mockPillPassTxt : s.mockPillWarnTxt]}>{score}</Text>
+                </View>
+              ) : (
+                <View style={[s.mockPill, s.mockPillNew]}><Text style={[s.mockPillTxt, s.mockPillNewTxt]}>{practice ? '未回答' : '未受験'}</Text></View>
+              )}
+            </View>
+          </View>
+          {taken && <Text style={s.chGo}>›</Text>}
+        </Pressable>
+        <Pressable accessibilityRole="button" onPress={() => locked ? onPaywall() : onStart(set)}
+          style={({ pressed }) => [s.mockStart, pressed && s.pressed]}>
+          <Text style={s.mockStartTxt}>{locked ? '🔒 ' : ''}{practice ? '練習を始める' : '過去問を解く'}</Text>
+        </Pressable>
+      </View>;
+    })}
+  </View>;
+}
+
+function PaperPractice({ set, onBack, onBump }: { set: QuizSet; onBack: () => void; onBump: () => void }) {
+  const s = useStyles();
+  const [index, setIndex] = useState<number | null>(null);
+  const questions = useMemo(() => getQuestions(set.file), [set.file]);
+  useStudyFeedback('practice:' + set.id, index !== null);
+  if (index !== null) {
+    const q = questions[index];
+    return <PracticeExercise key={q.id} q={{ ...q, stem: questionStem(q), figure: undefined }}
+      number={index + 1} onBack={() => setIndex(null)} onBump={onBump}
+      onNext={index + 1 < questions.length ? () => setIndex(index + 1) : undefined}
+      onRecord={(correct, draft, self) => {
+        const points = q.practical ? gradePractical(q, draft, self) : { earned: Number(correct), total: 1 };
+        return recordAnswer(q.id, correct, false, points);
+      }}>
+      <WrittenFigure question={q} />
+    </PracticeExercise>;
+  }
+  return <ScrollView contentContainerStyle={[s.pad, { paddingBottom: 36, gap: 12 }]}>
+    <Pressable onPress={onBack} style={s.backBtn}><Text style={s.backTxt}>‹ 練習問題</Text></Pressable>
+    <Text style={s.viewH2}>{set.title}</Text>
+    <Text style={s.guideBody}>問題を選ぶと、1問ずつ採点と解説を確認できます。</Text>
+    {questions.map((q, i) => {
+      const rec = getRec(q.id);
+      const status = !rec?.seen ? '未回答' : rec.lastPoints?.reviewCount ? '自己確認待ち' : rec.lastCorrect ? '○ 正解' : '× 要復習';
+      return <Pressable key={q.id} accessibilityRole="button" onPress={() => setIndex(i)}
+        style={({ pressed }) => [s.ch, pressed && s.pressed]}>
+        <View style={{ flex: 1 }}>
+          <Text style={s.chSub}>問題{i + 1} ・ {CHAPTER_SHORT[q.chapter]} ・ {status}</Text>
+          <Text style={s.chTitle} numberOfLines={2}>{questionStem(q)}</Text>
+        </View>
+        <Text style={s.chGo}>›</Text>
+      </Pressable>;
+    })}
+  </ScrollView>;
+}
+
+function PracticeScreen({ chapters, pro, onPaywall, onBump }: PaperScreenProps & { chapters: DrillChapter[] }) {
+  const s = useStyles();
+  const [selection, setSelection] = useState<{ set: QuizSet; review: boolean } | null>(null);
+  const { earlier } = getPaperGroups();
+  if (selection && canAccessPaper(selection.set.id, pro)) {
+    const props = { set: selection.set, onBack: () => setSelection(null), onBump };
+    return selection.review ? <MockResult {...props} /> : <PaperPractice {...props} />;
+  }
+  return <ChapterPracticeScreen chapters={chapters} pro={pro} onPaywall={onPaywall} onBump={onBump}>
+    {earlier.length > 0 && <>
+      <Text style={s.sectionHead}>以前の過去問対策（{earlier.length}回分）</Text>
+      <Text style={s.guideBody}>時間制限なしで、1問ずつ解説を確認できます。取得した問題はオフラインでも解けます。</Text>
+      <PaperList sets={earlier} practice pro={pro} onPaywall={onPaywall}
+        onStart={set => setSelection({ set, review: false })} onReview={set => setSelection({ set, review: true })} />
+    </>}
+  </ChapterPracticeScreen>;
+}
+
+function PaperSources() {
+  const s = useStyles();
+  function open(url: string) {
+    void Linking.openURL(url).catch(() => Alert.alert('リンクを開けませんでした', '通信環境を確認して、もう一度お試しください。'));
+  }
+  return <View style={[s.card, { marginTop: 14, gap: 8 }]}>
+    <Pressable accessibilityRole="link" onPress={() => open('https://www.shoubo-shiken.or.jp/pdf_files/shoubou_otsu.pdf')}>
+      <Text style={s.backTxt}>消防試験研究センターの公開問題（PDF）↗</Text>
+      <Text style={[s.guideBody, { marginTop: 6 }]}>乙6の筆記は問1〜7、13、15、17〜19、29、41（解答は23ページ）。実技は21ページ（解答は25ページ）です。</Text>
+    </Pressable>
+    <Pressable accessibilityRole="link" onPress={() => open('https://kako-mon.com/s-o6/')} style={{ minHeight: 44, justifyContent: 'center' }}>
+      <Text style={s.backTxt}>過去問.comの乙6予想問題（全3回）↗</Text>
+    </Pressable>
+  </View>;
+}
+
+function MockScoreScreen({ onBump, pro, onPaywall }: PaperScreenProps) {
   const [session, setSession] = useState<{ title: string; questions: Question[]; proOnly: boolean; limitSeconds?: number } | null>(null);
+  const [timed, setTimed] = useState(true);
   const [resultSet, setResultSet] = useState<QuizSet | null>(null);
   const { c } = useTheme();
   const s = useStyles();
-  const sets = getQuizSets();
-  const freeSets = sets.slice(0, FREE_MOCK_COUNT);
+  const { recent, earlier } = getPaperGroups();
 
   if (session && (pro || !session.proOnly)) {
     return <QuizPlayer title={session.title} questions={session.questions} limitSeconds={session.limitSeconds} onExit={() => { setSession(null); onBump(); }} onBump={onBump} />;
   }
-  if (resultSet && (pro || freeSets.some(set => set.id === resultSet.id))) {
+  if (resultSet && canAccessPaper(resultSet.id, pro)) {
     return <MockResult set={resultSet} onBack={() => { setResultSet(null); onBump(); }} onBump={onBump} />;
   }
 
-  const all = getAllQuestions();
-  const { weak } = selectReview(all.map((qq) => qq.id));
-  const stats = overallStats();
+  const all = recent.flatMap(set => getQuestions(set.file));
+  const { weak, unseen } = selectReview(all.map(q => q.id));
+  const byChapter = chapterStats([], all);
+  const { answered, graded, correct } = Object.values(byChapter).reduce((total, stat) => ({
+    answered: total.answered + stat.answered, graded: total.graded + stat.graded, correct: total.correct + stat.correct,
+  }), { answered: 0, graded: 0, correct: 0 });
 
-  const startSet = (set: QuizSet, proOnly: boolean) => {
-    if (proOnly && !pro) { onPaywall(); return; }
-    Alert.alert('模試の制限時間', '本番は筆記・実技を合わせて105分（科目免除なし）。アプリは筆記30問（四肢択一）と鑑別5大問（図・記述・記号選択）です。解説は提出後に表示します。105分モードでは時間切れで自動提出します。', [
-      { text: '105分で開始', onPress: () => setSession({ title: set.title, questions: getQuestions(set.file), proOnly, limitSeconds: EXAM_DURATION_SECONDS }) },
-      { text: '時間制限なし', onPress: () => setSession({ title: set.title, questions: getQuestions(set.file), proOnly }) },
-      { text: 'キャンセル', style: 'cancel' },
-    ]);
+  const startSet = (set: QuizSet) => {
+    const proOnly = !canAccessPaper(set.id, false);
+    setSession({
+      title: set.title, questions: getQuestions(set.file), proOnly,
+      limitSeconds: timed ? EXAM_DURATION_SECONDS : undefined,
+    });
   };
   const startReview = () => {
     if (!pro) { onPaywall(); return; }
-    const { weak: w, unseen } = selectReview(all.map((qq) => qq.id));
-    const order = [...w, ...unseen];
+    const order = [...weak, ...unseen];
     const byId: Record<string, Question> = {};
     for (const qq of all) byId[qq.id] = qq;
     setSession({ title: '弱点復習', questions: order.map((id) => byId[id]).filter(Boolean), proOnly: true });
@@ -609,9 +736,8 @@ function MockScoreScreen({ onBump, pro, onPaywall }: { onBump: () => void; pro: 
     <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 28 }} showsVerticalScrollIndicator={false}>
       <View style={s.pad}>
         <View style={s.viewHead}>
-          <Text style={s.eyebrow}>PRACTICE & SCORE</Text>
-          <Text style={s.viewH2}>模試・成績</Text>
-          <Text style={s.viewSub}>105分の時間制限つき・時間制限なしを選んで、実力と弱点をチェック。</Text>
+          <Text style={s.eyebrow}>PAST PAPERS</Text>
+          <Text style={s.viewH2}>過去問</Text>
         </View>
 
         {isLaunchFreeActive() ? <View style={[s.card, { marginTop: 16 }]}>
@@ -619,21 +745,49 @@ function MockScoreScreen({ onBump, pro, onPaywall }: { onBump: () => void; pro: 
           <Text style={s.cardSub}>このインストールでは、すべてのPro機能を期限なく使えます。</Text>
         </View> : null}
 
-        {/* 成績サマリ */}
+        <PaperSources />
+        <Text style={s.sectionHead}>直近{recent.length}回の過去問対策</Text>
+        <Text style={s.mockHint}>出題傾向をもとに作成したオリジナル問題です。{!pro && '第1回は無料です。'}</Text>
+        <View style={[s.card, { marginBottom: 12, gap: 8 }]}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <Text style={[s.cardTitle, { flex: 1 }]}>時間制限（105分）</Text>
+            <Switch accessibilityLabel="時間制限（105分）" value={timed} onValueChange={setTimed} />
+          </View>
+          <Text style={s.guideBody}>{timed
+            ? '時間切れで自動提出します。正解と解説は提出後に表示します。'
+            : '1問ごとに解答を確定すると、正解と解説を確認できます。'}</Text>
+        </View>
+        <PaperList sets={recent} practice={false} pro={pro} onPaywall={onPaywall} onStart={startSet} onReview={setResultSet} />
+        {earlier.length > 0 && <Text style={[s.guideBody, { marginTop: 12 }]}>それ以前の回は「練習問題」タブから解けます。</Text>}
+
+        <Text style={s.sectionHead}>分野別の正答率</Text>
         <View style={s.scoreTop}>
-          <Ring pct={stats.accuracy} label="正答率" />
+          <Ring pct={graded ? Math.round(100 * correct / graded) : 0} label="正答率" />
           <View style={s.statNums}>
             <View style={s.stat}>
               <Text style={s.statLbl}>解いた問題</Text>
-              <Text style={s.statNum}>{stats.answered}<Text style={s.statUnit}> 問</Text></Text>
+              <Text style={s.statNum}>{answered}<Text style={s.statUnit}> 問</Text></Text>
             </View>
             <View style={s.vdiv} />
             <View style={s.stat}>
               <Text style={s.statLbl}>正解</Text>
-              <Text style={s.statNum}>{stats.correct}<Text style={s.statUnit}> 問</Text></Text>
+              <Text style={s.statNum}>{correct}<Text style={s.statUnit}> 問</Text></Text>
             </View>
           </View>
         </View>
+
+        <View style={s.barBox}>
+          {Object.entries(CHAPTER_SHORT).map(([chapter, label]) => {
+            const stat = byChapter[chapter];
+            const pct = stat?.graded ? stat.acc : null;
+            return <View key={chapter} style={s.barRow}>
+              <Text style={s.barLabel}>{label}</Text>
+              <View style={s.barTrack}><View style={[s.barFill, { width: `${pct ?? 0}%`, backgroundColor: (pct ?? 0) >= 60 ? c.good : c.accent }]} /></View>
+              <Text style={s.barPct}>{pct === null ? '—' : pct + '%'}</Text>
+            </View>;
+          })}
+        </View>
+        <Text style={s.radarHelp}>直近{recent.length}回分のうち、採点が確定した解答を集計します。</Text>
 
         {/* Proアップグレード導線(未購入時のみ) */}
         {!pro ? (
@@ -641,7 +795,7 @@ function MockScoreScreen({ onBump, pro, onPaywall }: { onBump: () => void; pro: 
             <View style={s.upgradeIcon}><Icon name="flame" size={20} color={c.accent} /></View>
             <View style={{ flex: 1, minWidth: 0 }}>
               <Text style={s.upgradeTitle}>Proですべての機能を解放</Text>
-              <Text style={s.upgradeSub}>全8回の模試・全レッスン・章ごとの全問題・弱点復習</Text>
+              <Text style={s.upgradeSub}>過去問対策全{recent.length + earlier.length}回・全レッスン・章ごとの全問題・弱点復習</Text>
             </View>
             <Text style={s.chGo}>›</Text>
           </Pressable>
@@ -662,44 +816,6 @@ function MockScoreScreen({ onBump, pro, onPaywall }: { onBump: () => void; pro: 
           </Text>
         </Pressable>
 
-        <Text style={s.sectionHead}>問題セット</Text>
-        {!pro ? <Text style={s.mockHint}>模試①は無料。②以降はProで解放できます。</Text> : null}
-        <View style={{ gap: 12 }}>
-          {sets.map((set, i) => {
-            const proOnly = i >= FREE_MOCK_COUNT;
-            const locked = proOnly && !pro;
-            const st = mockStat(getQuestions(set.file));
-            const taken = st.answered > 0;
-            return (
-              <View key={set.id} style={[s.mockCard, locked && s.chLocked]}>
-                <View style={s.mockHead}>
-                  <View style={s.mockNo}><Text style={s.mockNoNum}>{i + 1}</Text><Text style={s.mockNoUnit}>回</Text></View>
-                  <View style={{ flex: 1, minWidth: 0 }}>
-                    <Text style={s.mockTitle} numberOfLines={1}>{set.title}</Text>
-                    <Text style={s.mockMeta}>{'全' + st.total + '問 ・ 本番形式'}</Text>
-                    <View style={s.mockPillRow}>
-                      {locked ? (
-                        <View style={[s.mockPill, s.mockPillPro]}><Text style={[s.mockPillTxt, s.mockPillProTxt]}>PROで解放</Text></View>
-                      ) : taken ? (
-                        <View style={[s.mockPill, st.passed && !st.assessment.reviewCount ? s.mockPillPass : s.mockPillWarn]}><Text style={[s.mockPillTxt, st.passed && !st.assessment.reviewCount ? s.mockPillPassTxt : s.mockPillWarnTxt]}>{'筆記 ' + (st.scores.writtenPct ?? 0) + '%・鑑別 ' + (st.assessment.reviewCount ? '自己確認待ち' : (st.scores.practicalPct ?? 0) + '%')}</Text></View>
-                      ) : (
-                        <View style={[s.mockPill, s.mockPillNew]}><Text style={[s.mockPillTxt, s.mockPillNewTxt]}>未受験</Text></View>
-                      )}
-                    </View>
-                  </View>
-                </View>
-                <View style={s.mockBtns}>
-                  <Pressable onPress={() => startSet(set, proOnly)} style={({ pressed }) => [s.mockStart, pressed && s.pressed]}>
-                    <Text style={s.mockStartTxt}>{locked ? '🔒 試験を始める' : '試験を始める'}</Text>
-                  </Pressable>
-                  <Pressable disabled={!taken} onPress={() => locked ? onPaywall() : setResultSet(set)} style={({ pressed }) => [s.mockReview, !taken && s.mockReviewOff, pressed && s.pressed]}>
-                    <Text style={[s.mockReviewTxt, !taken && s.mockReviewTxtOff]}>{locked ? '成績を確認する · Pro' : '成績を確認する'}</Text>
-                  </Pressable>
-                </View>
-              </View>
-            );
-          })}
-        </View>
       </View>
     </ScrollView>
   );
@@ -709,6 +825,23 @@ function WrittenFigure({ question }: { question: Question }) {
   if (!question.figure?.startsWith('<svg')) return null;
   return <View style={{ aspectRatio: 2, backgroundColor: 'white', borderRadius: 8, overflow: 'hidden' }}>
     <SvgXml xml={question.figure} width="100%" height="100%" />
+  </View>;
+}
+
+function WrittenExplanation({ question, choice }: { question: Question; choice?: number }) {
+  const s = useStyles();
+  const correct = choice === question.answer;
+  const reason = choice === undefined ? undefined : question.whyWrong?.[choice];
+  return <View style={[s.explainBox, { gap: 8 }]}>
+    <Text accessibilityLiveRegion="polite" style={[s.verdict, correct ? s.vOk : s.vNg]}>
+      {correct ? '○ 正解' : choice === undefined ? '未解答' : '× 不正解'}
+    </Text>
+    <Text style={s.cardTitle}>正解：{QLABEL[question.answer]}　{question.choices[question.answer]}</Text>
+    <Text style={s.guideBody}>{question.explain}</Text>
+    {!correct && choice !== undefined && <>
+      <Text style={s.cardTitle}>あなたの解答：{QLABEL[choice]}　{question.choices[choice]}</Text>
+      {!!reason && <Text style={s.guideBody}>{reason}</Text>}
+    </>}
   </View>;
 }
 
@@ -723,6 +856,8 @@ function QuizPlayer({ title, questions, limitSeconds, onExit, onBump }: { title:
   const [remaining, setRemaining] = useState<number | null>(limitSeconds ?? null);
   const [saving, setSaving] = useState(false);
   const [reviewIdx, setReviewIdx] = useState<number | null>(null);
+  const scroll = useRef<ScrollView>(null);
+  const revealOnLayout = useRef<string | null>(null);
   const finished = result !== null;
   useStudyFeedback('quiz:' + title, !finished && questions.length > 0);
 
@@ -748,7 +883,7 @@ function QuizPlayer({ title, questions, limitSeconds, onExit, onBump }: { title:
   const finishRef = useRef(finish);
   finishRef.current = finish;
   useEffect(() => {
-    if (finished || questions.length === 0) return;
+    if (finished || questions.length === 0 || !limitSeconds) return;
     const tick = () => {
       const left = remainingSeconds(attempt.current.deadline, Date.now());
       setRemaining(left);
@@ -758,7 +893,7 @@ function QuizPlayer({ title, questions, limitSeconds, onExit, onBump }: { title:
     const timer = setInterval(tick, 1000);
     const subscription = AppState.addEventListener('change', state => { if (state === 'active') tick(); });
     return () => { clearInterval(timer); subscription.remove(); };
-  }, [finished, questions.length]);
+  }, [finished, questions.length, limitSeconds]);
 
   const expired = () => {
     if (!attempt.current.expired(Date.now())) return false;
@@ -781,7 +916,12 @@ function QuizPlayer({ title, questions, limitSeconds, onExit, onBump }: { title:
     attempt.current = new ExamAttempt(questions, limitSeconds ? Date.now() + limitSeconds * 1000 : null);
     setIdx(0); setResult(null); setTimedOut(false); setReviewIdx(null); setRemaining(limitSeconds ?? null);
   };
-  const navigate = (index: number) => { if (!expired()) setIdx(index); };
+  const navigate = (index: number) => {
+    if (expired()) return;
+    revealOnLayout.current = null;
+    scroll.current?.scrollTo({ y: 0, animated: false });
+    setIdx(index);
+  };
 
   if (!questions.length) return <View style={s.soon}><Text style={s.soonBig}>対象なし</Text><Pressable onPress={onExit}><Text style={s.backTxt}>‹ 一覧へ</Text></Pressable></View>;
   if (result) {
@@ -814,10 +954,7 @@ function QuizPlayer({ title, questions, limitSeconds, onExit, onBump }: { title:
               }
             }} /> : <>
             {review.choices.map((choice, i) => <Text key={i} style={s.guideBody}>{QLABEL[i]}　{choice}</Text>)}
-            <Text style={[s.guideBody, { marginTop: 12 }]}>あなたの解答：{attempt.current.answers[review.id]?.choice === undefined ? '未解答' : QLABEL[attempt.current.answers[review.id].choice!]}</Text>
-            <Text style={s.verdict}>正解：{QLABEL[review.answer]}</Text>
-            <Text style={s.guideBody}>{review.explain}</Text>
-            {attempt.current.answers[review.id]?.choice !== undefined && attempt.current.answers[review.id].choice !== review.answer ? <Text style={s.guideBody}>{review.whyWrong?.[attempt.current.answers[review.id].choice!]}</Text> : null}
+            <WrittenExplanation question={review} choice={attempt.current.answers[review.id]?.choice} />
           </>}
         </View> : null}
         <Text style={s.guideBody}>{saving ? '成績を保存しています…' : '成績を保存しました。'}</Text>
@@ -827,6 +964,12 @@ function QuizPlayer({ title, questions, limitSeconds, onExit, onBump }: { title:
   }
   const q = questions[idx];
   const answer = attempt.current.answers[q.id] ?? {};
+  const confirmed = attempt.current.confirmed[q.id];
+  const confirmAnswer = () => {
+    if (!attempt.current.confirm(q.id)) return;
+    revealOnLayout.current = q.id;
+    redraw(n => n + 1);
+  };
   const update = (patch: Partial<ExamAnswer>) => {
     if (expired()) return;
     if (attempt.current.update(q.id, patch, Date.now())) redraw(n => n + 1);
@@ -838,25 +981,40 @@ function QuizPlayer({ title, questions, limitSeconds, onExit, onBump }: { title:
     </View>
     <View style={[s.quizTimerBar, remaining !== null && remaining <= 600 && s.quizTimerWarning]}>
       <Text accessibilityRole="timer" style={s.quizTimerText}>{remaining === null ? '時間制限なし' : `残り ${formatExamTime(remaining)}`}</Text>
-      <Text style={s.quizTimerHint}>採点・解説は提出後。解答は提出まで変更できます。</Text>
+      <Text style={s.quizTimerHint}>{limitSeconds ? '採点・解説は提出後。解答は提出まで変更できます。' : '1問ごとに解答を確定して解説を確認できます。確定した解答は変更できません。'}</Text>
     </View>
-    <ScrollView contentContainerStyle={[s.pad, { paddingBottom: 40 }]} keyboardShouldPersistTaps="handled">
+    <ScrollView ref={scroll} contentContainerStyle={[s.pad, { paddingBottom: 40 }]} keyboardShouldPersistTaps="handled">
       <Text style={s.guideBody}>問題番号から移動できます。✓ 解答あり／★ 見直し</Text>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginVertical: 12 }}>
         {questions.map((item, i) => <Pressable key={item.id} onPress={() => navigate(i)} accessibilityLabel={`問${i + 1}${attempt.current.answered(item.id) ? ' 解答あり' : ' 未解答'}`} style={[s.ghostBtn, i === idx && { borderColor: c.accent }, { minWidth: 44 }]}><Text style={s.ghostBtnTxt}>{i + 1}{attempt.current.answers[item.id]?.flagged ? '★' : attempt.current.answered(item.id) ? '✓' : ''}</Text></Pressable>)}
       </View>
       <Text style={s.qStem}>問{idx + 1}　{questionStem(q)}</Text>
       <WrittenFigure question={q} />
-      {q.practical ? <PracticalQuestion key={q.id} practical={q.practical} draft={answer.text ?? {}} onChange={(id, value) => update({ text: { ...attempt.current.answers[q.id]?.text, [id]: value } })} /> : <View style={{ gap: 9, marginTop: 14 }}>
+      {confirmed ? <View key={'explanation-' + q.id} onLayout={event => {
+        if (revealOnLayout.current !== q.id) return;
+        revealOnLayout.current = null;
+        scroll.current?.scrollTo({ y: event.nativeEvent.layout.y, animated: true });
+      }}>
+        <Text style={s.sectionHead}>問{idx + 1}の解説</Text>
+        {q.practical ? <PracticalQuestion practical={q.practical} draft={confirmed.answers} review
+          selfReviewed={confirmed.selfReviewed} onSelfReview={(id, score) => {
+            attempt.current.reviewPart(q.id, id, score);
+            redraw(n => n + 1);
+          }} /> : <WrittenExplanation question={q} choice={answer.choice} />}
+      </View> : q.practical ? <PracticalQuestion key={q.id} practical={q.practical} draft={answer.text ?? {}} onChange={(id, value) => update({ text: { ...attempt.current.answers[q.id]?.text, [id]: value } })} /> : <View style={{ gap: 9, marginTop: 14 }}>
         {q.choices.map((choice, i) => <Pressable key={i} onPress={() => update({ choice: i })} accessibilityRole="radio" accessibilityState={{ checked: answer.choice === i }} style={[s.choice, answer.choice === i && s.choiceSel]}><Text style={s.choiceNum}>{QLABEL[i]}</Text><Text style={s.choiceTxt}>{choice}</Text></Pressable>)}
         <Pressable onPress={() => update({ choice: undefined })}><Text style={s.backTxt}>解答を取り消す</Text></Pressable>
       </View>}
+      {!limitSeconds && !confirmed && <Pressable accessibilityRole="button" onPress={confirmAnswer}
+        disabled={!attempt.current.answered(q.id)} style={[s.submitBtn, !attempt.current.answered(q.id) && s.btnDisabled]}>
+        <Text style={s.submitTxt}>解答を確定して解説を見る</Text>
+      </Pressable>}
       <Pressable onPress={() => update({ flagged: !answer.flagged })} style={[s.confToggle, answer.flagged && s.confOn]}><Text style={s.confTxt}>{answer.flagged ? '☑' : '☐'} あとで見直す</Text></Pressable>
       <View style={{ flexDirection: 'row', gap: 10, marginVertical: 16 }}>
         <Pressable disabled={idx === 0} onPress={() => navigate(idx - 1)} style={[s.ghostBtn, idx === 0 && s.btnDisabled]}><Text style={s.ghostBtnTxt}>‹ 前の問題</Text></Pressable>
-        {idx < questions.length - 1 ? <Pressable onPress={() => navigate(idx + 1)} style={s.ghostBtn}><Text style={s.ghostBtnTxt}>次の問題 ›</Text></Pressable> : null}
+        {idx < questions.length - 1 && (limitSeconds || confirmed) ? <Pressable onPress={() => navigate(idx + 1)} style={s.ghostBtn}><Text style={s.ghostBtnTxt}>次の問題 ›</Text></Pressable> : null}
       </View>
-      <Pressable onPress={submit} style={s.submitBtn}><Text style={s.submitTxt}>提出して採点</Text></Pressable>
+      {limitSeconds || (confirmed && idx === questions.length - 1) ? <Pressable onPress={submit} style={s.submitBtn}><Text style={s.submitTxt}>提出して採点</Text></Pressable> : null}
     </ScrollView>
   </View>;
 }
@@ -1004,7 +1162,7 @@ function BookmarksScreen({ chapters, pro, onPaywall, onClose, onBump }: {
   const all = getAllQuestions();
   const ids = bookmarkedIds(chapters);
   const list = all.filter((q) => ids.has(q.id));
-  const freeMockIds = new Set(getQuizSets().slice(0, FREE_MOCK_COUNT).flatMap(set => getQuestions(set.file).map(q => q.id)));
+  const freeMockIds = new Set(getQuizSets().filter(set => canAccessPaper(set.id, false)).flatMap(set => getQuestions(set.file).map(q => q.id)));
   const [drillID, setDrillID] = useState<string | null>(null);
   const practice = chapters.flatMap(ch => ch.sections.flatMap(sec => {
     const active = sec.questions.map((question, i) => ({
@@ -1014,7 +1172,7 @@ function BookmarksScreen({ chapters, pro, onPaywall, onClose, onBump }: {
     const retired = (sec.retiredQuestions ?? []).map(question => ({
       question, number: question.formerNumber,
       label: question.formerExam
-        ? `旧模試${question.formerExam} · 問題${question.formerNumber}`
+        ? `旧版 第${question.formerExam}回 · 問題${question.formerNumber}`
         : `第${ch.number}章 · ${sec.title} · 改訂前の問題${question.formerNumber}`,
       accessible: question.formerExam ? pro || question.formerExam <= FREE_MOCK_COUNT
         : canAccessPracticeQuestion(question.formerNumber, pro),
@@ -1048,7 +1206,7 @@ function BookmarksScreen({ chapters, pro, onPaywall, onClose, onBump }: {
               {locked ? <View style={s.proPill}><Text style={s.proPillTxt}>Pro</Text></View> : <Text style={s.chGo}>›</Text>}
             </Pressable>;
           })}
-          {list.length > 0 && <Text style={s.cardTitle}>模試</Text>}
+          {list.length > 0 && <Text style={s.cardTitle}>過去問対策</Text>}
           {list.map((q) => {
             const locked = !pro && !freeMockIds.has(q.id);
             return <Pressable key={q.id} accessibilityRole="button" style={({ pressed }) => [s.ch, locked && s.chLocked, pressed && s.pressed]} onPress={() => locked ? onPaywall() : setDetail(q)}>
@@ -1110,7 +1268,7 @@ function QuestionDetail({ question: q, onBack, onBump, review }: {
       </View>
       <View style={{ flex: 1 }} {...(review ? pan.panHandlers : {})}>
       <ScrollView style={{ flex: 1 }} contentContainerStyle={[s.pad, { paddingTop: 10, paddingBottom: 40 }]} showsVerticalScrollIndicator={false}>
-        {review ? <Text style={[s.qTopic, { color: c.muted }]}>間違えた問題 · 模試の問{review.questionNumber}</Text> : null}
+        {review ? <Text style={[s.qTopic, { color: c.muted }]}>間違えた問題 · 問{review.questionNumber}</Text> : null}
         {q.topic ? <Text style={s.qTopic}>{q.topic}</Text> : null}
         <Text style={s.qStem}>{questionStem(q)}</Text>
         <WrittenFigure question={q} />
@@ -1154,7 +1312,7 @@ function QuestionDetail({ question: q, onBack, onBump, review }: {
             <Text style={s.submitTxt}>次へ ›</Text>
           </Pressable>
         </View>
-        <Text style={{ color: c.muted, fontSize: 12, textAlign: 'center' }}>{review.total === 1 ? 'この模試の復習対象は1問です' : review.position === review.total ? '最後の問題です · 右スワイプで前へ' : '左右スワイプでも移動できます'}</Text>
+        <Text style={{ color: c.muted, fontSize: 12, textAlign: 'center' }}>{review.total === 1 ? 'この回の復習対象は1問です' : review.position === review.total ? '最後の問題です · 右スワイプで前へ' : '左右スワイプでも移動できます'}</Text>
       </View> : null}
     </View>
   );
@@ -1212,7 +1370,7 @@ function PaywallScreen({ onClose, onBump }: { onClose: () => void; onBump: () =>
   }
 
   const features = [
-    '模試②以降をすべて解放(本番形式 全8回)',
+    '過去問対策の全回を解放（練習問題の収録分を含む）',
     '全レッスン・章ごとの全問題を解放',
     '用語集の全用語・全章の相関図を解放',
     '消火器図鑑の全機種を解放',
@@ -1231,7 +1389,7 @@ function PaywallScreen({ onClose, onBump }: { onClose: () => void; onBump: () =>
         <View style={s.payHero}>
           <View style={s.payHeroIcon}><Icon name="flame" size={30} color={c.accent} /></View>
           <Text style={s.payTitle}>Proにアップグレード</Text>
-          <Text style={s.paySub}>無料で使えるのは、教材が第1章のレッスン{freeLessonLimit('1')}まで、第2〜5章の各レッスン{freeLessonLimit('2')}まで、第6章のレッスン{freeLessonLimit('6')}まで。用語は各章{FREE_GLOSSARY_TERMS_PER_CHAPTER}語、練習問題は各節の先頭{FREE_PRACTICE_QUESTIONS_PER_SECTION}問、模試は第{FREE_MOCK_COUNT}回までです。</Text>
+          <Text style={s.paySub}>無料で使えるのは、教材が第1章のレッスン{freeLessonLimit('1')}まで、第2〜5章の各レッスン{freeLessonLimit('2')}まで、第6章のレッスン{freeLessonLimit('6')}まで。用語は各章{FREE_GLOSSARY_TERMS_PER_CHAPTER}語、練習問題は各節の先頭{FREE_PRACTICE_QUESTIONS_PER_SECTION}問、過去問対策は第{FREE_MOCK_COUNT}回までです。</Text>
         </View>
 
         <View style={s.payCard}>
@@ -1273,7 +1431,7 @@ function TabBar({ tab, onTab, insetBottom }: { tab: TabKey; onTab: (t: TabKey) =
     { key: 'home', icon: 'home', label: 'ホーム' },
     { key: 'learn', icon: 'book', label: '教材' },
     { key: 'practice', icon: 'pencil', label: '練習問題' },
-    { key: 'mock', icon: 'doc', label: '模試・成績' },
+    { key: 'mock', icon: 'doc', label: '過去問' },
     { key: 'set', icon: 'gear', label: '設定' },
   ];
   return (
@@ -1338,9 +1496,8 @@ function Main() {
   const doSync = () => {
     if (syncing) return;
     setSyncing(true);
-    initContent(() => setContentVersion((v) => v + 1));
+    void initContent(() => setContentVersion((v) => v + 1)).finally(() => setSyncing(false));
     void initLaunchAccess();
-    setTimeout(() => setSyncing(false), 2500);
   };
 
   const showModal = modal !== null;
@@ -1378,7 +1535,7 @@ function Main() {
             </>
           )}
           {tab === 'practice' && <View style={{ flex: 1, display: showModal ? 'none' : 'flex' }}>
-            <ChapterPracticeScreen chapters={practiceChapters} pro={pro} onPaywall={() => setModal('paywall')} onBump={bump} />
+            <PracticeScreen chapters={practiceChapters} pro={pro} onPaywall={() => setModal('paywall')} onBump={bump} />
           </View>}
           {tab === 'terms' && <View style={{ flex: 1, display: showModal ? 'none' : 'flex' }}>
             <GlossaryScreen onClose={() => goTab('home')} onBump={bump} ver={contentVersion} favInit={termsFav} pro={pro} onPaywall={() => setModal('paywall')} chapters={chapters}

@@ -8,6 +8,10 @@ const dir = 'file:///documents/fire6-content/';
 const key = 'figures/practical_photo01.jpg';
 const hash = data => createHash('sha256').update(data).digest('hex');
 const files = new Map();
+const archive = 'content/questions/mock5.json';
+const paper = fs.readFileSync(archive, 'utf8');
+const bundled = { [archive]: { sha256: hash(paper), size: paper.length } };
+let remoteKey = key;
 let body = 'first image', status = 200, truncated = false;
 const fileSystem = {
   documentDirectory: 'file:///documents/',
@@ -23,10 +27,11 @@ vm.runInNewContext(transformSync(fs.readFileSync('src/data/contentOta.ts', 'utf8
   module: output, exports: output.exports, AbortController, setTimeout, clearTimeout,
   require: name => {
     if (name === 'expo-file-system/legacy') return fileSystem;
-    if (name.endsWith('_manifest.json')) return { files: {} };
+    if (name.endsWith('_manifest.json')) return { files: bundled };
+    if (name === './bundled.generated') return { BUNDLED: {} };
     throw new Error(name);
   },
-  fetch: async () => ({ ok: true, text: async () => JSON.stringify({ files: { [key]: { sha256: hash(body), size: body.length } } }) }),
+  fetch: async () => ({ ok: true, text: async () => JSON.stringify({ files: { [remoteKey]: { sha256: hash(body), size: body.length } } }) }),
 });
 const { publishedFigureUrl, loadCache, syncContent } = output.exports;
 const cached = async () => (await loadCache()).figures.practical_photo01;
@@ -75,5 +80,28 @@ const cached = async () => (await loadCache()).figures.practical_photo01;
   files.delete(replacement);
   assert.equal((await syncContent()).updated, 1);
   assert.equal(files.get(await cached()), body);
+  const source = fs.readFileSync('src/data/bundled.generated.ts', 'utf8');
+  for (let n = 1; n <= 8; n++) assert.equal(source.includes('questions/mock' + n + '.json'), n <= 4);
+  remoteKey = archive;
+  body = paper;
+  await syncContent();
+  const firstQuestion = JSON.parse(paper)[0].id;
+  assert.equal((await loadCache()).content[archive][0].id, firstQuestion);
+  files.set(dir + '_bundle.tag', 'old-app');
+  assert.equal((await loadCache()).content[archive][0].id, firstQuestion);
+  body = '[{}]';
+  await syncContent();
+  assert.equal((await loadCache()).content[archive][0].id, firstQuestion);
+  body = paper.replace(firstQuestion, 'replacement-id');
+  truncated = true;
+  await syncContent();
+  assert.equal((await loadCache()).content[archive][0].id, firstQuestion);
+  truncated = false;
+  await syncContent();
+  assert.equal((await loadCache()).content[archive][0].id, 'replacement-id');
+  remoteKey = 'content/questions/older-2025.json';
+  await syncContent();
+  assert.equal((await loadCache()).content[archive], undefined);
+  assert.equal((await loadCache()).content[remoteKey][0].id, 'replacement-id');
   console.log('PASS: legacy/offline figures, failed and truncated replacements, versioned updates and retry');
 })().catch(error => { console.error(error); process.exitCode = 1; });

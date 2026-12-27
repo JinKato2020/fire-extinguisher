@@ -36,7 +36,7 @@ def position(page, current, total=5):
 
 
 def current_number(page, n):
-    expect(page.get_by_text(f"間違えた問題 · 模試の問{n}", exact=True)).to_be_visible()
+    expect(page.get_by_text(f"間違えた問題 · 問{n}", exact=True)).to_be_visible()
 
 
 def detail_scroll(page):

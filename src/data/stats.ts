@@ -37,7 +37,7 @@ export async function loadStats(): Promise<void> {
 // ---- 分野別正答率(現在値。履歴から都度算出) ----
 export type ChStat = { answered: number; graded: number; correct: number; acc: number };
 
-export function chapterStats(chapters = getPracticeChapters()): Record<string, ChStat> {
+export function chapterStats(chapters = getPracticeChapters(), questions = getAllQuestions()): Record<string, ChStat> {
   const out: Record<string, ChStat> = {};
   function add(chapter: string, answered: number, correct: number, pending = 0) {
     if (!answered) return;
@@ -50,7 +50,7 @@ export function chapterStats(chapters = getPracticeChapters()): Record<string, C
     const r = getRec(id);
     if (r) add(chapter, r.seen, r.correct, r.pendingAttempts ?? 0);
   }
-  for (const q of getAllQuestions()) addMock(q.chapter, q.id);
+  for (const q of questions) addMock(q.chapter, q.id);
   const { totals } = progress();
   for (const chapter of chapters) {
     const key = String(chapter.number);

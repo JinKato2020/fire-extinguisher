@@ -10,6 +10,8 @@ ROOT = os.getcwd()
 CONTENT_DIR = os.path.join(ROOT, "content")
 OUT = os.path.join(ROOT, "src", "data", "bundled.generated.ts")
 EXCLUDE = {"_manifest.json"}
+# Keep the first four rounds offline. Older papers are supplied by content OTA.
+OFFLINE_PAPERS = {f"questions/mock{n}.json" for n in range(1, 5)}
 
 keys = []
 for dirpath, _dirs, names in os.walk(CONTENT_DIR):
@@ -18,6 +20,8 @@ for dirpath, _dirs, names in os.walk(CONTENT_DIR):
             continue
         full = os.path.join(dirpath, name)
         rel = os.path.relpath(full, CONTENT_DIR).replace(os.sep, "/")
+        if rel.startswith("questions/") and rel not in OFFLINE_PAPERS:
+            continue
         keys.append(f"content/{rel}")
 keys.sort()
 

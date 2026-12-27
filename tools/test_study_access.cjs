@@ -214,7 +214,7 @@ const tabs = mount(React => load(tabBarSource + '\nmodule.exports = TabBar;', {}
   React, ...React, ...native, ...theme, Icon: 'Icon',
 }), { tab: 'home', insetBottom: 0, onTab: key => { openedTab = key; } });
 const buttons = descendants(tabs.render()).filter(node => node.props.accessibilityRole === 'tab');
-assert.deepEqual(buttons.map(text), ['ホーム', '教材', '練習問題', '模試・成績', '設定']);
+assert.deepEqual(buttons.map(text), ['ホーム', '教材', '練習問題', '過去問', '設定']);
 tap(tabs.render(), /^練習問題$/);
 assert.equal(openedTab, 'practice');
 
@@ -243,30 +243,105 @@ tap(bookmarks.render({pro: false}), /改訂前の問題[123]/);
 assert.equal(bookmarks.render().props.q.id, retiredFree.id);
 bookmarks.render().props.onBack();
 const beforeRetiredPaywall = paywall;
-tap(bookmarks.render(), /旧模試.*Pro/);
+tap(bookmarks.render(), /旧版 第.*Pro/);
 assert.equal(paywall, beforeRetiredPaywall + 1);
-tap(bookmarks.render({pro: true}), /旧模試/);
+tap(bookmarks.render({pro: true}), /旧版 第/);
 assert.equal(bookmarks.render().props.q.id, retiredPaid.id);
 
-const scoreSource = app.slice(app.indexOf('function MockScoreScreen('), app.indexOf('function QuizPlayer('));
-const mocks = mount(React => load(scoreSource + '\nmodule.exports = MockScoreScreen;', {}, {
-  React, ...React, ...native, ...theme, ...access, ...mockData, isLaunchFreeActive: () => false,
-  selectReview: () => ({ weak: [], unseen: [] }), overallStats: () => ({}), EXAM_DURATION_SECONDS: 6300,
-  mockStat: () => ({ answered: 1, total: 35, assessment: {}, scores: {} }),
-  Alert: { alert: (_title, _message, buttons) => buttons[0].onPress() },
-  Icon: 'Icon', Ring: 'Ring', QuizPlayer: 'QuizPlayer', MockResult: 'MockResult',
-}), { pro: false, onPaywall, onBump });
+let catalogueSets = sets;
+const papers = load(read('src/data/questions.ts'), {
+  './contentStore': { getContent: file => file === 'content/quizzes.json' ? { sets: catalogueSets } : json(file) },
+});
+const ids = group => Array.from(group, set => set.id);
+assert.deepEqual(ids(papers.getPaperGroups().recent), ['mock1', 'mock2', 'mock3', 'mock4']);
+assert.deepEqual(ids(papers.getPaperGroups().earlier), ['mock5', 'mock6', 'mock7', 'mock8']);
+const originalQuestions = sets.flatMap(set => json(set.file));
+assert.equal(originalQuestions.length, 280);
+assert.equal(new Set(originalQuestions.map(q => q.id)).size, 280);
+assert.deepEqual(Array.from(papers.getAllQuestions()), originalQuestions);
+catalogueSets = [...sets.map(set => ({ ...set, title: '本番形式 模試' })), { id: 'mock9' }];
+assert.equal(papers.getPaperGroups().recent[0].title, '過去問対策 第1回');
+assert.equal(papers.getPaperGroups().earlier.length, 4);
+catalogueSets = [...sets, { id: 'new', publishedYM: 202612 }];
+assert.deepEqual(ids(papers.getPaperGroups().recent), ['new', 'mock1', 'mock2', 'mock3']);
+assert.equal(papers.getPaperGroups().earlier[0].id, 'mock4');
+assert.equal(access.canAccessPaper('new', false), false);
+catalogueSets = [...sets, { id: 'archive-01', publishedYM: 202511, practiceOnly: true }];
+assert.deepEqual(ids(papers.getPaperGroups().recent), ['mock1', 'mock2', 'mock3', 'mock4']);
+assert.ok(ids(papers.getPaperGroups().earlier).includes('archive-01'));
+catalogueSets = sets;
+
+const scoreSource = app.slice(app.indexOf('type PaperScreenProps'), app.indexOf('function WrittenFigure('));
+const links = [], records = [];
+const scoring = load(read('src/data/practical.ts'));
+const getRec = id => id === originalQuestions[0].id || id === originalQuestions[140].id
+  ? { seen: 1, correct: Number(id === originalQuestions[0].id) } : undefined;
+const stats = load(read('src/data/stats.ts'), {
+  './history': { getRec }, './chapterPractice': { progress: () => ({ totals: {} }) }, './questions': papers,
+});
+function screen(name, props = {}) {
+  return mount(React => load(scoreSource + '\nmodule.exports = ' + name + ';', {}, {
+    React, ...React, ...native, ...theme, ...access, ...papers, ...scoring, ...stats, getRec,
+    isLaunchFreeActive: () => false, useStudyFeedback() {}, useMemo: fn => fn(),
+    selectReview: () => ({ weak: [], unseen: [] }), EXAM_DURATION_SECONDS: 6300,
+    mockStat: () => ({ answered: 1, total: 35, assessment: {}, scores: {} }),
+    Switch: 'Switch',
+    Linking: { openURL: async url => links.push(url) },
+    recordAnswer: async (...args) => records.push(args),
+    CHAPTER_SHORT: { '1': '法令共通' }, ChapterPracticeScreen: 'ChapterPracticeScreen',
+    PracticeExercise: 'PracticeExercise', WrittenFigure: 'WrittenFigure',
+    Icon: 'Icon', Ring: 'Ring', QuizPlayer: 'QuizPlayer', MockResult: 'MockResult',
+  }), { pro: false, onPaywall, onBump, ...props });
+}
+const mocks = screen('MockScoreScreen');
+const recentText = descendants(mocks.render()).filter(node => node.type === 'Text').map(text);
+assert.deepEqual(recentText.filter(t => /^過去問対策 第/.test(t)), sets.slice(0,4).map(s => s.title));
+assert.ok(recentText.includes('分野別の正答率') && recentText.includes('100%'));
+assert.doesNotMatch(recentText.join(''), /成績を確認する|模試/);
+tap(mocks.render(), /消防試験研究センター/);
+tap(mocks.render(), /過去問\.com/);
+assert.deepEqual(links, ['https://www.shoubo-shiken.or.jp/pdf_files/shoubou_otsu.pdf', 'https://kako-mon.com/s-o6/']);
 const beforeLockedExam = paywall;
-tap(mocks.render(), /^🔒 試験を始める$/);
-tap(mocks.render(), /^成績を確認する · Pro$/);
-assert.equal(paywall, beforeLockedExam + 2);
-tap(mocks.render(), /^試験を始める$/);
+tap(mocks.render(), /^🔒 過去問を解く$/);
+assert.equal(paywall, beforeLockedExam + 1);
+tap(mocks.render(), /^過去問を解く$/);
 assert.equal(mocks.render().type, 'QuizPlayer');
 assert.equal(mocks.render().props.title, sets[0].title);
+assert.equal(mocks.render().props.limitSeconds, 6300);
 mocks.render().props.onExit();
-tap(mocks.render({ pro: true }), /^成績を確認する$/, 1);
+descendants(mocks.render()).find(node => node.type === 'Switch').props.onValueChange(false);
+tap(mocks.render(), /^過去問を解く$/);
+assert.equal(mocks.render().props.limitSeconds, undefined);
+mocks.render().props.onExit();
+tap(mocks.render({ pro: true }), /^過去問対策 第2回/);
 assert.equal(mocks.render().type, 'MockResult');
 assert.equal(mocks.render().props.set.id, sets[1].id);
 assert.notEqual(mocks.render({ pro: false }).type, 'MockResult');
 
-console.log(`PASS: chapter-specific free lesson limits, three free questions per section, ${freeQuestions} free drill questions, one free mock, and locked shortcuts/reviews`);
+const earlier = screen('PracticeScreen', { chapters });
+const earlierText = descendants(earlier.render()).filter(node => node.type === 'Text').map(text);
+assert.deepEqual(earlierText.filter(t => /^過去問対策 第/.test(t)), sets.slice(4).map(s => s.title));
+assert.doesNotMatch(earlierText.join(''), /成績を確認する|模試/);
+tap(earlier.render(), /^🔒 練習を始める$/);
+assert.equal(paywall, beforeLockedExam + 2);
+tap(earlier.render({ pro: true }), /^練習を始める$/);
+assert.equal(earlier.render().props.set.id, 'mock5');
+assert.equal(earlier.render({ pro: false }).type, 'ChapterPracticeScreen');
+const session = screen('PaperPractice', { set: sets[4] });
+tap(session.render(), /^問題1 ・/);
+const written = session.render().props;
+assert.equal(written.q.id, originalQuestions[140].id);
+assert.deepEqual(written.q.choices, originalQuestions[140].choices);
+written.onRecord(true, {}, {});
+assert.equal(records[0][0], written.q.id);
+written.onNext();
+assert.equal(session.render().props.number, 2);
+written.onBack();
+tap(session.render(), /^問題31 ・/);
+const practical = session.render().props;
+assert.deepEqual(practical.q.practical, originalQuestions[170].practical);
+practical.onRecord(false, {}, {});
+assert.equal(records[1][0], practical.q.id);
+assert.equal(records[1][3].evaluationVersion, 3);
+
+console.log('PASS: study access, paper grouping, links, scoped scores, full question data, practice and review');

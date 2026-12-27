@@ -161,12 +161,10 @@ export function makeStyles(c: Colors) {
     proCutSub: { color: c.muted, fontSize: 12.5, lineHeight: 19, textAlign: 'center', marginTop: 5 },
     proCutBtn: { marginTop: 12, backgroundColor: c.accent, borderRadius: 999, paddingHorizontal: 18, paddingVertical: 9 },
     proCutBtnTxt: { color: c.onAccent, fontSize: 13, fontWeight: '900' },
-    // ---- 模試カード(試験を始める / 成績を確認する) ----
+    // ---- 過去問カード ----
     mockCard: { backgroundColor: c.card, borderWidth: 1, borderColor: c.line, borderRadius: 16, padding: 14 },
     mockHead: { flexDirection: 'row', alignItems: 'center', gap: 13 },
     mockNo: { width: 48, height: 48, borderRadius: 24, borderWidth: 1, borderColor: c.line, alignItems: 'center', justifyContent: 'center' },
-    mockNoNum: { color: c.accent, fontSize: 18, fontWeight: '900' },
-    mockNoUnit: { color: c.muted, fontSize: 9, marginTop: -2 },
     mockTitle: { color: c.fg, fontSize: 14.5, fontWeight: '800' },
     mockMeta: { color: c.muted, fontSize: 11.5, marginTop: 3 },
     mockPillRow: { flexDirection: 'row', marginTop: 6 },
@@ -176,13 +174,8 @@ export function makeStyles(c: Colors) {
     mockPillPass: { backgroundColor: c.goodSoft }, mockPillPassTxt: { color: c.good },
     mockPillWarn: { backgroundColor: c.warnSoft }, mockPillWarnTxt: { color: c.warn },
     mockPillNew: { backgroundColor: c.card2 }, mockPillNewTxt: { color: c.muted },
-    mockBtns: { flexDirection: 'row', gap: 10, marginTop: 13 },
-    mockStart: { flex: 1, backgroundColor: c.accent, borderRadius: 11, paddingVertical: 11, alignItems: 'center' },
+    mockStart: { marginTop: 13, minHeight: 44, justifyContent: 'center', backgroundColor: c.accent, borderRadius: 11, paddingVertical: 11, alignItems: 'center' },
     mockStartTxt: { color: c.onAccent, fontSize: 13.5, fontWeight: '900' },
-    mockReview: { flex: 1, backgroundColor: c.accentSoft, borderWidth: 1, borderColor: c.accent, borderRadius: 11, paddingVertical: 11, alignItems: 'center' },
-    mockReviewOff: { backgroundColor: 'transparent', borderColor: c.line, opacity: 0.5 },
-    mockReviewTxt: { color: c.accent, fontSize: 13.5, fontWeight: '900' },
-    mockReviewTxtOff: { color: c.muted },
     // ---- 成績結果(クレーン同等) ----
     resultHero: { backgroundColor: c.card, borderWidth: 1, borderColor: c.line, borderRadius: 18, padding: 18, alignItems: 'center', marginTop: 14 },
     statRow: { flexDirection: 'row', gap: 10, marginTop: 12 },

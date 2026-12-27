@@ -70,8 +70,10 @@ function Summary({ items }: {items: DrillQuestion[]}) {
     </View><Text style={s.guideBody}>○ 正解 {score.correct}　× 要復習 {score.wrong}　未回答 {score.pending}</Text>
   </View>;
 }
-export function PracticeExercise({ q, number, onBack, onNext, onBump, backLabel = '問題一覧' }: {
+export function PracticeExercise({ q, number, onBack, onNext, onBump, backLabel = '問題一覧', onRecord, children }: {
   q: DrillQuestion; number: number; onBack: () => void; onNext?: () => void; onBump: () => void; backLabel?: string;
+  onRecord?: (correct: boolean, draft: Record<string,string>, self: Record<string,number>) => Promise<void>;
+  children?: React.ReactNode;
 }) {
   const s = useStyles(), { c } = useTheme();
   const [pick,setPick] = useState<number>();
@@ -96,7 +98,8 @@ export function PracticeExercise({ q, number, onBack, onNext, onBump, backLabel 
     lock.current = true;
     setBusy(true);
     try {
-      await recordAnswer(q.id, ok);
+      if (onRecord) await onRecord(ok, draft, self);
+      else await recordAnswer(q.id, ok);
       setStored(true);
       await bumpDaily();
       await recordSnapshotIfNeeded();
@@ -111,6 +114,7 @@ export function PracticeExercise({ q, number, onBack, onNext, onBump, backLabel 
     <Action title={isBookmarked(q.id, q.formerMockIds) ? '★ ブックマークを解除' : '☆ ブックマークに追加'}
       onPress={() => { void toggleBookmark(q.id, q.formerMockIds).then(onBump).catch(() => Alert.alert('ブックマークを保存できませんでした', 'もう一度お試しください。')); }} />
     <Text style={s.qStem}>{q.stem}</Text>
+    {children}
     {q.figure ? <View onLayout={e => setFigureWidth(e.nativeEvent.layout.width)}>
       {figureWidth > 0 ? <LessonFigure uri={getFigureUri(q.figure.asset) ?? publishedFigureUrl(q.figure.asset)}
         caption={q.figure.caption} alt={q.figure.alt} width={figureWidth} onZoom={setZoom} /> : null}
@@ -130,8 +134,9 @@ export function PracticeExercise({ q, number, onBack, onNext, onBump, backLabel 
     {zoom ? <ImageZoom uri={zoom} onClose={() => setZoom(null)} /> : null}
   </ScrollView>;
 }
-export function ChapterPracticeScreen({ chapters, pro, onPaywall, onBump }: {
+export function ChapterPracticeScreen({ chapters, pro, onPaywall, onBump, children }: {
   chapters: DrillChapter[]; pro: boolean; onPaywall: () => void; onBump: () => void;
+  children?: React.ReactNode;
 }) {
   const s = useStyles(), { c } = useTheme(), state = useProgress();
   const [chapterID,setChapter] = useState(''), [sectionID,setSection] = useState('');
@@ -197,6 +202,7 @@ export function ChapterPracticeScreen({ chapters, pro, onPaywall, onBump }: {
         detail={`${v.sections.length}節 · 全${total}問 · 回答済み ${correct+wrong}問`}
         onPress={()=>{setChapter(v.id);setFilter('all');}} />;
     })}
+    {!ch && children}
     {ch && !sec && !batch && <><Summary items={all}/><Action title={'要復習の'+score.wrong+'問'} onPress={()=>setFilter('wrong')} disabled={!score.wrong}/>
       <Action title={'未回答の'+score.pending+'問'} onPress={()=>setFilter('pending')} disabled={!score.pending}/>
       {ch.sections.map(section => {
