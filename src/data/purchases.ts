@@ -74,7 +74,7 @@ export async function getProPackage(): Promise<PurchasesPackage | null> {
 /** 購入。成功でtrue、ユーザーキャンセルでfalse、失敗はthrow。 */
 export async function purchasePro(pkg: PurchasesPackage): Promise<boolean> {
   if (isLaunchFreeActive()) return true;
-  if (launchAccessStatus() !== 'ready') throw new Error('無料Proの対象を確認してから購入してください。');
+  if (launchAccessStatus() !== 'ready') throw new Error('Proの利用状況を確認してから購入してください。');
   try {
     const { customerInfo } = await Purchases.purchasePackage(pkg);
     applyInfo(customerInfo);
@@ -89,7 +89,7 @@ export async function purchasePro(pkg: PurchasesPackage): Promise<boolean> {
 
 /** 購入を復元。Proが有効になったらtrue。 */
 export async function restorePro(): Promise<boolean> {
-  if (freePreview) throw new Error('無料状態の確認中です。設定の開発用スイッチをオフにしてください。');
+  if (freePreview) throw new Error('Pro未購入時の表示を確認中です。設定の開発用スイッチをオフにしてください。');
   if (!configured) return false;
   const info = await Purchases.restorePurchases();
   applyInfo(info);

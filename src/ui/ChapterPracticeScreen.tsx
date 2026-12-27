@@ -243,7 +243,7 @@ export function ChapterPracticeScreen({ chapters, pro, onPaywall, onBump, childr
       <Text style={s.eyebrow}>第{ch?.number}章{sec ? ' · 第'+sec.number+'節' : ''}</Text>
       <Text style={s.viewH2}>{sec?.title ?? (filter==='wrong'?'要復習の問題':'未回答の問題')}</Text>
     </> : <StudyListHeading chapter={ch ? String(ch.number) : undefined} title={ch?.title ?? '練習問題'}
-      detail={ch ? '練習する節を選んでください。' : `全${chapters.length}章 · ${chapters.reduce((n,v)=>n+v.sections.reduce((a,t)=>a+t.questions.length,0),0)}問。${pro ? '練習したい章を選んでください。' : `各節の先頭${FREE_PRACTICE_QUESTIONS_PER_SECTION}問を無料で解けます。`}`} />}
+      detail={ch ? '練習する節を選んでください。' : `全${chapters.length}章 · ${chapters.reduce((n,v)=>n+v.sections.reduce((a,t)=>a+t.questions.length,0),0)}問。${pro ? '練習したい章を選んでください。' : `各節の${FREE_PRACTICE_QUESTIONS_PER_SECTION + 1}問目以降はProが必要です。`}`} />}
     {!ch && chapters.map(v => {
       const items = v.sections.flatMap(section => accessibleQuestions(section, pro));
       const draft = savedExercise('chapter:' + v.id, items);
@@ -260,7 +260,7 @@ export function ChapterPracticeScreen({ chapters, pro, onPaywall, onBump, childr
       {ch.sections.map(section => {
         const available = accessibleQuestions(section, pro);
         const answered = available.length - counts(available, state.answers).pending;
-        const freeCount = pro ? '' : ' · 無料' + available.length + '問';
+        const freeCount = pro ? '' : ' · 解答可能 ' + available.length + '問';
         return <StudyListRow key={section.id} chapter={String(ch.number)} number={section.number} title={section.title}
           detail={'全'+section.questions.length+'問'+freeCount+' · 回答済み '+answered+'問'}
           onPress={() => setSection(section.id)} />;

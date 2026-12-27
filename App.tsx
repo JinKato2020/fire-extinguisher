@@ -10,7 +10,7 @@ import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-cont
 import { BUILD_NUMBER } from './src/buildInfo';
 import * as Application from 'expo-application';
 import { initLaunchAccess, isLaunchFreeActive, launchAccessStatus } from './src/data/launchAccess';
-import { canAccessPaper, canAccessPracticeQuestion, canReadLesson, freeLessonLimit, FREE_GLOSSARY_TERMS_PER_CHAPTER, FREE_MOCK_COUNT, FREE_PRACTICE_QUESTIONS_PER_SECTION } from './src/data/studyAccess';
+import { canAccessPaper, canAccessPracticeQuestion, canReadLesson, freeLessonLimit, FREE_MOCK_COUNT } from './src/data/studyAccess';
 import { initFeedback, openAppReview, feedbackDevToolsAvailable, triggerReviewForDevelopment } from './src/data/feedback';
 import { FeedbackCard } from './src/ui/FeedbackCard';
 import { useStudyFeedback } from './src/ui/useStudyFeedback';
@@ -92,7 +92,7 @@ function SubjectRadar({ compact, stats }: { compact?: boolean; stats: ReturnType
 }
 
 // ---- 教材(章一覧 / リーダー) ----
-// ---- Pro誘導カード(無料範囲の先で表示) ----
+// ---- Pro誘導カード(利用範囲の先で表示) ----
 function ProCut({ onPaywall, title, sub }: { onPaywall: () => void; title: string; sub: string }) {
   const { c } = useTheme();
   const s = useStyles();
@@ -332,7 +332,7 @@ function LessonListScreen({ chapter, chapters, onOpenLesson, onBack, onNavChapte
       <ScrollView key={chapter.no} style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 28 }} showsVerticalScrollIndicator={false}>
         <View style={s.pad}>
           <StudyListHeading title={chapter.title} chapter={chapter.no}
-            detail={pro ? 'レッスンを選んでください。左右スワイプで隣の章に移動できます。' : `第${freeLessonLimit(chapter.no)}節まで無料で読めます。`} />
+            detail={pro ? 'レッスンを選んでください。左右スワイプで隣の章に移動できます。' : `第${freeLessonLimit(chapter.no) + 1}節以降はProで読めます。`} />
           {review && reviewChecks > 0 ? <Pressable accessibilityRole="button"
             onPress={() => reviewLocked ? onPaywall() : onOpenLesson(review.key)}
             style={({ pressed }) => [s.readerNavBtn, { marginTop: 16, flex: 0 }, pressed && s.pressed]}>
@@ -432,7 +432,7 @@ function LessonReader({ chapters, chapterNo, lessonKey, onBack, onNav, pro, onPa
         if (target) onNav(chapterNo, target.key);
       }}>
         {locked
-          ? <ProCut onPaywall={onPaywall} title="この教材はProで読めます" sub={`この章は第${freeLessonLimit(chapterNo)}節まで無料で読めます。`} />
+          ? <ProCut onPaywall={onPaywall} title="この教材はProで読めます" sub={`この章の第${freeLessonLimit(chapterNo) + 1}節以降はProが必要です。`} />
           : lesson ? null : <View style={s.soon}><Text style={s.soonBig}>準備中</Text></View>}
         <View style={s.readerNav}>
           <Pressable disabled={!prevTarget} onPress={() => prevTarget && onNav(prevTarget.no, prevTarget.key)} style={({ pressed }) => [s.readerNavBtn, !prevTarget && s.btnDisabled, pressed && s.pressed]}>
@@ -814,7 +814,7 @@ function MockScoreScreen({ onBump, pro, onPaywall, resumeKey }: PaperScreenProps
             : '1問ごとに解答を確定すると、正解と解説を確認できます。'}</Text>
         </View>
         <Text style={s.sectionHead}>本番形式・全{recent.length}回</Text>
-        <Text style={s.mockHint}>出題傾向をもとに作成したオリジナル問題です。{!pro && '第1回は無料です。'}</Text>
+        <Text style={s.mockHint}>出題傾向をもとに作成したオリジナル問題です。</Text>
         <PaperList sets={recent} practice={false} pro={pro} onPaywall={onPaywall} onStart={startSet} onReview={setResultSet} />
 
         <Text style={s.sectionHead}>分野別の正答率</Text>
@@ -1189,7 +1189,7 @@ function SettingsScreen({ onModal, onSync, syncing, pro }: { onModal: (m: ModalK
           {pro ? (
             <View style={s.setRow}>
               <Text style={s.setLabel}>ステータス</Text>
-              <Text style={[s.setValue, { color: resolved === 'light' ? '#246547' : '#81D9A4' }]}>{isLaunchFreeActive() ? 'Pro（無料・期限なし）' : '購入済み'}</Text>
+              <Text style={[s.setValue, { color: resolved === 'light' ? '#246547' : '#81D9A4' }]}>{isLaunchFreeActive() ? 'Pro（有効）' : '購入済み'}</Text>
             </View>
           ) : (
             <Pressable style={({ pressed }) => [s.setRow, pressed && s.pressed]} onPress={() => onModal('paywall')}>
@@ -1197,9 +1197,9 @@ function SettingsScreen({ onModal, onSync, syncing, pro }: { onModal: (m: ModalK
               <Text style={[s.setValue, { color: c.accent }]}>全機能を解放 ›</Text>
             </Pressable>
           )}
-          {isLaunchFreeActive() ? <Text style={[s.guideBody, { padding: 12 }]}>このインストールでは、すべてのPro機能を期限なく無料で使えます。アプリを削除・再インストールした場合や機種変更後は、無料利用権の引き継ぎは保証されません。</Text> : null}
+          {isLaunchFreeActive() ? <Text style={[s.guideBody, { padding: 12 }]}>再インストールや機種変更後は、この端末の利用状態を引き継げない場合があります。</Text> : null}
           {launchAccessStatus() !== 'ready' ? <Pressable style={s.setRow} onPress={() => { void initLaunchAccess(); }}>
-            <Text style={s.setLabel}>{launchAccessStatus() === 'checking' ? '無料Proの対象を確認中…' : '無料Proの対象を再確認'}</Text>
+            <Text style={s.setLabel}>{launchAccessStatus() === 'checking' ? 'Proの利用状況を確認中…' : 'Proの利用状況を再確認'}</Text>
           </Pressable> : null}
           <Pressable disabled={restoring || freePreview} style={({ pressed }) => [s.setRow, pressed && s.pressed, (restoring || freePreview) && s.btnDisabled]} onPress={doRestore}>
             <Text style={s.setLabel}>購入を復元</Text>
@@ -1265,13 +1265,13 @@ function SettingsScreen({ onModal, onSync, syncing, pro }: { onModal: (m: ModalK
             <Text style={[s.guideBody, { padding: 12 }]}>表示予定日を待たずに確認できます。通常の表示間隔には影響しません。Appleの標準評価画面はTestFlightでは表示されません。</Text>
           </> : null}
           {canUseFreePreview() ? <><View style={s.setRow}>
-            <Text style={s.setLabel}>無料ユーザーとして確認</Text>
-            <Switch accessibilityLabel="無料ユーザーとして確認" value={freePreview} onValueChange={value => {
+            <Text style={s.setLabel}>Pro未購入時の表示を確認</Text>
+            <Switch accessibilityLabel="Pro未購入時の表示を確認" value={freePreview} onValueChange={value => {
               setFreePreviewEnabled(value);
               setFreePreview(isFreePreviewEnabled());
             }} />
           </View>
-          <Text style={[s.radarEmpty, { marginTop: 8 }]}>購入履歴を残したまま、無料版の表示と制限を確認します。オフにするかアプリを完全に終了すると、本来の購入状態に戻ります。購入ボタンからテスト購入に進めます。購入成功時は無料確認を解除します。</Text>
+          <Text style={[s.radarEmpty, { marginTop: 8 }]}>購入履歴を残したまま、Pro未購入時の表示と制限を確認します。オフにするかアプリを完全に終了すると、本来の購入状態に戻ります。購入ボタンからテスト購入に進めます。購入成功時はプレビューを終了します。</Text>
           </> : null}
         </View> : null}
         <Modal visible={requestPreview && feedbackDev} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setRequestPreview(false)}>
@@ -1504,8 +1504,8 @@ function PaywallScreen({ onClose, onBump }: { onClose: () => void; onBump: () =>
     return <View style={{ flex: 1 }}>
       <View style={s.modalBar}><Pressable onPress={onClose} style={s.backBtn}><Text style={s.backTxt}>‹ 閉じる</Text></Pressable></View>
       <View style={[s.pad, { marginTop: 24 }]}>
-        <Text style={s.viewH2}>{free ? 'Proの利用状況' : '無料Proの対象を確認'}</Text>
-        <Text style={[s.guideBody, { marginTop: 12 }]}>{free ? 'このインストールでは期限なく利用できます。アプリの再インストールや機種変更後は、無料利用権の引き継ぎは保証されません。' : '端末の情報と無料開放の状況を確認します。確認できない場合は、通信環境を確認してから再試行してください。'}</Text>
+        <Text style={s.viewH2}>{free ? 'Proの利用状況' : 'Proの利用状況を確認'}</Text>
+        <Text style={[s.guideBody, { marginTop: 12 }]}>{free ? 'この端末ではProが有効です。再インストールや機種変更後は、利用状態を引き継げない場合があります。' : 'この端末でProが有効か確認します。確認できない場合は、通信環境を確認してから再試行してください。'}</Text>
         {!free ? <Pressable onPress={() => { void initLaunchAccess(); }} style={s.submitBtn}><Text style={s.submitTxt}>再確認する</Text></Pressable> : null}
         <Pressable onPress={restore} style={s.payRestore}><Text style={s.payRestoreTxt}>購入を復元</Text></Pressable>
       </View>
@@ -1532,7 +1532,7 @@ function PaywallScreen({ onClose, onBump }: { onClose: () => void; onBump: () =>
         <View style={s.payHero}>
           <View style={s.payHeroIcon}><Icon name="flame" size={30} color={c.accent} /></View>
           <Text style={s.payTitle}>Proにアップグレード</Text>
-          <Text style={s.paySub}>無料で使えるのは、教材が第1章のレッスン{freeLessonLimit('1')}まで、第2〜5章の各レッスン{freeLessonLimit('2')}まで、第6章のレッスン{freeLessonLimit('6')}まで。用語は各章{FREE_GLOSSARY_TERMS_PER_CHAPTER}語、練習問題は各節の先頭{FREE_PRACTICE_QUESTIONS_PER_SECTION}問、模試問題は第{FREE_MOCK_COUNT}回までです。</Text>
+          <Text style={s.paySub}>Proを購入すると、すべての教材と問題を利用できます。</Text>
         </View>
 
         <View style={s.payCard}>

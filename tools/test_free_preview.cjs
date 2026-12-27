@@ -40,7 +40,7 @@ function load(customerInfo, purchaseError = null) {
   assert.equal(p.isProActive(), false);
   test.refresh(info(true)); // SDK refresh cannot override the requested free preview.
   assert.equal(p.isProActive(), false);
-  await assert.rejects(() => p.restorePro(), /無料状態/);
+  await assert.rejects(() => p.restorePro(), /Pro未購入時の表示/);
   assert.equal(await p.purchasePro({}), true);
   assert.deepEqual(test.calls, { purchase: 1, restore: 0 });
   assert.equal(p.isFreePreviewEnabled(), false);

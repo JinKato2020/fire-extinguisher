@@ -83,7 +83,7 @@ function access(storage = new Map(), { open = true, offline = false, failWrite =
   assert.equal(await freePurchases.purchasePro({}), true);
   assert.equal(charged, 0); // Never charge a granted installation.
   const blocked = purchasesFor(offline.api);
-  await assert.rejects(() => blocked.purchasePro({}), /無料Pro/);
+  await assert.rejects(() => blocked.purchasePro({}), /Proの利用状況/);
   const existingInstallPurchases = purchasesFor(installedEarlier.api);
   await existingInstallPurchases.initPurchases();
   assert.equal(existingInstallPurchases.isProActive(), true);

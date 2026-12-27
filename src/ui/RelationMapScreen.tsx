@@ -73,7 +73,7 @@ export function RelationMapScreen({ onClose, pro, onPaywall, chapters, renderLes
         <Text style={{ color: c.muted, fontSize: 14, lineHeight: 22, marginTop: 16 }}>{map.title}</Text>
         {!accessible ? <View style={[s.card, { marginTop: 16 }]}>
           <Text style={s.cardTitle}>この章の相関図はProで</Text>
-          <Text style={{ color: c.muted, lineHeight: 25, marginVertical: 12 }}>無料は第1〜3章。Proで全6章の相関図が見られます。</Text>
+          <Text style={{ color: c.muted, lineHeight: 25, marginVertical: 12 }}>第4〜6章の相関図を見るにはProが必要です。</Text>
           {control('Proを確認する', onPaywall)}
         </View> : <>
           <Text style={{ color: c.fg, fontWeight: '800', fontSize: 20, marginTop: 4, marginBottom: 12 }}>知りたい関係を選ぶ</Text>

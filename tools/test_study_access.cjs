@@ -160,7 +160,7 @@ const practice = mount(React => load(read('src/ui/ChapterPracticeScreen.tsx'), {
 }).ChapterPracticeScreen, { chapters: [sample], pro: false, onPaywall, onBump });
 assert.doesNotMatch(text(practice.render()), /‹ ホーム/);
 tap(practice.render(), new RegExp(sample.title));
-tap(practice.render(), new RegExp(sample.sections[5].title + '.*無料3問'));
+tap(practice.render(), new RegExp(sample.sections[5].title + '.*解答可能 3問'));
 tap(practice.render(), /^問題3/);
 const lastFree = practice.render();
 assert.equal(lastFree.props.q.id, third.id);
@@ -205,6 +205,9 @@ figure.props.onZoom(figure.props.uri);
 assert.equal(descendants(exerciseWithFigure.render()).find(el => el.type === 'ImageZoom').props.uri, figure.props.uri);
 
 const app = read('App.tsx');
+for (const file of ['App.tsx','src/ui/ChapterPracticeScreen.tsx','src/ui/RelationMapScreen.tsx','src/data/purchases.ts']) {
+  assert.doesNotMatch(read(file), /無料|無償|期限なく|期限なし/, file);
+}
 const sets = json('content/quizzes.json').sets;
 const mockQuestions = sets.slice(0, 2).map(set => json(set.file)[0]);
 const byFile = new Map(sets.slice(0,2).map((set, i) => [set.file, [mockQuestions[i]]]));
