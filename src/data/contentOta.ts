@@ -42,9 +42,19 @@ const isRemotePaper = (key: string) => isPaper(key) && !isBundled(key);
 function validPaperData(key: string, data: unknown): boolean {
   const rows = isPaper(key) ? data : (data as { sets?: unknown })?.sets;
   if (!Array.isArray(rows) || !rows.length || new Set(rows.map(row => row?.id)).size !== rows.length) return false;
+  const dated = /^content\/questions\/(\d{4}(?:0[1-9]|1[0-2]))\.json$/.exec(key);
   return rows.every(row => {
     if (typeof row?.id !== 'string' || !row.id) return false;
     if (!isPaper(key)) return typeof row.title === 'string' && typeof row.file === 'string' && Number.isInteger(row.count);
+    if (dated) {
+      if (!row.id.startsWith('past-' + dated[1] + '-') || !row.source?.trim?.() ||
+          !/^[1-6]$/.test(row.chapter) || typeof row.stem !== 'string') return false;
+      if (row.practical) {
+        if (typeof row.practical.stem !== 'string' || !Array.isArray(row.practical.parts) ||
+            !row.practical.parts.every((p: any) => p?.id && p.prompt && p.answers?.length && p.explain)) return false;
+      } else if (!row.explain?.trim?.() || !Array.isArray(row.choices) || row.choices.length !== 4 ||
+                 !row.choices.every((choice: unknown) => typeof choice === 'string' && choice.trim())) return false;
+    }
     if (row.practical) return Array.isArray(row.practical.parts) && row.practical.parts.length > 0;
     return typeof row.stem === 'string' && Array.isArray(row.choices) && Number.isInteger(row.answer) &&
       row.answer >= 0 && row.answer < row.choices.length;

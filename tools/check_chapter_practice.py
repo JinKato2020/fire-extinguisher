@@ -29,6 +29,7 @@ def check():
     index = read('content/practice/index.json')
     assert index['schema'] == 1 and index['chapters']
     seen, stems, section_ids, chapter_ids = set(), set(), set(), set()
+    section_chapter = {}
     visual_groups = []
     former_ids = set()
     counts, practical_count = [], 0
@@ -48,6 +49,7 @@ def check():
         for section in chapter['sections']:
             assert section['id'] not in section_ids and section['title'].strip() and section['questions']
             section_ids.add(section['id'])
+            section_chapter[section['id']] = len(counts)
             for old in section.get('retiredQuestions', []):
                 assert old['id'] not in archived_ids and old['formerNumber'] >= 1, old['id']
                 archived_ids.add(old['id'])
@@ -105,6 +107,23 @@ def check():
             assert f'm{exam}-{number}{suffix}' in former_ids, (exam, number)
     active = read('content/quizzes.json')['sets']
     assert [s['id'] for s in active] == [f'mock{i}' for i in range(1, 9)]
+    # The four additional files stay OTA-only. Every question has one destination.
+    distribution = read('content/practice/mock-sections.json')
+    assert set(distribution) <= section_ids, set(distribution) - section_ids
+    moved = {q['id']: q for s in active[4:] for q in read(s['file'])}
+    destinations = [qid for ids in distribution.values() for qid in ids]
+    assert len(destinations) == len(set(destinations)) == len(moved) == 140
+    assert set(destinations) == set(moved), set(destinations) ^ set(moved)
+    for section_id, ids in distribution.items():
+        chapter_index = section_chapter[section_id]
+        for qid in ids:
+            q = moved[qid]
+            assert q['chapter'] == str(index['chapters'][chapter_index]['number']), (qid, section_id)
+            assert not q.get('figure'), (qid, 'inline SVG needs a chapter figure asset')
+            if q.get('practical'):
+                assert q['practical']['stem'].strip(), qid
+                practical_count += 1
+        counts[chapter_index] += len(ids)
     active_ids = {q['id'] for s in active for q in read(s['file'])}
     assert not (active_ids & (seen | former_ids))
     assert not archived_ids & (seen | active_ids)
@@ -129,7 +148,7 @@ def check():
         date.fromisoformat(item['date'])
         assert item.get('destination') in (None, 'practice')
         assert isinstance(item.get('minQuestions', 0), int) and item.get('minQuestions', 0) >= 0
-    print(f'{len(seen)} questions, {len(section_ids)} sections, {practical_count} visual groups; per chapter {counts}')
+    print(f'{sum(counts)} questions ({len(seen)} base, {len(moved)} OTA), {len(section_ids)} sections, {practical_count} visual groups; per chapter {counts}')
 
 
 if __name__ == '__main__':

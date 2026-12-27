@@ -1,13 +1,13 @@
 {
-  "note": "筆記問題セットの目次。問題本体は content/questions/<file>。自作問題のみ（著作物の複製は載せない）。",
+  "note": "第1〜4回は模試問題、第5〜8回は章別練習の配信用データ。問題本体は content/questions/<file>。自作問題のみ（著作物の複製は載せない）。",
   "sets": [
-    { "id": "mock1", "chapter": "模", "title": "過去問対策 第1回", "file": "content/questions/mock1.json", "count": 35 },
-    { "id": "mock2", "chapter": "模", "title": "過去問対策 第2回", "file": "content/questions/mock2.json", "count": 35 },
-    { "id": "mock3", "chapter": "模", "title": "過去問対策 第3回", "file": "content/questions/mock3.json", "count": 35 },
-    { "id": "mock4", "chapter": "模", "title": "過去問対策 第4回", "file": "content/questions/mock4.json", "count": 35 },
-    { "id": "mock5", "chapter": "模", "title": "過去問対策 第5回", "file": "content/questions/mock5.json", "count": 35 },
-    { "id": "mock6", "chapter": "模", "title": "過去問対策 第6回", "file": "content/questions/mock6.json", "count": 35 },
-    { "id": "mock7", "chapter": "模", "title": "過去問対策 第7回", "file": "content/questions/mock7.json", "count": 35 },
-    { "id": "mock8", "chapter": "模", "title": "過去問対策 第8回", "file": "content/questions/mock8.json", "count": 35 }
+    { "id": "mock1", "chapter": "模", "title": "模試問題 第1回", "file": "content/questions/mock1.json", "count": 35 },
+    { "id": "mock2", "chapter": "模", "title": "模試問題 第2回", "file": "content/questions/mock2.json", "count": 35 },
+    { "id": "mock3", "chapter": "模", "title": "模試問題 第3回", "file": "content/questions/mock3.json", "count": 35 },
+    { "id": "mock4", "chapter": "模", "title": "模試問題 第4回", "file": "content/questions/mock4.json", "count": 35 },
+    { "id": "mock5", "chapter": "模", "title": "章別練習用 5", "file": "content/questions/mock5.json", "count": 35 },
+    { "id": "mock6", "chapter": "模", "title": "章別練習用 6", "file": "content/questions/mock6.json", "count": 35 },
+    { "id": "mock7", "chapter": "模", "title": "章別練習用 7", "file": "content/questions/mock7.json", "count": 35 },
+    { "id": "mock8", "chapter": "模", "title": "章別練習用 8", "file": "content/questions/mock8.json", "count": 35 }
   ]
 }

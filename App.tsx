@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  View, Text, ScrollView, Pressable, Image, TextInput, Linking,
+  View, Text, ScrollView, Pressable, Image, TextInput,
   useWindowDimensions, PanResponder, Alert, ActivityIndicator, Modal, Switch, AppState,
 } from 'react-native';
 import type { PurchasesPackage } from 'react-native-purchases';
@@ -32,8 +32,9 @@ import { getFigureUri } from './src/data/contentStore';
 import { ImageZoom } from './src/ui/ImageZoom';
 import { LessonStudy } from './src/ui/LessonStudy';
 import { parseLessons } from './src/ui/lessons';
-import { getPaperGroups, getQuizSets, getQuestions, getAllQuestions, type Question, type QuizSet } from './src/data/questions';
-import { loadHistory, recordAnswer, updateReviewedPoints, selectReview, getRec } from './src/data/history';
+import { archiveYears, getPaperGroups, getQuizSets, getQuestions, getAllQuestions, type Question, type QuizSet } from './src/data/questions';
+import { loadDrafts, savedDrafts, savedExam, savedExercise, discardDraft, saveExam, type StudyDraft, type ExamDraft } from './src/data/quizDrafts';
+import { loadHistory, recordExam, recordAnswer, updateReviewedPoints, selectReview, getRec } from './src/data/history';
 import { GlossaryScreen } from './src/ui/GlossaryScreen';
 import {
   loadBookmarks, isBookmarked, toggleBookmark, bookmarkedIds,
@@ -106,7 +107,7 @@ function ProCut({ onPaywall, title, sub }: { onPaywall: () => void; title: strin
 }
 
 // ---- ホーム ----
-function HomeScreen({ onGo, onModal, onTerms, ver, notices, practiceChapters }: { onGo: (t: TabKey) => void; onModal: (m: ModalKey) => void; onTerms: (favorites: boolean) => void; ver: number; notices: Notice[]; practiceChapters: DrillChapter[] }) {
+function HomeScreen({ resume, onResume, onGo, onModal, onTerms, ver, notices, practiceChapters }: { resume?: StudyDraft; onResume: (draft: StudyDraft) => void; onGo: (t: TabKey) => void; onModal: (m: ModalKey) => void; onTerms: (favorites: boolean) => void; ver: number; notices: Notice[]; practiceChapters: DrillChapter[] }) {
   const { c, resolved } = useTheme();
   const s = useStyles();
   const { width } = useWindowDimensions();
@@ -160,6 +161,13 @@ function HomeScreen({ onGo, onModal, onTerms, ver, notices, practiceChapters }: 
 
       <View style={s.pad}>
         {/* 試験日カウントダウン */}
+        {resume && <Pressable style={[s.card, { marginBottom: 12 }]} accessibilityRole="button" onPress={() => onResume(resume)}>
+          <Text style={s.backTxt}>前回の続きから ›</Text>
+          <Text style={s.cardTitle}>{resume.title}　問{resume.index + 1}</Text>
+          {resume.kind === 'exam' && resume.deadline !== null && <Text style={s.guideBody}>
+            {resume.deadline <= Date.now() ? '時間切れのため再開時に採点します' : '中断中も制限時間は進みます'}
+          </Text>}
+        </Pressable>}
         <HomeNotice notices={notices} onOpen={() => onModal('news')} />
         <Pressable accessibilityRole="button" accessibilityLabel="試験日を設定" style={({ pressed }) => [s.countCard, pressed && s.pressed]} onPress={() => onModal('examdate')}>
           <Icon name="calendar" size={30} color={c.accent} />
@@ -188,7 +196,7 @@ function HomeScreen({ onGo, onModal, onTerms, ver, notices, practiceChapters }: 
             ) : null}
           </View>
           <SubjectRadar compact stats={cs} />
-          <Text style={s.radarHelp}>過去問と練習問題で、採点が確定した解答の正答率を表示します。</Text>
+          <Text style={s.radarHelp}>模試問題と練習問題で、採点が確定した解答の正答率を表示します。</Text>
         </View>
 
         {/* メニュー6カード(2列×3段) */}
@@ -275,12 +283,16 @@ function MenuTile({ icon, title, sub, onPress, badge, soon }: { icon: string; ti
 }
 
 
-function LearnScreen({ chapters, onOpen, onRelation }: { onRelation: () => void; chapters: Chapter[]; onOpen: (c: Chapter) => void }) {
+function LearnScreen({ chapters, onOpen, onRelation, onAtlas, onTerms }: { onAtlas: () => void; onTerms: () => void; onRelation: () => void; chapters: Chapter[]; onOpen: (c: Chapter) => void }) {
   const s = useStyles();
   return (
     <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 28 }} showsVerticalScrollIndicator={false}>
       <View style={s.pad}>
         <StudyListHeading title="教材" detail="章を選んで、本文と図解で学びましょう。" />
+        <View style={{ flexDirection: 'row', gap: 10, marginTop: 16 }}>
+          <Pressable style={[s.ghostBtn, { flex: 1 }]} onPress={onTerms}><Text style={s.ghostBtnTxt}>用語集 ›</Text></Pressable>
+          <Pressable style={[s.ghostBtn, { flex: 1 }]} onPress={onAtlas}><Text style={s.ghostBtnTxt}>消火器図鑑 ›</Text></Pressable>
+        </View>
         <View style={{ gap: 10, marginTop: 16 }}>
           {chapters.map(ch => <StudyListRow key={ch.no} chapter={ch.no} number={ch.no} title={ch.title}
             detail={ch.sub} onPress={() => onOpen(ch)} />)}
@@ -436,16 +448,17 @@ function LessonReader({ chapters, chapterNo, lessonKey, onBack, onNav, pro, onPa
 }
 
 // ---- 用語集 ----
-// ---- 過去問 ----
+// ---- 模試問題 ----
 // その回の問題群に対する現在の成績(最新の正誤で集計)。
 function mockStat(questions: Question[]) {
-  let answered = 0, graded = 0, correct = 0;
+  let answered = 0, graded = 0, correct = 0, blanks = 0;
   const perCh: Record<string, [number, number]> = {};
   const wrong: Question[] = [];
   for (const q of questions) {
     const r = getRec(q.id);
     if (!r || r.seen === 0) continue;
     answered++;
+    if (r.lastAnswered === false) blanks++;
     if (r.lastPoints?.reviewCount) continue;
     graded++;
     const ok = r.lastCorrect ? 1 : 0;
@@ -459,7 +472,7 @@ function mockStat(questions: Question[]) {
     const r = getRec(q.id);
     return [q.id, r?.lastPoints ?? { earned: r?.lastCorrect ? 1 : 0, total: 1 }];
   }));
-  return { answered, graded, correct, pct, total: questions.length, perCh, wrong, assessment: assessmentSummary(questions, points), scores: sectionScores(questions, points), passed: practicePassed(questions, points) };
+  return { answered, blanks, graded, correct, pct, total: questions.length, perCh, wrong, assessment: assessmentSummary(questions, points), scores: sectionScores(questions, points), passed: practicePassed(questions, points) };
 }
 
 // ---- 回ごとの解答・復習 ----
@@ -501,7 +514,7 @@ function MockResult({ set, onBack, onBump }: { set: QuizSet; onBack: () => void;
             <View style={s.statRow}>
               <View style={s.statCell}><Text style={s.statCellV}>{st.correct}/{st.graded}</Text><Text style={s.statCellK}>正答数</Text></View>
               <View style={s.statCell}><Text style={[s.statCellV, { color: c.accent }]}>{st.pct}%</Text><Text style={s.statCellK}>大問の全問正解率</Text></View>
-              <View style={s.statCell}><Text style={s.statCellV}>{st.total - st.answered}</Text><Text style={s.statCellK}>未解答</Text></View>
+              <View style={s.statCell}><Text style={s.statCellV}>{st.total - st.answered + st.blanks}</Text><Text style={s.statCellK}>未解答</Text></View>
             </View>
             <Text style={s.guideBody}>筆記：{st.scores.writtenEarned}/{st.scores.writtenTotal}問・{st.scores.writtenPct ?? 0}%</Text>
             {st.scores.practicalTotal ? <Text style={s.guideBody}>鑑別：{st.scores.practicalEarned}{st.scores.practicalPending ? '〜' + (st.scores.practicalEarned + st.scores.practicalPending) : ''}/{st.scores.practicalTotal}点（練習用採点）</Text> : null}
@@ -571,7 +584,7 @@ function MockResult({ set, onBack, onBump }: { set: QuizSet; onBack: () => void;
   );
 }
 
-type PaperScreenProps = { onBump: () => void; pro: boolean; onPaywall: () => void };
+type PaperScreenProps = { resumeKey?: string; onBump: () => void; pro: boolean; onPaywall: () => void };
 
 function PaperList({ sets, practice, pro, onPaywall, onStart, onReview }: {
   sets: QuizSet[]; practice: boolean; pro: boolean; onPaywall: () => void;
@@ -589,6 +602,7 @@ function PaperList({ sets, practice, pro, onPaywall, onStart, onReview }: {
           <Text style={s.guideBody}>初回は通信が必要です。取得できない場合は設定の「教材・問題を更新」をお試しください。</Text>
         </View>;
       }
+      const draft = locked ? undefined : practice ? savedExercise('archive:' + set.id, questions) : savedExam(set.id, questions);
       const st = mockStat(questions);
       const taken = !locked && st.answered > 0;
       const passed = st.answered === st.total && st.passed && !st.assessment.reviewCount;
@@ -602,6 +616,8 @@ function PaperList({ sets, practice, pro, onPaywall, onStart, onReview }: {
           <View style={{ flex: 1, minWidth: 0 }}>
             <Text style={s.mockTitle}>{set.title}</Text>
             <Text style={s.mockMeta}>全{st.total}問 ・ {practice ? '時間制限なし' : '本番形式'}</Text>
+            {draft?.kind === 'exam' && <Text style={s.guideBody}>{draft.deadline === null ? '時間制限なしで中断中' :
+              draft.deadline <= Date.now() ? '時間切れ・再開時に自動採点' : '中断中も時間は進みます'}</Text>}
             <View style={s.mockPillRow}>
               {locked ? (
                 <View style={[s.mockPill, s.mockPillPro]}><Text style={[s.mockPillTxt, s.mockPillProTxt]}>Proで解放</Text></View>
@@ -618,7 +634,7 @@ function PaperList({ sets, practice, pro, onPaywall, onStart, onReview }: {
         </Pressable>
         <Pressable accessibilityRole="button" onPress={() => locked ? onPaywall() : onStart(set)}
           style={({ pressed }) => [s.mockStart, pressed && s.pressed]}>
-          <Text style={s.mockStartTxt}>{locked ? '🔒 ' : ''}{practice ? '練習を始める' : '過去問を解く'}</Text>
+          <Text style={s.mockStartTxt}>{locked ? '🔒 ' : ''}{draft ? '問' + (draft.index + 1) + 'から再開' : practice ? '練習を始める' : '模試問題を解く'}</Text>
         </Pressable>
       </View>;
     })}
@@ -627,12 +643,16 @@ function PaperList({ sets, practice, pro, onPaywall, onStart, onReview }: {
 
 function PaperPractice({ set, onBack, onBump }: { set: QuizSet; onBack: () => void; onBump: () => void }) {
   const s = useStyles();
-  const [index, setIndex] = useState<number | null>(null);
   const questions = useMemo(() => getQuestions(set.file), [set.file]);
+  const key = 'archive:' + set.id;
+  const saved = savedExercise(key, questions);
+  const [index, setIndex] = useState<number | null>(saved ? questions.findIndex(q => q.id === saved.questionId) : null);
   useStudyFeedback('practice:' + set.id, index !== null);
   if (index !== null) {
     const q = questions[index];
     return <PracticeExercise key={q.id} q={{ ...q, stem: questionStem(q), figure: undefined }}
+      session={{ key, kind: 'archive', title: set.title, index, items: questions.map(item => item.id), question: q }}
+      initial={saved?.questionId === q.id ? saved.response : undefined}
       number={index + 1} onBack={() => setIndex(null)} onBump={onBump}
       onNext={index + 1 < questions.length ? () => setIndex(index + 1) : undefined}
       onRecord={(correct, draft, self) => {
@@ -640,6 +660,7 @@ function PaperPractice({ set, onBack, onBump }: { set: QuizSet; onBack: () => vo
         return recordAnswer(q.id, correct, false, points);
       }}>
       <WrittenFigure question={q} />
+      {set.publishedYM && q.source ? <Text style={s.chSub}>出典　{q.source}</Text> : null}
     </PracticeExercise>;
   }
   return <ScrollView contentContainerStyle={[s.pad, { paddingBottom: 36, gap: 12 }]}>
@@ -661,112 +682,148 @@ function PaperPractice({ set, onBack, onBump }: { set: QuizSet; onBack: () => vo
   </ScrollView>;
 }
 
-function PracticeScreen({ chapters, pro, onPaywall, onBump }: PaperScreenProps & { chapters: DrillChapter[] }) {
+function PracticeScreen({ chapters, pro, onPaywall, onBump, resumeKey }: PaperScreenProps & { chapters: DrillChapter[] }) {
   const s = useStyles();
-  const [selection, setSelection] = useState<{ set: QuizSet; review: boolean } | null>(null);
-  const { earlier } = getPaperGroups();
+  const { recent, earlier } = getPaperGroups();
+  const target = earlier.find(set => resumeKey === 'archive:' + set.id);
+  const [selection, setSelection] = useState<{ set: QuizSet; review: boolean } | null>(target ? { set: target, review: false } : null);
+  const [year, setYear] = useState(target?.publishedYM ? Math.floor(target.publishedYM / 100) + '年' : target ? '練習問題' : '');
+  const [history, setHistory] = useState(false);
+  const groups = archiveYears(earlier);
+  const current = groups.has(year) ? year : Array.from(groups.keys())[0];
   if (selection && canAccessPaper(selection.set.id, pro)) {
     const props = { set: selection.set, onBack: () => setSelection(null), onBump };
     return selection.review ? <MockResult {...props} /> : <PaperPractice {...props} />;
   }
-  return <ChapterPracticeScreen chapters={chapters} pro={pro} onPaywall={onPaywall} onBump={onBump}>
-    {earlier.length > 0 && <>
-      <Text style={s.sectionHead}>以前の過去問対策（{earlier.length}回分）</Text>
-      <Text style={s.guideBody}>時間制限なしで、1問ずつ解説を確認できます。取得した問題はオフラインでも解けます。</Text>
-      <PaperList sets={earlier} practice pro={pro} onPaywall={onPaywall}
-        onStart={set => setSelection({ set, review: false })} onReview={set => setSelection({ set, review: true })} />
-    </>}
+  if (history) return <PaperRetryList sets={[...recent, ...earlier]} pro={pro} onBump={onBump} onBack={() => setHistory(false)} />;
+  const list = earlier.length > 0 && <>
+    <Text style={s.sectionHead}>{groups.size === 1 && current === '練習問題' ? '追加の練習問題' : '公表年別の練習問題'}（{earlier.length}回分）</Text>
+    <Text style={s.guideBody}>時間制限なしで、1問ずつ解説を確認できます。取得した問題はオフラインでも解けます。</Text>
+    {(groups.size > 1 || current !== '練習問題') && <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+      {Array.from(groups.keys()).map(label => <Pressable key={label} accessibilityRole="button"
+        accessibilityState={{ selected: current === label }} onPress={() => setYear(label)}
+        style={[s.ghostBtn, current === label && s.choiceSel]}><Text style={s.ghostBtnTxt}>{current === label ? '✓ ' : ''}{label}</Text></Pressable>)}
+    </View>}
+    <PaperList sets={groups.get(current) ?? []} practice pro={pro} onPaywall={onPaywall}
+      onStart={set => setSelection({ set, review: false })} onReview={set => setSelection({ set, review: true })} />
+  </>;
+  return <ChapterPracticeScreen chapters={chapters} pro={pro} onPaywall={onPaywall} onBump={onBump} resumeKey={resumeKey}>
+    <Pressable onPress={() => setHistory(true)} style={s.ghostBtn}><Text style={s.ghostBtnTxt}>模試問題の誤答・未回答を復習 ›</Text></Pressable>
+    {list}
   </ChapterPracticeScreen>;
 }
 
-function PaperSources() {
+function PaperRetryList({ sets, pro, onBump, onBack }: { sets: QuizSet[]; pro: boolean; onBump: () => void; onBack: () => void }) {
   const s = useStyles();
-  function open(url: string) {
-    void Linking.openURL(url).catch(() => Alert.alert('リンクを開けませんでした', '通信環境を確認して、もう一度お試しください。'));
-  }
-  return <View style={[s.card, { marginTop: 14, gap: 8 }]}>
-    <Pressable accessibilityRole="link" onPress={() => open('https://www.shoubo-shiken.or.jp/pdf_files/shoubou_otsu.pdf')}>
-      <Text style={s.backTxt}>消防試験研究センターの公開問題（PDF）↗</Text>
-      <Text style={[s.guideBody, { marginTop: 6 }]}>乙6の筆記は問1〜7、13、15、17〜19、29、41（解答は23ページ）。実技は21ページ（解答は25ページ）です。</Text>
-    </Pressable>
-    <Pressable accessibilityRole="link" onPress={() => open('https://kako-mon.com/s-o6/')} style={{ minHeight: 44, justifyContent: 'center' }}>
-      <Text style={s.backTxt}>過去問.comの乙6予想問題（全3回）↗</Text>
-    </Pressable>
-  </View>;
+  const [id, setId] = useState('');
+  const [mode, setMode] = useState<'wrong' | 'blank'>('wrong');
+  const items = sets.filter(set => canAccessPaper(set.id, pro)).flatMap(set =>
+    getQuestions(set.file).map((q, i) => ({ q, number: i + 1, set })).filter(({ q }) => {
+      const r = getRec(q.id);
+      if (!r) return false;
+      return mode === 'blank' ? r.pastBlank || r.lastAnswered === false
+        : r.pastMistake || (r.lastAnswered === true && !r.lastCorrect && !r.lastPoints?.pendingPoints);
+    }));
+  const item = items.find(v => v.q.id === id);
+  if (item) return <PaperRetry q={item.q} number={item.number} onBack={() => setId('')} onBump={onBump} />;
+  return <ScrollView contentContainerStyle={[s.pad, { gap: 12, paddingBottom: 40 }]}>
+    <Pressable onPress={onBack} style={s.backBtn}><Text style={s.backTxt}>‹ 練習問題</Text></Pressable>
+    <Text style={s.viewH2}>模試問題の復習</Text>
+    <Text style={s.guideBody}>過去に間違えた問題や、提出時に未回答だった問題です。旧版で区別できない解答は含みません。</Text>
+    <Segmented<typeof mode> value={mode} onChange={setMode} options={[{ key: 'wrong', label: '誤答' }, { key: 'blank', label: '未回答' }]} />
+    {!items.length && <Text style={s.radarEmpty}>該当する問題はありません。</Text>}
+    {items.map(({ q, set, number }) => <Pressable key={q.id} onPress={() => setId(q.id)} style={s.card}>
+      <Text style={s.chSub}>{set.title}　問{number}</Text>
+      <Text style={s.chTitle} numberOfLines={2}>{questionStem(q)}</Text>
+    </Pressable>)}
+  </ScrollView>;
 }
 
-function MockScoreScreen({ onBump, pro, onPaywall }: PaperScreenProps) {
-  const [session, setSession] = useState<{ title: string; questions: Question[]; proOnly: boolean; limitSeconds?: number } | null>(null);
+function PaperRetry({ q, number, onBack, onBump }: { q: Question; number: number; onBack: () => void; onBump: () => void }) {
+  return <PracticeExercise retryOnly q={{ ...q, stem: questionStem(q), figure: undefined }} number={number}
+    onBack={onBack} onBump={onBump}><WrittenFigure question={q} /></PracticeExercise>;
+}
+
+function MockScoreScreen({ onBump, pro, onPaywall, resumeKey }: PaperScreenProps) {
+  const [session, setSession] = useState<{ title: string; questions: Question[]; proOnly: boolean; draftKey?: string; resume?: ExamDraft; limitSeconds?: number } | null>(null);
   const [timed, setTimed] = useState(true);
   const [resultSet, setResultSet] = useState<QuizSet | null>(null);
   const { c } = useTheme();
   const s = useStyles();
-  const { recent, earlier } = getPaperGroups();
+  const { recent } = getPaperGroups();
+
+  useEffect(() => {
+    const target = recent.find(set => set.id === resumeKey && canAccessPaper(set.id, pro));
+    if (target && savedExam(target.id, getQuestions(target.file))) startSet(target);
+  }, []);
 
   if (session && (pro || !session.proOnly)) {
-    return <QuizPlayer title={session.title} questions={session.questions} limitSeconds={session.limitSeconds} onExit={() => { setSession(null); onBump(); }} onBump={onBump} />;
+    return <QuizPlayer {...session} onExit={() => { setSession(null); onBump(); }} onBump={onBump} />;
   }
   if (resultSet && canAccessPaper(resultSet.id, pro)) {
     return <MockResult set={resultSet} onBack={() => { setResultSet(null); onBump(); }} onBump={onBump} />;
   }
 
   const all = recent.flatMap(set => getQuestions(set.file));
-  const { weak, unseen } = selectReview(all.map(q => q.id));
-  const byChapter = chapterStats([], all);
-  const { answered, graded, correct } = Object.values(byChapter).reduce((total, stat) => ({
-    answered: total.answered + stat.answered, graded: total.graded + stat.graded, correct: total.correct + stat.correct,
-  }), { answered: 0, graded: 0, correct: 0 });
+  const { weak } = selectReview(all.map(q => q.id));
+  const byChapter = chapterStats();
+  const { graded, correct } = Object.values(byChapter).reduce((total, stat) => ({
+    graded: total.graded + stat.graded, correct: total.correct + stat.correct,
+  }), { graded: 0, correct: 0 });
 
-  const startSet = (set: QuizSet) => {
+  function startSet(set: QuizSet) {
     const proOnly = !canAccessPaper(set.id, false);
+    const questions = getQuestions(set.file);
+    const resume = savedExam(set.id, questions);
     setSession({
-      title: set.title, questions: getQuestions(set.file), proOnly,
-      limitSeconds: timed ? EXAM_DURATION_SECONDS : undefined,
+      title: set.title, questions, proOnly, draftKey: set.id, resume,
+      limitSeconds: (resume ? resume.deadline !== null : timed) ? EXAM_DURATION_SECONDS : undefined,
     });
-  };
+  }
   const startReview = () => {
     if (!pro) { onPaywall(); return; }
-    const order = [...weak, ...unseen];
     const byId: Record<string, Question> = {};
     for (const qq of all) byId[qq.id] = qq;
-    setSession({ title: '弱点復習', questions: order.map((id) => byId[id]).filter(Boolean), proOnly: true });
+    setSession({ title: '弱点復習', questions: weak.map((id) => byId[id]).filter(Boolean), proOnly: true });
   };
 
   return (
     <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 28 }} showsVerticalScrollIndicator={false}>
       <View style={s.pad}>
         <View style={s.viewHead}>
-          <Text style={s.eyebrow}>PAST PAPERS</Text>
-          <Text style={s.viewH2}>過去問</Text>
+          <Text style={s.eyebrow}>MOCK EXAMS</Text>
+          <Text style={s.viewH2}>模試問題</Text>
         </View>
 
-        {isLaunchFreeActive() ? <View style={[s.card, { marginTop: 16 }]}>
-          <Text style={s.cardTitle}>全機能を無料で利用できます</Text>
-          <Text style={s.cardSub}>このインストールでは、すべてのPro機能を期限なく使えます。</Text>
-        </View> : null}
-
-        <PaperSources />
-        <Text style={s.sectionHead}>直近{recent.length}回の過去問対策</Text>
-        <Text style={s.mockHint}>出題傾向をもとに作成したオリジナル問題です。{!pro && '第1回は無料です。'}</Text>
-        <View style={[s.card, { marginBottom: 12, gap: 8 }]}>
+        <View style={[s.card, { marginTop: 16, marginBottom: 8, gap: 10 }]}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <Icon name="stopwatch" size={22} color={c.accent2} />
+            <Text style={[s.cardTitle, { color: c.accent2, flex: 1 }]}>時間配分を身につけよう</Text>
+          </View>
+          <Text style={s.guideBody}>本番で時間切れにならないよう、時間を測って全35問を解いてみましょう。</Text>
+          <Text style={[s.guideBody, { color: c.accent2, fontWeight: '700' }]}>例えば、筆記30問を60分、鑑別5問を35分で解くと、見直しに10分残せます。</Text>
+          <View style={{ height: 1, backgroundColor: c.line }} />
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
             <Text style={[s.cardTitle, { flex: 1 }]}>時間制限（105分）</Text>
             <Switch accessibilityLabel="時間制限（105分）" value={timed} onValueChange={setTimed} />
           </View>
+          {recent.some(set => savedExam(set.id, getQuestions(set.file))) &&
+            <Text style={[s.guideBody, { color: c.accent2 }]}>中断中の回は開始時の時間設定で再開します。</Text>}
           <Text style={s.guideBody}>{timed
-            ? '時間切れで自動提出します。正解と解説は提出後に表示します。'
+            ? '105分で自動提出します。未回答は0点です。正解と解説は提出後に表示します。'
             : '1問ごとに解答を確定すると、正解と解説を確認できます。'}</Text>
         </View>
+        <Text style={s.sectionHead}>本番形式・全{recent.length}回</Text>
+        <Text style={s.mockHint}>出題傾向をもとに作成したオリジナル問題です。{!pro && '第1回は無料です。'}</Text>
         <PaperList sets={recent} practice={false} pro={pro} onPaywall={onPaywall} onStart={startSet} onReview={setResultSet} />
-        {earlier.length > 0 && <Text style={[s.guideBody, { marginTop: 12 }]}>それ以前の回は「練習問題」タブから解けます。</Text>}
 
         <Text style={s.sectionHead}>分野別の正答率</Text>
         <View style={s.scoreTop}>
           <Ring pct={graded ? Math.round(100 * correct / graded) : 0} label="正答率" />
           <View style={s.statNums}>
             <View style={s.stat}>
-              <Text style={s.statLbl}>解いた問題</Text>
-              <Text style={s.statNum}>{answered}<Text style={s.statUnit}> 問</Text></Text>
+              <Text style={s.statLbl}>採点対象</Text>
+              <Text style={s.statNum}>{graded}<Text style={s.statUnit}> 問</Text></Text>
             </View>
             <View style={s.vdiv} />
             <View style={s.stat}>
@@ -787,7 +844,7 @@ function MockScoreScreen({ onBump, pro, onPaywall }: PaperScreenProps) {
             </View>;
           })}
         </View>
-        <Text style={s.radarHelp}>直近{recent.length}回分のうち、採点が確定した解答を集計します。</Text>
+        <Text style={s.radarHelp}>ホームと同じく練習問題と模試問題を合算します。提出時の未回答は不正解に含め、自己確認待ちと復習だけの解き直しは除きます。</Text>
 
         {/* Proアップグレード導線(未購入時のみ) */}
         {!pro ? (
@@ -795,7 +852,7 @@ function MockScoreScreen({ onBump, pro, onPaywall }: PaperScreenProps) {
             <View style={s.upgradeIcon}><Icon name="flame" size={20} color={c.accent} /></View>
             <View style={{ flex: 1, minWidth: 0 }}>
               <Text style={s.upgradeTitle}>Proですべての機能を解放</Text>
-              <Text style={s.upgradeSub}>過去問対策全{recent.length + earlier.length}回・全レッスン・章ごとの全問題・弱点復習</Text>
+              <Text style={s.upgradeSub}>模試問題全{recent.length}回・全レッスン・章ごとの全問題・弱点復習</Text>
             </View>
             <Text style={s.chGo}>›</Text>
           </Pressable>
@@ -836,50 +893,77 @@ function WrittenExplanation({ question, choice }: { question: Question; choice?:
     <Text accessibilityLiveRegion="polite" style={[s.verdict, correct ? s.vOk : s.vNg]}>
       {correct ? '○ 正解' : choice === undefined ? '未解答' : '× 不正解'}
     </Text>
-    <Text style={s.cardTitle}>正解：{QLABEL[question.answer]}　{question.choices[question.answer]}</Text>
+    <Text style={[s.cardTitle, s.vOk]}>正解：{QLABEL[question.answer]}　{question.choices[question.answer]}</Text>
     <Text style={s.guideBody}>{question.explain}</Text>
     {!correct && choice !== undefined && <>
-      <Text style={s.cardTitle}>あなたの解答：{QLABEL[choice]}　{question.choices[choice]}</Text>
+      <Text style={[s.cardTitle, s.vNg, { textDecorationLine: 'underline' }]}>あなたの解答：{QLABEL[choice]}　{question.choices[choice]}</Text>
       {!!reason && <Text style={s.guideBody}>{reason}</Text>}
     </>}
   </View>;
 }
 
-function QuizPlayer({ title, questions, limitSeconds, onExit, onBump }: { title: string; questions: Question[]; limitSeconds?: number; onExit: () => void; onBump: () => void }) {
+function QuizPlayer({ title, questions, limitSeconds, onExit, onBump, draftKey, resume }: {
+  title: string; questions: Question[]; limitSeconds?: number; onExit: () => void; onBump: () => void;
+  draftKey?: string; resume?: ExamDraft;
+}) {
   const { c } = useTheme();
   const s = useStyles();
-  const [idx, setIdx] = useState(0);
-  const attempt = useRef(new ExamAttempt(questions, limitSeconds ? Date.now() + limitSeconds * 1000 : null));
-  const [, redraw] = useState(0);
+  const [idx, setIdx] = useState(resume?.index ?? 0);
+  const attempt = useRef<ExamAttempt>(null!);
+  if (!attempt.current) attempt.current = resume ? ExamAttempt.resume(questions, resume) : new ExamAttempt(questions, limitSeconds ? Date.now() + limitSeconds * 1000 : null);
+  const [revision, redraw] = useState(0);
   const [result, setResult] = useState<Record<string, Points> | null>(null);
   const [timedOut, setTimedOut] = useState(false);
-  const [remaining, setRemaining] = useState<number | null>(limitSeconds ?? null);
+  const [remaining, setRemaining] = useState<number | null>(remainingSeconds(attempt.current.deadline, Date.now()));
   const [saving, setSaving] = useState(false);
   const [reviewIdx, setReviewIdx] = useState<number | null>(null);
+  const [saveFailed, setSaveFailed] = useState(false);
+  const [showNumbers, setShowNumbers] = useState(false);
+  const [filter, setFilter] = useState<'missed' | 'blank' | 'all'>('missed');
+  const [elapsed, setElapsed] = useState(0);
   const scroll = useRef<ScrollView>(null);
   const revealOnLayout = useRef<string | null>(null);
   const finished = result !== null;
+  const unanswered = questions.filter(q => !attempt.current.answered(q.id));
   useStudyFeedback('quiz:' + title, !finished && questions.length > 0);
 
+  const persistDraft = () => draftKey && !attempt.current.result
+    ? saveExam(draftKey, title, idx, attempt.current) : Promise.resolve();
+  useEffect(() => {
+    if (finished) return;
+    void persistDraft().then(
+      () => { if (!attempt.current.result) setSaveFailed(false); },
+      () => { if (!attempt.current.result) setSaveFailed(true); },
+    );
+  }, [idx, revision, finished]);
+  const saveResult = async () => {
+    setSaving(true);
+    setSaveFailed(false);
+    try {
+      if (!draftKey) return;
+      const added = await recordExam(attempt.current);
+      if (added) await bumpDaily(questions.length);
+      await discardDraft(draftKey);
+      await recordSnapshotIfNeeded();
+      onBump();
+    } catch {
+      setSaveFailed(true);
+    } finally { setSaving(false); }
+  };
   const finish = (timeout = false) => {
     const current = attempt.current;
     if (current.result) return;
     const points = current.finish();
+    const seconds = Math.max(0, Math.floor((Date.now() - current.startedAt) / 1000));
+    setElapsed(Math.min(limitSeconds ?? seconds, seconds));
     setRemaining(remainingSeconds(current.deadline, Date.now()));
-    setTimedOut(timeout); setResult(points); setSaving(true);
-    void (async () => {
-      try {
-        // Save only once, after submission. Navigation never reveals or records a grade.
-        for (const q of questions) {
-          const p = points[q.id];
-          await recordAnswer(q.id, p.earned === p.total, !!current.answers[q.id]?.flagged, p);
-        }
-        await bumpDaily();
-        await recordSnapshotIfNeeded();
-        onBump();
-      } finally { setSaving(false); }
-    })();
+    setFilter(questions.some(q => current.answered(q.id) && !points[q.id].reviewCount && points[q.id].earned < points[q.id].total)
+      ? 'missed' : unanswered.length ? 'blank' : 'all');
+    setTimedOut(timeout);
+    setResult(points);
+    void saveResult();
   };
+
   const finishRef = useRef(finish);
   finishRef.current = finish;
   useEffect(() => {
@@ -901,25 +985,40 @@ function QuizPlayer({ title, questions, limitSeconds, onExit, onBump }: { title:
   };
   const submit = () => {
     if (finished || expired()) return;
-    const unanswered = questions.filter(q => !attempt.current.answered(q.id)).length;
-    Alert.alert('解答を提出しますか？', `未解答は${unanswered}問です。提出後は変更できません。終了後に正誤と解説を確認できます。`, [
-      { text: '見直す', style: 'cancel' },
+    Alert.alert('解答を提出しますか？', unanswered.length ? `未回答の${unanswered.length}問は0点になります。` : '全問に解答済みです。提出後は変更できません。', [
+      { text: 'キャンセル', style: 'cancel' },
+      ...(unanswered.length ? [{ text: `未回答の${unanswered.length}問を見直す`, onPress: () => navigate(questions.indexOf(unanswered[0])) }] : []),
       { text: '提出して採点', onPress: () => { if (!expired()) finish(false); } },
     ]);
   };
   const exit = () => {
-    if (finished || questions.length === 0) { if (!saving) onExit(); return; }
-    submit();
+    if (!draftKey) { onExit(); return; }
+    if (expired()) return;
+    Alert.alert('学習を中断しますか？', limitSeconds ? '中断中も残り時間は減ります。時間切れの場合は再開時に自動採点します。' : '解答と現在の問題を保存して再開できます。', [
+      { text: '続ける', style: 'cancel' },
+      { text: '保存して中断', onPress: async () => {
+        if (expired()) return;
+        try { await persistDraft(); if (!expired()) onExit(); }
+        catch { Alert.alert('中断データを保存できませんでした', '端末の空き容量を確認して再試行してください。'); }
+      } },
+      { text: '解答を破棄', style: 'destructive', onPress: async () => {
+        if (expired()) return;
+        try { await discardDraft(draftKey); onExit(); }
+        catch { Alert.alert('中断データを削除できませんでした'); }
+      } },
+    ]);
   };
+
   const reset = () => {
     if (saving) return;
     attempt.current = new ExamAttempt(questions, limitSeconds ? Date.now() + limitSeconds * 1000 : null);
-    setIdx(0); setResult(null); setTimedOut(false); setReviewIdx(null); setRemaining(limitSeconds ?? null);
+    setShowNumbers(false); setIdx(0); setResult(null); setTimedOut(false); setReviewIdx(null); setRemaining(limitSeconds ?? null);
   };
   const navigate = (index: number) => {
     if (expired()) return;
     revealOnLayout.current = null;
     scroll.current?.scrollTo({ y: 0, animated: false });
+    setShowNumbers(false);
     setIdx(index);
   };
 
@@ -927,7 +1026,9 @@ function QuizPlayer({ title, questions, limitSeconds, onExit, onBump }: { title:
   if (result) {
     const scores = sectionScores(questions, result);
     const answered = questions.filter(q => attempt.current.answered(q.id)).length;
-    const review = reviewIdx === null ? null : questions[reviewIdx];
+    const summary = assessmentSummary(questions, result);
+    const missed = questions.filter(q => attempt.current.answered(q.id) && !result[q.id].reviewCount && result[q.id].earned < result[q.id].total);
+    const visible = filter === 'missed' ? missed : filter === 'blank' ? unanswered : questions;
     return <View style={{ flex: 1 }}>
       <View style={s.readerBar}><Pressable disabled={saving} onPress={onExit}><Text style={s.backTxt}>‹ 一覧へ</Text></Pressable></View>
       <ScrollView contentContainerStyle={[s.pad, { paddingBottom: 40 }]} keyboardShouldPersistTaps="handled">
@@ -936,29 +1037,55 @@ function QuizPlayer({ title, questions, limitSeconds, onExit, onBump }: { title:
         {scores.writtenTotal ? <Text style={s.guideBody}>筆記：{scores.writtenEarned}/{scores.writtenTotal}問・{scores.writtenPct}%</Text> : null}
         {scores.practicalTotal ? <Text style={s.guideBody}>鑑別：{scores.practicalEarned}{scores.practicalPending ? '〜' + (scores.practicalEarned + scores.practicalPending) : ''}/{scores.practicalTotal}点（参考採点）</Text> : null}
         <Text style={s.guideBody}>未解答は0点です。時間切れの場合は、直前まで入力した解答を採点しています。</Text>
-        {limitSeconds ? <Text style={s.guideBody}>所要時間 {formatExamTime(Math.min(limitSeconds, limitSeconds - (remaining ?? 0)))}</Text> : null}
-        <PracticalAssessment summary={assessmentSummary(questions, result)} />
-        <Text style={[s.guideH, { marginTop: 20 }]}>解答・解説を確認</Text>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-          {questions.map((q, i) => <Pressable key={q.id} onPress={() => setReviewIdx(i)} accessibilityLabel={`問${i + 1}の解説`} style={[s.ghostBtn, { minWidth: 48 }]}><Text style={s.ghostBtnTxt}>{i + 1}{result[q.id].earned === result[q.id].total ? ' ◯' : ' △'}</Text></Pressable>)}
+        <Text style={s.guideBody}>所要時間 {formatExamTime(elapsed)}</Text>
+        {draftKey && <View style={s.card}>
+          <Text style={s.cardTitle}>合格の目安　{summary.reviewCount ? '自己確認待ち' : practicePassed(questions, result) ? '基準を達成' : '基準未達'}</Text>
+          <Text style={s.guideBody}>筆記全体と鑑別はそれぞれ60%以上、筆記は各科目40%以上が目安です。</Text>
+        </View>}
+        <PracticalAssessment summary={summary} />
+        <Text style={s.guideBody}>{!draftKey ? '弱点復習は成績に加算されません。' : saving ? '成績を保存しています…' : saveFailed ? '保存に失敗しました。' : '成績を保存しました。'}</Text>
+        {saveFailed && <Pressable onPress={saveResult} style={s.ghostBtn}><Text style={s.ghostBtnTxt}>保存を再試行</Text></Pressable>}
+        <Text style={s.sectionHead}>今回の解答</Text>
+        <Segmented<typeof filter> options={[
+          { key: 'missed', label: '誤答 ' + missed.length },
+          { key: 'blank', label: '未回答 ' + unanswered.length },
+          { key: 'all', label: '全問 ' + questions.length },
+        ]} value={filter} onChange={value => { setFilter(value); setReviewIdx(null); }} />
+        {summary.reviewCount > 0 && <Text style={s.guideBody}>記述の自己確認が必要な問題は「全問」の「要確認」から開けます。</Text>}
+        {!visible.length && <Text style={s.radarEmpty}>該当する問題はありません。</Text>}
+        <View style={{ gap: 8, marginTop: 12 }}>
+          {visible.map(q => {
+            const i = questions.indexOf(q);
+            const review = reviewIdx === i ? q : null;
+            const p = result[q.id];
+            const chosen = attempt.current.answers[q.id]?.choice;
+            const mark = !attempt.current.answered(q.id) ? '未回答' : p.reviewCount ? '要確認' : p.earned === p.total ? '○ 正解' : '× 誤答';
+            return <React.Fragment key={q.id}><Pressable accessibilityRole="button" accessibilityLabel={`問${i + 1}の解説`}
+              onPress={() => setReviewIdx(reviewIdx === i ? null : i)} style={[s.ch, reviewIdx === i && s.choiceSel]}>
+              <Text style={[s.chTitle, { flex: 1 }]}>問{i + 1}　{mark}</Text>
+              <Text style={[s.chSub, { flexShrink: 1 }]}>{q.practical ? `${p.earned}/${p.total}点` : `あなた ${chosen === undefined ? '—' : QLABEL[chosen]}　正解 ${QLABEL[q.answer]}`} ›</Text>
+            </Pressable>
+            {review ? <View style={[s.card, { marginTop: 16 }]}>
+                <Text style={s.cardTitle}>問{i + 1}</Text><Text style={s.qStem}>{questionStem(review)}</Text>
+                <WrittenFigure question={review} />
+                {review.practical ? <PracticalQuestion practical={review.practical} draft={attempt.current.answers[review.id]?.text ?? {}} review
+                  selfReviewed={result[review.id].selfReviewed} onSelfReview={saving || saveFailed ? undefined : async (id, n) => {
+                    const previous = result[review.id];
+                    const next = gradePractical(review, previous.answers ?? {}, { ...previous.selfReviewed, [id]: n });
+                    try {
+                      if (!draftKey || await updateReviewedPoints(review.id, previous, next)) {
+                        setResult(current => current && ({ ...current, [review.id]: next })); onBump();
+                      }
+                    } catch { Alert.alert('自己確認の結果を保存できませんでした', 'もう一度得点を選んでください。'); }
+                  }} /> : <>
+                  {review.choices.map((choice, i) => <Text key={i} style={s.guideBody}>{QLABEL[i]}　{choice}</Text>)}
+                  <WrittenExplanation question={review} choice={attempt.current.answers[review.id]?.choice} />
+                </>}
+              </View> : null}
+            </React.Fragment>;
+          })}
         </View>
-        {review ? <View style={[s.card, { marginTop: 16 }]}>
-          <Text style={s.cardTitle}>問{reviewIdx! + 1}</Text><Text style={s.qStem}>{questionStem(review)}</Text>
-          <WrittenFigure question={review} />
-          {review.practical ? <PracticalQuestion practical={review.practical} draft={attempt.current.answers[review.id]?.text ?? {}} review
-            selfReviewed={result[review.id].selfReviewed} onSelfReview={saving ? undefined : async (id, n) => {
-              const previous = result[review.id];
-              const next = gradePractical(review, previous.answers ?? {}, { ...previous.selfReviewed, [id]: n });
-              if (await updateReviewedPoints(review.id, previous, next)) {
-                setResult(current => current && ({ ...current, [review.id]: next })); onBump();
-              }
-            }} /> : <>
-            {review.choices.map((choice, i) => <Text key={i} style={s.guideBody}>{QLABEL[i]}　{choice}</Text>)}
-            <WrittenExplanation question={review} choice={attempt.current.answers[review.id]?.choice} />
-          </>}
-        </View> : null}
-        <Text style={s.guideBody}>{saving ? '成績を保存しています…' : '成績を保存しました。'}</Text>
-        <Pressable disabled={saving} onPress={reset} style={[s.submitBtn, { marginTop: 18 }]}><Text style={s.submitTxt}>もう一度受験する</Text></Pressable>
+        <Pressable disabled={saving || saveFailed} onPress={reset} style={[s.submitBtn, { marginTop: 18 }]}><Text style={s.submitTxt}>もう一度受験する</Text></Pressable>
       </ScrollView>
     </View>;
   }
@@ -976,18 +1103,24 @@ function QuizPlayer({ title, questions, limitSeconds, onExit, onBump }: { title:
   };
   return <View style={{ flex: 1 }}>
     <View style={s.readerBar}>
-      <Pressable onPress={exit}><Text style={s.backTxt}>終了・提出</Text></Pressable>
-      <Text style={s.qProgress}>{title}　{idx + 1}/{questions.length}</Text>
+      <Pressable hitSlop={8} onPress={exit}><Text style={s.backTxt}>{draftKey ? '中断' : '戻る'}</Text></Pressable>
+      <Text style={[s.qProgress, { flexShrink: 1 }]} numberOfLines={1}>{title}</Text>
+      <Pressable hitSlop={8} onPress={submit}><Text style={s.backTxt}>提出</Text></Pressable>
     </View>
     <View style={[s.quizTimerBar, remaining !== null && remaining <= 600 && s.quizTimerWarning]}>
       <Text accessibilityRole="timer" style={s.quizTimerText}>{remaining === null ? '時間制限なし' : `残り ${formatExamTime(remaining)}`}</Text>
       <Text style={s.quizTimerHint}>{limitSeconds ? '採点・解説は提出後。解答は提出まで変更できます。' : '1問ごとに解答を確定して解説を確認できます。確定した解答は変更できません。'}</Text>
     </View>
     <ScrollView ref={scroll} contentContainerStyle={[s.pad, { paddingBottom: 40 }]} keyboardShouldPersistTaps="handled">
-      <Text style={s.guideBody}>問題番号から移動できます。✓ 解答あり／★ 見直し</Text>
+      {saveFailed && <Text style={s.guideBody}>中断データを保存できませんでした。</Text>}
+      <Pressable accessibilityRole="button" accessibilityState={{ expanded: showNumbers }} style={s.ghostBtn}
+        onPress={() => setShowNumbers(v => !v)}>
+        <Text style={s.ghostBtnTxt}>問{idx + 1}/{questions.length}　未回答 {unanswered.length}問　一覧 {showNumbers ? '▴' : '▾'}</Text>
+      </Pressable>
+      {showNumbers && <><Text style={s.guideBody}>問題番号から移動できます。✓ 解答あり／★ 見直し</Text>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginVertical: 12 }}>
         {questions.map((item, i) => <Pressable key={item.id} onPress={() => navigate(i)} accessibilityLabel={`問${i + 1}${attempt.current.answered(item.id) ? ' 解答あり' : ' 未解答'}`} style={[s.ghostBtn, i === idx && { borderColor: c.accent }, { minWidth: 44 }]}><Text style={s.ghostBtnTxt}>{i + 1}{attempt.current.answers[item.id]?.flagged ? '★' : attempt.current.answered(item.id) ? '✓' : ''}</Text></Pressable>)}
-      </View>
+      </View></>}
       <Text style={s.qStem}>問{idx + 1}　{questionStem(q)}</Text>
       <WrittenFigure question={q} />
       {confirmed ? <View key={'explanation-' + q.id} onLayout={event => {
@@ -1021,7 +1154,7 @@ function QuizPlayer({ title, questions, limitSeconds, onExit, onBump }: { title:
 
 // ---- 設定 ----
 function SettingsScreen({ onModal, onSync, syncing, pro }: { onModal: (m: ModalKey) => void; onSync: () => void; syncing: boolean; pro: boolean }) {
-  const { c, mode, setMode, resolved } = useTheme();
+  const { c, mode, setMode, resolved, textSize, setTextSize } = useTheme();
   const s = useStyles();
   const [restoring, setRestoring] = useState(false);
   const [showDev, setShowDev] = useState(isFreePreviewEnabled());
@@ -1096,6 +1229,11 @@ function SettingsScreen({ onModal, onSync, syncing, pro }: { onModal: (m: ModalK
               value={mode}
               onChange={setMode}
             />
+            <Text style={s.setLabel}>教材・問題の文字サイズ</Text>
+            <Segmented<typeof textSize> value={textSize} onChange={setTextSize} options={[
+              { key: 'system', label: '端末設定' }, { key: 'large', label: '大きめ' }, { key: 'extra', label: '特大' },
+            ]} />
+            <Text style={s.guideBody}>教材の本文や問題、解説をこの大きさで表示します。</Text>
           </View>
         </View>
 
@@ -1183,7 +1321,8 @@ function BookmarksScreen({ chapters, pro, onPaywall, onClose, onBump }: {
   const drill = practice.find(item => item.question.id === drillID);
   if (drill?.accessible) return <PracticeExercise q={drill.question} number={drill.number} onBack={() => setDrillID(null)}
     backLabel="ブックマーク一覧" onBump={onBump} />;
-  if (detail && (pro || freeMockIds.has(detail.id))) return <QuestionDetail question={detail} onBack={() => setDetail(null)} onBump={onBump} />;
+  if (detail && (pro || freeMockIds.has(detail.id))) return <PaperRetry q={detail}
+    number={getQuizSets().map(set => getQuestions(set.file).findIndex(q => q.id === detail.id) + 1).find(Boolean) ?? 1} onBack={() => setDetail(null)} onBump={onBump} />;
 
   return (
     <View style={{ flex: 1 }}>
@@ -1206,7 +1345,7 @@ function BookmarksScreen({ chapters, pro, onPaywall, onClose, onBump }: {
               {locked ? <View style={s.proPill}><Text style={s.proPillTxt}>Pro</Text></View> : <Text style={s.chGo}>›</Text>}
             </Pressable>;
           })}
-          {list.length > 0 && <Text style={s.cardTitle}>過去問対策</Text>}
+          {list.length > 0 && <Text style={s.cardTitle}>模試問題</Text>}
           {list.map((q) => {
             const locked = !pro && !freeMockIds.has(q.id);
             return <Pressable key={q.id} accessibilityRole="button" style={({ pressed }) => [s.ch, locked && s.chLocked, pressed && s.pressed]} onPress={() => locked ? onPaywall() : setDetail(q)}>
@@ -1236,7 +1375,8 @@ function QuestionDetail({ question: q, onBack, onBump, review }: {
   const { c } = useTheme();
   const s = useStyles();
   const marked = isBookmarked(q.id);
-  const previous = getRec(q.id)?.lastPoints;
+  const rec = getRec(q.id);
+  const previous = rec?.lastPoints;
   const [, setTick] = useState(0);
   const imageZoomOpen = useRef(false);
   const swipeCancelled = useRef(false);
@@ -1275,7 +1415,9 @@ function QuestionDetail({ question: q, onBack, onBump, review }: {
         {q.practical ? <PracticalQuestion practical={q.practical} draft={previous?.answers ?? {}} review selfReviewed={previous?.selfReviewed}
           onSelfReview={previous ? async (id, n) => {
             const next = gradePractical(q, previous.answers ?? {}, { ...previous.selfReviewed, [id]: n });
-            if (await updateReviewedPoints(q.id, previous, next)) { setTick(t => t + 1); onBump(); }
+            try {
+              if (await updateReviewedPoints(q.id, previous, next)) { setTick(t => t + 1); onBump(); }
+            } catch { Alert.alert('自己確認の結果を保存できませんでした', 'もう一度得点を選んでください。'); }
           } : undefined}
           onZoomChange={open => { imageZoomOpen.current = open; }} /> : <><View style={{ gap: 9, marginTop: 14 }}>
           {q.choices.map((ch, i) => (
@@ -1285,10 +1427,11 @@ function QuestionDetail({ question: q, onBack, onBump, review }: {
             </View>
           ))}
         </View>
+        {rec?.lastChoice !== undefined || rec?.lastAnswered === false ? <WrittenExplanation question={q} choice={rec.lastChoice} /> :
         <View style={s.explainBox}>
           <Text style={[s.verdict, s.vOk]}>正解：{QLABEL[q.answer]}</Text>
           {q.explain ? <Text style={s.explainTxt}>{q.explain}</Text> : null}
-        </View>
+        </View>}
         </>}
         <Pressable
           onPress={() => { void toggleBookmark(q.id).then(() => { setTick((t) => t + 1); onBump(); }).catch(() => Alert.alert('ブックマークを保存できませんでした', 'もう一度お試しください。')); }}
@@ -1361,7 +1504,7 @@ function PaywallScreen({ onClose, onBump }: { onClose: () => void; onBump: () =>
     return <View style={{ flex: 1 }}>
       <View style={s.modalBar}><Pressable onPress={onClose} style={s.backBtn}><Text style={s.backTxt}>‹ 閉じる</Text></Pressable></View>
       <View style={[s.pad, { marginTop: 24 }]}>
-        <Text style={s.viewH2}>{free ? '全機能を無料で利用できます' : '無料Proの対象を確認'}</Text>
+        <Text style={s.viewH2}>{free ? 'Proの利用状況' : '無料Proの対象を確認'}</Text>
         <Text style={[s.guideBody, { marginTop: 12 }]}>{free ? 'このインストールでは期限なく利用できます。アプリの再インストールや機種変更後は、無料利用権の引き継ぎは保証されません。' : '端末の情報と無料開放の状況を確認します。確認できない場合は、通信環境を確認してから再試行してください。'}</Text>
         {!free ? <Pressable onPress={() => { void initLaunchAccess(); }} style={s.submitBtn}><Text style={s.submitTxt}>再確認する</Text></Pressable> : null}
         <Pressable onPress={restore} style={s.payRestore}><Text style={s.payRestoreTxt}>購入を復元</Text></Pressable>
@@ -1370,7 +1513,7 @@ function PaywallScreen({ onClose, onBump }: { onClose: () => void; onBump: () =>
   }
 
   const features = [
-    '過去問対策の全回を解放（練習問題の収録分を含む）',
+    '模試問題の全回を解放',
     '全レッスン・章ごとの全問題を解放',
     '用語集の全用語・全章の相関図を解放',
     '消火器図鑑の全機種を解放',
@@ -1389,7 +1532,7 @@ function PaywallScreen({ onClose, onBump }: { onClose: () => void; onBump: () =>
         <View style={s.payHero}>
           <View style={s.payHeroIcon}><Icon name="flame" size={30} color={c.accent} /></View>
           <Text style={s.payTitle}>Proにアップグレード</Text>
-          <Text style={s.paySub}>無料で使えるのは、教材が第1章のレッスン{freeLessonLimit('1')}まで、第2〜5章の各レッスン{freeLessonLimit('2')}まで、第6章のレッスン{freeLessonLimit('6')}まで。用語は各章{FREE_GLOSSARY_TERMS_PER_CHAPTER}語、練習問題は各節の先頭{FREE_PRACTICE_QUESTIONS_PER_SECTION}問、過去問対策は第{FREE_MOCK_COUNT}回までです。</Text>
+          <Text style={s.paySub}>無料で使えるのは、教材が第1章のレッスン{freeLessonLimit('1')}まで、第2〜5章の各レッスン{freeLessonLimit('2')}まで、第6章のレッスン{freeLessonLimit('6')}まで。用語は各章{FREE_GLOSSARY_TERMS_PER_CHAPTER}語、練習問題は各節の先頭{FREE_PRACTICE_QUESTIONS_PER_SECTION}問、模試問題は第{FREE_MOCK_COUNT}回までです。</Text>
         </View>
 
         <View style={s.payCard}>
@@ -1431,7 +1574,7 @@ function TabBar({ tab, onTab, insetBottom }: { tab: TabKey; onTab: (t: TabKey) =
     { key: 'home', icon: 'home', label: 'ホーム' },
     { key: 'learn', icon: 'book', label: '教材' },
     { key: 'practice', icon: 'pencil', label: '練習問題' },
-    { key: 'mock', icon: 'doc', label: '過去問' },
+    { key: 'mock', icon: 'doc', label: '模試問題' },
     { key: 'set', icon: 'gear', label: '設定' },
   ];
   return (
@@ -1450,6 +1593,22 @@ function TabBar({ tab, onTab, insetBottom }: { tab: TabKey; onTab: (t: TabKey) =
   );
 }
 
+function latestStudy(chapters: DrillChapter[], pro: boolean) {
+  const { recent, earlier } = getPaperGroups();
+  return savedDrafts().find(d => {
+    if (d.kind === 'chapter') {
+      const ch = chapters.find(item => 'chapter:' + item.id === d.key);
+      return ch && savedExercise(d.key, ch.sections.flatMap(group =>
+        group.questions.filter((_, i) => canAccessPracticeQuestion(i + 1, pro))));
+    }
+    const set = d.kind === 'exam' ? recent.find(item => item.id === d.key)
+      : earlier.find(item => 'archive:' + item.id === d.key);
+    if (!set || !canAccessPaper(set.id, pro)) return false;
+    const questions = getQuestions(set.file);
+    return questions.length === set.count && (d.kind === 'exam' ? savedExam(d.key, questions) : savedExercise(d.key, questions));
+  });
+}
+
 function Main() {
   const { c, resolved } = useTheme();
   const s = useStyles();
@@ -1457,6 +1616,9 @@ function Main() {
   const [contentVersion, setContentVersion] = useState(0);
   const [dataVersion, setDataVersion] = useState(0);
   const [tab, setTab] = useState<ScreenKey>('home');
+  const [ready, setReady] = useState(false);
+  const [resumeKey, setResumeKey] = useState<string>();
+  const [termsOrigin, setTermsOrigin] = useState<TabKey>('home');
   const [termsFav, setTermsFav] = useState(false);
   const [openNo, setOpenNo] = useState<string | null>(null);
   const [lessonKey, setLessonKey] = useState<string | null>(null);
@@ -1471,7 +1633,8 @@ function Main() {
 
   useEffect(() => {
     void (async () => {
-      await Promise.all([loadHistory(), loadBookmarks(), loadExamDate(), loadStats(), initActivity(), loadProgress().catch(() => {})]);
+      await Promise.all([loadDrafts(), loadHistory(), loadBookmarks(), loadExamDate(), loadStats(), initActivity(), loadProgress().catch(() => {})]);
+      setReady(true);
       bump();
       await recordSnapshotIfNeeded();
     })();
@@ -1490,8 +1653,8 @@ function Main() {
   const notices = useMemo(() => getNotices(practiceChapters), [practiceChapters]);
   const openChapter = openNo ? (chapters.find((x) => x.no === openNo) ?? null) : null;
 
-  const goTab = (t: TabKey) => { setTab(t); if (t !== 'learn') { setOpenNo(null); setLessonKey(null); } };
-  const goTerms = (favorites: boolean) => { setTermsFav(favorites); setTab('terms'); };
+  const goTab = (t: TabKey) => { setResumeKey(undefined); setTab(t); if (t !== 'learn') { setOpenNo(null); setLessonKey(null); } };
+  const goTerms = (favorites: boolean) => { setTermsOrigin(tab === 'learn' ? 'learn' : 'home'); setTermsFav(favorites); setTab('terms'); };
 
   const doSync = () => {
     if (syncing) return;
@@ -1500,6 +1663,7 @@ function Main() {
     void initLaunchAccess();
   };
 
+  if (!ready) return <View style={s.soon}><ActivityIndicator color={c.accent} /></View>;
   const showModal = modal !== null;
   // As in Crane's home, the photograph extends behind the status bar. Other
   // screens retain their safe area so headings and close buttons stay reachable.
@@ -1524,26 +1688,28 @@ function Main() {
             </>
           ) : (
             <>
-              {tab === 'home' && <HomeScreen onGo={goTab} onModal={setModal} onTerms={goTerms} ver={dataVersion} notices={notices} practiceChapters={practiceChapters} />}
+              {tab === 'home' && <HomeScreen resume={latestStudy(practiceChapters, pro)} onResume={d => {
+                goTab(d.kind === 'exam' ? 'mock' : 'practice'); setResumeKey(d.key);
+              }} onGo={goTab} onModal={setModal} onTerms={goTerms} ver={dataVersion} notices={notices} practiceChapters={practiceChapters} />}
               {tab === 'learn' && (openChapter
                 ? (lessonKey === null
                     ? <LessonListScreen chapter={openChapter} chapters={chapters} onOpenLesson={setLessonKey} onBack={() => setOpenNo(null)} onNavChapter={(no) => { setOpenNo(no); setLessonKey(null); }} pro={pro} onPaywall={() => setModal('paywall')} />
                     : <LessonReader chapters={chapters} chapterNo={openChapter.no} lessonKey={lessonKey} onBack={() => setLessonKey(null)} onNav={(no, key) => { setOpenNo(no); setLessonKey(key); }} pro={pro} onPaywall={() => setModal('paywall')} />)
-                : <LearnScreen onRelation={() => setModal('relation')} chapters={chapters} onOpen={(x) => { setOpenNo(x.no); setLessonKey(null); }} />)}
-              {tab === 'mock' && <MockScoreScreen onBump={bump} pro={pro} onPaywall={() => setModal('paywall')} />}
+                : <LearnScreen onTerms={() => goTerms(false)} onAtlas={() => setModal('atlas')} onRelation={() => setModal('relation')} chapters={chapters} onOpen={(x) => { setOpenNo(x.no); setLessonKey(null); }} />)}
+              {tab === 'mock' && <MockScoreScreen resumeKey={resumeKey} onBump={bump} pro={pro} onPaywall={() => setModal('paywall')} />}
               {tab === 'set' && <SettingsScreen onModal={setModal} onSync={doSync} syncing={syncing} pro={pro} />}
             </>
           )}
           {tab === 'practice' && <View style={{ flex: 1, display: showModal ? 'none' : 'flex' }}>
-            <PracticeScreen chapters={practiceChapters} pro={pro} onPaywall={() => setModal('paywall')} onBump={bump} />
+            <PracticeScreen resumeKey={resumeKey} chapters={practiceChapters} pro={pro} onPaywall={() => setModal('paywall')} onBump={bump} />
           </View>}
           {tab === 'terms' && <View style={{ flex: 1, display: showModal ? 'none' : 'flex' }}>
-            <GlossaryScreen onClose={() => goTab('home')} onBump={bump} ver={contentVersion} favInit={termsFav} pro={pro} onPaywall={() => setModal('paywall')} chapters={chapters}
+            <GlossaryScreen onClose={() => goTab(termsOrigin)} onBump={bump} ver={contentVersion} favInit={termsFav} pro={pro} onPaywall={() => setModal('paywall')} chapters={chapters}
                 renderLesson={(target, onBack, onNav) => <LessonReader backLabel="用語に戻る" chapters={chapters} chapterNo={target.chapterNo} lessonKey={target.lessonKey}
                   onBack={onBack} onNav={onNav} pro={pro} onPaywall={() => setModal('paywall')} />} />
           </View>}
         </View>
-        {!showModal ? <TabBar tab={tab === 'terms' ? 'home' : tab} onTab={goTab} insetBottom={insets.bottom} /> : null}
+        {!showModal ? <TabBar tab={tab === 'terms' ? termsOrigin : tab} onTab={goTab} insetBottom={insets.bottom} /> : null}
       </View>
       {!edgeToEdgeHome && <StatusBar style={resolved === 'dark' ? 'light' : 'dark'} />}
     </View>

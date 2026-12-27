@@ -2,6 +2,7 @@
 // 問題ごとに「出題回数・正解回数・直近の正誤・直近で自信なし・最終日時」を記録し、
 // 弱点復習（誤答／自信なし／未出題）の抽出に使う。
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import type { ExamAttempt } from './examAttempt';
 import type { Points } from './practical';
 
 const KEY = 'fire6:history:v1';
@@ -13,6 +14,11 @@ export type Rec = {
   lastLowConf: boolean;  // 直近で「自信なし」だったか
   lastAt: string;        // 最終回答日時(ISO)
   pendingAttempts?: number;
+  lastSubmission?: string;
+  lastAnswered?: boolean;
+  lastChoice?: number;
+  pastMistake?: boolean;
+  pastBlank?: boolean;
   lastPoints?: Points; // 鑑別の要点別部分点・評価区分（練習用）
 };
 
@@ -32,35 +38,68 @@ export async function loadHistory(): Promise<void> {
   loaded = true;
 }
 
-async function persist(): Promise<void> {
-  try { await AsyncStorage.setItem(KEY, JSON.stringify(cache)); } catch { /* 保存失敗は無視 */ }
+let writes = Promise.resolve();
+function writeHistory(change: () => HistoryMap | undefined): Promise<boolean> {
+  const task = writes.then(async () => {
+    const next = change();
+    if (!next) return false;
+    await AsyncStorage.setItem(KEY, JSON.stringify(next));
+    cache = next;
+    return true;
+  });
+  writes = task.then(() => {}, () => {});
+  return task;
 }
 
-/** 1問の回答を記録する。 */
-export async function recordAnswer(qid: string, correct: boolean, lowConf: boolean, points?: Points): Promise<void> {
-  const prev = getRec(qid) ?? { seen: 0, correct: 0, lastCorrect: false, lastLowConf: false, lastAt: '' };
-  cache[qid] = {
-    seen: prev.seen + 1,
-    pendingAttempts: (prev.pendingAttempts ?? 0) + Number(!!points?.pendingPoints),
-    correct: prev.correct + (correct ? 1 : 0),
-    lastCorrect: correct,
-    lastLowConf: lowConf,
-    lastAt: new Date().toISOString(),
-    ...(points ? { lastPoints: points } : {}),
+function nextRecord(qid: string, correct: boolean, lowConf: boolean, points?: Points): Rec {
+  const prev = getRec(qid);
+  return {
+    seen: (prev?.seen ?? 0) + 1,
+    pendingAttempts: (prev?.pendingAttempts ?? 0) + Number(!!points?.pendingPoints),
+    correct: (prev?.correct ?? 0) + Number(correct),
+    lastCorrect: correct, lastLowConf: lowConf, lastAt: new Date().toISOString(),
+    pastMistake: prev?.pastMistake || (prev?.lastAnswered === true && !prev.lastCorrect && !prev.lastPoints?.pendingPoints),
+    pastBlank: prev?.pastBlank || prev?.lastAnswered === false,
+    lastAnswered: true,
+    lastPoints: points,
   };
-  await persist();
+}
+
+export async function recordAnswer(qid: string, correct: boolean, lowConf: boolean, points?: Points): Promise<void> {
+  await writeHistory(() => ({ ...cache, [qid]: nextRecord(qid, correct, lowConf, points) }));
+}
+
+/** A single storage write commits the whole paper. Retrying a submitted draft is idempotent. */
+export function recordExam(attempt: ExamAttempt) {
+  const points = attempt.finish();
+  const submission = String(attempt.startedAt) + ':' + attempt.questions[0].id;
+  return writeHistory(() => {
+    if (attempt.questions.every(q => getRec(q.id)?.lastSubmission === submission)) return;
+    const next = { ...cache };
+    for (const q of attempt.questions) {
+      const p = points[q.id];
+      const answer = attempt.answers[q.id];
+      next[q.id] = {
+        ...nextRecord(q.id, p.earned === p.total, !!answer?.flagged, p),
+        lastAnswered: attempt.answered(q.id), lastChoice: answer?.choice, lastSubmission: submission,
+      };
+    }
+    return next;
+  });
 }
 
 /** Adjust the latest attempt in place. A second review must not count as a new attempt. */
 export async function updateReviewedPoints(qid: string, previous: Points, next: Points): Promise<boolean> {
-  const rec = getRec(qid);
-  if (!rec || rec.lastPoints !== previous) return false;
-  const correct = next.earned === next.total;
-  cache[qid] = { ...rec, lastPoints: next, lastCorrect: correct,
-    pendingAttempts: Math.max(0, (rec.pendingAttempts ?? 0) + Number(!!next.pendingPoints) - Number(!!previous.pendingPoints)),
-    correct: rec.correct + Number(correct) - Number(rec.lastCorrect) };
-  await persist();
-  return true;
+  return writeHistory(() => {
+    const rec = getRec(qid);
+    if (!rec || rec.lastPoints !== previous) return;
+    const correct = next.earned === next.total;
+    return { ...cache, [qid]: {
+      ...rec, lastPoints: next, lastCorrect: correct,
+      pendingAttempts: Math.max(0, (rec.pendingAttempts ?? 0) + Number(!!next.pendingPoints) - Number(!!previous.pendingPoints)),
+      correct: rec.correct + Number(correct) - Number(rec.lastCorrect),
+    } };
+  });
 }
 
 export function getRec(qid: string): Rec | undefined {

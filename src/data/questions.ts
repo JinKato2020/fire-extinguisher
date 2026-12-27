@@ -1,6 +1,6 @@
 // 問題データのアクセサ。同梱(BUNDLED)＋OTA override から、問題セットと問題本体を引く。
 // 問題本体は content/questions/<file>、目次は content/quizzes.json。すべてR2 OTAで差し替え可能。
-import { getContent } from './contentStore';
+import { downloadedPapers, getContent } from './contentStore';
 
 export type PracticalPart = {
   id: string;
@@ -42,15 +42,25 @@ export type QuizSet = {
 
 type QuizzesFile = { sets: QuizSet[] };
 
-/** 旧版の第9〜12回はすでに章別練習へ移動済み。 */
+/** 旧版の第5〜12回はすでに章別練習へ移動済み。 */
 export function getQuizSets(): QuizSet[] {
   const q = getContent<QuizzesFile>('content/quizzes.json');
-  return (Array.isArray(q?.sets) ? q.sets : []).filter(s => !['mock9', 'mock10', 'mock11', 'mock12'].includes(s.id))
+  const sets = (Array.isArray(q?.sets) ? q.sets : []).filter(s => !/^mock(?:[5-9]|1[0-2])$/.test(s.id))
     .map(set => {
       // 旧版の目次が端末に残っている場合も同じ回名を表示する。
-      const round = set.id.match(/^mock([1-8])$/)?.[1];
-      return round && set.title.includes('模試') ? { ...set, title: `過去問対策 第${round}回` } : set;
+      const round = set.id.match(/^mock([1-4])$/)?.[1];
+      return round ? { ...set, title: `模試問題 第${round}回` } : set;
     });
+  for (const file of downloadedPapers()) {
+    const ym = file.slice(-11, -5);
+    const id = 'past-' + ym;
+    if (sets.some(item => item.file === file || item.id === id)) continue;
+    const questions = getQuestions(file);
+    if (!questions.length) continue;
+    sets.push({ id, file, chapter: '過', practiceOnly: true, publishedYM: Number(ym),
+      title: ym.slice(0, 4) + '年' + Number(ym.slice(4)) + '月公表分', count: questions.length });
+  }
+  return sets;
 }
 
 /** 公表年月がない自作問題は従来の掲載順。表示順と無料対象の回は独立させる。 */
@@ -59,6 +69,19 @@ export function getPaperGroups() {
   const recent = ordered.filter(set => !set.practiceOnly).slice(0, 4);
   const earlier = ordered.filter(set => !recent.includes(set));
   return { recent, earlier };
+}
+
+/** 公表年月が確認できる回だけ年別にまとめる。自作問題に年度は付けない。 */
+export function archiveYears(sets: QuizSet[]) {
+  const groups = new Map<string, QuizSet[]>();
+  for (const set of sets) {
+    const ym = String(set.publishedYM ?? '');
+    const label = /^\d{4}(0[1-9]|1[0-2])$/.test(ym) ? ym.slice(0, 4) + '年' : '練習問題';
+    const group = groups.get(label) ?? [];
+    group.push(set);
+    groups.set(label, group);
+  }
+  return groups;
 }
 
 /** 1セット分の問題配列を引く（file はセットの file キー）。 */

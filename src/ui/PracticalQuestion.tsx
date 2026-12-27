@@ -11,7 +11,7 @@ export function PracticalQuestion({ practical, draft = {}, onChange, revealed = 
   practical: Practical; draft?: Record<string, string>; onChange?: (id: string, value: string) => void;
   revealed?: boolean; review?: boolean; selfReviewed?: Record<string, number>; onSelfReview?: (id: string, points: number) => void; onZoomChange?: (open: boolean) => void;
 }) {
-  const { c } = useTheme();
+  const { c, scale = 1 } = useTheme();
   const s = useStyles();
   const [zoom, setZoom] = useState(false);
   const [failedUri, setFailedUri] = useState<string | null>(null);
@@ -42,7 +42,7 @@ export function PracticalQuestion({ practical, draft = {}, onChange, revealed = 
           value={draft[part.id] ?? ''} editable={!revealed} onChangeText={value => onChange?.(part.id, value)}
           placeholder={part.rubric ? '理由や働きを文章で説明（1〜2文）' : '名称・数値などを記入'} placeholderTextColor={c.faint} autoCorrect={false} autoCapitalize="none"
           multiline={!!part.rubric} maxLength={part.rubric ? 1000 : 120} textAlignVertical="top"
-          style={{ color: c.fg, backgroundColor: c.card2, borderColor: c.line, borderWidth: 1, borderRadius: 8, padding: 12, fontSize: 16, minHeight: part.rubric ? 110 : 48 }} /> : null}
+          style={{ color: c.fg, backgroundColor: c.card2, borderColor: c.line, borderWidth: 1, borderRadius: 8, padding: 12, fontSize: 16 * scale, minHeight: part.rubric ? 110 : 48 }} /> : null}
         {part.rubric && !revealed && !review ? <Text style={[s.guideBody, { color: c.muted, marginTop: 6 }]}>説明の要点ごとに部分点を付けます。端末内での参考判定です。</Text> : null}
         {part.options?.map(option => <Pressable key={option.symbol} accessibilityRole="radio"
           accessibilityState={{ checked: draft[part.id] === option.symbol, disabled: revealed || review }}
@@ -75,7 +75,7 @@ export function PracticalQuestion({ practical, draft = {}, onChange, revealed = 
         </View> : null}
       </View>;
     })}
-    <Text style={[s.guideBody, { color: c.muted, fontSize: 12 }]}>自作の練習問題です。名称・数値・記号は各1点、文章説明は要点ごとに1点の参考採点です。回答は外部に送信しません。本番の配点・採点基準とは異なります。</Text>
+    <Text style={[s.guideBody, { color: c.muted, fontSize: 12 }]}>名称・数値・記号は各1点、文章説明は要点ごとに1点の参考採点です。回答は外部に送信しません。本番の配点・採点基準とは異なります。</Text>
     <Modal visible={zoom} onRequestClose={() => changeZoom(false)} animationType="fade">
       <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: 48 }}>
         <Pressable accessibilityRole="button" onPress={() => changeZoom(false)} style={{ padding: 18 }}><Text style={s.backTxt}>‹ 図を閉じる</Text></Pressable>

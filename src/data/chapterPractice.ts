@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getContent } from './contentStore';
 import { localDay } from './studyActivity';
 import { getRec } from './history';
-import type { Practical } from './questions';
+import type { Practical, Question } from './questions';
 
 export type DrillQuestion = { id: string; formerMockIds?: string[]; stem: string; choices?: string[]; answer?: number; whyWrong?: string[]; explain?: string; practical?: Practical; figure?: { asset: string; caption: string; alt?: string } };
 export type DrillSection = { id: string; number: number; title: string; questions: DrillQuestion[]; retiredQuestions?: (DrillQuestion & { formerNumber: number; formerExam?: number })[] };
@@ -72,10 +72,32 @@ export function markNoticeRead(id: string) {
 export function getPracticeChapters(): DrillChapter[] {
   const index = getContent<{schema: number; chapters: IndexEntry[]}>('content/practice/index.json');
   if (index?.schema !== 1 || !Array.isArray(index.chapters)) return [];
+  // 第5〜8回の本文は従来のOTAファイルから読み、末尾に追加して既存の問題番号を保つ。
+  const sections = getContent<Record<string, string[]>>('content/practice/mock-sections.json');
+  const transferred = new Map<string, Question>();
+  for (let n = 5; n <= 8; n++) {
+    const rows = getContent<Question[]>('content/questions/mock' + n + '.json');
+    if (Array.isArray(rows)) for (const q of rows) transferred.set(q.id, q);
+  }
   return index.chapters.flatMap(entry => {
     const file = getContent<{schema: number; sections: DrillSection[]}>(entry.file);
     if (file?.schema !== 1 || !Array.isArray(file.sections)) return [];
-    return [{ ...entry, sections: file.sections.filter(s => Array.isArray(s.questions)) }];
+    return [{ ...entry, sections: file.sections.filter(s => Array.isArray(s.questions)).map(section => {
+      const ids = sections?.[section.id];
+      if (!Array.isArray(ids)) return section;
+      const questions = [...section.questions];
+      for (const id of ids) {
+        const q = transferred.get(id);
+        if (!q || q.chapter !== String(entry.number)) continue;
+        transferred.delete(id);
+        // 鑑別は旧クライアント用の代替四択を使用しない。旧履歴は同じIDで参照する。
+        const prior = { id, formerMockIds: [id] };
+        questions.push(q.practical
+          ? { ...prior, stem: q.practical.stem, practical: q.practical }
+          : { ...prior, stem: q.stem, choices: q.choices, answer: q.answer, explain: q.explain, whyWrong: q.whyWrong });
+      }
+      return { ...section, questions };
+    }) }];
   });
 }
 export function getNotices(chapters: DrillChapter[]): Notice[] {

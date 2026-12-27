@@ -26,6 +26,24 @@ const instance = () => load('src/data/chapterPractice.ts', {
   const store=instance(), grading=load('src/data/practical.ts',{});
   const chapters=store.getPracticeChapters();
   const questions=chapters.flatMap(ch => ch.sections.flatMap(section => section.questions));
+  const moved = [5,6,7,8].flatMap(n => read('content/questions/mock'+n+'.json'));
+  const ids = new Set(questions.map(q => q.id));
+  assert.equal(ids.size, questions.length);
+  const mapping = read('content/practice/mock-sections.json');
+  assert.equal(Object.values(mapping).flat().length, 140);
+  for (const source of moved) {
+    const chapter = chapters.find(ch => String(ch.number) === source.chapter);
+    const section = chapter.sections.find(s => s.questions.some(q => q.id === source.id));
+    assert.ok(section && mapping[section.id].includes(source.id), source.id);
+    const item = section.questions.find(q => q.id === source.id);
+    assert.deepEqual([...item.formerMockIds], [source.id]);
+    assert.equal(item.stem, source.practical?.stem ?? source.stem);
+    for (const field of source.practical ? ['practical'] : ['choices','answer','explain','whyWrong']) {
+      assert.deepEqual(item[field],source[field],source.id);
+    }
+    assert.ok(section.questions.indexOf(item) >= 3, 'preserve free question order');
+  }
+  console.log('Practice questions by chapter:', chapters.map(ch => ch.sections.reduce((sum,s)=>sum+s.questions.length,0)).join(', '), 'total', questions.length);
   const news=store.getNotices(chapters);
   const thousand = read('content/announcements.json').items.find(n => n.id === 'chapter-practice-1000');
   assert.ok(thousand && thousand.minQuestions === 1000 && thousand.destination === 'practice');
@@ -68,6 +86,14 @@ const instance = () => load('src/data/chapterPractice.ts', {
   await reopened.recordAnswer(archive.id,true);
   assert.deepEqual(Array.from(reopened.recentAnswers(archive,reopened.progress().answers), a=>a.date),[day,'2026-12-10']);
   assert.equal(stats.currentAccMap()['1'],45);
+
+  const transferred = questions.find(q => q.id === moved[0].id);
+  mockHistory.set(transferred.id, { seen:1, correct:0, lastCorrect:false, lastAt:'2026-12-10T03:00:00Z' });
+  assert.equal(reopened.counts([transferred], {}).wrong,1);
+  const before = stats.chapterStats()['1'].answered;
+  await reopened.recordAnswer(transferred.id,true);
+  assert.equal(stats.chapterStats()['1'].answered,before+1);
+  assert.equal(reopened.counts([transferred], reopened.progress().answers).correct,1);
 
   const bookmarkDisk = new Map([['fire6:bookmarks:v1',JSON.stringify(['m9-2','m11-3','active'])]]);
   const bookmarks = load('src/data/bookmarks.ts',{'@react-native-async-storage/async-storage':{

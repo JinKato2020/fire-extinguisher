@@ -22,6 +22,7 @@ export const BUNDLED: Record<string, unknown> = {
   'content/practice/ch5.json': require('../../content/practice/ch5.json'),
   'content/practice/ch6.json': require('../../content/practice/ch6.json'),
   'content/practice/index.json': require('../../content/practice/index.json'),
+  'content/practice/mock-sections.json': require('../../content/practice/mock-sections.json'),
   'content/questions/mock1.json': require('../../content/questions/mock1.json'),
   'content/questions/mock2.json': require('../../content/questions/mock2.json'),
   'content/questions/mock3.json': require('../../content/questions/mock3.json'),

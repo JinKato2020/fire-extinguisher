@@ -72,9 +72,9 @@ export function currentAccMap(st = chapterStats()): Record<string, number> {
 }
 
 // ---- 学習ストリーク / 直近N日 ----
-export async function bumpDaily(): Promise<void> {
+export async function bumpDaily(count = 1): Promise<void> {
   const k = ymd(new Date());
-  daily[k] = (daily[k] ?? 0) + 1;
+  daily[k] = (daily[k] ?? 0) + count;
   try { await AsyncStorage.setItem(DAILY_KEY, JSON.stringify(daily)); } catch { /* 無視 */ }
 }
 

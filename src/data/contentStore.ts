@@ -10,6 +10,11 @@ export function setOverrides(files: Record<string, unknown> | null | undefined):
   overrides = files ?? {};
 }
 
+/** 年月別の旧問題は同梱せず、取得済みの回だけを一覧に載せる。 */
+export function downloadedPapers() {
+  return Object.keys(overrides).filter(key => /^content\/questions\/\d{4}(0[1-9]|1[0-2])\.json$/.test(key));
+}
+
 /** キーでコンテンツを引く。override（OTA）優先 → BUNDLED（同梱）→ null。 */
 export function getContent<T = unknown>(key: string): T | null {
   if (Object.prototype.hasOwnProperty.call(overrides, key)) return overrides[key] as T;

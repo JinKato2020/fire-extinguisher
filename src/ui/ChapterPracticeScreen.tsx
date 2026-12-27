@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { useStyles, useTheme } from '../theme/ThemeContext';
 import { counts, loadProgress, markNoticeRead, progress, recentAnswers, recordAnswer, subscribeProgress, type DrillChapter, type DrillQuestion, type DrillSection, type Notice } from '../data/chapterPractice';
+import { savedExercise, saveExercise, discardDraft, questionTag, type ExerciseState } from '../data/quizDrafts';
+import type { Question } from '../data/questions';
 import { isBookmarked, toggleBookmark } from '../data/bookmarks';
 import { bumpDaily, recordSnapshotIfNeeded } from '../data/stats';
 import { assessPart } from '../data/practical';
@@ -70,21 +72,45 @@ function Summary({ items }: {items: DrillQuestion[]}) {
     </View><Text style={s.guideBody}>○ 正解 {score.correct}　× 要復習 {score.wrong}　未回答 {score.pending}</Text>
   </View>;
 }
-export function PracticeExercise({ q, number, onBack, onNext, onBump, backLabel = '問題一覧', onRecord, children }: {
+export function PracticeExercise({ q, number, onBack, onNext, onBump, backLabel = '問題一覧', onRecord, children, session, initial, retryOnly }: {
+  session?: { key: string; kind: 'chapter' | 'archive'; title: string; index: number; items: string[]; question: DrillQuestion | Question };
+  initial?: ExerciseState; retryOnly?: boolean;
   q: DrillQuestion; number: number; onBack: () => void; onNext?: () => void; onBump: () => void; backLabel?: string;
   onRecord?: (correct: boolean, draft: Record<string,string>, self: Record<string,number>) => Promise<void>;
   children?: React.ReactNode;
 }) {
   const s = useStyles(), { c } = useTheme();
-  const [pick,setPick] = useState<number>();
-  const [draft,setDraft] = useState<Record<string,string>>({});
-  const [self,setSelf] = useState<Record<string,number>>({});
-  const [revealed,setRevealed] = useState(false);
-  const [stored,setStored] = useState(false);
+  const [pick,setPick] = useState<number | undefined>(initial?.pick);
+  const [draft,setDraft] = useState<Record<string,string>>(initial?.draft ?? {});
+  const [self,setSelf] = useState<Record<string,number>>(initial?.self ?? {});
+  const [revealed,setRevealed] = useState(initial?.revealed ?? false);
+  const [stored,setStored] = useState(initial?.stored ?? false);
   const [busy,setBusy] = useState(false);
   const [figureWidth, setFigureWidth] = useState(0);
   const [zoom, setZoom] = useState<string | null>(null);
   const lock = useRef(false);
+  const [saveFailed, setSaveFailed] = useState(false);
+  function persist() {
+    if (!session) return Promise.resolve();
+    const { question, ...info } = session;
+    if (stored && !onNext) return discardDraft(info.key);
+    return saveExercise({ ...info, tag: questionTag(question), questionId: q.id, response: { pick, draft, self, revealed, stored } });
+  }
+  useEffect(() => {
+    void persist().then(() => setSaveFailed(false), () => setSaveFailed(true));
+  }, [pick, draft, self, revealed, stored]);
+  function back() {
+    if (!session) return onBack();
+    if (stored) {
+      void discardDraft(session.key).then(onBack, () => setSaveFailed(true));
+      return;
+    }
+    Alert.alert('学習を中断しますか？', 'この問題の入力内容と続きの問題を保存できます。', [
+      { text: '続ける', style: 'cancel' },
+      { text: '保存して中断', onPress: () => void persist().then(onBack, () => setSaveFailed(true)) },
+      { text: '解答を破棄', style: 'destructive', onPress: () => void discardDraft(session.key).then(onBack, () => setSaveFailed(true)) },
+    ]);
+  }
   const practical = q.practical;
   const assessments = practical?.parts.map(p => assessPart(p,draft[p.id] ?? '')) ?? [];
   const ready = !!practical || pick !== undefined;
@@ -95,6 +121,7 @@ export function PracticeExercise({ q, number, onBack, onNext, onBump, backLabel 
     if (lock.current || stored || !ready) return;
     setRevealed(true);
     if (pending) return;
+    if (retryOnly) { setStored(true); return; }
     lock.current = true;
     setBusy(true);
     try {
@@ -109,7 +136,9 @@ export function PracticeExercise({ q, number, onBack, onNext, onBump, backLabel 
     finally { setBusy(false); }
   }
   return <ScrollView contentContainerStyle={{padding:16,gap:12,paddingBottom:40}} keyboardShouldPersistTaps="handled">
-    <Action title={'‹ '+backLabel} onPress={onBack} disabled={busy} />
+    <Action title={'‹ '+backLabel} onPress={back} disabled={busy} />
+    {saveFailed && <Text style={s.guideBody}>中断データを保存できませんでした。</Text>}
+    {retryOnly && <Text style={s.guideBody}>解き直しは成績に加算されません。</Text>}
     <Text style={s.viewH2}>問題{number}</Text>
     <Action title={isBookmarked(q.id, q.formerMockIds) ? '★ ブックマークを解除' : '☆ ブックマークに追加'}
       onPress={() => { void toggleBookmark(q.id, q.formerMockIds).then(onBump).catch(() => Alert.alert('ブックマークを保存できませんでした', 'もう一度お試しください。')); }} />
@@ -119,22 +148,23 @@ export function PracticeExercise({ q, number, onBack, onNext, onBump, backLabel 
       {figureWidth > 0 ? <LessonFigure uri={getFigureUri(q.figure.asset) ?? publishedFigureUrl(q.figure.asset)}
         caption={q.figure.caption} alt={q.figure.alt} width={figureWidth} onZoom={setZoom} /> : null}
     </View> : null}
-    {practical ? <><Text style={s.guideBody}>全小問に正解すると「正解」、復習する小問があれば「要復習」に記録します。</Text>
+    {practical ? <>{!retryOnly && <Text style={s.guideBody}>全小問に正解すると「正解」、復習する小問があれば「要復習」に記録します。</Text>}
       <PracticalQuestion practical={practical} draft={draft} onChange={(id,v)=>setDraft(d=>({...d,[id]:v}))}
         revealed={revealed} review={revealed} selfReviewed={self}
         onSelfReview={stored ? undefined : (id,n) => setSelf(prev=>({...prev,[id]:n}))} /></> :
       q.choices?.map((v,i) => <Pressable key={i} accessibilityRole="radio" accessibilityState={{checked:pick===i,disabled:revealed}}
-        disabled={revealed} onPress={()=>setPick(i)} style={[s.choice,pick===i&&s.choiceSel,revealed&&i===q.answer&&s.choiceCorrect]}>
+        disabled={revealed} onPress={()=>setPick(i)} style={[s.choice,pick===i&&s.choiceSel,revealed&&i===q.answer&&s.choiceCorrect,revealed&&pick===i&&i!==q.answer&&s.choiceWrong]}>
         <Text style={s.choiceNum}>{i+1}</Text><Text style={s.choiceTxt}>{v}</Text></Pressable>)}
-    {revealed && !practical && <View style={s.card}><Text style={s.cardTitle}>正答　{(q.answer ?? 0)+1}. {q.choices?.[q.answer ?? 0]}</Text>
-      <Text style={s.guideBody}>{q.explain}</Text>{pick!==q.answer && pick!==undefined && !!q.whyWrong?.[pick] && <Text style={s.guideBody}>選んだ肢　{q.whyWrong[pick]}</Text>}</View>}
-    {stored ? <><Text style={[s.cardTitle,{color:ok?c.good:c.warn}]}>{ok?'○ 正解':'× 不正解 · 要復習'}　記録済み</Text>
-      {onNext && <Action title="次の問題へ ›" onPress={onNext} />}<Action title={backLabel+'へ'} onPress={onBack}/></> :
-      <Action title={busy?'記録中…':revealed?'正誤を記録する':hasBlanks?'未回答を含めて採点する':'採点する'} onPress={()=>void submit()} disabled={!ready || busy || (revealed && pending)} />}
+    {revealed && !practical && <View style={s.card}><Text style={[s.cardTitle,s.vOk]}>正答　{(q.answer ?? 0)+1}. {q.choices?.[q.answer ?? 0]}</Text>
+      <Text style={s.guideBody}>{q.explain}</Text>{pick!==q.answer && pick!==undefined && !!q.whyWrong?.[pick] && <Text style={[s.guideBody,s.vNg]}>選んだ肢　{q.whyWrong[pick]}</Text>}</View>}
+    {stored ? <><Text style={[s.cardTitle,{color:ok?c.good:c.warn}]}>{ok?'○ 正解':'× 不正解 · 要復習'}{!retryOnly && '　記録済み'}</Text>
+      {onNext && <Action title="次の問題へ ›" onPress={onNext} disabled={busy} />}<Action title={backLabel+'へ'} onPress={back} disabled={busy}/></> :
+      <Action title={busy?'記録中…':revealed?(retryOnly?'自己確認を完了する':'正誤を記録する'):hasBlanks?'未回答を含めて採点する':'採点する'} onPress={()=>void submit()} disabled={!ready || busy || (revealed && pending)} />}
     {zoom ? <ImageZoom uri={zoom} onClose={() => setZoom(null)} /> : null}
   </ScrollView>;
 }
-export function ChapterPracticeScreen({ chapters, pro, onPaywall, onBump, children }: {
+export function ChapterPracticeScreen({ chapters, pro, onPaywall, onBump, children, resumeKey }: {
+  resumeKey?: string;
   chapters: DrillChapter[]; pro: boolean; onPaywall: () => void; onBump: () => void;
   children?: React.ReactNode;
 }) {
@@ -143,11 +173,29 @@ export function ChapterPracticeScreen({ chapters, pro, onPaywall, onBump, childr
   const [filter,setFilter] = useState<Filter>('all');
   const [selection,setSelection] = useState<{items: DrillQuestion[]; at:number} | null>(null);
   const ch=chapters.find(x=>x.id===chapterID), sec=ch?.sections.find(x=>x.id===sectionID);
+  const key = 'chapter:' + chapterID;
+  function resume(chapter: DrillChapter) {
+    const available = chapter.sections.flatMap(group => accessibleQuestions(group, pro));
+    const saved = savedExercise('chapter:' + chapter.id, available);
+    if (!saved) return;
+    const byId = new Map(available.map(q => [q.id, q]));
+    const items = saved.items.map(id => byId.get(id)).filter((q): q is DrillQuestion => !!q);
+    const at = items.findIndex(q => q.id === saved.questionId);
+    if (at < 0) return;
+    setChapter(chapter.id);
+    setSection(chapter.sections.find(group => group.questions.some(q => q.id === saved.questionId))?.id ?? '');
+    setSelection({ items, at });
+  }
+  useEffect(() => {
+    const target = chapters.find(chapter => 'chapter:' + chapter.id === resumeKey);
+    if (target) resume(target);
+  }, []);
   const batch = !!ch && !sec && filter!=='all';
   const scroll = useRef<ScrollView>(null);
   const offsets = useRef<Record<string,number>>({});
   const location=[chapterID,sectionID,filter].join('/');
   const all = ch?.sections.flatMap(section => accessibleQuestions(section, pro)) ?? [];
+  const saved = ch ? savedExercise(key, all) : undefined;
   const questions = sec ? accessibleQuestions(sec, pro) : all;
   const lockedCount = sec ? sec.questions.length - questions.length : 0;
   function matches(q: DrillQuestion) {
@@ -175,9 +223,11 @@ export function ChapterPracticeScreen({ chapters, pro, onPaywall, onBump, childr
     const q=selection.items[selection.at];
     const group = ch?.sections.find(section => section.questions.some(question => question.id === q.id));
     const index = group?.questions.findIndex(question => question.id === q.id) ?? -1;
-    if (index >= 0 && canAccessPracticeQuestion(index + 1, pro)) {
+    if (ch && index >= 0 && canAccessPracticeQuestion(index + 1, pro)) {
       const next = selection.items.findIndex((item, index) => index > selection.at && all.some(question => question.id === item.id));
       return <PracticeExercise key={q.id} q={q} number={index + 1} onBack={back} onBump={onBump}
+        session={{ key, kind: 'chapter', title: '第' + ch.number + '章 ' + ch.title, index: selection.at, items: selection.items.map(item => item.id), question: q }}
+        initial={saved?.questionId === q.id ? saved.response : undefined}
         onNext={next >= 0 ? () => setSelection({...selection,at:next}) : undefined}/>;
     }
   }
@@ -196,13 +246,15 @@ export function ChapterPracticeScreen({ chapters, pro, onPaywall, onBump, childr
       detail={ch ? '練習する節を選んでください。' : `全${chapters.length}章 · ${chapters.reduce((n,v)=>n+v.sections.reduce((a,t)=>a+t.questions.length,0),0)}問。${pro ? '練習したい章を選んでください。' : `各節の先頭${FREE_PRACTICE_QUESTIONS_PER_SECTION}問を無料で解けます。`}`} />}
     {!ch && chapters.map(v => {
       const items = v.sections.flatMap(section => accessibleQuestions(section, pro));
+      const draft = savedExercise('chapter:' + v.id, items);
       const { correct, wrong } = counts(items, state.answers);
       const total = v.sections.reduce((n,t)=>n+t.questions.length,0);
       return <StudyListRow key={v.id} chapter={String(v.number)} number={v.number} title={v.title}
-        detail={`${v.sections.length}節 · 全${total}問 · 回答済み ${correct+wrong}問`}
+        detail={`${v.sections.length}節 · 全${total}問 · 回答済み ${correct+wrong}問${draft ? ' · 中断中' : ''}`}
         onPress={()=>{setChapter(v.id);setFilter('all');}} />;
     })}
     {!ch && children}
+    {ch && saved && !sec && !batch && <Action title={'前回の続きから　' + (saved.index + 1) + '/' + saved.items.length + '問'} onPress={() => resume(ch)} />}
     {ch && !sec && !batch && <><Summary items={all}/><Action title={'要復習の'+score.wrong+'問'} onPress={()=>setFilter('wrong')} disabled={!score.wrong}/>
       <Action title={'未回答の'+score.pending+'問'} onPress={()=>setFilter('pending')} disabled={!score.pending}/>
       {ch.sections.map(section => {

@@ -154,6 +154,7 @@ function counts(items) {
 const practice = mount(React => load(read('src/ui/ChapterPracticeScreen.tsx'), {
   react: React, 'react-native': native, '../theme/ThemeContext': theme, '../data/studyAccess': access,
   './StudyList': load(read('src/ui/StudyList.tsx'), { react: React, 'react-native': native, '../theme/ThemeContext': theme, '../theme/colors': load(read('src/theme/colors.ts')) }),
+  '../data/quizDrafts': { savedExercise: () => undefined },
   '../data/chapterPractice': { progress: () => ({ answers }), counts, recentAnswers },
   '../data/bookmarks': { isBookmarked: () => false }, '../data/stats': {}, '../data/practical': {}, './PracticalQuestion': {},
 }).ChapterPracticeScreen, { chapters: [sample], pro: false, onPaywall, onBump });
@@ -214,7 +215,7 @@ const tabs = mount(React => load(tabBarSource + '\nmodule.exports = TabBar;', {}
   React, ...React, ...native, ...theme, Icon: 'Icon',
 }), { tab: 'home', insetBottom: 0, onTab: key => { openedTab = key; } });
 const buttons = descendants(tabs.render()).filter(node => node.props.accessibilityRole === 'tab');
-assert.deepEqual(buttons.map(text), ['ホーム', '教材', '練習問題', '過去問', '設定']);
+assert.deepEqual(buttons.map(text), ['ホーム', '教材', '練習問題', '模試問題', '設定']);
 tap(tabs.render(), /^練習問題$/);
 assert.equal(openedTab, 'practice');
 
@@ -249,19 +250,20 @@ tap(bookmarks.render({pro: true}), /旧版 第/);
 assert.equal(bookmarks.render().props.q.id, retiredPaid.id);
 
 let catalogueSets = sets;
+const store = load(read('src/data/contentStore.ts'), { './bundled.generated': { BUNDLED: {} } });
 const papers = load(read('src/data/questions.ts'), {
-  './contentStore': { getContent: file => file === 'content/quizzes.json' ? { sets: catalogueSets } : json(file) },
+  './contentStore': { ...store, getContent: file => file === 'content/quizzes.json' ? { sets: catalogueSets } : store.getContent(file) ?? json(file) },
 });
 const ids = group => Array.from(group, set => set.id);
 assert.deepEqual(ids(papers.getPaperGroups().recent), ['mock1', 'mock2', 'mock3', 'mock4']);
-assert.deepEqual(ids(papers.getPaperGroups().earlier), ['mock5', 'mock6', 'mock7', 'mock8']);
+assert.deepEqual(ids(papers.getPaperGroups().earlier), []);
 const originalQuestions = sets.flatMap(set => json(set.file));
 assert.equal(originalQuestions.length, 280);
 assert.equal(new Set(originalQuestions.map(q => q.id)).size, 280);
-assert.deepEqual(Array.from(papers.getAllQuestions()), originalQuestions);
-catalogueSets = [...sets.map(set => ({ ...set, title: '本番形式 模試' })), { id: 'mock9' }];
-assert.equal(papers.getPaperGroups().recent[0].title, '過去問対策 第1回');
-assert.equal(papers.getPaperGroups().earlier.length, 4);
+assert.deepEqual(Array.from(papers.getAllQuestions()), originalQuestions.slice(0, 140));
+catalogueSets = [...sets.map(set => ({ ...set, title: '過去問対策 第1回' })), { id: 'mock9' }];
+assert.equal(papers.getPaperGroups().recent[0].title, '模試問題 第1回');
+assert.equal(papers.getPaperGroups().earlier.length, 0);
 catalogueSets = [...sets, { id: 'new', publishedYM: 202612 }];
 assert.deepEqual(ids(papers.getPaperGroups().recent), ['new', 'mock1', 'mock2', 'mock3']);
 assert.equal(papers.getPaperGroups().earlier[0].id, 'mock4');
@@ -270,63 +272,79 @@ catalogueSets = [...sets, { id: 'archive-01', publishedYM: 202511, practiceOnly:
 assert.deepEqual(ids(papers.getPaperGroups().recent), ['mock1', 'mock2', 'mock3', 'mock4']);
 assert.ok(ids(papers.getPaperGroups().earlier).includes('archive-01'));
 catalogueSets = sets;
-
+const sampleFiles = [201404, 201410, 201502].map(ym => ['content/questions/' + ym + '.json',
+  [{ ...originalQuestions[0], id: 'past-' + ym + '-1', source: 'test' }]]);
+store.setOverrides(Object.fromEntries(sampleFiles));
+assert.deepEqual(ids(papers.getPaperGroups().recent), ['mock1', 'mock2', 'mock3', 'mock4']);
+const archives = papers.archiveYears(papers.getPaperGroups().earlier);
+assert.deepEqual([...archives.keys()], ['2015年', '2014年']);
+assert.deepEqual(ids(archives.get('2014年')), ['past-201410', 'past-201404']);
 const scoreSource = app.slice(app.indexOf('type PaperScreenProps'), app.indexOf('function WrittenFigure('));
-const links = [], records = [];
+const records = [];
+const library = load(read('src/data/chapterPractice.ts'), {
+  './contentStore': { getContent: json },
+}).getPracticeChapters();
 const scoring = load(read('src/data/practical.ts'));
 const getRec = id => id === originalQuestions[0].id || id === originalQuestions[140].id
   ? { seen: 1, correct: Number(id === originalQuestions[0].id) } : undefined;
 const stats = load(read('src/data/stats.ts'), {
-  './history': { getRec }, './chapterPractice': { progress: () => ({ totals: {} }) }, './questions': papers,
+  './history': { getRec }, './chapterPractice': { getPracticeChapters: () => library, progress: () => ({ totals: {} }) }, './questions': papers,
 });
 function screen(name, props = {}) {
   return mount(React => load(scoreSource + '\nmodule.exports = ' + name + ';', {}, {
     React, ...React, ...native, ...theme, ...access, ...papers, ...scoring, ...stats, getRec,
-    isLaunchFreeActive: () => false, useStudyFeedback() {}, useMemo: fn => fn(),
+    savedExam: () => undefined, savedExercise: () => undefined,
+    isLaunchFreeActive: () => true, useStudyFeedback() {}, useMemo: fn => fn(),
     selectReview: () => ({ weak: [], unseen: [] }), EXAM_DURATION_SECONDS: 6300,
     mockStat: () => ({ answered: 1, total: 35, assessment: {}, scores: {} }),
     Switch: 'Switch',
-    Linking: { openURL: async url => links.push(url) },
     recordAnswer: async (...args) => records.push(args),
     CHAPTER_SHORT: { '1': '法令共通' }, ChapterPracticeScreen: 'ChapterPracticeScreen',
     PracticeExercise: 'PracticeExercise', WrittenFigure: 'WrittenFigure',
     Icon: 'Icon', Ring: 'Ring', QuizPlayer: 'QuizPlayer', MockResult: 'MockResult',
   }), { pro: false, onPaywall, onBump, ...props });
 }
+const byYear = screen('PracticeScreen', { chapters, pro: true });
+assert.match(descendants(byYear.render()).map(text).join(''), /2015年2月公表分/);
+tap(byYear.render(), /2014年/);
+assert.match(descendants(byYear.render()).map(text).join(''), /2014年10月公表分.*2014年4月公表分/);
+assert.doesNotMatch(descendants(byYear.render()).map(text).join(''), /2015年2月公表分/);
+store.setOverrides({});
 const mocks = screen('MockScoreScreen');
 const recentText = descendants(mocks.render()).filter(node => node.type === 'Text').map(text);
-assert.deepEqual(recentText.filter(t => /^過去問対策 第/.test(t)), sets.slice(0,4).map(s => s.title));
-assert.ok(recentText.includes('分野別の正答率') && recentText.includes('100%'));
-assert.doesNotMatch(recentText.join(''), /成績を確認する|模試/);
-tap(mocks.render(), /消防試験研究センター/);
-tap(mocks.render(), /過去問\.com/);
-assert.deepEqual(links, ['https://www.shoubo-shiken.or.jp/pdf_files/shoubou_otsu.pdf', 'https://kako-mon.com/s-o6/']);
+assert.deepEqual(recentText.filter(t => /^模試問題 第/.test(t)), sets.slice(0,4).map(s => s.title));
+assert.ok(recentText.includes('分野別の正答率') && recentText.includes('50%'));
+assert.match(recentText.join(''), /時間配分を身につけよう.*全35問.*筆記30問を60分.*鑑別5問を35分.*見直しに10分.*105分で自動提出/);
+assert.doesNotMatch(recentText.join(''), /成績を確認する|過去問|消防試験研究センター|全機能を無料で利用できます/);
 const beforeLockedExam = paywall;
-tap(mocks.render(), /^🔒 過去問を解く$/);
+tap(mocks.render(), /^🔒 模試問題を解く$/);
 assert.equal(paywall, beforeLockedExam + 1);
-tap(mocks.render(), /^過去問を解く$/);
+tap(mocks.render(), /^模試問題を解く$/);
 assert.equal(mocks.render().type, 'QuizPlayer');
 assert.equal(mocks.render().props.title, sets[0].title);
 assert.equal(mocks.render().props.limitSeconds, 6300);
 mocks.render().props.onExit();
 descendants(mocks.render()).find(node => node.type === 'Switch').props.onValueChange(false);
-tap(mocks.render(), /^過去問を解く$/);
+tap(mocks.render(), /^模試問題を解く$/);
 assert.equal(mocks.render().props.limitSeconds, undefined);
 mocks.render().props.onExit();
-tap(mocks.render({ pro: true }), /^過去問対策 第2回/);
+tap(mocks.render({ pro: true }), /^模試問題 第2回/);
 assert.equal(mocks.render().type, 'MockResult');
 assert.equal(mocks.render().props.set.id, sets[1].id);
 assert.notEqual(mocks.render({ pro: false }).type, 'MockResult');
 
 const earlier = screen('PracticeScreen', { chapters });
 const earlierText = descendants(earlier.render()).filter(node => node.type === 'Text').map(text);
-assert.deepEqual(earlierText.filter(t => /^過去問対策 第/.test(t)), sets.slice(4).map(s => s.title));
-assert.doesNotMatch(earlierText.join(''), /成績を確認する|模試/);
+assert.doesNotMatch(earlierText.join(''), /過去問|第[5-8]回|章別練習用|練習を始める/);
+assert.equal(earlier.render().type, 'ChapterPracticeScreen');
+// Additional dated files retain the existing paywall and per-question exercise.
+store.setOverrides(Object.fromEntries(sampleFiles));
 tap(earlier.render(), /^🔒 練習を始める$/);
 assert.equal(paywall, beforeLockedExam + 2);
 tap(earlier.render({ pro: true }), /^練習を始める$/);
-assert.equal(earlier.render().props.set.id, 'mock5');
+assert.equal(earlier.render().props.set.id, 'past-201502');
 assert.equal(earlier.render({ pro: false }).type, 'ChapterPracticeScreen');
+store.setOverrides({});
 const session = screen('PaperPractice', { set: sets[4] });
 tap(session.render(), /^問題1 ・/);
 const written = session.render().props;
@@ -344,4 +362,4 @@ practical.onRecord(false, {}, {});
 assert.equal(records[1][0], practical.q.id);
 assert.equal(records[1][3].evaluationVersion, 3);
 
-console.log('PASS: study access, paper grouping, links, scoped scores, full question data, practice and review');
+console.log('PASS: study access, mock grouping, timing guidance, shared scores, full question data, practice and review');

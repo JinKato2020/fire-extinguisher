@@ -1,4 +1,5 @@
 import type { Question } from './questions';
+import type { ExamDraft } from './quizDrafts';
 import { gradePractical, type Points } from './practical';
 
 export type ExamAnswer = { choice?: number; text?: Record<string, string>; flagged?: boolean };
@@ -6,7 +7,16 @@ export class ExamAttempt {
   answers: Record<string, ExamAnswer> = {};
   confirmed: Record<string, Points> = {};
   result: Record<string, Points> | null = null;
-  constructor(readonly questions: Question[], readonly deadline: number | null) {}
+  constructor(readonly questions: Question[], readonly deadline: number | null, readonly startedAt = Date.now()) {}
+  static resume(questions: Question[], draft: ExamDraft) {
+    const attempt = new ExamAttempt(questions, draft.deadline, draft.startedAt);
+    attempt.answers = { ...draft.answers };
+    for (const [id, parts] of Object.entries(draft.confirmed)) {
+      if (!attempt.confirm(id)) continue;
+      for (const [part, score] of Object.entries(parts)) attempt.reviewPart(id, part, score);
+    }
+    return attempt;
+  }
   expired(now: number) { return this.deadline !== null && now >= this.deadline; }
   update(id: string, patch: Partial<ExamAnswer>, now: number): boolean {
     if (this.result || this.expired(now) || !this.questions.some(q => q.id === id)) return false;

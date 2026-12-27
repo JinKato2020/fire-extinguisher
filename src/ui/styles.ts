@@ -2,7 +2,7 @@
 import { StyleSheet } from 'react-native';
 import type { Colors } from '../theme/colors';
 
-export function makeStyles(c: Colors) {
+export function makeStyles(c: Colors, scale = 1) {
   return StyleSheet.create({
     // ---- レイアウト ----
     appCol: { flex: 1, alignSelf: 'center', backgroundColor: c.bg },
@@ -32,7 +32,7 @@ export function makeStyles(c: Colors) {
 
     // ---- カード共通 ----
     card: { backgroundColor: c.card, borderWidth: 1, borderColor: c.line, borderRadius: 16, padding: 16 },
-    cardTitle: { color: c.fg, fontSize: 15, fontWeight: '900' },
+    cardTitle: { color: c.fg, fontSize: 15 * scale, fontWeight: '900' },
     cardSub: { color: c.muted, fontSize: 12, marginTop: 2 },
 
     // ---- 分野別レーダー ----
@@ -105,8 +105,8 @@ export function makeStyles(c: Colors) {
     ch: { flexDirection: 'row', alignItems: 'center', gap: 13, backgroundColor: c.card, borderWidth: 1, borderColor: c.line, borderRadius: 14, padding: 13 },
     chNo: { width: 40, height: 40, borderRadius: 11, alignItems: 'center', justifyContent: 'center', backgroundColor: c.card2, borderWidth: 1, borderColor: c.line },
     chNoTxt: { color: c.fg, fontWeight: '900', fontSize: 15 },
-    chTitle: { color: c.fg, fontSize: 14.5, fontWeight: '700' },
-    chSub: { color: c.muted, fontSize: 11.5, marginTop: 2 },
+    chTitle: { color: c.fg, fontSize: 14.5 * scale, fontWeight: '700' },
+    chSub: { color: c.muted, fontSize: 11.5 * scale, marginTop: 2 },
     chGo: { color: c.faint, fontSize: 16 },
     tag: { borderRadius: 99, paddingHorizontal: 7, paddingVertical: 2, marginLeft: 6 },
     tagTxt: { fontSize: 10, fontWeight: '700' },
@@ -115,17 +115,17 @@ export function makeStyles(c: Colors) {
     readerBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 10, paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: c.line },
     backBtn: { alignSelf: 'flex-start', paddingVertical: 4, paddingHorizontal: 6 },
     backTxt: { color: c.accent2, fontSize: 14, fontWeight: '700' },
-    mdH1: { color: c.fg, fontSize: 24, lineHeight: 34, fontWeight: '900', marginTop: 12, marginBottom: 18 },
-    mdH2: { color: c.fg, fontSize: 20, lineHeight: 30, fontWeight: '900', marginTop: 24, marginBottom: 14, borderLeftWidth: 4, borderLeftColor: c.accent, paddingLeft: 12 },
-    mdH3: { color: c.fg, fontSize: 17, lineHeight: 27, fontWeight: '800', marginTop: 20, marginBottom: 10 },
-    mdH4: { color: c.accent2, fontSize: 15, lineHeight: 25, fontWeight: '800', marginTop: 16, marginBottom: 8 },
-    mdP: { color: c.fg, fontSize: 16, lineHeight: 28, marginBottom: 16 },
+    mdH1: { color: c.fg, fontSize: 24 * scale, lineHeight: 34 * scale, fontWeight: '900', marginTop: 12, marginBottom: 18 },
+    mdH2: { color: c.fg, fontSize: 20 * scale, lineHeight: 30 * scale, fontWeight: '900', marginTop: 24, marginBottom: 14, borderLeftWidth: 4, borderLeftColor: c.accent, paddingLeft: 12 },
+    mdH3: { color: c.fg, fontSize: 17 * scale, lineHeight: 27 * scale, fontWeight: '800', marginTop: 20, marginBottom: 10 },
+    mdH4: { color: c.accent2, fontSize: 15 * scale, lineHeight: 25 * scale, fontWeight: '800', marginTop: 16, marginBottom: 8 },
+    mdP: { color: c.fg, fontSize: 16 * scale, lineHeight: 28 * scale, marginBottom: 16 },
     mdList: { flexDirection: 'row', alignItems: 'flex-start', marginBottom: 8, paddingLeft: 4 },
-    mdListMark: { color: c.accent2, fontSize: 16, lineHeight: 28, minWidth: 26, paddingRight: 6, fontWeight: '700' },
-    mdListBody: { color: c.fg, fontSize: 16, lineHeight: 28, flex: 1 },
+    mdListMark: { color: c.accent2, fontSize: 16 * scale, lineHeight: 28 * scale, minWidth: 26, paddingRight: 6, fontWeight: '700' },
+    mdListBody: { color: c.fg, fontSize: 16 * scale, lineHeight: 28 * scale, flex: 1 },
     quote: { borderWidth: 1, borderLeftWidth: 4, padding: 14, borderRadius: 12, marginTop: 4, marginBottom: 16 },
-    quoteTitle: { fontSize: 15, lineHeight: 25, fontWeight: '800', marginBottom: 8 },
-    quoteTxt: { color: c.fg, fontSize: 16, lineHeight: 27, marginBottom: 6 },
+    quoteTitle: { fontSize: 15 * scale, lineHeight: 25 * scale, fontWeight: '800', marginBottom: 8 },
+    quoteTxt: { color: c.fg, fontSize: 16 * scale, lineHeight: 27 * scale, marginBottom: 6 },
     code: { backgroundColor: c.card2, borderWidth: 1, borderColor: c.line, borderRadius: 8, padding: 12, marginVertical: 6 },
     codeTxt: { color: c.muted, fontSize: 13, lineHeight: 20, fontFamily: 'Courier' },
     // ---- マークダウン表(罫線つき) ----
@@ -134,7 +134,7 @@ export function makeStyles(c: Colors) {
     tableHeadRow: { backgroundColor: c.card2 },
     tableCell: { flex: 1, paddingVertical: 9, paddingHorizontal: 10, justifyContent: 'center' },
     tableCellDiv: { borderLeftWidth: 1, borderLeftColor: c.line },
-    tableCellTxt: { color: c.fg, fontSize: 13, lineHeight: 19 },
+    tableCellTxt: { color: c.fg, fontSize: 13 * scale, lineHeight: 19 * scale },
     tableHeadTxt: { fontWeight: '900' },
     hr: { height: 1, backgroundColor: c.line, marginVertical: 12 },
 
@@ -189,9 +189,9 @@ export function makeStyles(c: Colors) {
     barFill: { height: 8, borderRadius: 4 },
     barPct: { color: c.muted, fontSize: 11.5, fontWeight: '800', width: 36, textAlign: 'right' },
     weakCard: { flexDirection: 'row', alignItems: 'flex-start', gap: 11, backgroundColor: c.card, borderWidth: 1, borderColor: c.line, borderRadius: 12, padding: 11 },
-    weakTxt: { flex: 1, color: c.muted, fontSize: 12, lineHeight: 18 },
+    weakTxt: { flex: 1, color: c.muted, fontSize: 12 * scale, lineHeight: 18 * scale },
     wrongCard: { backgroundColor: c.card, borderWidth: 1, borderColor: c.line, borderRadius: 12, padding: 12, gap: 7 },
-    wrongStem: { color: c.fg, fontSize: 13.5, lineHeight: 20, fontWeight: '600' },
+    wrongStem: { color: c.fg, fontSize: 13.5 * scale, lineHeight: 20 * scale, fontWeight: '600' },
     payHero: { alignItems: 'center', paddingTop: 18, paddingBottom: 8 },
     payHeroIcon: { width: 64, height: 64, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: c.accentSoft, borderWidth: 1, borderColor: c.accent, marginBottom: 14 },
     payTitle: { color: c.fg, fontSize: 22, fontWeight: '900' },
@@ -210,15 +210,15 @@ export function makeStyles(c: Colors) {
     reviewBtn: { marginTop: 16, backgroundColor: c.card, borderWidth: 1, borderColor: c.good, borderRadius: 14, padding: 15 },
     reviewBtnTitle: { color: c.good, fontSize: 16, fontWeight: '900' },
     reviewBtnSub: { color: c.muted, fontSize: 12, marginTop: 3 },
-    qProgress: { color: c.muted, fontSize: 13, fontWeight: '700', flexShrink: 1, minWidth: 0 },
+    qProgress: { color: c.muted, fontSize: 13 * scale, fontWeight: '700', flexShrink: 1, minWidth: 0 },
     qTopic: { color: c.accent, fontSize: 12, fontWeight: '800', marginBottom: 6 },
-    qStem: { color: c.fg, fontSize: 17, lineHeight: 26, fontWeight: '700' },
+    qStem: { color: c.fg, fontSize: 17 * scale, lineHeight: 26 * scale, fontWeight: '700' },
     choice: { flexDirection: 'row', alignItems: 'center', gap: 11, backgroundColor: c.card, borderWidth: 1, borderColor: c.line, borderRadius: 12, paddingVertical: 13, paddingHorizontal: 13 },
     choiceSel: { borderColor: c.accent, backgroundColor: c.accentSoft },
     choiceCorrect: { borderColor: c.good, backgroundColor: c.goodSoft },
     choiceWrong: { borderColor: c.warn, backgroundColor: c.warnSoft },
     choiceNum: { color: c.muted, fontSize: 13, fontWeight: '900', width: 20, textAlign: 'center' },
-    choiceTxt: { color: c.fg, fontSize: 15, flex: 1, lineHeight: 21 },
+    choiceTxt: { color: c.fg, fontSize: 15 * scale, flex: 1, lineHeight: 21 * scale },
     confToggle: { marginTop: 16, alignSelf: 'flex-start', paddingVertical: 8, paddingHorizontal: 12, borderRadius: 10, borderWidth: 1, borderColor: c.line },
     confOn: { borderColor: c.good, backgroundColor: c.goodSoft },
     confTxt: { color: c.muted, fontSize: 13, fontWeight: '700' },
@@ -229,7 +229,7 @@ export function makeStyles(c: Colors) {
     ghostBtn: { borderWidth: 1, borderColor: c.line, borderRadius: 12, paddingVertical: 14, paddingHorizontal: 22, alignItems: 'center' },
     ghostBtnTxt: { color: c.fg, fontSize: 15, fontWeight: '800' },
     explainBox: { marginTop: 18, backgroundColor: c.card2, borderWidth: 1, borderColor: c.line, borderRadius: 14, padding: 15 },
-    verdict: { fontSize: 15, fontWeight: '900', marginBottom: 8 },
+    verdict: { fontSize: 15 * scale, fontWeight: '900', marginBottom: 8 },
     vOk: { color: c.good },
     vNg: { color: c.warn },
     explainTxt: { color: c.fg, fontSize: 14, lineHeight: 22 },
@@ -237,8 +237,8 @@ export function makeStyles(c: Colors) {
     resultBig: { color: c.fg, fontSize: 30, fontWeight: '900', marginTop: 10 },
     quizTimerBar: { marginHorizontal: 16, marginTop: 10, marginBottom: 6, padding: 12, backgroundColor: c.card2, borderWidth: 1, borderColor: c.line, borderRadius: 12 },
     quizTimerWarning: { backgroundColor: c.warnSoft, borderColor: c.warn },
-    quizTimerText: { color: c.fg, fontSize: 21, lineHeight: 28, fontWeight: '800', fontVariant: ['tabular-nums'] },
-    quizTimerHint: { color: c.muted, fontSize: 12, lineHeight: 19, marginTop: 3 },
+    quizTimerText: { color: c.fg, fontSize: 21 * scale, lineHeight: 28 * scale, fontWeight: '800', fontVariant: ['tabular-nums'] },
+    quizTimerHint: { color: c.muted, fontSize: 12 * scale, lineHeight: 19 * scale, marginTop: 3 },
     bmBtn: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 14, paddingVertical: 7, paddingHorizontal: 11, borderRadius: 10, borderWidth: 1, borderColor: c.line },
     bmBtnOn: { borderColor: c.accent, backgroundColor: c.accentSoft },
     bmBtnTxt: { color: c.muted, fontSize: 12, fontWeight: '800' },
@@ -276,9 +276,9 @@ export function makeStyles(c: Colors) {
     setLabel: { color: c.fg, fontSize: 14.5, lineHeight: 24, fontWeight: '700', flexShrink: 1, maxWidth: '100%' },
     setValue: { color: c.muted, fontSize: 13, lineHeight: 22, flexShrink: 1, maxWidth: '100%' },
     segmented: { flexDirection: 'row', backgroundColor: c.card2, borderRadius: 10, padding: 3, gap: 3 },
-    seg: { paddingVertical: 7, paddingHorizontal: 12, borderRadius: 8 },
+    seg: { flex: 1, justifyContent: 'center', minHeight: 44, paddingVertical: 7, paddingHorizontal: 3, borderRadius: 8 },
     segOn: { backgroundColor: c.accent },
-    segTxt: { color: c.muted, fontSize: 12.5, fontWeight: '800' },
+    segTxt: { textAlign: 'center', color: c.muted, fontSize: 12.5, fontWeight: '800' },
     segTxtOn: { color: c.onAccent },
 
     // ---- モーダル画面ヘッダ ----
@@ -292,9 +292,9 @@ export function makeStyles(c: Colors) {
     soonTxt: { color: c.muted, fontSize: 13, textAlign: 'center', lineHeight: 20 },
 
     // ---- 試験総合解説(詳細) ----
-    guideBody: { color: c.fg, fontSize: 14.5, lineHeight: 23 },
-    guideH: { color: c.fg, fontSize: 17, fontWeight: '900', marginTop: 18, marginBottom: 4 },
-    guideLi: { color: c.fg, fontSize: 14, lineHeight: 22 },
+    guideBody: { color: c.fg, fontSize: 14.5 * scale, lineHeight: 23 * scale },
+    guideH: { color: c.fg, fontSize: 17 * scale, fontWeight: '900', marginTop: 18, marginBottom: 4 },
+    guideLi: { color: c.fg, fontSize: 14 * scale, lineHeight: 22 * scale },
     guideLink: { color: c.accent, fontSize: 13, fontWeight: '800', marginTop: 16 },
     guideStat: { flexDirection: 'row', justifyContent: 'space-between', borderBottomWidth: 1, borderBottomColor: c.line, paddingVertical: 8 },
     guideStatK: { color: c.muted, fontSize: 13 },

@@ -103,5 +103,15 @@ const cached = async () => (await loadCache()).figures.practical_photo01;
   await syncContent();
   assert.equal((await loadCache()).content[archive], undefined);
   assert.equal((await loadCache()).content[remoteKey][0].id, 'replacement-id');
+  remoteKey = 'content/questions/201404.json';
+  const fixture = { ...JSON.parse(paper)[0], id: 'past-201404-1', source: 'test fixture' };
+  body = JSON.stringify([fixture]);
+  await syncContent();
+  assert.deepEqual(JSON.parse(JSON.stringify((await loadCache()).content[remoteKey])), [fixture]);
+  for (const invalid of [{ source: '' }, { id: 'm1-1' }, { choices: [] }, { answer: 4 }]) {
+    body = JSON.stringify([{ ...fixture, ...invalid }]);
+    await syncContent();
+    assert.deepEqual(JSON.parse(JSON.stringify((await loadCache()).content[remoteKey])), [fixture]);
+  }
   console.log('PASS: legacy/offline figures, failed and truncated replacements, versioned updates and retry');
 })().catch(error => { console.error(error); process.exitCode = 1; });

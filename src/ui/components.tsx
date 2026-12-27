@@ -34,6 +34,8 @@ export function Icon({ name, size = 23, color }: { name: string; size?: number; 
       return <Svg width={size} height={size} viewBox={vb}><Path {...p} d="M6 3h12v18l-6-4-6 4z" /></Svg>;
     case 'map':
       return <Svg width={size} height={size} viewBox={vb}><Circle {...p} cx={7} cy={7} r={2.4} /><Circle {...p} cx={17} cy={17} r={2.4} /><Circle {...p} cx={17} cy={7} r={2.4} /><Path {...p} d="M9 8.5 15 15M9 7h5.5M17 9.4v5.2" /></Svg>;
+    case 'stopwatch':
+      return <Svg width={size} height={size} viewBox={vb}><Circle {...p} cx={12} cy={14} r={8} /><Path {...p} d="M10 2h4M12 2v4M18 8l2-2M12 10v4l3 2" /></Svg>;
     case 'calendar':
       return <Svg width={size} height={size} viewBox={vb}><Path {...p} d="M4 6h16v15H4z" /><Path {...p} d="M4 10h16M8 3v4M16 3v4" /></Svg>;
     case 'pencil':
@@ -170,7 +172,7 @@ export function Segmented<T extends string>({ options, value, onChange }: { opti
       {options.map((o) => {
         const on = o.key === value;
         return (
-          <Pressable key={o.key} onPress={() => onChange(o.key)} style={[s.seg, on && s.segOn]}>
+          <Pressable key={o.key} accessibilityRole="button" accessibilityState={{ selected: on }} onPress={() => onChange(o.key)} style={[s.seg, on && s.segOn]}>
             <Text style={[s.segTxt, on && s.segTxtOn]}>{o.label}</Text>
           </Pressable>
         );
